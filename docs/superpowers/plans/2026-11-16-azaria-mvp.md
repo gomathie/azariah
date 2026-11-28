@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A working Vue 3 + Supabase PWA where a small-business owner creates a business, records sales/expenses/collections/transfers, sees accurate balances and customer debts, and can record simple entries offline.
+**Goal:** A working Vue 3 + Supabase PWA where a small-business owner creates a business, records sales/expenses/collections/transfers, sees accurate balances and customer debts, and can record simple entries offline...
 
 **Architecture:** Supabase PostgreSQL holds events (`transactions`), signed account movements (`money_movements`) and receivable allocations; all writes go through idempotent `rpc_*` functions guarded by membership checks and RLS. The Vue client reads via audited RLS selects, writes via RPC, and queues sales/expenses in Dexie when offline.
 

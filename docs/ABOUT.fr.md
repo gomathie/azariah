@@ -1,6 +1,6 @@
 # À propos d'Azaria
 
-Azaria est un carnet de bord quotidien simple pour les petites entreprises. Il vous aide à noter ce que vous vendez et ce que vous dépensez, à voir l'argent dont vous disposez et à savoir qui vous doit.
+Azaria est un carnet de bord quotidien simple pour les petites entreprises. Il vous aide à noter ce que vous vendez et ce que vous dépensez, à voir l'argent dont vous disposez et à savoir qui vous doit...
 
 ## L'histoire derrière Azaria
 

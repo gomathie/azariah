@@ -19,4 +19,4 @@ A sale or an expense is saved on the phone when `navigator.onLine` is false, or 
 
 ## Limits
 
-Collections, transfers, reversals, and invites are not queued. They need a connection. Clearing the browser data deletes anything still marked saved on this device. The Sync screen says so.
+Collections, transfers, reversals, and invites are not queued. They need a connection. Clearing the browser data deletes anything still marked saved on this device. The Sync screen says so. Maybe we can improve it.
