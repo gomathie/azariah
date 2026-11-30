@@ -28,21 +28,27 @@ Sales minus spending is not your profit. Stock you still hold, credit sales and 
 
 ## Record a sale
 
-1. Tap **Add**, then **Add sale**.
+1. Tap **Add**, then **Money in**.
 2. Enter the sale amount.
-3. Choose **Paid in full**, **Partly paid**, or **Not paid yet**.
-4. If money came in, choose where: Cash, Mobile Money or Bank.
+3. Under **How did they pay?**, tap where the money went: **Cash**, **Mobile Money**, or Bank or Cheque if you turned them on. Tap **Not paid yet** if the customer will pay later.
+4. If only part was paid, tick **Only part was paid now** and enter what came in.
 5. If the customer still owes you, choose their name, or add them on the spot.
-6. Say what you sold if you want to remember it. Tap **Save**.
+6. Tap **Save**. To say what you sold, change the date or add a note, tap **More options** first.
 
 The part not paid is added to what that customer owes.
 
 ## Record an expense
 
-1. Tap **Add**, then **Add expense**.
-2. Choose **Expense** for running costs such as rent, transport and airtime, or **Bought stock** for goods you bought to sell.
-3. Enter the amount, the account you paid from, and a category.
-4. Tap **Save**.
+1. Tap **Add**, then **Money out**.
+2. Enter the amount.
+3. Tap **Expense** for running costs such as rent, transport and airtime, or **Bought stock** for goods you bought to sell. Then tap a category and the account you paid from.
+4. Tap **Save**. **More options** lets you say what it was for, change the date or add a note.
+
+## Bank and cheque
+
+Cash and Mobile Money are always there. If customers also pay you by bank transfer or cheque, open **Settings**, then **Business settings**, and turn on **Bank** or **Cheque** under **Ways you get paid**. They then appear as choices when you record money. Only the owner or a manager can do this.
+
+A cheque you receive stays under Cheque until you take it to the bank; then use **Move money** from Cheque to Bank. You can turn Bank or Cheque off again once nothing is left in it.
 
 ## Customers and what they owe
 

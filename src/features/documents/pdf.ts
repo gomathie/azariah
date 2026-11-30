@@ -12,6 +12,24 @@ export interface DocumentPdfLabels {
   total: string
   received: string | null
   outstanding: string | null
+  /** The stamp, from the real figures: see paymentState. */
+  stamp: string
+  date: string
+  number: string
+  details: string
+  thanks: string
+  madeWith: string
+}
+
+/**
+ * What the stamp says. It comes from the document's own figures, never assumed:
+ * an invoice the customer has not paid must not say "paid".
+ */
+export function paymentState(paper: Pick<ShopDocument, 'status' | 'received_minor' | 'outstanding_minor'>) {
+  if (paper.status === 'void') return 'cancelled' as const
+  if (paper.outstanding_minor <= 0) return 'paid' as const
+  if (paper.received_minor > 0) return 'part' as const
+  return 'unpaid' as const
 }
 
 /** WinAnsi, the font the PDF uses, has Latin letters and not every currency mark. */
@@ -69,11 +87,15 @@ export async function buildDocumentPdf(
   const slipX = 68
   const slipWidth = width - slipX * 2 // 459.28 pt
 
-  // 1. Watermark diagonally across center
-  page.drawText('AZARIA VERIFIED RECEIPT', {
-    x: 80,
-    y: height / 2 - 40,
-    size: 28,
+  const state = paymentState(paper)
+  const isVoid = state === 'cancelled'
+  const isPaid = state === 'paid'
+
+  // 1. Faint watermark: the document's own name (Receipt or Invoice). It claims nothing else.
+  page.drawText(pdfSafe(labels.title).toUpperCase(), {
+    x: 150,
+    y: height / 2 - 60,
+    size: 48,
     font: bold,
     color: rgb(241 / 255, 245 / 255, 249 / 255),
     rotate: degrees(35),
@@ -112,7 +134,7 @@ export async function buildDocumentPdf(
   }
 
   const textX = logoPng && logoPng.byteLength > 0 ? slipX + 74 : slipX + 24
-  page.drawText(pdfSafe(paper.business_name) || 'Azaria Store', {
+  page.drawText(pdfSafe(paper.business_name), {
     x: textX,
     y: y + 2,
     size: 16,
@@ -127,8 +149,7 @@ export async function buildDocumentPdf(
     color: ink,
   })
 
-  // 5. Official Verification Stamp (Top Right)
-  const isVoid = paper.status === 'void'
+  // 5. Payment stamp (top right), from the real figures
   const stampWidth = 115
   const stampHeight = 28
   const stampX = slipX + slipWidth - stampWidth - 24
@@ -139,17 +160,18 @@ export async function buildDocumentPdf(
     y: stampY,
     width: stampWidth,
     height: stampHeight,
-    color: isVoid ? redSealBg : greenSealBg,
-    borderColor: isVoid ? redSealText : greenSealText,
+    color: isPaid ? greenSealBg : redSealBg,
+    borderColor: isPaid ? greenSealText : redSealText,
     borderWidth: 1.5,
   })
 
-  page.drawText(isVoid ? 'VOID / CANCELLED' : 'PAID IN FULL', {
-    x: stampX + (isVoid ? 10 : 18),
+  const stampText = pdfSafe(labels.stamp).toUpperCase()
+  page.drawText(stampText, {
+    x: stampX + Math.max(6, (stampWidth - bold.widthOfTextAtSize(stampText, 9.5)) / 2),
     y: stampY + 9,
     size: 9.5,
     font: bold,
-    color: isVoid ? redSealText : greenSealText,
+    color: isPaid ? greenSealText : redSealText,
   })
 
   y -= 48
@@ -164,15 +186,13 @@ export async function buildDocumentPdf(
 
   y -= 26
 
-  // 7. Metadata Section: Date, Customer, Reference
-  page.drawText('ISSUE DATE', { x: slipX + 24, y, size: 8, font: bold, color: muted })
-  page.drawText('DOCUMENT NO.', { x: slipX + 160, y, size: 8, font: bold, color: muted })
-  page.drawText('PAYMENT METHOD', { x: slipX + 310, y, size: 8, font: bold, color: muted })
+  // 7. Date and number
+  page.drawText(pdfSafe(labels.date).toUpperCase(), { x: slipX + 24, y, size: 8, font: bold, color: muted })
+  page.drawText(pdfSafe(labels.number).toUpperCase(), { x: slipX + 160, y, size: 8, font: bold, color: muted })
 
   y -= 14
   page.drawText(pdfSafe(paper.business_date), { x: slipX + 24, y, size: 10, font: bold, color: ink })
   page.drawText(pdfSafe(paper.display_number), { x: slipX + 160, y, size: 10, font: bold, color: ink })
-  page.drawText('Cash / Mobile Money', { x: slipX + 310, y, size: 10, font: bold, color: ink })
 
   y -= 24
 
@@ -184,35 +204,37 @@ export async function buildDocumentPdf(
     y -= 22
   }
 
-  // 8. Description / Items Card Box
-  const descLines = paper.description ? wrap(paper.description, 60) : ['General Merchandise / Services']
-  const boxHeight = Math.max(50, descLines.length * 16 + 26)
+  // 8. What it is for, only when the shop wrote it down
+  if (paper.description) {
+    const descLines = wrap(paper.description, 60)
+    const boxHeight = Math.max(50, descLines.length * 16 + 26)
 
-  page.drawRectangle({
-    x: slipX + 24,
-    y: y - boxHeight,
-    width: slipWidth - 48,
-    height: boxHeight,
-    color: lightBg,
-    borderColor: borderLight,
-    borderWidth: 1,
-  })
+    page.drawRectangle({
+      x: slipX + 24,
+      y: y - boxHeight,
+      width: slipWidth - 48,
+      height: boxHeight,
+      color: lightBg,
+      borderColor: borderLight,
+      borderWidth: 1,
+    })
 
-  page.drawText('DESCRIPTION / PARTICULARS', {
-    x: slipX + 36,
-    y: y - 16,
-    size: 8,
-    font: bold,
-    color: muted,
-  })
+    page.drawText(pdfSafe(labels.details).toUpperCase(), {
+      x: slipX + 36,
+      y: y - 16,
+      size: 8,
+      font: bold,
+      color: muted,
+    })
 
-  let lineY = y - 32
-  for (const line of descLines) {
-    page.drawText(pdfSafe(line), { x: slipX + 36, y: lineY, size: 10.5, font: regular, color: ink })
-    lineY -= 15
+    let lineY = y - 32
+    for (const line of descLines) {
+      page.drawText(pdfSafe(line), { x: slipX + 36, y: lineY, size: 10.5, font: regular, color: ink })
+      lineY -= 15
+    }
+
+    y = y - boxHeight - 24
   }
-
-  y = y - boxHeight - 24
 
   // Void notice if cancelled
   if (isVoid) {
@@ -294,27 +316,12 @@ export async function buildDocumentPdf(
 
   y -= 22
 
-  // 11. Simulated Barcode Bars
-  const barcodeX = slipX + (slipWidth - 140) / 2
-  const barcodeY = y - 18
-  const barPattern = [2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 3, 1, 1, 2, 3, 1, 2, 1, 3, 2, 1, 1, 2]
-  let currentBx = barcodeX
-  for (const bWidth of barPattern) {
-    page.drawRectangle({
-      x: currentBx,
-      y: barcodeY,
-      width: bWidth,
-      height: 18,
-      color: ink,
-    })
-    currentBx += bWidth + 2.5
-  }
+  y -= 4
 
-  y = barcodeY - 14
-
-  // 12. Bottom Receipt Footer Notes
-  page.drawText('Thank you for your business!', {
-    x: slipX + slipWidth / 2 - 65,
+  // 12. Footer
+  const thanks = pdfSafe(labels.thanks)
+  page.drawText(thanks, {
+    x: slipX + (slipWidth - bold.widthOfTextAtSize(thanks, 9.5)) / 2,
     y,
     size: 9.5,
     font: bold,
@@ -322,21 +329,13 @@ export async function buildDocumentPdf(
   })
 
   y -= 12
-  page.drawText('Official Digital Receipt · Generated via Azaria Bookkeeping', {
-    x: slipX + slipWidth / 2 - 110,
+  const madeWith = pdfSafe(labels.madeWith)
+  page.drawText(madeWith, {
+    x: slipX + (slipWidth - regular.widthOfTextAtSize(madeWith, 7.5)) / 2,
     y,
     size: 7.5,
     font: regular,
     color: muted,
-  })
-
-  y -= 10
-  page.drawText(`Auth Ref: ${paper.transaction_id.slice(0, 20)}`, {
-    x: slipX + slipWidth / 2 - 60,
-    y,
-    size: 7,
-    font: regular,
-    color: rgb(148 / 255, 163 / 255, 184 / 255),
   })
 
   return pdf.save()

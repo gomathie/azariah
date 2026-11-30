@@ -8,6 +8,16 @@
 
 ### Changed
 
+- Tapping **+ Add** now shows two big buttons, **Money in** and **Money out**. Recording a customer's payment, moving money, owner money, invoices and receipts are in a short list below.
+- Recording a sale or an expense is shorter: enter the amount, tap how it was paid, and save. What you sold, the date and a note are under **More options**.
+- You can turn on **Bank** and **Cheque** as ways you get paid, under Settings, then Business settings. They are off at first so your choices stay short. You can turn one off again once no money is left in it.
+- The example shop name when you set up is now "Adom Mini Mart".
+
+### Fixed
+
+- A wrong password no longer lets anyone in. A test build had started showing a made-up shop with made-up figures, and receipts with numbers that were not in your books, whenever the connection failed; all of that is removed and never reached the live site.
+- **Sign out** is back in the round menu at the top right.
+
 - If you record a payment that is more than the customer owes, Azaria now asks two short questions to help you: "Did they really give you this much?" and "What is the extra for?". You can change the amount, record only what they owe, or add the new sale. Before, it only showed an error.
 - Setting up your shop is shorter: type the shop's name, choose what you do, and you are on Home. Azaria no longer asks for country, currency and time zone (it is set for Ghana for now), and no longer stops at "People and phones" first. Add people later under Settings.
 - "Add to home screen" is now in the round menu at the top right, not under Settings.

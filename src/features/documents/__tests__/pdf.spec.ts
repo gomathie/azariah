@@ -2,7 +2,7 @@ import { inflateSync } from 'node:zlib'
 import { PDFDocument } from 'pdf-lib'
 import { describe, expect, it } from 'vitest'
 import type { ShopDocument } from '@/features/documents/api'
-import { buildDocumentPdf, pdfMoney, pdfSafe, type DocumentPdfLabels } from '@/features/documents/pdf'
+import { buildDocumentPdf, paymentState, pdfMoney, pdfSafe, type DocumentPdfLabels } from '@/features/documents/pdf'
 
 function pdfText(bytes: Uint8Array): string {
   const raw = Buffer.from(bytes)
@@ -63,6 +63,12 @@ const labels: DocumentPdfLabels = {
   total: 'GHS 150.00',
   received: 'GHS 100.00',
   outstanding: 'GHS 50.00',
+  stamp: 'Part paid',
+  date: 'Date',
+  number: 'Number',
+  details: 'What it is for',
+  thanks: 'Thank you for your business!',
+  madeWith: 'Made with Azaria',
 }
 
 describe('document pdf', () => {
@@ -92,10 +98,24 @@ describe('document pdf', () => {
         description: null,
         outstanding_minor: 0,
       },
-      { ...labels, title: 'Receipt', outstanding: null, received: null, total: 'GHS 40.00' },
+      { ...labels, title: 'Receipt', outstanding: null, received: null, total: 'GHS 40.00', stamp: 'Cancelled' },
     )
     const text = pdfText(bytes)
     expect(text).toContain('RCT-0004')
     expect(text).toContain('Cancelled')
+  })
+
+  it('never stamps an invoice paid unless nothing is owed', () => {
+    expect(paymentState({ status: 'issued', received_minor: 0, outstanding_minor: 15000 })).toBe('unpaid')
+    expect(paymentState({ status: 'issued', received_minor: 10000, outstanding_minor: 5000 })).toBe('part')
+    expect(paymentState({ status: 'issued', received_minor: 15000, outstanding_minor: 0 })).toBe('paid')
+    expect(paymentState({ status: 'void', received_minor: 15000, outstanding_minor: 0 })).toBe('cancelled')
+  })
+
+  it('prints the real stamp and no claim of verification', async () => {
+    const text = pdfText(await buildDocumentPdf(invoice, labels))
+    expect(text).toContain('PART PAID')
+    expect(text).not.toContain('PAID IN FULL')
+    expect(text).not.toMatch(/VERIFIED|Official|Auth Ref/)
   })
 })

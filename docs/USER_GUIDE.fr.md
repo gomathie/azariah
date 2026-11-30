@@ -28,21 +28,27 @@ Ventes moins dépenses n'est pas votre bénéfice. Le stock qui vous reste, les 
 
 ## Enregistrer une vente
 
-1. Touchez **Ajouter**, puis **Ajouter une vente**.
+1. Touchez **Ajouter**, puis **Entrée d’argent**.
 2. Saisissez le montant de la vente.
-3. Choisissez **Payé en totalité**, **Payé en partie** ou **Pas encore payé**.
-4. Si de l'argent est entré, choisissez où : Espèces, Mobile Money ou Banque.
+3. Sous **Comment le client a-t-il payé ?**, touchez où l’argent est allé : **Cash**, **Mobile Money**, ou Banque ou Chèque si vous les avez activés. Touchez **Pas encore payé** si le client paiera plus tard.
+4. Si seule une partie a été payée, cochez **Seule une partie a été payée** et saisissez ce qui est entré.
 5. Si le client vous doit encore, choisissez son nom, ou ajoutez-le sur place.
-6. Notez ce que vous avez vendu si vous voulez vous en souvenir. Touchez **Enregistrer**.
+6. Touchez **Enregistrer**. Pour dire ce que vous avez vendu, changer la date ou ajouter une note, touchez d’abord **Plus d’options**.
 
-La partie non payée s'ajoute à ce que ce client doit.
+La partie non payée s’ajoute à ce que ce client vous doit.
 
 ## Enregistrer une dépense
 
-1. Touchez **Ajouter**, puis **Ajouter une dépense**.
-2. Choisissez **Dépense** pour les frais courants comme le loyer, le transport et le crédit téléphonique, ou **Achat de stock** pour les marchandises achetées pour la revente.
-3. Saisissez le montant, le compte utilisé pour payer et une catégorie.
-4. Touchez **Enregistrer**.
+1. Touchez **Ajouter**, puis **Sortie d’argent**.
+2. Saisissez le montant.
+3. Touchez **Dépense** pour les frais courants (loyer, transport, crédit), ou **Achat de stock** pour les marchandises à revendre. Touchez ensuite une catégorie et le compte d’où l’argent est sorti.
+4. Touchez **Enregistrer**. **Plus d’options** permet de dire à quoi elle a servi, de changer la date ou d’ajouter une note.
+
+## Banque et chèque
+
+Les espèces et le Mobile Money sont toujours là. Si vos clients paient aussi par virement ou par chèque, ouvrez **Paramètres**, puis **Paramètres de l’entreprise**, et activez **Banque** ou **Chèque** sous **Moyens de paiement**. Ils apparaissent alors parmi les choix quand vous enregistrez de l’argent. Seul le propriétaire ou un gérant peut le faire.
+
+Un chèque reçu reste sous Chèque jusqu’à ce que vous le déposiez ; utilisez alors **Déplacer de l’argent** de Chèque vers Banque. Vous pouvez désactiver Banque ou Chèque quand il n’y reste plus rien.
 
 ## Les clients et ce qu'ils doivent
 

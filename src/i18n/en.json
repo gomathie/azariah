@@ -383,7 +383,19 @@
     "moneyReceived": "Money received",
     "customerOwes": "Customer owes",
     "cancelled": "Cancelled",
-    "downloadPdf": "Download PDF"
+    "downloadPdf": "Download PDF",
+    "date": "Date",
+    "number": "Number",
+    "details": "What it is for",
+    "stampPaid": "Paid",
+    "stampPartPaid": "Part paid",
+    "stampUnpaid": "Not paid yet",
+    "thanks": "Thank you for your business!",
+    "madeWith": "Made with Azaria",
+    "shareWhatsApp": "Share on WhatsApp",
+    "print": "Print",
+    "making": "Making the PDF…",
+    "shareFrom": "{kind} from {shop}"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

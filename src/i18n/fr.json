@@ -383,7 +383,19 @@
     "moneyReceived": "Argent reçu",
     "customerOwes": "Le client doit",
     "cancelled": "Annulée",
-    "downloadPdf": "Télécharger le PDF"
+    "downloadPdf": "Télécharger le PDF",
+    "date": "Date",
+    "number": "Numéro",
+    "details": "Objet",
+    "stampPaid": "Payé",
+    "stampPartPaid": "Payé en partie",
+    "stampUnpaid": "Pas encore payé",
+    "thanks": "Merci de votre confiance !",
+    "madeWith": "Fait avec Azaria",
+    "shareWhatsApp": "Partager sur WhatsApp",
+    "print": "Imprimer",
+    "making": "Création du PDF…",
+    "shareFrom": "{kind} de {shop}"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",

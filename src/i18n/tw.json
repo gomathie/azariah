@@ -383,7 +383,19 @@
     "moneyReceived": "Sika a woanya",
     "customerOwes": "Odetɔni no de ka",
     "cancelled": "Wɔatwa mu",
-    "downloadPdf": "Twe PDF"
+    "downloadPdf": "Twe PDF",
+    "date": "Da",
+    "number": "Nɔma",
+    "details": "Deɛ ɛyɛ ma",
+    "stampPaid": "Wɔatua",
+    "stampPartPaid": "Wɔatua ne fa",
+    "stampUnpaid": "Wɔntuaa ɛ",
+    "thanks": "Yɛda wo ase sɛ wo ne yɛn di dwuma!",
+    "madeWith": "Wɔde Azaria na ayɛ",
+    "shareWhatsApp": "Fa kɔ WhatsApp so",
+    "print": "Tintim",
+    "making": "Ɛreyɛ PDF no…",
+    "shareFrom": "{kind} firi {shop}"
   },
   "errors": {
     "generic": "Biribi ankɔ yiye. Yɛsrɛ wo san sɔ hwɛ.",

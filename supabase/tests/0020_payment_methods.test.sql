@@ -74,8 +74,10 @@ select public.rpc_set_payment_method(gen_random_uuid(), :'biz', 'bank', true);
 select is((select count(*)::int from public.money_accounts where business_id = :'biz' and type = 'bank'), 1, 'bank on again: no second account');
 select is((select is_active from public.money_accounts where id = :'bank'), true, 'bank on again: same account active');
 
--- Every change is audited.
+-- Every change is audited (read as the database owner: shop people cannot read the audit table).
+select tests.clear_auth();
 select ok((select count(*) from public.audit_events where business_id = :'biz' and action = 'payment_method.changed') >= 4, 'changes are audited');
+select tests.authenticate(:'uid');
 
 -- Only bank and cheque can be switched; Cash and Mobile Money stay on.
 select throws_like(

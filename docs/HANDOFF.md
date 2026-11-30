@@ -3,6 +3,15 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-11-30 — No made-up data when the server fails; Bank and Cheque are switched on per shop
+
+- **Why:** commits on `develop` (2026-11-30, "offline mock fallbacks") made every failed server call return invented figures, signed a person in with a fake session when sign-in failed (any wrong password), and issued receipts with random numbers kept only in the browser. The likely cause: Cloudflare preview builds have no Supabase variables, so every call failed there. The landing page also carried invented testimonials. Separately, the owner asked for Bank and Cheque as ways of getting paid, switched on in settings so the money choice stays short.
+- **How:** the stores and `api.ts` files were restored to their `a33661d` versions; the wider desktop layout was kept and scoped to `.app-main > section|form`. Testimonials and claims such as "zero data loss" were removed. New migrations `20261130000100_cheque_account_type.sql` (enum value alone, as Postgres requires) and `20261130000200_payment_methods.sql`: `rpc_set_payment_method` (owner or manager, idempotent, audited) turns a bank or cheque money account on, reuses the old one if it existed, and refuses to turn one off while it holds money (`AZ_ACCOUNT_HAS_MONEY`).
+- **Benefit:** a trader never sees someone else's numbers or a receipt that is not in the books. Turning an account off can never hide money from "money available".
+- **Trade-off:** a failed call shows an error instead of a page that looks full. A sale queued offline into Bank fails to sync if Bank is turned off before it syncs (the balance check cannot see the queue). Preview builds still need Supabase variables (a local or staging project, never production data) to be useful.
+- **Verification:** SQL suite 20 files, 387 tests PASS (`0020_payment_methods.test.sql`, 17). Unit 20 files, 100 tests PASS. Playwright 14 of 14 PASS (computer and phone). Phone-size screenshots of Add, both forms and Business settings.
+- **Rollback:** revert the two migrations' functions with `drop function public.rpc_set_payment_method(uuid, uuid, text, boolean)`; the `cheque` enum value cannot be dropped but is harmless unused.
+
 ## 2026-11-23 — Only the server can turn Azaria Plus on; discount codes are never listed
 
 - **Why:** the owner asked for Paystack payments, then discount codes that a super admin gives out as a percentage, for a period or for ever. A payment system that trusts the browser, the return address or an unsigned webhook can be made to give Plus for nothing.

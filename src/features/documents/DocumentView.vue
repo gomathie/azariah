@@ -6,7 +6,7 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import BrandMark from '@/components/BrandMark.vue'
 import { getDocument, type ShopDocument } from '@/features/documents/api'
-import { buildDocumentPdf, downloadPdf, pdfMoney } from '@/features/documents/pdf'
+import { buildDocumentPdf, downloadPdf, paymentState, pdfMoney } from '@/features/documents/pdf'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { minorUnitFor } from '@/utils/locales'
@@ -37,6 +37,15 @@ watch(
   { immediate: true },
 )
 
+const STAMP_KEY = {
+  cancelled: 'documents.cancelled',
+  paid: 'documents.stampPaid',
+  part: 'documents.stampPartPaid',
+  unpaid: 'documents.stampUnpaid',
+} as const
+const state = computed(() => (paper.value ? paymentState(paper.value) : null))
+const stamp = computed(() => (state.value ? t(STAMP_KEY[state.value]) : ''))
+
 function money(minor: number): string {
   return formatMoney(BigInt(minor), paper.value?.currency_code ?? 'GHS', locale.value)
 }
@@ -64,6 +73,12 @@ async function download() {
         total: fileMoney(paper.value.total_minor),
         received: paper.value.kind === 'invoice' ? fileMoney(paper.value.received_minor) : null,
         outstanding: paper.value.outstanding_minor > 0 ? fileMoney(paper.value.outstanding_minor) : null,
+        stamp: stamp.value,
+        date: t('documents.date'),
+        number: t('documents.number'),
+        details: t('documents.details'),
+        thanks: t('documents.thanks'),
+        madeWith: t('documents.madeWith'),
       },
       logo,
     )
@@ -76,18 +91,24 @@ async function download() {
 }
 
 function shareWhatsApp() {
-  if (!paper.value) return
-  const currency = paper.value.currency_code ?? 'GHS'
-  const formattedAmount = (paper.value.total_minor / 100).toLocaleString(undefined, { minimumFractionDigits: 2 })
-  const message = `*Receipt from ${paper.value.business_name}*\n\n` +
-    `• Number: ${paper.value.display_number}\n` +
-    `• Date: ${paper.value.business_date}\n` +
-    (paper.value.contact_name ? `• Customer: ${paper.value.contact_name}\n` : '') +
-    (paper.value.description ? `• Particulars: ${paper.value.description}\n` : '') +
-    `• Amount Paid: ${currency} ${formattedAmount}\n` +
-    `• Status: Verified Paid\n\n` +
-    `Thank you for doing business with us!`
-  window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank')
+  const doc = paper.value
+  if (!doc) return
+  const lines = [
+    `*${t('documents.shareFrom', { kind: title.value, shop: doc.business_name })}*`,
+    '',
+    `• ${t('documents.number')}: ${doc.display_number}`,
+    `• ${t('documents.date')}: ${doc.business_date}`,
+    ...(doc.contact_name ? [`• ${t('documents.customer')}: ${doc.contact_name}`] : []),
+    ...(doc.description ? [`• ${t('documents.details')}: ${doc.description}`] : []),
+    `• ${doc.kind === 'invoice' ? t('documents.saleAmount') : t('documents.moneyReceived')}: ${money(doc.total_minor)}`,
+    ...(doc.kind === 'invoice' ? [`• ${t('documents.moneyReceived')}: ${money(doc.received_minor)}`] : []),
+    ...(doc.outstanding_minor > 0 ? [`• ${t('documents.customerOwes')}: ${money(doc.outstanding_minor)}`] : []),
+    `• ${stamp.value}`,
+    '',
+    t('documents.thanks'),
+  ]
+  window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('
+'))}`, '_blank', 'noopener')
 }
 
 function printDocument() {
@@ -124,12 +145,12 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
         aria-hidden="true"
       >
         <span class="text-slate-100 font-black text-5xl tracking-widest uppercase -rotate-45 whitespace-nowrap">
-          AZARIA VERIFIED
+          {{ title }}
         </span>
       </div>
 
       <div class="p-5 sm:p-7 space-y-5 relative z-10">
-        <!-- Header: Shop Details & Official Status Badge -->
+        <!-- Header: shop details and the payment stamp -->
         <header class="flex items-start justify-between gap-3">
           <div class="flex items-center gap-3">
             <BrandMark class="size-11 shrink-0 rounded-xl shadow-sm" />
@@ -144,16 +165,19 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
             </div>
           </div>
 
-          <!-- Official Stamp Seal -->
-          <div v-if="paper.status === 'void'" class="shrink-0">
-            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold tracking-wider uppercase bg-rose-50 text-rose-700 border border-rose-300">
-              VOID / CANCELLED
-            </span>
-          </div>
-          <div v-else class="shrink-0">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold tracking-wider uppercase bg-emerald-50 text-emerald-800 border border-emerald-300">
-              <span class="size-1.5 rounded-full bg-emerald-600"></span>
-              PAID IN FULL
+          <!-- Payment stamp, from the real figures (an unpaid invoice never says paid) -->
+          <div class="shrink-0">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold tracking-wider uppercase border"
+              :class="
+                state === 'paid'
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                  : state === 'cancelled'
+                    ? 'bg-rose-50 text-rose-700 border-rose-300'
+                    : 'bg-amber-50 text-amber-900 border-amber-300'
+              "
+            >
+              {{ stamp }}
             </span>
           </div>
         </header>
@@ -161,33 +185,29 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
         <!-- Perforated Line -->
         <div class="border-b-2 border-dashed border-slate-200"></div>
 
-        <!-- Meta Section Grid -->
+        <!-- Date, number and customer -->
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
           <div>
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Date</span>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">{{ t('documents.date') }}</span>
             <span class="font-semibold text-slate-800">{{ paper.business_date }}</span>
           </div>
           <div>
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Method</span>
-            <span class="font-semibold text-slate-800">Cash / MoMo</span>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">{{ t('documents.number') }}</span>
+            <span class="font-semibold text-slate-800">{{ paper.display_number }}</span>
           </div>
-          <div class="col-span-2 sm:col-span-1" v-if="paper.contact_name">
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">{{ t('documents.customer') }}</span>
+          <div v-if="paper.contact_name" class="col-span-2 sm:col-span-1">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">{{ t('documents.customer') }}</span>
             <span class="font-bold text-slate-900 truncate block">{{ paper.contact_name }}</span>
-          </div>
-          <div class="col-span-2 sm:col-span-1" v-else>
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">{{ t('documents.customer') }}</span>
-            <span class="font-semibold text-slate-700">Walk-in Customer</span>
           </div>
         </div>
 
-        <!-- Particulars / Description Card -->
-        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-1">
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Description / Particulars</span>
-          <p class="text-sm font-semibold text-slate-800 leading-snug">
-            {{ paper.description || 'Retail merchandise & services' }}
-          </p>
+        <!-- What it is for, only when the shop wrote it down -->
+        <div v-if="paper.description" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-1">
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">{{ t('documents.details') }}</span>
+          <p class="text-sm font-semibold text-slate-800 leading-snug">{{ paper.description }}</p>
         </div>
+
+        <p v-if="state === 'cancelled'" class="text-sm font-bold text-rose-700">{{ t('documents.cancelled') }}</p>
 
         <!-- Amount Banner (Modern Dark Card) -->
         <div class="rounded-xl bg-gradient-to-br from-brand-900 via-brand-950 to-slate-900 text-white p-4 shadow-sm flex items-center justify-between">
@@ -199,7 +219,7 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
               {{ money(paper.total_minor) }}
             </span>
           </div>
-          <div class="size-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+          <div v-if="state === 'paid'" class="size-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
             <svg class="size-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
@@ -221,36 +241,9 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
         <!-- Tear-off Line -->
         <div class="border-b-2 border-dashed border-slate-200 pt-2"></div>
 
-        <!-- Simulated Barcode & Security Stamp -->
-        <div class="pt-1 flex flex-col items-center justify-center space-y-2 text-center">
-          <!-- Barcode Lines -->
-          <div class="flex items-center gap-[2.5px] h-6 justify-center text-slate-800" aria-hidden="true">
-            <span class="w-[2px] h-full bg-current"></span>
-            <span class="w-[1px] h-full bg-current"></span>
-            <span class="w-[3px] h-full bg-current"></span>
-            <span class="w-[1px] h-full bg-current"></span>
-            <span class="w-[2px] h-full bg-current"></span>
-            <span class="w-[1px] h-full bg-current"></span>
-            <span class="w-[1px] h-full bg-current"></span>
-            <span class="w-[3px] h-full bg-current"></span>
-            <span class="w-[2px] h-full bg-current"></span>
-            <span class="w-[1px] h-full bg-current"></span>
-            <span class="w-[2px] h-full bg-current"></span>
-            <span class="w-[3px] h-full bg-current"></span>
-            <span class="w-[1px] h-full bg-current"></span>
-            <span class="w-[1px] h-full bg-current"></span>
-            <span class="w-[2px] h-full bg-current"></span>
-            <span class="w-[3px] h-full bg-current"></span>
-            <span class="w-[1px] h-full bg-current"></span>
-            <span class="w-[2px] h-full bg-current"></span>
-            <span class="w-[1px] h-full bg-current"></span>
-            <span class="w-[3px] h-full bg-current"></span>
-            <span class="w-[2px] h-full bg-current"></span>
-          </div>
-          <p class="text-xs font-bold text-slate-800">Thank you for your business!</p>
-          <p class="text-[10px] text-slate-400">
-            Official Digital Receipt &bull; Powered by Azaria
-          </p>
+        <div class="pt-1 text-center space-y-1">
+          <p class="text-xs font-bold text-slate-800">{{ t('documents.thanks') }}</p>
+          <p class="text-[10px] text-slate-500">{{ t('documents.madeWith') }}</p>
         </div>
       </div>
     </article>
@@ -268,7 +261,7 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" y1="15" x2="12" y2="3"></line>
         </svg>
-        <span>{{ downloading ? 'Generating PDF...' : t('documents.downloadPdf') }}</span>
+        <span>{{ downloading ? t('documents.making') : t('documents.downloadPdf') }}</span>
       </button>
 
       <div class="grid grid-cols-2 gap-3">
@@ -281,7 +274,7 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
           <svg class="size-4 fill-current" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.067-1.127-.07-.27-.086-.607-.197-1.036-.38-1.831-.782-3.037-2.617-3.13-2.739-.092-.122-.74-1.004-.74-1.917 0-.913.477-1.362.647-1.547.17-.184.372-.23.496-.23.125 0 .25 0 .36.006.115.006.269-.044.421.323.157.382.536 1.309.584 1.406.048.098.08.213.016.34-.064.128-.096.208-.192.319-.096.111-.202.247-.289.332-.096.096-.197.2-.085.392.112.192.499.824 1.07 1.332.736.654 1.356.857 1.548.953.192.096.304.08.416-.048.112-.128.481-.56.609-.752.128-.192.257-.16.433-.096.176.064 1.122.529 1.314.625.192.096.32.144.368.224.048.08.048.464-.096.869z"/>
           </svg>
-          <span>Share on WhatsApp</span>
+          <span>{{ t('documents.shareWhatsApp') }}</span>
         </button>
 
         <!-- Print Document Button -->
@@ -295,7 +288,7 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          <span>Print Receipt</span>
+          <span>{{ t('documents.print') }}</span>
         </button>
       </div>
     </div>
