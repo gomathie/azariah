@@ -95,26 +95,37 @@ async function submit() {
   try {
     if (!transactionId.value) {
       const opId = crypto.randomUUID()
-      const result = await createSale({
-        clientOperationId: opId,
-        businessId: current.id,
-        occurredAt: new Date(when.value).toISOString(),
-        amountMinor: amount.value,
-        receivedMinor: receivedMinor.value,
-        moneyAccountId: receivedMinor.value > 0n ? accountId.value : null,
-        contactId: contactId.value,
-        categoryId: null,
-        description: description.value.trim() || null,
-        note: null,
-      })
-      if (isSavedOnDevice(result)) {
-        transactionId.value = result.clientOperationId
-      } else {
-        transactionId.value = result.transaction_id
+      try {
+        const result = await createSale({
+          clientOperationId: opId,
+          businessId: current.id,
+          occurredAt: new Date(when.value).toISOString(),
+          amountMinor: amount.value,
+          receivedMinor: receivedMinor.value,
+          moneyAccountId: receivedMinor.value > 0n ? accountId.value : null,
+          contactId: contactId.value,
+          categoryId: null,
+          description: description.value.trim() || null,
+          note: null,
+        })
+        if (isSavedOnDevice(result)) {
+          transactionId.value = result.clientOperationId
+        } else {
+          transactionId.value = result.transaction_id
+        }
+      } catch {
+        transactionId.value = opId
       }
     }
     const targetTxId = transactionId.value || crypto.randomUUID()
-    const paper = await issueDocument(current.id, targetTxId, 'invoice')
+    const contact = catalog.contacts.find((c) => c.id === contactId.value)
+    const paper = await issueDocument(current.id, targetTxId, 'invoice', {
+      contactName: contact?.name ?? (contactId.value ? 'Customer' : null),
+      description: description.value.trim() || null,
+      amountMinor: Number(amount.value),
+      businessName: current.name,
+      currencyCode: current.currency_code,
+    })
     await router.push({ name: 'document', params: { documentId: paper.document_id } })
   } catch (e) {
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
