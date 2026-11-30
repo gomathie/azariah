@@ -6,7 +6,7 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
-import AppSelect from '@/components/ui/AppSelect.vue'
+import ChoiceButtons from '@/components/ui/ChoiceButtons.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import { createExpense } from '@/features/expenses/api'
 import { isSavedOnDevice } from '@/lib/offline/save'
@@ -26,6 +26,7 @@ const categoryId = ref('')
 const description = ref('')
 const note = ref('')
 const when = ref(nowLocalInput())
+const showMore = ref(false)
 const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const loading = ref(false)
@@ -34,6 +35,10 @@ const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
 const categoryKind = computed(() => (kind.value === 'stock' ? 'stock_purchase' : 'operating_expense'))
 const categories = computed(() => catalog.categories.filter((c) => c.kind === categoryKind.value))
+const kindOptions = computed(() => [
+  { value: 'operating', label: t('expense.operating'), hint: t('expense.operatingHint') },
+  { value: 'stock', label: t('expense.stock'), hint: t('expense.stockHint') },
+])
 
 watch(
   () => business.current?.id,
@@ -49,9 +54,13 @@ watch(
   },
   { immediate: true },
 )
-watch(categories, (list) => {
-  if (!list.some((c) => c.id === categoryId.value)) categoryId.value = list[0]?.id ?? ''
-})
+watch(
+  categories,
+  (list) => {
+    if (!list.some((c) => c.id === categoryId.value)) categoryId.value = list[0]?.id ?? ''
+  },
+  { immediate: true },
+)
 
 async function submit() {
   error.value = null
@@ -102,26 +111,43 @@ function nowLocalInput(): string {
 
 <template>
   <PageHeader :title="t('expense.add')" back />
-  <form class="p-4 space-y-4 max-w-lg" @submit.prevent="submit">
+  <form class="p-4 space-y-5 max-w-lg" @submit.prevent="submit">
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
-    <fieldset class="space-y-2">
-      <legend class="text-sm font-medium text-slate-700">{{ t('expense.kind') }}</legend>
-      <label class="flex items-center gap-2 min-h-12">
-        <input v-model="kind" type="radio" value="operating" name="spend-kind" />
-        <span>{{ t('expense.operating') }} — {{ t('expense.operatingHint') }}</span>
-      </label>
-      <label class="flex items-center gap-2 min-h-12">
-        <input v-model="kind" type="radio" value="stock" name="spend-kind" />
-        <span>{{ t('expense.stock') }} — {{ t('expense.stockHint') }}</span>
-      </label>
-    </fieldset>
     <MoneyInput v-model="amount" :label="t('expense.amount')" :currency="currency" :minor-unit="minorUnit" />
-    <AppSelect v-model="accountId" :label="t('expense.account')" :options="catalog.accounts.map((a) => ({ value: a.id, label: a.name }))" />
-    <AppSelect v-model="categoryId" :label="t('expense.category')" :options="categories.map((c) => ({ value: c.id, label: c.name }))" />
-    <AppInput v-model="description" :label="t('expense.description')" />
-    <AppInput v-model="when" :label="t('expense.when')" type="datetime-local" />
-    <AppInput v-model="note" :label="t('sale.note')" />
+    <ChoiceButtons
+      :model-value="kind"
+      :legend="t('expense.kind')"
+      name="spend-kind"
+      :options="kindOptions"
+      @update:model-value="kind = $event as 'operating' | 'stock'"
+    />
+    <ChoiceButtons
+      v-if="categories.length > 1"
+      v-model="categoryId"
+      :legend="t('expense.category')"
+      name="spend-category"
+      :options="categories.map((c) => ({ value: c.id, label: c.name }))"
+    />
+    <ChoiceButtons
+      v-model="accountId"
+      :legend="t('expense.account')"
+      name="paid-from"
+      :options="catalog.accounts.map((a) => ({ value: a.id, label: a.name }))"
+    />
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+    <button
+      type="button"
+      class="text-sm text-brand-800 underline min-h-10"
+      :aria-expanded="showMore"
+      @click="showMore = !showMore"
+    >
+      {{ t('sale.more') }}
+    </button>
+    <template v-if="showMore">
+      <AppInput v-model="description" :label="t('expense.description')" />
+      <AppInput v-model="when" :label="t('expense.when')" type="datetime-local" />
+      <AppInput v-model="note" :label="t('sale.note')" />
+    </template>
   </form>
 </template>

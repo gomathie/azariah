@@ -27,6 +27,8 @@ const content = computed(() => {
         'Built for market kiosks, provisions shops, food joints, and trade stalls. Track daily cash and Mobile Money, collect customer debts on time, and see clear daily reports — with no accounting words to learn, and sales you can record without network.',
       ctaPrimary: 'Create Your Shop — Free',
       openShop: 'Open Your Shop Dashboard',
+      openShopShort: 'Open app',
+      signUpShort: 'Sign up',
       autoSync: 'Auto-Sync Active',
       offlineReady: 'Offline-Ready',
       fiveQuestionsEyebrow: 'Simple Before Sophisticated',
@@ -57,6 +59,8 @@ const content = computed(() => {
         'Conçu pour les boutiques, marchands, maquis et ateliers artisanaux. Suivez les espèces et le Mobile Money, recouvrez les dettes clients et consultez des rapports clairs chaque jour — sans jargon comptable, et vos ventes s’enregistrent même sans réseau.',
       ctaPrimary: 'Créer votre boutique — Gratuit',
       openShop: 'Ouvrir votre tableau de bord',
+      openShopShort: 'Ouvrir',
+      signUpShort: 'S’inscrire',
       autoSync: 'Synchronisation active',
       offlineReady: 'Prêt hors ligne',
       fiveQuestionsEyebrow: 'Simple avant d’être sophistiqué',
@@ -87,6 +91,8 @@ const content = computed(() => {
         'Wɔayɛ ama adwumayɛfo, aguadifo, nnuan tɔnfo ne nsaanodwumayɛfo. Hu sika a ɛwɔ wo nsam ne Mobile Money, na gye wo ka wɔ berɛ a ɛsɛ mu — intanɛt nni hɔ mpo a, wobɛtumi akyerɛw w’adetɔn.',
       ctaPrimary: 'Bue Wo Sotɔɔ — Kwa',
       openShop: 'Bue Wo Sotɔɔ Dashboard',
+      openShopShort: 'Bue app no',
+      signUpShort: 'Bue akawnt',
       autoSync: 'Ɛsoma kɔ no ara pɛ',
       offlineReady: 'Yɛ adwuma bere a intanɛt nni hɔ',
       fiveQuestionsEyebrow: 'Mmerɛw Ansa na Akɔ Akyiri',
@@ -268,7 +274,7 @@ const questions = computed(() => {
               :to="{ name: 'home' }"
               class="inline-flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl bg-brand-700 hover:bg-brand-800 text-white px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all whitespace-nowrap shrink-0"
             >
-              <span class="sm:hidden">App &rarr;</span>
+              <span class="sm:hidden">{{ content.openShopShort }} &rarr;</span>
               <span class="hidden sm:inline">{{ content.openShop }} &rarr;</span>
             </RouterLink>
           </template>
@@ -283,7 +289,7 @@ const questions = computed(() => {
               :to="{ name: 'signup' }"
               class="inline-flex items-center justify-center rounded-lg sm:rounded-xl bg-brand-700 hover:bg-brand-800 text-white px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all whitespace-nowrap shrink-0"
             >
-              <span class="sm:hidden">Sign up</span>
+              <span class="sm:hidden">{{ content.signUpShort }}</span>
               <span class="hidden sm:inline">{{ t('auth.signUp') }}</span>
             </RouterLink>
           </template>

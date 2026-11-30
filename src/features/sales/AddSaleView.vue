@@ -7,6 +7,7 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
+import ChoiceButtons from '@/components/ui/ChoiceButtons.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import CustomerPicker from '@/features/customers/CustomerPicker.vue'
 import { createSale } from '@/features/sales/api'
@@ -23,8 +24,18 @@ const catalog = useCatalogStore()
 
 const amount = ref<bigint | null>(null)
 const received = ref<bigint | null>(null)
-const mode = ref<'all' | 'part' | 'none'>('all')
-const accountId = ref('')
+/** How the customer paid: one of the shop's money accounts, or 'later' when nothing was paid yet. */
+const payWith = ref('')
+/** Paid into an account, but only part of the amount (the rest is owed). */
+const partPaid = ref(false)
+const mode = computed<'all' | 'part' | 'none'>(() =>
+  payWith.value === 'later' ? 'none' : partPaid.value ? 'part' : 'all',
+)
+const accountId = computed(() => (payWith.value === 'later' ? '' : payWith.value))
+const payOptions = computed(() => [
+  ...catalog.accounts.map((a) => ({ value: a.id, label: a.name })),
+  { value: 'later', label: t('sale.receivedNone'), hint: t('sale.onCredit') },
+])
 const contactId = ref<string | null>(null)
 const categoryId = ref('')
 const description = ref('')
@@ -60,7 +71,7 @@ watch(
 watch(
   () => catalog.accounts,
   (accounts) => {
-    if (!accountId.value && accounts[0]) accountId.value = accounts[0].id
+    if (!payWith.value && accounts[0]) payWith.value = accounts[0].id
   },
   { immediate: true },
 )
@@ -88,7 +99,7 @@ async function submit() {
         // A failed refresh must not block a sale when the accounts are already loaded.
       }
     }
-    if (!accountId.value && catalog.accounts[0]) accountId.value = catalog.accounts[0].id
+    if (!accountId.value && catalog.accounts[0]) payWith.value = catalog.accounts[0].id
   }
   if (receivedMinor.value > 0n && !accountId.value) {
     error.value = t('errors.required')
@@ -132,21 +143,14 @@ function nowLocalInput(): string {
 
 <template>
   <PageHeader :title="t('sale.add')" back />
-  <form class="p-4 space-y-4 max-w-lg" @submit.prevent="submit">
+  <form class="p-4 space-y-5 max-w-lg" @submit.prevent="submit">
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
     <MoneyInput v-model="amount" :label="t('sale.amount')" :currency="currency" :minor-unit="minorUnit" />
-    <fieldset class="space-y-2">
-      <legend class="text-sm font-medium text-slate-700">{{ t('sale.received') }}</legend>
-      <label class="flex items-center gap-2 min-h-12">
-        <input v-model="mode" type="radio" value="all" name="received-mode" /> {{ t('sale.receivedAll') }}
-      </label>
-      <label class="flex items-center gap-2 min-h-12">
-        <input v-model="mode" type="radio" value="part" name="received-mode" /> {{ t('sale.receivedPart') }}
-      </label>
-      <label class="flex items-center gap-2 min-h-12">
-        <input v-model="mode" type="radio" value="none" name="received-mode" /> {{ t('sale.receivedNone') }}
-      </label>
-    </fieldset>
+    <ChoiceButtons v-model="payWith" :legend="t('sale.paidHow')" name="pay-with" :options="payOptions" />
+    <label v-if="payWith !== 'later'" class="flex items-center gap-3 min-h-12">
+      <input v-model="partPaid" type="checkbox" class="size-5" />
+      <span>{{ t('sale.partPaid') }}</span>
+    </label>
     <MoneyInput
       v-if="mode === 'part'"
       v-model="received"
@@ -157,19 +161,20 @@ function nowLocalInput(): string {
     <p v-if="credit !== null && credit > 0n" class="text-sm text-slate-700">
       {{ t('sale.onCredit') }}: {{ formatMoney(credit, currency, locale) }}
     </p>
-    <AppSelect
-      v-if="mode !== 'none'"
-      v-model="accountId"
-      :label="t('sale.account')"
-      :options="catalog.accounts.map((a) => ({ value: a.id, label: a.name }))"
-    />
     <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
-    <AppInput v-model="description" :label="t('sale.description')" />
-    <AppInput v-model="when" :label="t('sale.when')" type="datetime-local" />
-    <button type="button" class="text-sm text-brand-800 underline min-h-10" @click="showMore = !showMore">
+    <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
+    <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+    <button
+      type="button"
+      class="text-sm text-brand-800 underline min-h-10"
+      :aria-expanded="showMore"
+      @click="showMore = !showMore"
+    >
       {{ t('sale.more') }}
     </button>
     <template v-if="showMore">
+      <AppInput v-model="description" :label="t('sale.description')" />
+      <AppInput v-model="when" :label="t('sale.when')" type="datetime-local" />
       <AppSelect
         v-model="categoryId"
         :label="t('sale.category')"
@@ -178,7 +183,5 @@ function nowLocalInput(): string {
       />
       <AppInput v-model="note" :label="t('sale.note')" />
     </template>
-    <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-    <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
   </form>
 </template>

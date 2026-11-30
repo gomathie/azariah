@@ -17,6 +17,7 @@ export type AzariaErrorCode =
   | 'AZ_DISCOUNT_INVALID'
   | 'AZ_DISCOUNT_EXISTS'
   | 'AZ_PAYMENT_UNAVAILABLE'
+  | 'AZ_ACCOUNT_HAS_MONEY'
 
 export class RpcError extends Error {
   constructor(

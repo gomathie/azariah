@@ -77,7 +77,7 @@
     "title": "Configurez votre entreprise",
     "intro": "Juste l'essentiel. Vous pourrez modifier plus tard.",
     "businessName": "Nom de l'entreprise",
-    "businessNamePlaceholder": "ex. Boutique d'Ama",
+    "businessNamePlaceholder": "ex. Adom Mini Mart",
     "businessType": "Que faites-vous ?",
     "types": {
       "retail": "Boutique / commerce",
@@ -115,7 +115,9 @@
     "note": "Note",
     "saved": "Vente enregistrée",
     "savedOffline": "Vente enregistrée sur cet appareil. Elle sera synchronisée en ligne.",
-    "more": "Plus d'options"
+    "more": "Plus d'options",
+    "paidHow": "Comment le client a-t-il payé ?",
+    "partPaid": "Seule une partie a été payée"
   },
   "expense": {
     "add": "Ajouter une dépense",
@@ -401,7 +403,8 @@
     "AZ_TRIAL_USED": "Cette boutique a déjà utilisé son essai gratuit.",
     "AZ_DISCOUNT_INVALID": "Ce code n'est pas valable, ou il a expiré.",
     "AZ_DISCOUNT_EXISTS": "Ce code existe déjà. Choisissez-en un autre.",
-    "AZ_PAYMENT_UNAVAILABLE": "Le paiement n'est pas disponible pour le moment. Réessayez dans un instant."
+    "AZ_PAYMENT_UNAVAILABLE": "Le paiement n'est pas disponible pour le moment. Réessayez dans un instant.",
+    "AZ_ACCOUNT_HAS_MONEY": "Il reste de l’argent dedans. Déplacez-le d’abord vers un autre compte (Comptes d'argent, puis Déplacer de l'argent), puis désactivez-le."
   },
   "add": {
     "everyday": "Tous les jours",
@@ -413,7 +416,12 @@
     "transferHint": "Entre espèces, Mobile Money et banque",
     "ownerHint": "Votre propre argent, entré ou sorti de l'entreprise",
     "invoiceHint": "Une facture pour un client, en PDF",
-    "receiptHint": "Une preuve d'argent reçu, en PDF"
+    "receiptHint": "Une preuve d'argent reçu, en PDF",
+    "moneyIn": "Entrée d’argent",
+    "moneyInHint": "Une vente, payée maintenant ou plus tard",
+    "moneyOut": "Sortie d’argent",
+    "moneyOutHint": "Une dépense, ou du stock à revendre",
+    "other": "Autres opérations"
   },
   "owner": {
     "title": "Argent du propriétaire",
@@ -651,5 +659,20 @@
     "back": "Retour à Azaria Plus",
     "freeForNow": "Azaria est gratuit pour le moment. Vous n’avez rien à payer, et tout est ouvert à votre boutique.",
     "freeForNowLater": "Quand le paiement commencera, vous verrez d’abord les prix ici."
+  },
+  "payMethods": {
+    "title": "Moyens de paiement",
+    "intro": "Les espèces et le Mobile Money sont toujours actifs. N’activez les autres que si vos clients les utilisent, pour garder des formulaires courts.",
+    "cashMomo": "Espèces et Mobile Money",
+    "alwaysOn": "Toujours actif",
+    "bank": "Banque",
+    "bankHint": "Virements et paiements par carte sur votre compte bancaire",
+    "cheque": "Chèque",
+    "chequeHint": "Les chèques reçus, jusqu’à leur dépôt à la banque",
+    "on": "Activé",
+    "off": "Désactivé",
+    "turnedOn": "{name} est activé. Vous pouvez le choisir quand vous enregistrez de l’argent.",
+    "turnedOff": "{name} est désactivé.",
+    "ownerOnly": "Seul le propriétaire ou un gérant peut modifier ceci."
   }
 }

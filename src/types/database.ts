@@ -900,7 +900,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_type": "cash"|"mobile_money"|"bank"|"other","business_role": "owner"|"manager"|"staff"|"viewer","category_kind": "sale"|"operating_expense"|"stock_purchase","membership_status": "active"|"invited"|"removed","transaction_kind": "sale"|"collection"|"expense"|"stock_purchase"|"transfer"|"owner_contribution"|"owner_withdrawal"|"opening_balance"|"reversal","transaction_status": "posted"|"reversed"
+            "account_type": "cash"|"mobile_money"|"bank"|"other"|"cheque","business_role": "owner"|"manager"|"staff"|"viewer","category_kind": "sale"|"operating_expense"|"stock_purchase","membership_status": "active"|"invited"|"removed","transaction_kind": "sale"|"collection"|"expense"|"stock_purchase"|"transfer"|"owner_contribution"|"owner_withdrawal"|"opening_balance"|"reversal","transaction_status": "posted"|"reversed"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1020,7 +1020,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_type": ["cash", "mobile_money", "bank", "other"],"business_role": ["owner", "manager", "staff", "viewer"],"category_kind": ["sale", "operating_expense", "stock_purchase"],"membership_status": ["active", "invited", "removed"],"transaction_kind": ["sale", "collection", "expense", "stock_purchase", "transfer", "owner_contribution", "owner_withdrawal", "opening_balance", "reversal"],"transaction_status": ["posted", "reversed"]
+            "account_type": ["cash", "mobile_money", "bank", "other", "cheque"],"business_role": ["owner", "manager", "staff", "viewer"],"category_kind": ["sale", "operating_expense", "stock_purchase"],"membership_status": ["active", "invited", "removed"],"transaction_kind": ["sale", "collection", "expense", "stock_purchase", "transfer", "owner_contribution", "owner_withdrawal", "opening_balance", "reversal"],"transaction_status": ["posted", "reversed"]
           }
         }
 } as const

@@ -82,3 +82,28 @@ export interface SupportAccess {
 export async function getSupportAccess(businessId: string): Promise<SupportAccess> {
   return callRpc<SupportAccess>('rpc_list_support_access', { p_business_id: businessId })
 }
+
+/** Ways of getting paid a shop can switch on. Cash and Mobile Money are always on. */
+export type PaymentMethod = 'bank' | 'cheque'
+
+/** Which optional ways of getting paid are on for this shop. */
+export async function getPaymentMethods(businessId: string): Promise<Record<PaymentMethod, boolean>> {
+  const { data, error } = await getSupabase()
+    .from('money_accounts')
+    .select('type')
+    .eq('business_id', businessId)
+    .eq('is_active', true)
+    .in('type', ['bank', 'cheque'])
+  if (error) throw error
+  const types = new Set((data ?? []).map((row) => row.type as string))
+  return { bank: types.has('bank'), cheque: types.has('cheque') }
+}
+
+export async function setPaymentMethod(businessId: string, method: PaymentMethod, enabled: boolean) {
+  return callRpc('rpc_set_payment_method', {
+    p_client_operation_id: crypto.randomUUID(),
+    p_business_id: businessId,
+    p_method: method,
+    p_enabled: enabled,
+  })
+}

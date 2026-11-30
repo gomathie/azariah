@@ -77,7 +77,7 @@
     "title": "Hyehyɛ wo adwuma",
     "intro": "Nea ɛho hia nko ara. Wubetumi asesa akyiri yi.",
     "businessName": "Adwuma no din",
-    "businessNamePlaceholder": "sɛ: Ama Sotɔɔ",
+    "businessNamePlaceholder": "sɛ: Adom Mini Mart",
     "businessType": "Adwuma bɛn na woyɛ?",
     "types": {
       "retail": "Sotɔɔ / adetɔn",
@@ -115,7 +115,9 @@
     "note": "Nkyerɛwee",
     "saved": "Wɔakyerɛw adetɔn no",
     "savedOffline": "Wɔakora adetɔn no wɔ fon yi so. Ɛbɛkɔ bere a intanɛt bɛba.",
-    "more": "Nneɛma foforo"
+    "more": "Nneɛma foforo",
+    "paidHow": "Ɔkwan bɛn so na wɔtuaeɛ?",
+    "partPaid": "Wɔtuaa ne fa pɛ seesei"
   },
   "expense": {
     "add": "Kyerɛw ɛka",
@@ -401,7 +403,8 @@
     "AZ_TRIAL_USED": "Saa sotɔɔ yi de ne sɔhwɛ kwa no adi dwuma dedaw.",
     "AZ_DISCOUNT_INVALID": "Koodu yi nyɛ papa, anaa ne bere atwam.",
     "AZ_DISCOUNT_EXISTS": "Saa koodu no wɔ hɔ dedaw. Paw foforo.",
-    "AZ_PAYMENT_UNAVAILABLE": "Akatua ntumi nkɔ so seesei. San sɔ hwɛ kakra akyi."
+    "AZ_PAYMENT_UNAVAILABLE": "Akatua ntumi nkɔ so seesei. San sɔ hwɛ kakra akyi.",
+    "AZ_ACCOUNT_HAS_MONEY": "Sika da so wɔ mu. Fa kɔ akawnt foforo so kan (Sika akorae, afei Yi sika kɔ baabi), na afei dum."
   },
   "add": {
     "everyday": "Da biara",
@@ -413,7 +416,12 @@
     "transferHint": "Sika a ɛwɔ nsam, Mobile Money ne sikakorabea ntam",
     "ownerHint": "Wo ankasa sika a ɛba adwuma no mu anaa efi mu",
     "invoiceHint": "Ka krataa ma odetɔni, sɛ PDF",
-    "receiptHint": "Adanse sɛ woanya sika, sɛ PDF"
+    "receiptHint": "Adanse sɛ woanya sika, sɛ PDF",
+    "moneyIn": "Sika a ɛba mu",
+    "moneyInHint": "Adetɔn, wɔatua seesei anaa akyiri yi",
+    "moneyOut": "Sika a ɛfiri mu",
+    "moneyOutHint": "Sika a woasɛe, anaa nneɛma a wobɛtɔn",
+    "other": "Nneɛma foforo"
   },
   "owner": {
     "title": "Wura no sika",
@@ -651,5 +659,20 @@
     "back": "San kɔ Azaria Plus",
     "freeForNow": "Azaria yɛ kwa seesei. Ɛho nhia sɛ wutua hwee, na biribiara abue ama wo sotɔɔ.",
     "freeForNowLater": "Sɛ akatua fi ase a, wubehu bo no wɔ ha kan."
+  },
+  "payMethods": {
+    "title": "Akwan a wɔfa so tua wo",
+    "intro": "Nsam sika ne Mobile Money yɛ adwuma bere nyinaa. Bue afoforo no bere a wo adetɔfo de di dwuma nko ara, na wo nkrataa nyɛ tenten.",
+    "cashMomo": "Nsam sika ne Mobile Money",
+    "alwaysOn": "Ɛyɛ adwuma bere nyinaa",
+    "bank": "Sikakorabea",
+    "bankHint": "Sika a wɔde fa sikakorabea anaa kaad so ba",
+    "cheque": "Kyɛk",
+    "chequeHint": "Kyɛk a wonya, kosi sɛ wode bɛkɔ sikakorabea",
+    "on": "Ɛso",
+    "off": "Adum",
+    "turnedOn": "{name} so wɔ hɔ. Wubetumi apaw bere a wokyerɛw sika.",
+    "turnedOff": "{name} adum.",
+    "ownerOnly": "Wura anaa ɔpanyin nko ara na obetumi asesa yei."
   }
 }

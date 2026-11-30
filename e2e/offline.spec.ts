@@ -4,8 +4,8 @@ import { signUpAndCreateBusiness } from './helpers'
 test('a sale saved offline syncs once and stays a single daybook row', async ({ page }) => {
   await signUpAndCreateBusiness(page)
   await page.getByRole('link', { name: 'Add' }).click()
-  await page.getByRole('link', { name: 'Add sale' }).click()
-  await expect(page.getByRole('option', { name: 'Cash' })).toBeAttached()
+  await page.getByRole('link', { name: /Money in/ }).click()
+  await expect(page.getByRole('radio', { name: 'Cash' })).toBeAttached()
 
   await page.context().setOffline(true)
   await page.getByLabel('Sale amount').fill('15')

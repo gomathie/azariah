@@ -77,7 +77,7 @@
     "title": "Set up your business",
     "intro": "Just the basics. You can change these later.",
     "businessName": "Business name",
-    "businessNamePlaceholder": "e.g. Ama's Provision Shop",
+    "businessNamePlaceholder": "e.g. Adom Mini Mart",
     "businessType": "What do you do?",
     "types": {
       "retail": "Shop / trading",
@@ -115,7 +115,9 @@
     "note": "Note",
     "saved": "Sale recorded",
     "savedOffline": "Sale saved on this device. It will sync when you are online.",
-    "more": "More options"
+    "more": "More options",
+    "paidHow": "How did they pay?",
+    "partPaid": "Only part was paid now"
   },
   "expense": {
     "add": "Add expense",
@@ -401,7 +403,8 @@
     "AZ_TRIAL_USED": "This shop has already used its free trial.",
     "AZ_DISCOUNT_INVALID": "This code is not valid, or it has run out.",
     "AZ_DISCOUNT_EXISTS": "That code already exists. Choose another.",
-    "AZ_PAYMENT_UNAVAILABLE": "Payment is not available right now. Please try again in a moment."
+    "AZ_PAYMENT_UNAVAILABLE": "Payment is not available right now. Please try again in a moment.",
+    "AZ_ACCOUNT_HAS_MONEY": "There is still money in it. Move it to another account first (Money accounts, then Move money), then turn it off."
   },
   "add": {
     "everyday": "Every day",
@@ -413,7 +416,12 @@
     "transferHint": "Between cash, Mobile Money and bank",
     "ownerHint": "Your own money in or out of the business",
     "invoiceHint": "A bill for a customer, as a PDF",
-    "receiptHint": "Proof of money received, as a PDF"
+    "receiptHint": "Proof of money received, as a PDF",
+    "moneyIn": "Money in",
+    "moneyInHint": "A sale, paid now or later",
+    "moneyOut": "Money out",
+    "moneyOutHint": "Spending, or stock to sell",
+    "other": "Other things"
   },
   "owner": {
     "title": "Owner money",
@@ -651,5 +659,20 @@
     "back": "Back to Azaria Plus",
     "freeForNow": "Azaria is free for now. You do not need to pay, and everything is open to your shop.",
     "freeForNowLater": "When payment starts, you will see the prices here first."
+  },
+  "payMethods": {
+    "title": "Ways you get paid",
+    "intro": "Cash and Mobile Money are always on. Turn on others only if your customers use them, so your forms stay short.",
+    "cashMomo": "Cash and Mobile Money",
+    "alwaysOn": "Always on",
+    "bank": "Bank",
+    "bankHint": "Bank transfers and card payments into your bank account",
+    "cheque": "Cheque",
+    "chequeHint": "Cheques you receive, until you take them to the bank",
+    "on": "On",
+    "off": "Off",
+    "turnedOn": "{name} is on. You can now choose it when you record money.",
+    "turnedOff": "{name} is off.",
+    "ownerOnly": "Only the owner or a manager can change this."
   }
 }
