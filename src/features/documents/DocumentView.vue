@@ -177,7 +177,7 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
       </div>
 
       <div class="p-5 sm:p-7 space-y-5 relative z-10">
-        <!-- Header: shop details and the payment stamp -->
+        <!-- Header: shop details -->
         <header class="flex items-start justify-between gap-3">
           <div class="flex items-center gap-3">
             <BrandMark class="size-11 shrink-0 rounded-xl shadow-sm" />
@@ -190,22 +190,6 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
                 <span class="text-xs text-slate-500 font-medium">{{ title }}</span>
               </div>
             </div>
-          </div>
-
-          <!-- Payment stamp, from the real figures (an unpaid invoice never says paid) -->
-          <div class="shrink-0">
-            <span
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold tracking-wider uppercase border"
-              :class="
-                state === 'paid'
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                  : state === 'cancelled'
-                    ? 'bg-rose-50 text-rose-700 border-rose-300'
-                    : 'bg-amber-50 text-amber-900 border-amber-300'
-              "
-            >
-              {{ stamp }}
-            </span>
           </div>
         </header>
 
