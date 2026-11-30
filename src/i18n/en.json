@@ -310,7 +310,11 @@
     "name": "Business name",
     "country": "Country",
     "currency": "Currency",
-    "timezone": "Time zone"
+    "timezone": "Time zone",
+    "phone": "Shop phone",
+    "phoneHint": "Printed on your invoices and receipts. Leave empty to show none.",
+    "savePhone": "Save phone",
+    "phoneSaved": "Phone saved. It now shows on your invoices and receipts."
   },
   "profile": {
     "title": "Profile",
@@ -391,11 +395,14 @@
     "stampPartPaid": "Part paid",
     "stampUnpaid": "Not paid yet",
     "thanks": "Thank you for your business!",
-    "madeWith": "Made with Azaria",
+    "madeWith": "Made with Azaria · azariabooks.com",
     "shareWhatsApp": "Share on WhatsApp",
     "print": "Print",
     "making": "Making the PDF…",
-    "shareFrom": "{kind} from {shop}"
+    "shareFrom": "{kind} from {shop}",
+    "paidInto": "Paid into",
+    "billTo": "Bill to",
+    "amount": "Amount"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

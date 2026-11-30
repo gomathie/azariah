@@ -2,7 +2,7 @@ import { inflateSync } from 'node:zlib'
 import { PDFDocument } from 'pdf-lib'
 import { describe, expect, it } from 'vitest'
 import type { ShopDocument } from '@/features/documents/api'
-import { buildDocumentPdf, paymentState, pdfMoney, pdfSafe, type DocumentPdfLabels } from '@/features/documents/pdf'
+import { buildDocumentPdf, paymentState, pdfMoney, pdfSafe, shopInitials, type DocumentPdfLabels } from '@/features/documents/pdf'
 
 function pdfText(bytes: Uint8Array): string {
   const raw = Buffer.from(bytes)
@@ -68,7 +68,9 @@ const labels: DocumentPdfLabels = {
   number: 'Number',
   details: 'What it is for',
   thanks: 'Thank you for your business!',
-  madeWith: 'Made with Azaria',
+  madeWith: 'Made with Azaria · azariabooks.com',
+  paidInto: 'Paid into',
+  amount: 'Amount',
 }
 
 describe('document pdf', () => {
@@ -114,8 +116,29 @@ describe('document pdf', () => {
 
   it('prints the real stamp and no claim of verification', async () => {
     const text = pdfText(await buildDocumentPdf(invoice, labels))
-    expect(text).toContain('PART PAID')
+    expect(text).toContain('Part paid')
     expect(text).not.toContain('PAID IN FULL')
     expect(text).not.toMatch(/VERIFIED|Official|Auth Ref/)
+  })
+
+  it('shows the shop phone, where the money went and azariabooks.com when known', async () => {
+    const text = pdfText(
+      await buildDocumentPdf({ ...invoice, business_phone: '+233 24 123 4567', paid_into: 'Mobile Money' }, labels),
+    )
+    expect(text).toContain('+233 24 123 4567')
+    expect(text).toContain('Mobile Money')
+    expect(text).toContain('azariabooks.com')
+  })
+
+  it('leaves out lines it has no data for', async () => {
+    const text = pdfText(await buildDocumentPdf({ ...invoice, business_phone: null, paid_into: null }, labels))
+    expect(text).not.toContain('PAID INTO')
+  })
+
+  it('makes a two-letter badge from the shop name', () => {
+    expect(shopInitials('Sunrise Mini Mart')).toBe('SM')
+    expect(shopInitials('Adom')).toBe('AD')
+    expect(shopInitials("Ama's Provision Shop")).toBe('AP')
+    expect(shopInitials('   ')).toBe('?')
   })
 })

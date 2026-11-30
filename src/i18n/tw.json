@@ -310,7 +310,11 @@
     "name": "Adwuma no din",
     "country": "Ɔman",
     "currency": "Sika",
-    "timezone": "Bere mpɔtam"
+    "timezone": "Bere mpɔtam",
+    "phone": "Sotɔɔ fon nɔma",
+    "phoneHint": "Ɛbɛda adi wɔ wo nkrataa so. Gyae no hunu sɛ wompɛ.",
+    "savePhone": "Kora fon nɔma",
+    "phoneSaved": "Wɔakora fon nɔma no. Ɛda adi wɔ wo nkrataa so seesei."
   },
   "profile": {
     "title": "Me ho nsɛm",
@@ -391,11 +395,14 @@
     "stampPartPaid": "Wɔatua ne fa",
     "stampUnpaid": "Wɔntuaa ɛ",
     "thanks": "Yɛda wo ase sɛ wo ne yɛn di dwuma!",
-    "madeWith": "Wɔde Azaria na ayɛ",
+    "madeWith": "Wɔde Azaria na ayɛ · azariabooks.com",
     "shareWhatsApp": "Fa kɔ WhatsApp so",
     "print": "Tintim",
     "making": "Ɛreyɛ PDF no…",
-    "shareFrom": "{kind} firi {shop}"
+    "shareFrom": "{kind} firi {shop}",
+    "paidInto": "Wɔde kɔɔ",
+    "billTo": "Ka no wɔ",
+    "amount": "Sika dodoɔ"
   },
   "errors": {
     "generic": "Biribi ankɔ yiye. Yɛsrɛ wo san sɔ hwɛ.",

@@ -310,7 +310,11 @@
     "name": "Nom de l'entreprise",
     "country": "Pays",
     "currency": "Devise",
-    "timezone": "Fuseau horaire"
+    "timezone": "Fuseau horaire",
+    "phone": "Téléphone de la boutique",
+    "phoneHint": "Imprimé sur vos factures et reçus. Laissez vide pour ne rien afficher.",
+    "savePhone": "Enregistrer le téléphone",
+    "phoneSaved": "Téléphone enregistré. Il apparaît maintenant sur vos factures et reçus."
   },
   "profile": {
     "title": "Profil",
@@ -391,11 +395,14 @@
     "stampPartPaid": "Payé en partie",
     "stampUnpaid": "Pas encore payé",
     "thanks": "Merci de votre confiance !",
-    "madeWith": "Fait avec Azaria",
+    "madeWith": "Fait avec Azaria · azariabooks.com",
     "shareWhatsApp": "Partager sur WhatsApp",
     "print": "Imprimer",
     "making": "Création du PDF…",
-    "shareFrom": "{kind} de {shop}"
+    "shareFrom": "{kind} de {shop}",
+    "paidInto": "Payé sur",
+    "billTo": "Facturé à",
+    "amount": "Montant"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
