@@ -342,11 +342,11 @@ const questions = computed(() => {
     <!-- Navigation Bar -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <RouterLink :to="{ name: 'welcome' }" class="flex items-center gap-3 group">
-          <BrandMark class="size-9 shrink-0 transition-transform group-hover:scale-105" />
+        <RouterLink :to="{ name: 'welcome' }" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <BrandMark class="size-8 sm:size-9 shrink-0 transition-transform group-hover:scale-105" />
           <div class="flex flex-col">
-            <span class="text-xl font-extrabold text-brand-900 tracking-tight leading-none">{{ t('app.name') }}</span>
-            <span class="text-[10px] text-slate-500 font-medium tracking-wider uppercase mt-0.5">{{ t('app.tagline') }}</span>
+            <span class="text-lg sm:text-xl font-extrabold text-brand-900 tracking-tight leading-none">{{ t('app.name') }}</span>
+            <span class="hidden sm:inline-block text-[10px] text-slate-500 font-medium tracking-wider uppercase mt-0.5">{{ t('app.tagline') }}</span>
           </div>
         </RouterLink>
 
@@ -367,10 +367,10 @@ const questions = computed(() => {
           <template v-if="auth.isSignedIn">
             <RouterLink
               :to="{ name: 'home' }"
-              class="inline-flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl bg-brand-700 hover:bg-brand-800 text-white px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all whitespace-nowrap"
+              class="inline-flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl bg-brand-700 hover:bg-brand-800 text-white px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all whitespace-nowrap shrink-0"
             >
-              <span>{{ content.openShop }}</span>
-              <span aria-hidden="true">&rarr;</span>
+              <span class="sm:hidden">App &rarr;</span>
+              <span class="hidden sm:inline">{{ content.openShop }} &rarr;</span>
             </RouterLink>
           </template>
           <template v-else>
@@ -382,9 +382,10 @@ const questions = computed(() => {
             </RouterLink>
             <RouterLink
               :to="{ name: 'signup' }"
-              class="inline-flex items-center justify-center rounded-lg sm:rounded-xl bg-brand-700 hover:bg-brand-800 text-white px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all whitespace-nowrap"
+              class="inline-flex items-center justify-center rounded-lg sm:rounded-xl bg-brand-700 hover:bg-brand-800 text-white px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all whitespace-nowrap shrink-0"
             >
-              {{ t('auth.signUp') }}
+              <span class="sm:hidden">Sign up</span>
+              <span class="hidden sm:inline">{{ t('auth.signUp') }}</span>
             </RouterLink>
           </template>
         </div>
