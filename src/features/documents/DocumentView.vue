@@ -107,8 +107,7 @@ function shareWhatsApp() {
     '',
     t('documents.thanks'),
   ]
-  window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('
-'))}`, '_blank', 'noopener')
+  window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener')
 }
 
 function printDocument() {

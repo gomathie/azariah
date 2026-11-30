@@ -17,6 +17,7 @@
 
 - A wrong password no longer lets anyone in. A test build had started showing a made-up shop with made-up figures, and receipts with numbers that were not in your books, whenever the connection failed; all of that is removed and never reached the live site.
 - **Sign out** is back in the round menu at the top right.
+- Invoices and receipts now say what is true: the stamp reads Paid, Part paid, Not paid yet or Cancelled from the real figures. A test build had stamped every invoice "PAID IN FULL" and "Azaria verified", printed "Cash / Mobile Money" whatever the payment, and added a barcode that meant nothing; these never reached the live site.
 
 - If you record a payment that is more than the customer owes, Azaria now asks two short questions to help you: "Did they really give you this much?" and "What is the extra for?". You can change the amount, record only what they owe, or add the new sale. Before, it only showed an error.
 - Setting up your shop is shorter: type the shop's name, choose what you do, and you are on Home. Azaria no longer asks for country, currency and time zone (it is set for Ghana for now), and no longer stops at "People and phones" first. Add people later under Settings.
