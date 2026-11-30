@@ -123,6 +123,13 @@ const router = createRouter({
           meta: { titleKey: 'documents.receipt' },
         },
         {
+          // A receipt for a sale still waiting on this phone. Behind sign-in like every document.
+          path: 'documents/provisional/:saleId',
+          name: 'provisional-receipt',
+          component: () => import('@/features/documents/ProvisionalReceiptView.vue'),
+          meta: { titleKey: 'documents.provisionalTitle' },
+        },
+        {
           path: 'documents/:documentId',
           name: 'document',
           component: () => import('@/features/documents/DocumentView.vue'),

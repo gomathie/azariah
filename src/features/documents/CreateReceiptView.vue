@@ -11,6 +11,8 @@ import MoneyInput from '@/components/ui/MoneyInput.vue'
 import CustomerPicker from '@/features/customers/CustomerPicker.vue'
 import { issueDocument } from '@/features/documents/api'
 import { getDaybook, type DaybookRow } from '@/features/daybook/api'
+import { dropProvisionalReceipt, keepProvisionalReceipt } from '@/features/documents/provisional'
+import { useAuthStore } from '@/stores/auth'
 import { createSale } from '@/features/sales/api'
 import { isSavedOnDevice } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
@@ -22,6 +24,7 @@ const { t, locale } = useI18n()
 const router = useRouter()
 const business = useBusinessStore()
 const catalog = useCatalogStore()
+const auth = useAuthStore()
 
 const source = ref<'now' | 'daybook'>('now')
 const amount = ref<bigint | null>(null)
@@ -92,22 +95,48 @@ async function submitNow() {
   loading.value = true
   try {
     if (!transactionId.value) {
-      const result = await createSale({
-        clientOperationId: crypto.randomUUID(),
+      // If the network is down the sale waits on this phone, and the trader still needs something to
+      // hand over: a provisional receipt, with no number, kept before the sale so a sync cannot miss it.
+      const saleId = crypto.randomUUID()
+      const provisionalKept = await keepProvisionalReceipt({
+        id: saleId,
         businessId: current.id,
-        occurredAt: new Date(when.value).toISOString(),
-        amountMinor: amount.value,
-        receivedMinor: amount.value,
-        moneyAccountId: accountId.value,
-        contactId: contactId.value,
-        categoryId: null,
+        userId: auth.user?.id ?? '',
+        businessName: current.name,
+        contactName: catalog.contacts.find((c) => c.id === contactId.value)?.name ?? null,
         description: description.value.trim() || null,
-        note: null,
+        totalMinor: Number(amount.value),
+        currencyCode: current.currency_code,
+        businessDate: when.value.slice(0, 10),
+        paidInto: catalog.accounts.find((a) => a.id === accountId.value)?.name ?? null,
       })
+      let result
+      try {
+        result = await createSale({
+          clientOperationId: saleId,
+          businessId: current.id,
+          occurredAt: new Date(when.value).toISOString(),
+          amountMinor: amount.value,
+          receivedMinor: amount.value,
+          moneyAccountId: accountId.value,
+          contactId: contactId.value,
+          categoryId: null,
+          description: description.value.trim() || null,
+          note: null,
+        })
+      } catch (e) {
+        await dropProvisionalReceipt(saleId)
+        throw e
+      }
       if (isSavedOnDevice(result)) {
-        notice.value = t('documents.savedOffline')
+        if (provisionalKept) {
+          await router.push({ name: 'provisional-receipt', params: { saleId } })
+        } else {
+          notice.value = t('documents.savedOffline')
+        }
         return
       }
+      await dropProvisionalReceipt(saleId)
       transactionId.value = result.transaction_id
     }
     const paper = await issueDocument(current.id, transactionId.value, 'receipt')
