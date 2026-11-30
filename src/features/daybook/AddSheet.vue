@@ -91,8 +91,8 @@ defineExpose({ toggle, isOpen })
     leave-to-class="opacity-0"
   >
     <div v-if="isOpen" class="no-print md:hidden fixed inset-0 z-40">
-      <!-- Tapping the dimmed page closes the panel. -->
-      <button type="button" class="absolute inset-0 bg-slate-900/50" :aria-label="t('app.close')" tabindex="-1" @click="close" />
+      <!-- Tapping the dimmed page closes the panel. Screen readers and keyboards use the × or Escape instead. -->
+      <button type="button" class="absolute inset-0 bg-slate-900/50" aria-hidden="true" tabindex="-1" @click="close" />
 
       <div
         role="dialog"

@@ -85,7 +85,8 @@ const tabs = [
 
     <!-- Mobile bottom navigation: Home · Daybook · Add · Customers · Reports -->
     <nav
-      class="no-print md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 grid grid-cols-5 pb-[env(safe-area-inset-bottom)]"
+      class="no-print md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 grid grid-cols-5 pb-[env(safe-area-inset-bottom)]"
+      :class="addSheet?.isOpen ? 'z-50' : ''"
       :aria-label="t('nav.more')"
     >
       <template v-for="tab in tabs" :key="tab.name">

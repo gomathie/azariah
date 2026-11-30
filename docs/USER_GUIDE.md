@@ -28,7 +28,7 @@ Sales minus spending is not your profit. Stock you still hold, credit sales and 
 
 ## Record a sale
 
-1. Tap **Add**, then **Money in**.
+1. Tap **+** at the bottom of the screen, then **Money in**.
 2. Enter the sale amount.
 3. Under **How did they pay?**, tap where the money went: **Cash**, **Mobile Money**, or Bank or Cheque if you turned them on. Tap **Not paid yet** if the customer will pay later.
 4. If only part was paid, tick **Only part was paid now** and enter what came in.
@@ -39,7 +39,7 @@ The part not paid is added to what that customer owes.
 
 ## Record an expense
 
-1. Tap **Add**, then **Money out**.
+1. Tap **+** at the bottom of the screen, then **Money out**.
 2. Enter the amount.
 3. Tap **Expense** for running costs such as rent, transport and airtime, or **Bought stock** for goods you bought to sell. Then tap a category and the account you paid from.
 4. Tap **Save**. **More options** lets you say what it was for, change the date or add a note.

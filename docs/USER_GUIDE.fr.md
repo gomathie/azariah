@@ -28,7 +28,7 @@ Ventes moins dépenses n'est pas votre bénéfice. Le stock qui vous reste, les 
 
 ## Enregistrer une vente
 
-1. Touchez **Ajouter**, puis **Entrée d’argent**.
+1. Touchez **+** en bas de l’écran, puis **Entrée d’argent**.
 2. Saisissez le montant de la vente.
 3. Sous **Comment le client a-t-il payé ?**, touchez où l’argent est allé : **Cash**, **Mobile Money**, ou Banque ou Chèque si vous les avez activés. Touchez **Pas encore payé** si le client paiera plus tard.
 4. Si seule une partie a été payée, cochez **Seule une partie a été payée** et saisissez ce qui est entré.
@@ -39,7 +39,7 @@ La partie non payée s’ajoute à ce que ce client vous doit.
 
 ## Enregistrer une dépense
 
-1. Touchez **Ajouter**, puis **Sortie d’argent**.
+1. Touchez **+** en bas de l’écran, puis **Sortie d’argent**.
 2. Saisissez le montant.
 3. Touchez **Dépense** pour les frais courants (loyer, transport, crédit), ou **Achat de stock** pour les marchandises à revendre. Touchez ensuite une catégorie et le compte d’où l’argent est sorti.
 4. Touchez **Enregistrer**. **Plus d’options** permet de dire à quoi elle a servi, de changer la date ou d’ajouter une note.

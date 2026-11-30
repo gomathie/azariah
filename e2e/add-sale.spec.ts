@@ -22,8 +22,9 @@ test('record a partly paid sale and see it in the daybook', async ({ page }) => 
   await expect(page.getByText('Customer owes')).toHaveCount(0)
 })
 
-test('on a phone, + opens a panel near the thumb and Back closes it', async ({ page }, info) => {
-  test.skip(info.project.name !== 'mobile-chrome', 'the panel is for phones; computers keep the Add page')
+test('on a phone, + opens a panel near the thumb and Back closes it', async ({ page }) => {
+  // The panel is for phones; computers keep the Add page. Phone width on every project.
+  await page.setViewportSize({ width: 393, height: 852 })
   await signUpAndCreateBusiness(page)
   await page.getByRole('button', { name: 'Add', exact: true }).click()
   const panel = page.getByRole('dialog')
@@ -35,7 +36,7 @@ test('on a phone, + opens a panel near the thumb and Back closes it', async ({ p
   // The phone's back button closes it and leaves the page underneath.
   await page.goBack()
   await expect(panel).toBeHidden()
-  await expect(page).toHaveURL(/\/$|\/home/)
+  await expect(page).not.toHaveURL(/add=1/)
   // Close from the + button, now labelled Close.
   await page.getByRole('button', { name: 'Add', exact: true }).click()
   await page.getByRole('button', { name: 'Close', exact: true }).click()

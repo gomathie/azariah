@@ -8,7 +8,8 @@
 
 ### Changed
 
-- Tapping **+ Add** now shows two big buttons, **Money in** and **Money out**. Recording a customer's payment, moving money, owner money, invoices and receipts are in a short list below.
+- On a phone, tapping **+** opens a panel from the bottom of the screen with two big buttons, **Money in** and **Money out**, right where your thumb already is. Recording a customer's payment, moving money, owner money, invoices and receipts are under **Other things** in the same panel. Tap **×**, the dimmed page or your phone's back button to close it.
+- On the sale and expense forms, **Save** stays at the bottom of the screen, so you never scroll or reach up to save.
 - Recording a sale or an expense is shorter: enter the amount, tap how it was paid, and save. What you sold, the date and a note are under **More options**.
 - You can turn on **Bank** and **Cheque** as ways you get paid, under Settings, then Business settings. They are off at first so your choices stay short. You can turn one off again once no money is left in it.
 - The example shop name when you set up is now "Sunrise Mini Mart".
