@@ -25,7 +25,7 @@ const router = createRouter({
       path: '/welcome',
       name: 'welcome',
       component: () => import('@/features/auth/WelcomeView.vue'),
-      meta: { guestOnly: true },
+      meta: { titleKey: 'app.name' },
     },
     {
       path: '/login',

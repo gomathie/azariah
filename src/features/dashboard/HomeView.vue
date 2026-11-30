@@ -76,7 +76,7 @@ watch(
 
 <template>
   <PageHeader :title="t('nav.home')" />
-  <section class="p-4 space-y-4 max-w-lg">
+  <section class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <template v-if="summary">
       <!-- The first thing a trader asks: how much money is there right now, and where. -->

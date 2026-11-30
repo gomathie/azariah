@@ -89,7 +89,7 @@ async function loadLogo(): Promise<Uint8Array | undefined> {
 
 <template>
   <PageHeader :title="title" back />
-  <section class="p-4 max-w-lg">
+  <section class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <article v-if="paper" class="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
       <header class="flex items-center gap-3">

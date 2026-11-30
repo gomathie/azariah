@@ -165,7 +165,7 @@ watch([() => business.current?.id, name, from, to, accountId], () => void load()
 
 <template>
   <PageHeader :title="t('reports.title')" />
-  <section class="p-4 space-y-4 max-w-3xl">
+  <section class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
     <AppSelect v-model="name" :label="t('reports.choose')" :options="reportOptions" />
     <AppSelect
       v-if="name === 'account_statement'"

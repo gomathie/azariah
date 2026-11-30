@@ -42,7 +42,7 @@ const sections = computed(() => [
 
 <template>
   <PageHeader :title="t('nav.add')" />
-  <section class="p-4 space-y-5 max-w-lg">
+  <section class="p-4 md:p-6 space-y-5 max-w-4xl mx-auto">
     <div v-for="section in sections" :key="section.title" class="space-y-2">
       <h2 class="text-sm font-semibold text-slate-600 px-1">{{ section.title }}</h2>
       <RouterLink

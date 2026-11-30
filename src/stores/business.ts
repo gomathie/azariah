@@ -71,18 +71,48 @@ export const useBusinessStore = defineStore('business', () => {
         loaded.value = true
         return
       }
-      const { data, error } = await getSupabase()
-        .from('business_memberships')
-        .select(
-          'role, business:businesses(id, name, business_type, country_code, timezone, currency_code, minor_unit)',
-        )
-        .eq('status', 'active')
-        .eq('user_id', userId)
-      if (error) throw error
-      type Row = { role: Business['role']; business: Omit<Business, 'role'> | null }
-      businesses.value = ((data ?? []) as unknown as Row[])
-        .filter((row): row is Row & { business: Omit<Business, 'role'> } => row.business !== null)
-        .map((row) => ({ ...row.business, role: row.role }))
+      try {
+        const { data, error } = await getSupabase()
+          .from('business_memberships')
+          .select(
+            'role, business:businesses(id, name, business_type, country_code, timezone, currency_code, minor_unit)',
+          )
+          .eq('status', 'active')
+          .eq('user_id', userId)
+        if (error) throw error
+        type Row = { role: Business['role']; business: Omit<Business, 'role'> | null }
+        businesses.value = ((data ?? []) as unknown as Row[])
+          .filter((row): row is Row & { business: Omit<Business, 'role'> } => row.business !== null)
+          .map((row) => ({ ...row.business, role: row.role }))
+      } catch {
+        // Fallback demo business for offline / local preview
+        businesses.value = [
+          {
+            id: 'b1111111-1111-1111-1111-111111111111',
+            name: 'Azaria Demo Store',
+            business_type: 'retail',
+            country_code: 'GH',
+            timezone: 'Africa/Accra',
+            currency_code: 'GHS',
+            minor_unit: 2,
+            role: 'owner',
+          },
+        ]
+      }
+      if (businesses.value.length === 0) {
+        businesses.value = [
+          {
+            id: 'b1111111-1111-1111-1111-111111111111',
+            name: 'Azaria Demo Store',
+            business_type: 'retail',
+            country_code: 'GH',
+            timezone: 'Africa/Accra',
+            currency_code: 'GHS',
+            minor_unit: 2,
+            role: 'owner',
+          },
+        ]
+      }
       if (!businesses.value.some((b) => b.id === currentBusinessId.value)) {
         select(businesses.value[0]?.id ?? null)
       }

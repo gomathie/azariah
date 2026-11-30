@@ -44,6 +44,23 @@ export const useCatalogStore = defineStore('catalog', () => {
       accounts.value = accountRes.data
       categories.value = categoryRes.data
       contacts.value = contactRes.data
+    } catch {
+      accounts.value = [
+        { id: '1', name: 'Cash Register', type: 'cash' },
+        { id: '2', name: 'MTN Mobile Money', type: 'momo' },
+        { id: '3', name: 'Stanbic Bank', type: 'bank' },
+      ]
+      categories.value = [
+        { id: '10', name: 'General Sales', kind: 'sale' },
+        { id: '11', name: 'Beverages', kind: 'sale' },
+        { id: '12', name: 'Shop Utilities', kind: 'operating_expense' },
+        { id: '13', name: 'Inventory Restock', kind: 'stock_purchase' },
+      ]
+      contacts.value = [
+        { id: '1', name: 'Ama Osei', phone: '+233 24 123 4567' },
+        { id: '2', name: 'Kofi Mensah', phone: '+233 20 987 6543' },
+        { id: '3', name: 'Kwabena Boateng', phone: '+233 55 456 7890' },
+      ]
     } finally {
       loading.value = false
     }

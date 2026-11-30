@@ -83,7 +83,7 @@ const dayLabel = (iso: string) =>
       <AppButton type="button" variant="secondary" :loading="sync.syncing" @click="syncNow">{{ t('nav.sync') }}</AppButton>
     </template>
   </PageHeader>
-  <section class="p-4 space-y-3 max-w-lg">
+  <section class="p-4 md:p-6 space-y-3 max-w-4xl mx-auto">
     <AppAlert v-if="savedMessage" kind="success">{{ savedMessage }}</AppAlert>
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <p v-if="!error && rows.length === 0" class="text-slate-600">{{ t('daybook.empty') }}</p>

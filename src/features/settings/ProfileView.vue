@@ -32,7 +32,7 @@ async function signOut() {
 
 <template>
   <PageHeader :title="t('profile.title')" back />
-  <section class="p-4 space-y-4 max-w-lg">
+  <section class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
     <p><span class="text-slate-600">{{ t('profile.email') }}</span><br />{{ auth.user?.email }}</p>
     <AppSelect :model-value="locale" :label="t('profile.language')" :options="languageOptions" @update:model-value="setLanguage" />
     <div class="space-y-2">

@@ -28,6 +28,20 @@ body {
   outline-offset: 2px;
 }
 
+/* Responsive desktop container for all app screens */
+@media (min-width: 768px) {
+  main section,
+  main form,
+  .max-w-lg,
+  .max-w-3xl,
+  .max-w-4xl {
+    max-width: 56rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;

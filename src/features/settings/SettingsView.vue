@@ -50,7 +50,7 @@ async function download() {
 
 <template>
   <PageHeader :title="t('settings.title')" />
-  <section class="p-4 space-y-3 max-w-lg">
+  <section class="p-4 md:p-6 space-y-3 max-w-4xl mx-auto">
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <nav class="flex flex-col gap-2">
       <RouterLink
