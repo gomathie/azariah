@@ -56,7 +56,7 @@ const tabs = [
       </RouterLink>
     </nav>
 
-    <main class="flex-1 pb-20 md:pb-0 min-w-0">
+    <main class="app-main flex-1 pb-20 md:pb-0 min-w-0">
       <div
         v-if="business.supportBusiness"
         role="status"
