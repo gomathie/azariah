@@ -68,7 +68,7 @@ const labels: DocumentPdfLabels = {
   number: 'Number',
   details: 'What it is for',
   thanks: 'Thank you for your business!',
-  madeWith: 'Made with Azaria · azariabooks.com',
+  madeWith: 'Made with azariabooks.com',
   paidInto: 'Paid into',
   amount: 'Amount',
 }
