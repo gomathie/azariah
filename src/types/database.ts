@@ -225,14 +225,14 @@ isOneToOne: true
                   ]
                 },"businesses": {
                   Row: {
-                    "business_type": string,"country_code": string,"created_at": string,"created_by": string,"currency_code": string,"id": string,"minor_unit": number,"name": string,"status": string,"timezone": string,"updated_at": string
+                    "business_type": string,"country_code": string,"created_at": string,"created_by": string,"currency_code": string,"id": string,"minor_unit": number,"name": string,"phone": string | null,"status": string,"timezone": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_type"?: string,"country_code": string,"created_at"?: string,"created_by": string,"currency_code": string,"id"?: string,"minor_unit"?: number,"name": string,"status"?: string,"timezone": string,"updated_at"?: string
+                    "business_type"?: string,"country_code": string,"created_at"?: string,"created_by": string,"currency_code": string,"id"?: string,"minor_unit"?: number,"name": string,"phone"?: string | null,"status"?: string,"timezone": string,"updated_at"?: string
                   }
                   Update: {
-                    "business_type"?: string,"country_code"?: string,"created_at"?: string,"created_by"?: string,"currency_code"?: string,"id"?: string,"minor_unit"?: number,"name"?: string,"status"?: string,"timezone"?: string,"updated_at"?: string
+                    "business_type"?: string,"country_code"?: string,"created_at"?: string,"created_by"?: string,"currency_code"?: string,"id"?: string,"minor_unit"?: number,"name"?: string,"phone"?: string | null,"status"?: string,"timezone"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     

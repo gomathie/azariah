@@ -107,3 +107,19 @@ export async function setPaymentMethod(businessId: string, method: PaymentMethod
     p_enabled: enabled,
   })
 }
+
+/** The shop's phone, printed on invoices and receipts. Null when not set. */
+export async function getBusinessPhone(businessId: string): Promise<string | null> {
+  const { data, error } = await getSupabase().from('businesses').select('phone').eq('id', businessId).single()
+  if (error) throw error
+  return (data as { phone: string | null }).phone
+}
+
+/** Blank clears it. The database checks the number again. */
+export async function setBusinessPhone(businessId: string, phone: string) {
+  return callRpc<{ phone: string | null }>('rpc_set_business_phone', {
+    p_client_operation_id: crypto.randomUUID(),
+    p_business_id: businessId,
+    p_phone: phone,
+  })
+}

@@ -11,8 +11,6 @@ declare module 'vue-router' {
     requiresBusiness?: boolean
     /** Signed-in users are redirected away (login, signup). */
     guestOnly?: boolean
-    /** Publicly accessible without authentication (e.g. shared receipt). */
-    public?: boolean
     /** Only the Azaria support team. The database enforces this too; the guard only keeps the screen tidy. */
     requiresPlatformAdmin?: boolean
     titleKey?: string
@@ -72,12 +70,6 @@ const router = createRouter({
       meta: { requiresAuth: true, requiresPlatformAdmin: true, titleKey: 'support.console' },
     },
     {
-      path: '/documents/:documentId',
-      name: 'document',
-      component: () => import('@/features/documents/DocumentView.vue'),
-      meta: { public: true, titleKey: 'documents.title' },
-    },
-    {
       path: '/',
       component: () => import('@/app/AppShell.vue'),
       meta: { requiresAuth: true, requiresBusiness: true },
@@ -129,6 +121,12 @@ const router = createRouter({
           name: 'add-receipt',
           component: () => import('@/features/documents/CreateReceiptView.vue'),
           meta: { titleKey: 'documents.receipt' },
+        },
+        {
+          path: 'documents/:documentId',
+          name: 'document',
+          component: () => import('@/features/documents/DocumentView.vue'),
+          meta: { titleKey: 'documents.title' },
         },
         {
           path: 'customers',
@@ -251,7 +249,6 @@ router.beforeEach(async (to) => {
     return { path: to.path, query: rest, hash: to.hash, replace: true }
   }
 
-  if (to.meta.public) return true
   if (to.meta.guestOnly && auth.isSignedIn) return { name: 'home' }
   if ((to.meta.requiresAuth || to.meta.requiresBusiness) && !auth.isSignedIn) {
     return { name: 'welcome', query: to.fullPath !== '/' ? { redirect: to.fullPath } : {} }

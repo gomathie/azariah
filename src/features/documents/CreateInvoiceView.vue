@@ -107,26 +107,7 @@ async function submit() {
         note: null,
       })
       if (isSavedOnDevice(result)) {
-        const mockDocId = 'INV-' + String(Math.floor(1000 + Math.random() * 9000))
-        const mockDoc = {
-          document_id: mockDocId,
-          kind: 'invoice' as const,
-          status: 'issued' as const,
-          display_number: mockDocId,
-          transaction_id: result.clientOperationId,
-          business_name: current.name,
-          contact_name: catalog.contacts.find((c) => c.id === contactId.value)?.name ?? null,
-          description: description.value.trim() || null,
-          total_minor: Number(amount.value),
-          received_minor: Number(receivedMinor.value),
-          outstanding_minor: Number(amount.value - receivedMinor.value),
-          currency_code: current.currency_code,
-          business_date: new Date(when.value).toISOString().slice(0, 10),
-        }
-        try {
-          localStorage.setItem(`azaria.mock.document.${mockDocId}`, JSON.stringify(mockDoc))
-        } catch {}
-        await router.push({ name: 'document', params: { documentId: mockDocId } })
+        notice.value = t('documents.savedOffline')
         return
       }
       transactionId.value = result.transaction_id
@@ -134,9 +115,6 @@ async function submit() {
     const paper = await issueDocument(current.id, transactionId.value, 'invoice')
     await router.push({ name: 'document', params: { documentId: paper.document_id } })
   } catch (e) {
-    if (e && typeof e === 'object' && 'clientOperationId' in e) {
-      return
-    }
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
   } finally {
     loading.value = false

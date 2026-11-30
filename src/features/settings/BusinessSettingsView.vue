@@ -4,7 +4,16 @@ import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppSwitch from '@/components/ui/AppSwitch.vue'
-import { getPaymentMethods, setPaymentMethod, type PaymentMethod } from '@/features/settings/api'
+import AppInput from '@/components/ui/AppInput.vue'
+import AppButton from '@/components/ui/AppButton.vue'
+import {
+  getBusinessPhone,
+  getPaymentMethods,
+  setBusinessPhone,
+  setPaymentMethod,
+  type PaymentMethod,
+} from '@/features/settings/api'
+import { isPhone } from '@/utils/safe'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
@@ -21,6 +30,55 @@ const saving = ref<PaymentMethod | null>(null)
 const error = ref<string | null>(null)
 const saved = ref<string | null>(null)
 const canChange = computed(() => business.current?.role === 'owner' || business.current?.role === 'manager')
+
+// The shop's phone, printed on invoices and receipts.
+const phone = ref('')
+const savedPhone = ref<string | null>(null)
+const phoneLoaded = ref(false)
+const phoneSaving = ref(false)
+const phoneError = ref<string | null>(null)
+const phoneSaved = ref(false)
+const phoneChanged = computed(() => phone.value.trim() !== (savedPhone.value ?? ''))
+
+watch(
+  () => business.current?.id,
+  async (id) => {
+    if (!id) return
+    phoneLoaded.value = false
+    phoneError.value = null
+    try {
+      savedPhone.value = await getBusinessPhone(id)
+      phone.value = savedPhone.value ?? ''
+      phoneLoaded.value = true
+    } catch {
+      // The rest of the page still works; the phone field just stays hidden.
+    }
+  },
+  { immediate: true },
+)
+
+async function savePhone() {
+  const id = business.current?.id
+  if (!id || phoneSaving.value) return
+  phoneError.value = null
+  phoneSaved.value = false
+  const value = phone.value.trim()
+  if (value && !isPhone(value)) {
+    phoneError.value = t('customers.phoneInvalid')
+    return
+  }
+  phoneSaving.value = true
+  try {
+    const result = await setBusinessPhone(id, value)
+    savedPhone.value = result.phone
+    phone.value = result.phone ?? ''
+    phoneSaved.value = true
+  } catch (e) {
+    phoneError.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
+  } finally {
+    phoneSaving.value = false
+  }
+}
 
 watch(
   () => business.current?.id,
@@ -65,6 +123,24 @@ async function toggle(method: PaymentMethod, next: boolean) {
       <p><span class="text-slate-600">{{ t('businessSettings.currency') }}</span><br />{{ business.current.currency_code }}</p>
       <p><span class="text-slate-600">{{ t('businessSettings.timezone') }}</span><br />{{ business.current.timezone }}</p>
     </div>
+
+    <form v-if="phoneLoaded" class="space-y-3" @submit.prevent="savePhone">
+      <AppInput
+        v-model="phone"
+        :label="t('businessSettings.phone')"
+        :hint="t('businessSettings.phoneHint')"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        :maxlength="32"
+        :disabled="!canChange"
+      />
+      <AppAlert v-if="phoneSaved" kind="success">{{ t('businessSettings.phoneSaved') }}</AppAlert>
+      <AppAlert v-if="phoneError" kind="error">{{ phoneError }}</AppAlert>
+      <AppButton v-if="canChange" type="submit" :loading="phoneSaving" :disabled="!phoneChanged">
+        {{ t('businessSettings.savePhone') }}
+      </AppButton>
+    </form>
 
     <div class="space-y-3">
       <h2 class="text-lg font-semibold text-slate-900">{{ t('payMethods.title') }}</h2>

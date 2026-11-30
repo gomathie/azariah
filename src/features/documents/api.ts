@@ -7,6 +7,8 @@ export interface ShopDocument {
   display_number: string
   transaction_id: string
   business_name: string
+  /** The shop's phone today (set in Business settings), or null. */
+  business_phone?: string | null
   contact_name: string | null
   description: string | null
   total_minor: number
@@ -14,6 +16,8 @@ export interface ShopDocument {
   outstanding_minor: number
   currency_code: string
   business_date: string
+  /** Accounts the money went into for this entry, e.g. "Mobile Money"; null when nothing was paid. */
+  paid_into?: string | null
 }
 
 export async function issueDocument(
