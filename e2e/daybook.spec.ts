@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { signUpAndCreateBusiness } from './helpers'
+import { openAdd, signUpAndCreateBusiness } from './helpers'
 
 test('reverse a sale from the daybook', async ({ page }) => {
   await signUpAndCreateBusiness(page)
-  await page.getByRole('link', { name: 'Add' }).click()
+  await openAdd(page)
   await page.getByRole('link', { name: /Money in/ }).click()
   await page.getByLabel('Sale amount').fill('10')
   await page.getByRole('button', { name: 'Save' }).click()

@@ -1,14 +1,17 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { RouterLink, RouterView, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import BrandMark from '@/components/BrandMark.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import EmailConfirmReminder from '@/features/auth/EmailConfirmReminder.vue'
+import AddSheet from '@/features/daybook/AddSheet.vue'
 import { useBusinessStore } from '@/stores/business'
 
 const { t } = useI18n()
 const business = useBusinessStore()
 const router = useRouter()
+const addSheet = ref<InstanceType<typeof AddSheet> | null>(null)
 
 async function leaveSupport() {
   business.closeSupport()
@@ -77,26 +80,45 @@ const tabs = [
     <!-- Not while an admin has someone's shop open: the reminder is about the admin's own account. -->
     <EmailConfirmReminder v-if="!business.supportBusiness" />
 
+    <!-- On a phone, + opens a panel from the bottom instead of a page at the top of the screen. -->
+    <AddSheet ref="addSheet" />
+
     <!-- Mobile bottom navigation: Home · Daybook · Add · Customers · Reports -->
     <nav
-      class="no-print md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 grid grid-cols-5 pb-[env(safe-area-inset-bottom)]"
+      class="no-print md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 grid grid-cols-5 pb-[env(safe-area-inset-bottom)]"
       :aria-label="t('nav.more')"
     >
-      <RouterLink
-        v-for="tab in tabs"
-        :key="tab.name"
-        :to="{ name: tab.name }"
-        class="flex flex-col items-center justify-center min-h-16 text-xs text-slate-600"
-        active-class="text-brand-800 font-semibold"
-      >
-        <span
-          class="mb-1 flex items-center justify-center"
-          :class="tab.primary ? 'bg-brand-700 text-white rounded-full size-11 -mt-6 shadow-md ring-4 ring-white' : ''"
+      <template v-for="tab in tabs" :key="tab.name">
+        <button
+          v-if="tab.primary"
+          type="button"
+          class="flex flex-col items-center justify-center min-h-16 text-xs text-slate-600"
+          :class="addSheet?.isOpen ? 'text-brand-800 font-semibold' : ''"
+          :aria-expanded="addSheet?.isOpen ?? false"
+          aria-haspopup="dialog"
+          @click="addSheet?.toggle()"
         >
-          <AppIcon :name="tab.icon" :class="tab.primary ? 'size-6' : 'size-6'" />
-        </span>
-        {{ t(tab.labelKey) }}
-      </RouterLink>
+          <span class="mb-1 flex items-center justify-center bg-brand-700 text-white rounded-full size-11 -mt-6 shadow-md ring-4 ring-white">
+            <AppIcon
+              name="plus"
+              class="size-6 motion-safe:transition-transform"
+              :class="addSheet?.isOpen ? 'rotate-45' : ''"
+            />
+          </span>
+          {{ addSheet?.isOpen ? t('app.close') : t(tab.labelKey) }}
+        </button>
+        <RouterLink
+          v-else
+          :to="{ name: tab.name }"
+          class="flex flex-col items-center justify-center min-h-16 text-xs text-slate-600"
+          active-class="text-brand-800 font-semibold"
+        >
+          <span class="mb-1 flex items-center justify-center">
+            <AppIcon :name="tab.icon" class="size-6" />
+          </span>
+          {{ t(tab.labelKey) }}
+        </RouterLink>
+      </template>
     </nav>
   </div>
 </template>

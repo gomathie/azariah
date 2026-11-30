@@ -27,3 +27,10 @@ export async function signUpAndCreateBusiness(page: Page, businessName = "Ama's 
   if (await reminder.isVisible()) await reminder.getByRole('button', { name: 'Later', exact: true }).click()
   return { email }
 }
+
+/** Opens Add: on a phone the + button opens a panel; on a computer the side menu opens the Add page. */
+export async function openAdd(page: Page) {
+  const button = page.getByRole('button', { name: 'Add', exact: true })
+  if (await button.isVisible()) await button.click()
+  else await page.getByRole('link', { name: 'Add', exact: true }).click()
+}

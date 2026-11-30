@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { signUpAndCreateBusiness } from './helpers'
+import { openAdd, signUpAndCreateBusiness } from './helpers'
 
 test('a later payment clears what the customer owes and is not a new sale', async ({ page }) => {
   await signUpAndCreateBusiness(page)
-  await page.getByRole('link', { name: 'Add' }).click()
+  await openAdd(page)
   await page.getByRole('link', { name: /Money in/ }).click()
   await page.getByLabel('Sale amount').fill('100')
   await page.getByRole('radio', { name: 'Mobile Money' }).check()

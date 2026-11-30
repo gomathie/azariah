@@ -162,8 +162,6 @@ function nowLocalInput(): string {
       {{ t('sale.onCredit') }}: {{ formatMoney(credit, currency, locale) }}
     </p>
     <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
-    <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-    <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
     <button
       type="button"
       class="text-sm text-brand-800 underline min-h-10"
@@ -183,5 +181,12 @@ function nowLocalInput(): string {
       />
       <AppInput v-model="note" :label="t('sale.note')" />
     </template>
+    <!-- Save stays in reach of the thumb, just above the bottom bar, however long the form gets. -->
+    <div
+      class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
+    >
+      <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
+      <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+    </div>
   </form>
 </template>
