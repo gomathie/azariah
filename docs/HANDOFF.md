@@ -3,6 +3,15 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-01 — Documents: design A, shop phone, paid into; no public or made-up documents
+
+- **Why:** the owner chose design A from three mock-ups and asked for "Paid into" and the shop phone. While building it, commit `092aaac` (another contributor, 2026-11-30, already on `main` and live) was found: it made `/documents/:id` public and showed a made-up paid receipt ("RTM Cuisine & Provisions", GHS 5,000) for any id starting RCT- or INV-, and gave offline receipts random numbers kept in browser storage. Anyone could make a paid-looking receipt on azariabooks.com.
+- **How:** `092aaac` undone in the router and both create screens; `DocumentView.vue` rewritten (design A, no fallback: a load failure shows an error). Migration `20261201000100_shop_phone_documents.sql`: `businesses.phone` (contacts' phone rule), `rpc_set_business_phone` (owner or manager, idempotent, audited, no direct column grant), and `document_payload` gains `business_phone` and `paid_into` (accounts with money coming in for that entry), read at display time so old documents gain them and nothing stored changes. `pdf.ts` redrawn as design A. The app reads the phone apart from the shop list, so it still works if the migration is missing.
+- **Benefit:** a document never claims more than the books hold, and cannot be faked on the domain.
+- **Trade-off:** the phone shown is today's, not the one at issue time. A receipt cannot be made while offline; the sale is saved and the receipt is made after it syncs.
+- **Verification:** SQL 21 files, 401 tests PASS (`0021_shop_phone_documents.test.sql`, 14). Unit 20 files, 105 tests PASS. Playwright 16 of 16 PASS. A real part-paid invoice was made in a browser and its PDF read back.
+- **Rollback:** `create or replace` the old `document_payload` from `20261116001500_documents.sql`; `drop function public.rpc_set_business_phone(uuid, uuid, text)`; the column can stay.
+
 ## 2026-11-30 — No made-up data when the server fails; Bank and Cheque are switched on per shop
 
 - **Why:** commits on `develop` (2026-11-30, "offline mock fallbacks") made every failed server call return invented figures, signed a person in with a fake session when sign-in failed (any wrong password), and issued receipts with random numbers kept only in the browser. The likely cause: Cloudflare preview builds have no Supabase variables, so every call failed there. The landing page also carried invented testimonials. Separately, the owner asked for Bank and Cheque as ways of getting paid, switched on in settings so the money choice stays short.

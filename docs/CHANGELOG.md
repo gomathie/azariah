@@ -8,6 +8,9 @@
 
 ### Changed
 
+- Invoices and receipts have a new, cleaner look, on screen and as a PDF: your shop's initials and name, the real payment stamp (Paid, Part paid, Not paid yet or Cancelled), the number, date and customer, **Paid into** (Cash, Mobile Money, Bank or Cheque), what it was for, and the totals. The footer reads "Made with azariabooks.com". Amounts in the PDF now have thousands commas (GHS 1,500.00).
+- You can add your **shop phone** under Settings, then Business settings. It is printed on every invoice and receipt, including ones made before.
+
 - On a phone, tapping **+** opens a panel from the bottom of the screen with two big buttons, **Money in** and **Money out**, right where your thumb already is. Recording a customer's payment, moving money, owner money, invoices and receipts are under **Other things** in the same panel. Tap **×**, the dimmed page or your phone's back button to close it.
 - On the sale and expense forms, **Save** stays at the bottom of the screen, so you never scroll or reach up to save.
 - Recording a sale or an expense is shorter: enter the amount, tap how it was paid, and save. What you sold, the date and a note are under **More options**.
@@ -16,6 +19,7 @@
 
 ### Fixed
 
+- A test version had made the invoice and receipt page open without signing in, and showed a made-up "paid" receipt for any number typed into the address. The page is private again and only ever shows a real document from your books.
 - A wrong password no longer lets anyone in. A test build had started showing a made-up shop with made-up figures, and receipts with numbers that were not in your books, whenever the connection failed; all of that is removed and never reached the live site.
 - **Sign out** is back in the round menu at the top right.
 - Invoices and receipts now say what is true: the stamp reads Paid, Part paid, Not paid yet or Cancelled from the real figures. A test build had stamped every invoice "PAID IN FULL" and "Azaria verified", printed "Cash / Mobile Money" whatever the payment, and added a barcode that meant nothing; these never reached the live site.
