@@ -7,7 +7,6 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import BrandMark from '@/components/BrandMark.vue'
 import { getDocument, type ShopDocument } from '@/features/documents/api'
 import { buildDocumentPdf, downloadPdf, paymentState, pdfMoney } from '@/features/documents/pdf'
-import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { minorUnitFor } from '@/utils/locales'
 import { formatMoney } from '@/utils/money'
@@ -136,8 +135,7 @@ function shareWhatsApp() {
     '',
     t('documents.thanks'),
   ]
-  window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('
-'))}`, '_blank', 'noopener')
+  window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener')
 }
 
 function printDocument() {
