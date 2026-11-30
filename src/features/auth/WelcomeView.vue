@@ -351,7 +351,7 @@ const questions = computed(() => {
         </RouterLink>
 
         <!-- Right navigation items -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <!-- Language selector -->
           <div class="relative">
             <select
@@ -367,7 +367,7 @@ const questions = computed(() => {
           <template v-if="auth.isSignedIn">
             <RouterLink
               :to="{ name: 'home' }"
-              class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white px-4 py-2 text-sm font-semibold shadow-sm hover:shadow transition-all"
+              class="inline-flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl bg-brand-700 hover:bg-brand-800 text-white px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all whitespace-nowrap"
             >
               <span>{{ content.openShop }}</span>
               <span aria-hidden="true">&rarr;</span>
@@ -376,13 +376,13 @@ const questions = computed(() => {
           <template v-else>
             <RouterLink
               :to="{ name: 'login' }"
-              class="hidden sm:inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 hover:text-brand-800 hover:bg-slate-100 transition-colors"
+              class="hidden sm:inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 hover:text-brand-800 hover:bg-slate-100 transition-colors whitespace-nowrap"
             >
               {{ t('auth.signIn') }}
             </RouterLink>
             <RouterLink
               :to="{ name: 'signup' }"
-              class="inline-flex items-center justify-center rounded-xl bg-brand-700 hover:bg-brand-800 text-white px-4 py-2 text-sm font-semibold shadow-sm hover:shadow transition-all"
+              class="inline-flex items-center justify-center rounded-lg sm:rounded-xl bg-brand-700 hover:bg-brand-800 text-white px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all whitespace-nowrap"
             >
               {{ t('auth.signUp') }}
             </RouterLink>
