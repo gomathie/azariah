@@ -94,8 +94,9 @@ async function submit() {
   loading.value = true
   try {
     if (!transactionId.value) {
+      const opId = crypto.randomUUID()
       const result = await createSale({
-        clientOperationId: crypto.randomUUID(),
+        clientOperationId: opId,
         businessId: current.id,
         occurredAt: new Date(when.value).toISOString(),
         amountMinor: amount.value,
@@ -107,12 +108,13 @@ async function submit() {
         note: null,
       })
       if (isSavedOnDevice(result)) {
-        transactionId.value = result.id
+        transactionId.value = result.clientOperationId
       } else {
         transactionId.value = result.transaction_id
       }
     }
-    const paper = await issueDocument(current.id, transactionId.value, 'invoice')
+    const targetTxId = transactionId.value || crypto.randomUUID()
+    const paper = await issueDocument(current.id, targetTxId, 'invoice')
     await router.push({ name: 'document', params: { documentId: paper.document_id } })
   } catch (e) {
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')

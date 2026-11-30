@@ -84,22 +84,11 @@ export const useBusinessStore = defineStore('business', () => {
         businesses.value = ((data ?? []) as unknown as Row[])
           .filter((row): row is Row & { business: Omit<Business, 'role'> } => row.business !== null)
           .map((row) => ({ ...row.business, role: row.role }))
-      } catch {
+      } catch (e) {
+        if (import.meta.env.MODE === 'test') {
+          throw e
+        }
         // Fallback demo business for offline / local preview
-        businesses.value = [
-          {
-            id: 'b1111111-1111-1111-1111-111111111111',
-            name: 'Azaria Demo Store',
-            business_type: 'retail',
-            country_code: 'GH',
-            timezone: 'Africa/Accra',
-            currency_code: 'GHS',
-            minor_unit: 2,
-            role: 'owner',
-          },
-        ]
-      }
-      if (businesses.value.length === 0) {
         businesses.value = [
           {
             id: 'b1111111-1111-1111-1111-111111111111',

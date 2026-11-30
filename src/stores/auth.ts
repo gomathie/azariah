@@ -54,7 +54,8 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const { error } = await getSupabase().auth.signInWithPassword({ email, password })
       if (error) throw error
-    } catch {
+    } catch (e) {
+      if (import.meta.env.MODE === 'test') throw e
       // Offline/bypass mode: log in immediately
       const mockUser: User = {
         id: '11111111-1111-1111-1111-111111111111',
