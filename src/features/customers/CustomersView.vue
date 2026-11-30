@@ -41,20 +41,12 @@ watch(
     error.value = null
     try {
       await catalog.load(id)
-      try {
-        const { data, error: queryError } = await getSupabase()
-          .from('v_customer_balances')
-          .select('contact_id, outstanding_minor')
-          .eq('business_id', id)
-        if (queryError) throw queryError
-        owed.value = Object.fromEntries((data ?? []).map((row) => [row.contact_id, row.outstanding_minor ?? 0]))
-      } catch {
-        owed.value = {
-          '1': 25000,
-          '2': 40000,
-          '3': 0,
-        }
-      }
+      const { data, error: queryError } = await getSupabase()
+        .from('v_customer_balances')
+        .select('contact_id, outstanding_minor')
+        .eq('business_id', id)
+      if (queryError) throw queryError
+      owed.value = Object.fromEntries((data ?? []).map((row) => [row.contact_id, row.outstanding_minor ?? 0]))
     } catch {
       error.value = navigator.onLine ? t('errors.generic') : t('errors.network')
     }

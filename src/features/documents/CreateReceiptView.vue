@@ -143,7 +143,7 @@ function nowLocalInput(): string {
 
 <template>
   <PageHeader :title="t('documents.receipt')" back />
-  <section class="p-4 space-y-4 max-w-lg">
+  <section class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
     <p class="text-sm text-slate-700">{{ t('documents.receiptIntro') }}</p>
     <fieldset class="space-y-2">
       <legend class="sr-only">{{ t('documents.receipt') }}</legend>

@@ -130,7 +130,7 @@ function nowLocalInput(): string {
 
 <template>
   <PageHeader :title="t('documents.invoice')" back />
-  <form class="p-4 space-y-4 max-w-lg" @submit.prevent="submit">
+  <form class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto" @submit.prevent="submit">
     <p class="text-sm text-slate-700">{{ t('documents.invoiceIntro') }}</p>
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
     <MoneyInput v-model="amount" :label="t('sale.amount')" :currency="currency" :minor-unit="minorUnit" />

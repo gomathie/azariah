@@ -39,6 +39,8 @@ export default defineConfig({
       workbox: {
         // App shell + static assets only. API calls are never cached; data lives in Supabase/Dexie.
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // Landing-page screenshots are for visitors, not the installed app: keep them out of the install download.
+        globIgnores: ['**/shots/**'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/auth\/v1/, /^\/rest\/v1/],
       },

@@ -24,22 +24,17 @@ const content = computed(() => {
       title1: 'Every sale counted.',
       title2: 'Every cedi accounted for.',
       subtitle:
-        'Built for market kiosks, provisions shops, food joints, and trade stalls. Track daily cash and Mobile Money, collect customer debts on time, and get instant financial statements — with zero accounting complexity and full offline resilience.',
+        'Built for market kiosks, provisions shops, food joints, and trade stalls. Track daily cash and Mobile Money, collect customer debts on time, and see clear daily reports — with no accounting words to learn, and sales you can record without network.',
       ctaPrimary: 'Create Your Shop — Free',
       openShop: 'Open Your Shop Dashboard',
-      trustedBy: 'Trusted by real shopkeepers & traders',
-      trustedSub: 'Across Makola, Kejetia, Madina, and regional markets',
       autoSync: 'Auto-Sync Active',
       offlineReady: 'Offline-Ready',
-      storiesTitle: 'Real People, Real Shops',
-      storiesSubtitle: 'Built for traders who cannot afford to lose a single cedi.',
-      storiesDesc: 'Here is how business owners run their stalls, stores, and service studios using Azaria every single day.',
       fiveQuestionsEyebrow: 'Simple Before Sophisticated',
       fiveQuestionsTitle: 'The essential questions you need to answer every night.',
       fiveQuestionsDesc: 'No chart of accounts. No debit-credit confusion. Just the critical financial truth about your enterprise.',
-      resilienceTitle: 'Full Offline Functionality',
-      resilienceDesc: 'Bad weather or local power cuts will never lock your registers. Every sale is written to your local device database, syncing the second connectivity returns.',
-      resiliencePill: 'IndexedDB storage · Zero data loss',
+      resilienceTitle: 'Keeps Working When the Network Drops',
+      resilienceDesc: 'When the network goes down, the sales and spending you record are saved on your phone first, then sent to your books as soon as the connection returns.',
+      resiliencePill: 'Saved on your phone first',
       storyBadge: 'The Story Behind the Name',
       storyTitle: 'Why the name Azaria?',
       storyP1: 'The name comes from Azariah, who was thrown into a blazing furnace in the book of Daniel and walked out unharmed — without even the smell of smoke on his clothes. The name means "the Lord has helped".',
@@ -59,22 +54,17 @@ const content = computed(() => {
       title1: 'Chaque vente comptée.',
       title2: 'Chaque franc sous contrôle.',
       subtitle:
-        'Conçu pour les boutiques, marchands, maquis et ateliers artisanaux. Suivez les espèces et le Mobile Money, recouvrez les dettes clients et obtenez des bilans instantanés — sans jargon comptable et 100% hors ligne.',
+        'Conçu pour les boutiques, marchands, maquis et ateliers artisanaux. Suivez les espèces et le Mobile Money, recouvrez les dettes clients et consultez des rapports clairs chaque jour — sans jargon comptable, et vos ventes s’enregistrent même sans réseau.',
       ctaPrimary: 'Créer votre boutique — Gratuit',
       openShop: 'Ouvrir votre tableau de bord',
-      trustedBy: 'Adopté par les commerçants et artisans',
-      trustedSub: 'Sur les marchés d’Accra, Kumasi et de la sous-région',
       autoSync: 'Synchronisation active',
       offlineReady: 'Prêt hors ligne',
-      storiesTitle: 'Commerçants réels, boutiques réelles',
-      storiesSubtitle: 'Conçu pour ceux qui ne peuvent pas se permettre de perdre de l’argent.',
-      storiesDesc: 'Découvrez comment les gérants de boutique utilisent Azaria chaque jour pour faire prospérer leur commerce.',
       fiveQuestionsEyebrow: 'Simple avant d’être sophistiqué',
       fiveQuestionsTitle: 'Les questions essentielles à vous poser chaque soir.',
       fiveQuestionsDesc: 'Pas de plan comptable. Pas de débit-crédit compliqué. Uniquement la réalité claire de vos finances.',
-      resilienceTitle: 'Fonctionne à 100% hors ligne',
-      resilienceDesc: 'Coupures de réseau ou orages sur le marché : rien ne bloque votre caisse. Chaque vente est enregistrée sur votre téléphone et synchronisée dès le retour du signal.',
-      resiliencePill: 'Stockage IndexedDB · Zéro perte de données',
+      resilienceTitle: 'Continue de fonctionner sans réseau',
+      resilienceDesc: 'Quand le réseau tombe, les ventes et dépenses que vous saisissez sont d’abord gardées sur votre téléphone, puis envoyées dans vos comptes dès le retour du signal.',
+      resiliencePill: 'Gardé d’abord sur votre téléphone',
       storyBadge: 'L’Histoire du Nom',
       storyTitle: 'Pourquoi le nom Azaria ?',
       storyP1: 'Le nom provient d’Azaria, qui fut jeté dans la fournaise ardente dans le livre de Daniel et en sortit indemne — sans même l’odeur de la fumée sur ses vêtements. Ce nom signifie « le Seigneur a secouru ».',
@@ -94,22 +84,17 @@ const content = computed(() => {
       title1: 'Adetɔn biara a wɔakan.',
       title2: 'Sidi biara a ɛwɔ ne kwan so.',
       subtitle:
-        'Wɔayɛ ama adwumayɛfo, aguadifo, nnuan tɔnfo ne nsaanodwumayɛfo. Hu sika a ɛwɔ wo nsam ne Mobile Money, gye wo ka wɔ berɛ a ɛsɛ mu, na hu wo mfaso berɛ biara — intanɛt nni hɔ mpo a ɛyɛ adwuma.',
+        'Wɔayɛ ama adwumayɛfo, aguadifo, nnuan tɔnfo ne nsaanodwumayɛfo. Hu sika a ɛwɔ wo nsam ne Mobile Money, na gye wo ka wɔ berɛ a ɛsɛ mu — intanɛt nni hɔ mpo a, wobɛtumi akyerɛw w’adetɔn.',
       ctaPrimary: 'Bue Wo Sotɔɔ — Kwa',
       openShop: 'Bue Wo Sotɔɔ Dashboard',
-      trustedBy: 'Aguadifo titsire a wɔwɔ Ghana na wɔde yɛ adwuma',
-      trustedSub: 'Wɔ Makola, Kejetia, Madina ne gua akɛse nyinaa so',
       autoSync: 'Ɛsoma kɔ no ara pɛ',
       offlineReady: 'Yɛ adwuma bere a intanɛt nni hɔ',
-      storiesTitle: 'Nnipa Ankasa, Nnwuma Ankasa',
-      storiesSubtitle: 'Wɔayɛ ama aguadifo a wɔmpɛ sɛ sidi baako mpo yera.',
-      storiesDesc: 'Sɛnea sotɔɔ wura ne gua so adwumayɛfo de Azaria di dwuma da biara.',
       fiveQuestionsEyebrow: 'Mmerɛw Ansa na Akɔ Akyiri',
       fiveQuestionsTitle: 'Nsɛmmisa a ɛsɛ sɛ wubua anadwo biara.',
       fiveQuestionsDesc: 'Accounting nkyerɛwde a ɛyɛ den nni mu. Nokware a ɛfa wo sika ho pɛpɛɛpɛ.',
-      resilienceTitle: 'Ɛyɛ Adwuma Bere a Intanɛt Nni Hɔ Koraa',
-      resilienceDesc: 'Nsu tɔ anaa intanɛt kɔ mpo a, wo sotɔɔ ntumi nsi. Ɛkora biribiara so wɔ wo fon mu, na sɛ intanɛt san ba a, ɛsoma ne nyinaa kɔ n’ankasa.',
-      resiliencePill: 'IndexedDB akorae · Sika kyerɛw biara nyera',
+      resilienceTitle: 'Ɛyɛ Adwuma Bere a Intanɛt Nni Hɔ',
+      resilienceDesc: 'Sɛ intanɛt kɔ a, adetɔn ne sika a wotua no kora wɔ wo fon mu kan, na sɛ intanɛt san ba a, ɛsoma kɔ wo nkrataa mu.',
+      resiliencePill: 'Ɛkora wɔ wo fon mu kan',
       storyBadge: 'Nea Edin No Kyerɛ',
       storyTitle: 'Adɛn nti na wɔfrɛ no Azaria?',
       storyP1: 'Edin no fi Azaria (Abednego) a wɔtow no guu ogya fononoo no mu wɔ Daniel nhoma no mu nanso biribiara anyɛ no — ogya wusiw mpo anka ne ntama. Edin no kyerɛ sɛ "Awurade aboa".',
@@ -126,92 +111,6 @@ const content = computed(() => {
     },
   }
   return dict[loc] || dict.en
-})
-
-const merchants = computed(() => {
-  const loc = (locale.value as Locale) || 'en'
-  if (loc === 'fr') {
-    return [
-      {
-        name: 'Ama Serwaa',
-        business: 'Serwaa Vivres & Provisions',
-        location: 'Grand Marché de Makola, Accra',
-        image: '/merchants/ama.jpg?v=2',
-        quote: 'Avant Azaria, les clients prenaient des marchandises à crédit sur des bouts de papier qui se perdaient. Maintenant, j’enregistre chaque dette sur mon téléphone. En un mois, j’ai recouvré plus de 1 400 GHS oubliés.',
-        tag: 'Détail & Demi-gros',
-      },
-      {
-        name: 'Kofi Mensah',
-        business: 'Mensah Quincaillerie & Électricité',
-        location: 'Marché de Kejetia, Kumasi',
-        image: '/merchants/kofi.jpg?v=2',
-        quote: 'Quand la pluie coupe le réseau sur le marché, les autres logiciels plantent. Azaria continue sans hésiter. Il enregistre chaque vente sur le téléphone et synchronise tout discrètement dès que le réseau revient.',
-        tag: 'Quincaillerie & Équipement',
-      },
-      {
-        name: 'Grace Ofori',
-        business: 'Style & Grace Salon de Coiffure',
-        location: 'Osu, Accra',
-        image: '/merchants/grace.jpg?v=2',
-        quote: 'J’encaisse en espèces et par Mobile Money toute la journée. Le soir, je perdais un temps fou à compter. Azaria sépare la caisse physique du portefeuille MoMo automatiquement et sans la moindre erreur.',
-        tag: 'Salon & Beauté',
-      },
-    ]
-  }
-  if (loc === 'tw') {
-    return [
-      {
-        name: 'Ama Serwaa',
-        business: 'Serwaa Coldstore & Provisions',
-        location: 'Makola Gua So, Nkran',
-        image: '/merchants/ama.jpg?v=2',
-        quote: 'Kane no, nkurɔfo bɛfa nneɛma bɔseɛ na meakyerɛw wɔ nwoma kumaa bi mu a ɛtew anaa nsu fɔw. Seesei de, mereka kyerɛw wɔ me fon so ntɛm ara. Bosome baako pɛ mu no, migyee me sika boro 1,400 GHS a na me werɛ afi.',
-        tag: 'Adetɔn & Nneɛma dodoɔ',
-      },
-      {
-        name: 'Kofi Mensah',
-        business: 'Mensah Hardware & Anyinam Agyapadeɛ',
-        location: 'Kejetia Gua So, Kumasi',
-        image: '/merchants/kofi.jpg?v=2',
-        quote: 'Sɛ nsu tɔ wɔ gua no so na intanɛt kɔ koraa a, app afoforo no gyae adwuma. Azaria de, ɛnsi da. Ɛkora adetɔn biara so wɔ me fon mu, na intanɛt san ba a, ɛsoma ne nyinaa kɔ.',
-        tag: 'Nfididua & Dadeɛ',
-      },
-      {
-        name: 'Grace Ofori',
-        business: 'Style & Grace Tiri Nwi Yie',
-        location: 'Osu, Nkran',
-        image: '/merchants/grace.jpg?v=2',
-        quote: 'Migye sika pa ne MTN MoMo da biara. Anwummere bere no, na mebrɛ ansa na matumi akan me sika. Azaria mu no, ɛkyekyɛ sika a ɛwɔ m’adaka mu ne me MoMo wallet pɛpɛɛpɛ a mfomso biara nni mu.',
-        tag: 'Ahosiesie & Tiri Nwi',
-      },
-    ]
-  }
-  return [
-    {
-      name: 'Ama Serwaa',
-      business: 'Serwaa Coldstore & Provisions',
-      location: 'Makola Market, Accra',
-      image: '/merchants/ama.jpg?v=2',
-      quote: 'Before Azaria, people took goods on credit and it lived in an exercise book that got wet or lost. Now I record customer debt right on my phone. In one month I recovered over 1,400 GHS I would have forgotten.',
-      tag: 'Retail & Wholesale',
-    },
-    {
-      name: 'Kofi Mensah',
-      business: 'Mensah Electricals & Hardware',
-      location: 'Kejetia Market, Kumasi',
-      image: '/merchants/kofi.jpg?v=2',
-      quote: 'When rain hits the market and network towers go dark, standard accounting apps freeze. Azaria does not stop. It saves every sale to my phone and syncs silently when the connection returns.',
-      tag: 'Hardware & Spares',
-    },
-    {
-      name: 'Grace Ofori',
-      business: 'Style & Grace Beauty Studio',
-      location: 'Osu, Accra',
-      image: '/merchants/grace.jpg?v=2',
-      quote: 'I take cash and MTN Mobile Money all day. At 8 PM I used to spend an hour trying to balance both. Azaria separates cash drawer money from MoMo wallet automatically with zero math errors.',
-      tag: 'Salon & Services',
-    },
-  ]
 })
 
 const questions = computed(() => {
@@ -245,13 +144,13 @@ const questions = computed(() => {
       {
         number: '05',
         question: 'Mon entreprise progresse-t-elle ?',
-        description: 'Bilans journaliers automatiques et exports 1 clic en PDF et Excel pour vos banques et partenaires.',
+        description: 'Rapports du jour, de la semaine et du mois, et téléchargements PDF et Excel en un geste.',
         icon: 'report' as const,
       },
       {
         number: '06',
         question: "L'application fonctionne-t-elle sans connexion ?",
-        description: 'Coupures de courant ou pannes de réseau ne bloquent jamais votre caisse. Tout s’enregistre sur votre téléphone et synchronise au retour.',
+        description: 'Oui. Les ventes et dépenses saisies sans réseau restent sur votre téléphone, puis sont envoyées dans vos comptes au retour du signal.',
         icon: 'shield' as const,
       },
     ]
@@ -324,13 +223,13 @@ const questions = computed(() => {
     {
       number: '05',
       question: 'Is my shop actually growing?',
-      description: 'Automated daily summaries, sales trends, and 1-click audit-ready PDF and Excel statement exports.',
+      description: 'Daily, weekly and monthly reports, and one-tap PDF and Excel downloads you can share.',
       icon: 'report' as const,
     },
     {
       number: '06',
       question: 'Will it work without reliable internet?',
-      description: 'Bad weather or local power cuts will never stop your sales. Records write directly to your phone and sync silently when connectivity returns.',
+      description: 'Yes. Sales and spending you record without network are kept on your phone, then sent to your books when the connection returns.',
       icon: 'shield' as const,
     },
   ]
@@ -440,23 +339,6 @@ const questions = computed(() => {
                   </RouterLink>
                 </template>
               </div>
-
-              <!-- Social Proof with Real Merchant Avatars -->
-              <div class="pt-6 border-t border-slate-200/80 flex items-center gap-4">
-                <div class="flex -space-x-2.5 overflow-hidden">
-                  <img
-                    v-for="(m, i) in merchants"
-                    :key="i"
-                    :src="m.image"
-                    :alt="m.name"
-                    class="inline-block size-10 rounded-full ring-2 ring-white object-cover shadow-sm"
-                  />
-                </div>
-                <div class="text-xs text-slate-600">
-                  <p class="font-bold text-slate-900">{{ content.trustedBy }}</p>
-                  <p class="text-slate-500">{{ content.trustedSub }}</p>
-                </div>
-              </div>
             </div>
 
             <!-- Right Column: Phone Mockup with Actual Azaria Screenshot -->
@@ -488,49 +370,6 @@ const questions = computed(() => {
 
                 <!-- Decorative backdrop glow -->
                 <div class="absolute -inset-4 bg-gradient-to-tr from-brand-600/20 to-amber-500/10 blur-2xl -z-10 rounded-full"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Real African Merchants & Stories Section -->
-      <section class="py-16 sm:py-24 bg-white border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-          <div class="text-center max-w-2xl mx-auto space-y-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-700">{{ content.storiesTitle }}</span>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ content.storiesSubtitle }}</h2>
-            <p class="text-slate-600 text-sm sm:text-base">
-              {{ content.storiesDesc }}
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div
-              v-for="(m, i) in merchants"
-              :key="i"
-              class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between space-y-6 hover:shadow-md hover:border-brand-200 transition-all"
-            >
-              <div class="space-y-4">
-                <span class="inline-block text-[11px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-md bg-brand-100 text-brand-900">
-                  {{ m.tag }}
-                </span>
-                <p class="text-sm text-slate-700 leading-relaxed italic">
-                  &ldquo;{{ m.quote }}&rdquo;
-                </p>
-              </div>
-
-              <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
-                <img
-                  :src="m.image"
-                  :alt="m.name"
-                  class="size-12 rounded-full object-cover ring-2 ring-white shrink-0 shadow-sm"
-                />
-                <div class="min-w-0">
-                  <h3 class="text-sm font-bold text-slate-900 truncate">{{ m.name }}</h3>
-                  <p class="text-xs text-brand-800 font-medium truncate">{{ m.business }}</p>
-                  <p class="text-[11px] text-slate-500 truncate">{{ m.location }}</p>
-                </div>
               </div>
             </div>
           </div>
