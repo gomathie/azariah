@@ -63,7 +63,10 @@ export function pdfSafe(text: string): string {
 
 /** Currency code plus the amount, so the PDF never depends on a symbol the font cannot draw. */
 export function pdfMoney(minor: number, currency: string, minorUnit: number): string {
-  return pdfSafe(`${currency} ${toMajorString(minor, minorUnit)}`)
+  // Thousands separated with commas, as on the screen: "GHS 1,500.00".
+  const [whole = '0', fraction] = toMajorString(minor, minorUnit).split('.')
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+  return pdfSafe(`${currency} ${fraction === undefined ? grouped : `${grouped}.${fraction}`}`)
 }
 
 /** Breaks text into lines that fit `maxWidth` points in the given font and size. */

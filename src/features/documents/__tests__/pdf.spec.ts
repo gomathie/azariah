@@ -77,6 +77,8 @@ describe('document pdf', () => {
   it('writes the currency code so the cedi sign is not required', () => {
     expect(pdfSafe('Déjà reçu')).toBe('Déjà reçu')
     expect(pdfMoney(15000, 'GHS', 2)).toBe('GHS 150.00')
+    expect(pdfMoney(150000, 'GHS', 2)).toBe('GHS 1,500.00')
+    expect(pdfMoney(123456789, 'XOF', 0)).toBe('XOF 123,456,789')
   })
 
   it('builds a one-page PDF that names the invoice', async () => {
