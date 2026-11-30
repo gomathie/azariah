@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
@@ -37,6 +37,11 @@ const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const loading = ref(false)
 const transactionId = ref<string | null>(null)
+
+// Load the provisional receipt page while the network is still here, so it can open offline.
+onMounted(() => {
+  void import('@/features/documents/ProvisionalReceiptView.vue').catch(() => undefined)
+})
 
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
@@ -129,9 +134,11 @@ async function submitNow() {
         throw e
       }
       if (isSavedOnDevice(result)) {
-        if (provisionalKept) {
+        try {
+          if (!provisionalKept) throw new Error('no provisional receipt')
           await router.push({ name: 'provisional-receipt', params: { saleId } })
-        } else {
+        } catch {
+          // The sale is safe on this phone either way; say so rather than show an error.
           notice.value = t('documents.savedOffline')
         }
         return

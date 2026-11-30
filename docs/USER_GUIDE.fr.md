@@ -95,6 +95,7 @@ Choisissez les dates, puis touchez **Télécharger PDF** ou **Télécharger Exce
 
 - Vous pouvez enregistrer une **vente** ou une **dépense** sans connexion. Azaria indique « Enregistré sur cet appareil ».
 - Une fois reconnecté, ouvrez le journal et touchez **Synchronisation**, ou ouvrez l'état de synchronisation depuis Paramètres.
+- **Reçus sans connexion :** sous **+**, puis **Reçu**, avec **Payé maintenant**, Azaria enregistre la vente sur le téléphone et affiche un **reçu provisoire**. Il est clairement marqué, n’a pas encore de numéro, et vous pouvez le partager sur WhatsApp ou l’imprimer. Au retour du réseau, après la synchronisation, le reçu numéroté est créé pour vous ; ouvrez-le depuis le reçu provisoire.
 - Un paiement, un transfert, le PDF d'une facture et les rapports nécessitent une connexion.
 - Une entrée enregistrée seulement sur le téléphone peut être perdue si vous effacez les données du navigateur ou perdez le téléphone. Synchronisez dès que possible.
 

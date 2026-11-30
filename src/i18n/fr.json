@@ -402,7 +402,18 @@
     "shareFrom": "{kind} de {shop}",
     "paidInto": "Payé sur",
     "billTo": "Facturé à",
-    "amount": "Montant"
+    "amount": "Montant",
+    "provisionalTitle": "Reçu provisoire",
+    "provisional": "Provisoire",
+    "numberLater": "Donné après la synchronisation",
+    "provisionalNote": "Reçu provisoire, sans numéro pour l’instant. Cette vente est enregistrée sur le téléphone du vendeur et entre dans les comptes dès le retour du réseau ; le reçu numéroté suivra.",
+    "provisionalWaiting": "Enregistré sur ce téléphone. Ce n’est pas encore dans vos comptes. Au retour du réseau, la vente est envoyée et le reçu numéroté est créé pour vous.",
+    "provisionalReady": "La vente est dans vos comptes et le reçu numéroté est prêt.",
+    "openNumbered": "Ouvrir le reçu numéroté",
+    "provisionalIssueFailed": "La vente est dans vos comptes, mais le reçu n’a pas pu être créé. Créez-le depuis Ajouter, Reçu, Déjà dans le journal.",
+    "provisionalNotAccepted": "Cette vente n’a pas été acceptée, il n’y a donc pas de reçu. Ouvrez Synchronisation pour voir pourquoi.",
+    "provisionalNotFound": "Ce reçu provisoire n’est pas sur ce téléphone.",
+    "shareProvisionalFrom": "Reçu provisoire de {shop} (pas encore de numéro)"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",

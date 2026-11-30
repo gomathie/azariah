@@ -402,7 +402,18 @@
     "shareFrom": "{kind} firi {shop}",
     "paidInto": "Wɔde kɔɔ",
     "billTo": "Ka no wɔ",
-    "amount": "Sika dodoɔ"
+    "amount": "Sika dodoɔ",
+    "provisionalTitle": "Krataa a ɛnyɛ deɛ ɛtwa toɔ",
+    "provisional": "Ɛnyɛ deɛ ɛtwa toɔ",
+    "numberLater": "Ɛbɛba sɛ intanɛt san ba a",
+    "provisionalNote": "Krataa yi nni nɔma ɛ. Adetɔn yi kora wɔ tɔnfoɔ fon so, na sɛ intanɛt san ba a ɛkɔ nkrataa mu; krataa a ɛwɔ nɔma bɛba akyiri.",
+    "provisionalWaiting": "Ɛkora wɔ fon yi so. Ɛnkɔɔ wo nkrataa mu ɛ. Sɛ intanɛt san ba a, yɛbɛsoma adetɔn no na yɛayɛ krataa a ɛwɔ nɔma ama wo.",
+    "provisionalReady": "Adetɔn no wɔ wo nkrataa mu, na krataa a ɛwɔ nɔma no ayɛ krado.",
+    "openNumbered": "Bue krataa a ɛwɔ nɔma no",
+    "provisionalIssueFailed": "Adetɔn no wɔ wo nkrataa mu, nanso yɛantumi anyɛ krataa no. Yɛ no firi Fa ka ho, Krataa, Ɛwɔ da biara nwoma mu dada.",
+    "provisionalNotAccepted": "Wɔannye adetɔn yi, enti krataa biara nni hɔ. Bue Sync hwɛ deɛ enti.",
+    "provisionalNotFound": "Krataa yi nni fon yi so.",
+    "shareProvisionalFrom": "Krataa firi {shop} (nni nɔma ɛ)"
   },
   "errors": {
     "generic": "Biribi ankɔ yiye. Yɛsrɛ wo san sɔ hwɛ.",

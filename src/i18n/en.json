@@ -402,7 +402,18 @@
     "shareFrom": "{kind} from {shop}",
     "paidInto": "Paid into",
     "billTo": "Bill to",
-    "amount": "Amount"
+    "amount": "Amount",
+    "provisionalTitle": "Provisional receipt",
+    "provisional": "Provisional",
+    "numberLater": "Given after sync",
+    "provisionalNote": "Provisional receipt, no number yet. This sale is saved on the seller’s phone and goes into the books when the phone is back online; the numbered receipt follows.",
+    "provisionalWaiting": "Saved on this phone. It is not in your books yet. When the phone is back online the sale is sent and the numbered receipt is made for you.",
+    "provisionalReady": "The sale is in your books and the numbered receipt is ready.",
+    "openNumbered": "Open the numbered receipt",
+    "provisionalIssueFailed": "The sale is in your books, but the receipt could not be made. Make it from Add, Receipt, Already in the daybook.",
+    "provisionalNotAccepted": "This sale was not accepted, so there is no receipt. Open Sync to see why.",
+    "provisionalNotFound": "This provisional receipt is not on this phone.",
+    "shareProvisionalFrom": "Provisional receipt from {shop} (no number yet)"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

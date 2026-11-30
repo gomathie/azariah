@@ -3,6 +3,15 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-01 — Provisional receipts while offline: never a number, real receipt after sync
+
+- **Why:** a trader with no network still needs something to hand over. The earlier attempt (`092aaac`) gave offline receipts random numbers kept only in the browser, which are not in the books and can repeat.
+- **How:** a new Dexie table `provisional_receipts` (database version 2, additive) keyed by the sale's `clientOperationId`. `CreateReceiptView` writes the provisional receipt before queuing the sale (so a fast sync cannot miss it) and removes it if the sale goes straight to the books. `syncAll` issues the real receipt with a stored `receiptOperationId` right after that sale syncs (idempotent on retries); a failure marks `issueFailed` and never undoes the sale. `ProvisionalReceiptView` (behind sign-in) shows it in design A with a "Provisional" label, "Number: given after sync" and a printed note, plus where things stand and a link to the numbered receipt once ready. The form preloads the page while online and falls back to the "saved on this phone" note.
+- **Benefit:** something to hand over offline, with no number that is not in the books.
+- **Trade-off:** provisional receipts live only on that phone and browser. No PDF until numbered (share and print only). Only "Receipt, Paid now" makes one; a plain sale saved offline does not.
+- **Verification:** unit `sync.spec.ts` 4 new cases (issue after sync, not while waiting, failure keeps the sale, untouched sales). Playwright `provisional-receipt.spec.ts` on computer and phone: offline receipt, provisional page, sync, numbered receipt. Unit 109 PASS; Playwright 18 of 18 PASS.
+- **Rollback:** revert the commit; the extra Dexie table is harmless if left on phones.
+
 ## 2026-12-01 — Documents: design A, shop phone, paid into; no public or made-up documents
 
 - **Why:** the owner chose design A from three mock-ups and asked for "Paid into" and the shop phone. While building it, commit `092aaac` (another contributor, 2026-11-30, already on `main` and live) was found: it made `/documents/:id` public and showed a made-up paid receipt ("RTM Cuisine & Provisions", GHS 5,000) for any id starting RCT- or INV-, and gave offline receipts random numbers kept in browser storage. Anyone could make a paid-looking receipt on azariabooks.com.
