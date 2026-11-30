@@ -400,9 +400,9 @@ const questions = computed(() => {
             <div class="lg:col-span-7 space-y-6 text-left">
               <div class="flex items-center gap-2.5">
                 <span class="h-0.5 w-6 bg-brand-700 rounded-full"></span>
-                <span class="text-xs font-bold uppercase tracking-widest text-brand-800">
-                  {{ content.eyebrow }}
-                </span>
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-800">
+                  Welcome to Azaria
+                </h2>
               </div>
 
               <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight leading-[1.12]">
