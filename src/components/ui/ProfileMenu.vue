@@ -42,6 +42,12 @@ async function switchShop(id: string) {
   close()
   await router.push({ name: 'home' })
 }
+
+async function signOut() {
+  close()
+  await auth.signOut()
+  await router.replace({ name: 'welcome' })
+}
 </script>
 
 <template>
@@ -96,6 +102,11 @@ async function switchShop(id: string) {
         >
       </nav>
       <InstallApp />
+      <div class="border-t border-slate-200 pt-1">
+        <button type="button" class="w-full text-left rounded-xl px-3 min-h-12 text-red-700 font-medium hover:bg-red-50" @click="signOut">
+          {{ t('nav.signOut') }}
+        </button>
+      </div>
     </div>
   </div>
 </template>

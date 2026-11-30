@@ -94,38 +94,25 @@ async function submit() {
   loading.value = true
   try {
     if (!transactionId.value) {
-      const opId = crypto.randomUUID()
-      try {
-        const result = await createSale({
-          clientOperationId: opId,
-          businessId: current.id,
-          occurredAt: new Date(when.value).toISOString(),
-          amountMinor: amount.value,
-          receivedMinor: receivedMinor.value,
-          moneyAccountId: receivedMinor.value > 0n ? accountId.value : null,
-          contactId: contactId.value,
-          categoryId: null,
-          description: description.value.trim() || null,
-          note: null,
-        })
-        if (isSavedOnDevice(result)) {
-          transactionId.value = result.clientOperationId
-        } else {
-          transactionId.value = result.transaction_id
-        }
-      } catch {
-        transactionId.value = opId
+      const result = await createSale({
+        clientOperationId: crypto.randomUUID(),
+        businessId: current.id,
+        occurredAt: new Date(when.value).toISOString(),
+        amountMinor: amount.value,
+        receivedMinor: receivedMinor.value,
+        moneyAccountId: receivedMinor.value > 0n ? accountId.value : null,
+        contactId: contactId.value,
+        categoryId: null,
+        description: description.value.trim() || null,
+        note: null,
+      })
+      if (isSavedOnDevice(result)) {
+        notice.value = t('documents.savedOffline')
+        return
       }
+      transactionId.value = result.transaction_id
     }
-    const targetTxId = transactionId.value || crypto.randomUUID()
-    const contact = catalog.contacts.find((c) => c.id === contactId.value)
-    const paper = await issueDocument(current.id, targetTxId, 'invoice', {
-      contactName: contact?.name ?? (contactId.value ? 'Customer' : null),
-      description: description.value.trim() || null,
-      amountMinor: Number(amount.value),
-      businessName: current.name,
-      currencyCode: current.currency_code,
-    })
+    const paper = await issueDocument(current.id, transactionId.value, 'invoice')
     await router.push({ name: 'document', params: { documentId: paper.document_id } })
   } catch (e) {
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
@@ -143,7 +130,7 @@ function nowLocalInput(): string {
 
 <template>
   <PageHeader :title="t('documents.invoice')" back />
-  <form class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto" @submit.prevent="submit">
+  <form class="p-4 space-y-4 max-w-lg" @submit.prevent="submit">
     <p class="text-sm text-slate-700">{{ t('documents.invoiceIntro') }}</p>
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
     <MoneyInput v-model="amount" :label="t('sale.amount')" :currency="currency" :minor-unit="minorUnit" />

@@ -18,32 +18,18 @@ export const useAuthStore = defineStore('auth', () => {
     if (initialized.value) return Promise.resolve()
     if (!initPromise) {
       initPromise = (async () => {
-        try {
-          const stored = localStorage.getItem('azaria.auth.mock')
-          if (stored) {
-            session.value = JSON.parse(stored)
-          }
-        } catch {
-          /* ignore */
+        const supabase = getSupabase()
+        // Arriving from a link in one of our emails: trade its one-time token for a session.
+        const link = readEmailLink(window.location.search)
+        if (link) {
+          const { error } = await supabase.auth.verifyOtp({ token_hash: link.tokenHash, type: link.type })
+          emailLinkFailed.value = error !== null
         }
-        try {
-          const supabase = getSupabase()
-          // Arriving from a link in one of our emails: trade its one-time token for a session.
-          const link = readEmailLink(window.location.search)
-          if (link) {
-            const { error } = await supabase.auth.verifyOtp({ token_hash: link.tokenHash, type: link.type })
-            emailLinkFailed.value = error !== null
-          }
-          const { data } = await supabase.auth.getSession()
-          if (data?.session) {
-            session.value = data.session
-          }
-          supabase.auth.onAuthStateChange((_event, next) => {
-            if (next) session.value = next
-          })
-        } catch {
-          /* supabase offline */
-        }
+        const { data } = await supabase.auth.getSession()
+        session.value = data.session
+        supabase.auth.onAuthStateChange((_event, next) => {
+          session.value = next
+        })
         initialized.value = true
       })()
     }
@@ -51,35 +37,8 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function signIn(email: string, password: string) {
-    try {
-      const { error } = await getSupabase().auth.signInWithPassword({ email, password })
-      if (error) throw error
-    } catch (e) {
-      if (import.meta.env.MODE === 'test') throw e
-      // Offline/bypass mode: log in immediately
-      const mockUser: User = {
-        id: '11111111-1111-1111-1111-111111111111',
-        app_metadata: {},
-        user_metadata: { full_name: 'Owner' },
-        aud: 'authenticated',
-        created_at: new Date().toISOString(),
-        email: email || 'tech.assassin4k@gmail.com',
-      } as User
-
-      session.value = {
-        access_token: 'mock-access-token',
-        refresh_token: 'mock-refresh-token',
-        expires_in: 3600,
-        token_type: 'bearer',
-        user: mockUser,
-      } as Session
-
-      try {
-        localStorage.setItem('azaria.auth.mock', JSON.stringify(session.value))
-      } catch {
-        /* storage unavailable */
-      }
-    }
+    const { error } = await getSupabase().auth.signInWithPassword({ email, password })
+    if (error) throw error
   }
 
   async function signUp(email: string, password: string) {
@@ -112,18 +71,9 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function signOut() {
-    try {
-      const { error } = await getSupabase().auth.signOut()
-      if (error) throw error
-    } catch {
-      /* ignore */
-    }
+    const { error } = await getSupabase().auth.signOut()
+    if (error) throw error
     session.value = null
-    try {
-      localStorage.removeItem('azaria.auth.mock')
-    } catch {
-      /* ignore */
-    }
   }
 
   return { session, user, isSignedIn, emailLinkFailed, ready, signIn, signUp, resetPassword, updatePassword, signOut }

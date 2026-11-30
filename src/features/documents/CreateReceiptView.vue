@@ -92,38 +92,25 @@ async function submitNow() {
   loading.value = true
   try {
     if (!transactionId.value) {
-      const opId = crypto.randomUUID()
-      try {
-        const result = await createSale({
-          clientOperationId: opId,
-          businessId: current.id,
-          occurredAt: new Date(when.value).toISOString(),
-          amountMinor: amount.value,
-          receivedMinor: amount.value,
-          moneyAccountId: accountId.value,
-          contactId: contactId.value,
-          categoryId: null,
-          description: description.value.trim() || null,
-          note: null,
-        })
-        if (isSavedOnDevice(result)) {
-          transactionId.value = result.clientOperationId
-        } else {
-          transactionId.value = result.transaction_id
-        }
-      } catch {
-        transactionId.value = opId
+      const result = await createSale({
+        clientOperationId: crypto.randomUUID(),
+        businessId: current.id,
+        occurredAt: new Date(when.value).toISOString(),
+        amountMinor: amount.value,
+        receivedMinor: amount.value,
+        moneyAccountId: accountId.value,
+        contactId: contactId.value,
+        categoryId: null,
+        description: description.value.trim() || null,
+        note: null,
+      })
+      if (isSavedOnDevice(result)) {
+        notice.value = t('documents.savedOffline')
+        return
       }
+      transactionId.value = result.transaction_id
     }
-    const targetTxId = transactionId.value || crypto.randomUUID()
-    const contact = catalog.contacts.find((c) => c.id === contactId.value)
-    const paper = await issueDocument(current.id, targetTxId, 'receipt', {
-      contactName: contact?.name ?? (contactId.value ? 'Customer' : null),
-      description: description.value.trim() || null,
-      amountMinor: Number(amount.value),
-      businessName: current.name,
-      currencyCode: current.currency_code,
-    })
+    const paper = await issueDocument(current.id, transactionId.value, 'receipt')
     await router.push({ name: 'document', params: { documentId: paper.document_id } })
   } catch (e) {
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
@@ -138,13 +125,7 @@ async function fromEntry(row: DaybookRow) {
   error.value = null
   loading.value = true
   try {
-    const paper = await issueDocument(current.id, row.id, 'receipt', {
-      contactName: row.contact?.name ?? null,
-      description: row.description,
-      amountMinor: row.amount_minor,
-      businessName: current.name,
-      currencyCode: current.currency_code,
-    })
+    const paper = await issueDocument(current.id, row.id, 'receipt')
     await router.push({ name: 'document', params: { documentId: paper.document_id } })
   } catch (e) {
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
@@ -162,7 +143,7 @@ function nowLocalInput(): string {
 
 <template>
   <PageHeader :title="t('documents.receipt')" back />
-  <section class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
+  <section class="p-4 space-y-4 max-w-lg">
     <p class="text-sm text-slate-700">{{ t('documents.receiptIntro') }}</p>
     <fieldset class="space-y-2">
       <legend class="sr-only">{{ t('documents.receipt') }}</legend>
