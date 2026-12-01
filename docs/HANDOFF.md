@@ -327,3 +327,10 @@ Protected decisions are listed in `AGENTS.md`; design context is in `docs/archit
 - **Watch:** do not make the dialog save the full typed amount. Do not remove the confirm step from the switch for everyone.
 - **Verification:** phone-size browser run on the local stack, 12 of 12 (both questions, each button, the switch for everyone, a shop's switch, reload, back to default). Lint, type-check, unit tests and build.
 - **Rollback:** restore the `AppButton` in `PaymentsPanel.vue`, the `AppSelect` in `ShopsPanel.vue`, and the `AZ_EXCEEDS_DEBT` error line in `RecordPaymentView.vue`.
+
+## 2026-12-01: welcome page stories, real people only
+
+- **What:** the "trusted by" strip under the hero buttons and the three story cards are back on `WelcomeView.vue`, in the same layout. The people in the old version were made up, so stories now come only from `src/features/auth/testimonials.ts`, which is empty. While it is empty, the strip shows kinds of shop ("Made for shops like yours"), and each card shows an everyday problem and what Azaria does about it, with no names or quotes.
+- **Adding real feedback:** add an entry to `TESTIMONIALS` with the person's own words, shop, place, kind of shop and the date they agreed in writing (`agreedOn`). A photo is optional; put it in `public/testimonials/` and only if they agreed. One story switches the section to "From shops using Azaria". With three stories that have photos, their faces replace the icons in the hero strip. French and Twi fall back to English if not given.
+- **Watch:** never put an invented, stand-in or "improved" story in the list. `testimonials.spec.ts` checks that each entry is complete, has an agreement date and has a photo file that exists.
+- **Verification:** unit tests for `src/features/auth`, type-check, lint, the public-page accessibility test (both projects) and a 360 px and 1280 px browser look with no sideways scroll.

@@ -6,9 +6,15 @@ import BrandMark from '@/components/BrandMark.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import { LOCALE_NAMES, persistLocale, SUPPORTED_LOCALES, type Locale } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
+import { initialsOf, MIN_FACES_IN_HERO, quoteFor, TESTIMONIALS, type ShopKind } from './testimonials'
 
 const { t, locale } = useI18n()
 const auth = useAuthStore()
+
+const hasStories = TESTIMONIALS.length > 0
+const heroFaces = TESTIMONIALS.filter((item) => item.photo)
+const showFaces = heroFaces.length >= MIN_FACES_IN_HERO
+const MADE_FOR_ICONS = ['sale', 'people', 'payment', 'shield'] as const
 
 function setLocale(next: string) {
   const loc = next as Locale
@@ -31,6 +37,15 @@ const content = computed(() => {
       signUpShort: 'Sign up',
       autoSync: 'Auto-Sync Active',
       offlineReady: 'Offline-Ready',
+      madeForTitle: 'Made for shops like yours',
+      madeForSub: 'Provisions shops, hardware stalls, salons and food joints',
+      facesTitle: 'Used by shop owners like these',
+      facesSub: 'Read their own words below',
+      storiesEyebrowMadeFor: 'Made for Shops Like Yours',
+      storiesEyebrowReal: 'From Shops Using Azaria',
+      storiesTitle: 'Built for traders who cannot afford to lose a single cedi.',
+      storiesDescMadeFor: 'Three everyday problems, and what Azaria does about each one.',
+      storiesDescReal: 'Shop owners who use Azaria, in their own words.',
       fiveQuestionsEyebrow: 'Simple Before Sophisticated',
       fiveQuestionsTitle: 'The essential questions you need to answer every night.',
       fiveQuestionsDesc: 'No chart of accounts. No debit-credit confusion. Just the critical financial truth about your enterprise.',
@@ -63,6 +78,15 @@ const content = computed(() => {
       signUpShort: 'S’inscrire',
       autoSync: 'Synchronisation active',
       offlineReady: 'Prêt hors ligne',
+      madeForTitle: 'Conçu pour les boutiques comme la vôtre',
+      madeForSub: 'Alimentations, quincailleries, salons de coiffure et maquis',
+      facesTitle: 'Utilisé par des commerçants comme eux',
+      facesSub: 'Lisez leurs propres mots plus bas',
+      storiesEyebrowMadeFor: 'Conçu pour les boutiques comme la vôtre',
+      storiesEyebrowReal: 'Des boutiques qui utilisent Azaria',
+      storiesTitle: 'Conçu pour ceux qui ne peuvent pas se permettre de perdre un seul cedi.',
+      storiesDescMadeFor: 'Trois problèmes de tous les jours, et ce qu’Azaria fait pour chacun.',
+      storiesDescReal: 'Des commerçants qui utilisent Azaria, avec leurs propres mots.',
       fiveQuestionsEyebrow: 'Simple avant d’être sophistiqué',
       fiveQuestionsTitle: 'Les questions essentielles à vous poser chaque soir.',
       fiveQuestionsDesc: 'Pas de plan comptable. Pas de débit-crédit compliqué. Uniquement la réalité claire de vos finances.',
@@ -95,6 +119,15 @@ const content = computed(() => {
       signUpShort: 'Bue akawnt',
       autoSync: 'Ɛsoma kɔ no ara pɛ',
       offlineReady: 'Yɛ adwuma bere a intanɛt nni hɔ',
+      madeForTitle: 'Wɔayɛ ama sotɔɔ te sɛ wo de',
+      madeForSub: 'Nnuan sotɔɔ, dade nneɛma sotɔɔ, tikya ne nnuan tɔnfo',
+      facesTitle: 'Sotɔɔ wuranom a wɔde di dwuma',
+      facesSub: 'Kenkan wɔn ankasa nsɛm wɔ ase hɔ',
+      storiesEyebrowMadeFor: 'Wɔayɛ Ama Sotɔɔ Te Sɛ Wo De',
+      storiesEyebrowReal: 'Sotɔɔ a Wɔde Azaria Di Dwuma',
+      storiesTitle: 'Wɔayɛ ama aguadifo a wɔmpɛ sɛ sidi baako mpo yera.',
+      storiesDescMadeFor: 'Ɔhaw abiɛsa a ɛba da biara, ne nea Azaria yɛ wɔ ho.',
+      storiesDescReal: 'Sotɔɔ wuranom a wɔde Azaria di dwuma, wɔn ankasa nsɛm.',
       fiveQuestionsEyebrow: 'Mmerɛw Ansa na Akɔ Akyiri',
       fiveQuestionsTitle: 'Nsɛmmisa a ɛsɛ sɛ wubua anadwo biara.',
       fiveQuestionsDesc: 'Accounting nkyerɛwde a ɛyɛ den nni mu. Nokware a ɛfa wo sika ho pɛpɛɛpɛ.',
@@ -118,6 +151,127 @@ const content = computed(() => {
   }
   return dict[loc] || dict.en
 })
+
+type CardIcon = 'people' | 'shield' | 'payment'
+interface ShopCase {
+  kind: ShopKind
+  tag: string
+  problem: string
+  answer: string
+  forWho: string
+  benefit: string
+  icon: CardIcon
+}
+
+// What Azaria does for each kind of shop. Every line describes the app as it is; no people, no quotes.
+const shopCases = computed<ShopCase[]>(() => {
+  const loc = (locale.value as Locale) || 'en'
+  if (loc === 'fr') {
+    return [
+      {
+        kind: 'retail',
+        tag: 'Alimentation et chambres froides',
+        problem: 'Les clients prennent à crédit, et le cahier se mouille ou se perd.',
+        answer: 'Notez chaque vente à crédit au nom du client. Azaria montre qui vous doit et combien, et vous notez chaque remboursement, même partiel.',
+        forWho: 'Pour les boutiques qui vendent à crédit',
+        benefit: 'Qui vous doit, toujours à jour',
+        icon: 'people',
+      },
+      {
+        kind: 'hardware',
+        tag: 'Quincaillerie et pièces',
+        problem: 'La pluie tombe sur le marché et le réseau coupe.',
+        answer: 'Continuez à noter vos ventes. Azaria les garde sur votre téléphone et les envoie dans vos comptes au retour du réseau.',
+        forWho: 'Pour les étals où le réseau est faible',
+        benefit: 'Gardé d’abord sur votre téléphone',
+        icon: 'shield',
+      },
+      {
+        kind: 'salon',
+        tag: 'Salons et services',
+        problem: 'Espèces et MoMo arrivent toute la journée, et faire les comptes le soir prend une heure.',
+        answer: 'Choisissez espèces ou MoMo à chaque vente. Azaria garde les deux séparés : vous voyez ce qui est dans la caisse et ce qui est sur le téléphone.',
+        forWho: 'Pour ceux qui sont payés par MoMo',
+        benefit: 'Espèces et MoMo séparés',
+        icon: 'payment',
+      },
+    ]
+  }
+  if (loc === 'tw') {
+    return [
+      {
+        kind: 'retail',
+        tag: 'Nnuan sotɔɔ ne coldstore',
+        problem: 'Adetɔfo fa nneɛma bɔseɛ, na nhoma a wokyerɛw mu no fɔw anaa ɛyera.',
+        answer: 'Kyerɛw bɔseɛ biara wɔ ɔdetɔfo no din ase. Azaria kyerɛ wo nea ɔde wo ka ne ne dodow, na wokyerɛw sika biara a ɔtua, kakra mpo.',
+        forWho: 'Ma sotɔɔ a wɔtɔn bɔseɛ',
+        benefit: 'Nea ɔde wo ka, ɛda hɔ pefee bere biara',
+        icon: 'people',
+      },
+      {
+        kind: 'hardware',
+        tag: 'Dade nneɛma ne spare parts',
+        problem: 'Osu tɔ wɔ gua so na intanɛt kɔ.',
+        answer: 'Kɔ so kyerɛw w’adetɔn. Azaria kora wɔ wo fon so na intanɛt san ba a, ɛsoma kɔ wo nkrataa mu.',
+        forWho: 'Ma gua so a intanɛt nyɛ den',
+        benefit: 'Ɛkora wɔ wo fon mu kan',
+        icon: 'shield',
+      },
+      {
+        kind: 'salon',
+        tag: 'Tikya ne nnwuma afoforo',
+        problem: 'Nsam sika ne MoMo ba da no nyinaa, na anadwo wobu no a ɛgye dɔnhwerew baako.',
+        answer: 'Paw nsam sika anaa MoMo wɔ adetɔn biara ho. Azaria twe abien no ntam, enti wuhu nea ɛwɔ adaka mu ne nea ɛwɔ fon so.',
+        forWho: 'Ma wɔn a wogye MoMo',
+        benefit: 'Nsam sika ne MoMo nka nhyia',
+        icon: 'payment',
+      },
+    ]
+  }
+  return [
+    {
+      kind: 'retail',
+      tag: 'Provisions & Coldstores',
+      problem: 'Customers take goods on credit, and the exercise book gets wet or lost.',
+      answer: 'Record each credit sale under the customer’s name. Azaria shows who owes you and how much, and you record every payment back, even part payments.',
+      forWho: 'For shops that sell on credit',
+      benefit: 'Who owes you, always up to date',
+      icon: 'people',
+    },
+    {
+      kind: 'hardware',
+      tag: 'Hardware & Spares',
+      problem: 'Rain hits the market and the network goes off.',
+      answer: 'Keep recording sales. Azaria keeps them on your phone and sends them to your books when the network comes back.',
+      forWho: 'For stalls with weak network',
+      benefit: 'Saved on your phone first',
+      icon: 'shield',
+    },
+    {
+      kind: 'salon',
+      tag: 'Salons & Services',
+      problem: 'Cash and MoMo come in all day, and balancing both at night takes an hour.',
+      answer: 'Pick cash or MoMo with each sale. Azaria keeps the two apart, so you see what is in the drawer and what is on the phone.',
+      forWho: 'For businesses paid by MoMo',
+      benefit: 'Cash and MoMo kept apart',
+      icon: 'payment',
+    },
+  ]
+})
+
+const kindTag = computed(() => {
+  const byKind = Object.fromEntries(shopCases.value.map((c) => [c.kind, c.tag])) as Partial<Record<ShopKind, string>>
+  return (kind: ShopKind) => byKind[kind] ?? ''
+})
+
+const stories = computed(() =>
+  TESTIMONIALS.map((item) => ({
+    ...item,
+    text: quoteFor(item, (locale.value as Locale) || 'en'),
+    initials: initialsOf(item.name),
+    tag: kindTag.value(item.kind),
+  })),
+)
 
 const questions = computed(() => {
   const loc = (locale.value as Locale) || 'en'
@@ -347,6 +501,32 @@ const questions = computed(() => {
                   </RouterLink>
                 </template>
               </div>
+
+              <!-- Who it is for: real faces once there are enough stories with photos, otherwise kinds of shop -->
+              <div class="pt-6 border-t border-slate-200/80 flex items-center gap-4" data-testid="welcome-made-for">
+                <div v-if="showFaces" class="flex -space-x-2.5 shrink-0">
+                  <img
+                    v-for="item in heroFaces.slice(0, 4)"
+                    :key="item.name"
+                    :src="item.photo"
+                    :alt="item.name"
+                    class="inline-block size-10 rounded-full ring-2 ring-white object-cover shadow-sm"
+                  />
+                </div>
+                <div v-else class="flex -space-x-2 shrink-0" aria-hidden="true">
+                  <span
+                    v-for="icon in MADE_FOR_ICONS"
+                    :key="icon"
+                    class="inline-flex size-10 items-center justify-center rounded-full ring-2 ring-white bg-brand-100 text-brand-800 shadow-sm"
+                  >
+                    <AppIcon :name="icon" class="size-5" />
+                  </span>
+                </div>
+                <div class="text-xs text-slate-600 min-w-0">
+                  <p class="font-bold text-slate-900">{{ showFaces ? content.facesTitle : content.madeForTitle }}</p>
+                  <p class="text-slate-600">{{ showFaces ? content.facesSub : content.madeForSub }}</p>
+                </div>
+              </div>
             </div>
 
             <!-- Right Column: Phone Mockup with Actual Azaria Screenshot -->
@@ -380,6 +560,84 @@ const questions = computed(() => {
                 <div class="absolute -inset-4 bg-gradient-to-tr from-brand-600/20 to-amber-500/10 blur-2xl -z-10 rounded-full"></div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stories: real shop owners in their own words (testimonials.ts), or what Azaria does for each kind of shop -->
+      <section class="py-16 sm:py-24 bg-white border-b border-slate-200" data-testid="welcome-stories">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+          <div class="text-center max-w-2xl mx-auto space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-700">
+              {{ hasStories ? content.storiesEyebrowReal : content.storiesEyebrowMadeFor }}
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ content.storiesTitle }}</h2>
+            <p class="text-slate-600 text-sm sm:text-base">
+              {{ hasStories ? content.storiesDescReal : content.storiesDescMadeFor }}
+            </p>
+          </div>
+
+          <div v-if="hasStories" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <figure
+              v-for="item in stories"
+              :key="item.name"
+              class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between gap-6 hover:shadow-md hover:border-brand-200 transition-all"
+            >
+              <div class="space-y-4">
+                <span
+                  v-if="item.tag"
+                  class="inline-block text-[11px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-md bg-brand-100 text-brand-900"
+                >
+                  {{ item.tag }}
+                </span>
+                <blockquote class="text-sm text-slate-700 leading-relaxed italic">&ldquo;{{ item.text }}&rdquo;</blockquote>
+              </div>
+              <figcaption class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                <img
+                  v-if="item.photo"
+                  :src="item.photo"
+                  :alt="item.name"
+                  class="size-12 rounded-full object-cover ring-2 ring-white shrink-0 shadow-sm"
+                />
+                <span
+                  v-else
+                  class="inline-flex size-12 items-center justify-center rounded-full bg-brand-700 text-white text-sm font-bold shrink-0"
+                  aria-hidden="true"
+                >
+                  {{ item.initials }}
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">{{ item.name }}</p>
+                  <p class="text-xs text-brand-800 font-medium truncate">{{ item.business }}</p>
+                  <p class="text-[11px] text-slate-500 truncate">{{ item.place }}</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div v-else class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <article
+              v-for="c in shopCases"
+              :key="c.kind"
+              class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between gap-6 hover:shadow-md hover:border-brand-200 transition-all"
+            >
+              <div class="space-y-4">
+                <span class="inline-block text-[11px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-md bg-brand-100 text-brand-900">
+                  {{ c.tag }}
+                </span>
+                <h3 class="text-base font-bold text-slate-900 leading-snug">{{ c.problem }}</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">{{ c.answer }}</p>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+                <span class="inline-flex size-12 items-center justify-center rounded-full bg-brand-700 text-white shrink-0" aria-hidden="true">
+                  <AppIcon :name="c.icon" class="size-6" />
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-900">{{ c.forWho }}</p>
+                  <p class="text-xs text-brand-800 font-medium">{{ c.benefit }}</p>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
