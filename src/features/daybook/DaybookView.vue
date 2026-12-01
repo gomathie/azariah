@@ -74,7 +74,7 @@ async function syncNow() {
 }
 
 const dayLabel = (iso: string) =>
-  friendlyDate(iso, locale.value, { today: t('app.today'), yesterday: t('app.yesterday') })
+  friendlyDate(iso, locale.value, { today: t('app.today'), yesterday: t('app.yesterday') }, business.current?.timezone)
 </script>
 
 <template>

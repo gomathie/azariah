@@ -30,8 +30,9 @@ const options: { id: ReportName; label: string }[] = [
 const name = ref<ReportName>('sales')
 const reportOptions = computed(() => options.map((option) => ({ value: option.id, label: t(option.label) })))
 const accountOptions = computed(() => catalog.accounts.map((account) => ({ value: account.id, label: account.name })))
-const from = ref(startOfMonth())
-const to = ref(localDate())
+// Dates as the shop counts them (its own time zone), the same way the books file entries.
+const from = ref(startOfMonth(new Date(), business.current?.timezone))
+const to = ref(localDate(new Date(), business.current?.timezone))
 const accountId = ref('')
 /** The raw answer from the database. The table is derived from it so a language change redraws the labels. */
 const payload = ref<unknown>(null)
@@ -42,7 +43,7 @@ const exporting = ref<'pdf' | 'excel' | null>(null)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 
-const day = (iso: string) => friendlyDate(iso, locale.value, { today: t('app.today'), yesterday: t('app.yesterday') })
+const day = (iso: string) => friendlyDate(iso, locale.value, { today: t('app.today'), yesterday: t('app.yesterday') }, business.current?.timezone)
 /** A date with its year, for file contents that are read long after today. */
 const plainDay = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number)

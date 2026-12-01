@@ -13,8 +13,9 @@ import { localDate, startOfMonth } from '@/utils/dates'
 const { t, locale } = useI18n()
 const route = useRoute()
 const business = useBusinessStore()
-const from = ref(startOfMonth())
-const to = ref(localDate())
+// Dates as the shop counts them (its own time zone), the same way the books file entries.
+const from = ref(startOfMonth(new Date(), business.current?.timezone))
+const to = ref(localDate(new Date(), business.current?.timezone))
 const statement = ref<AccountStatement | null>(null)
 const error = ref<string | null>(null)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')

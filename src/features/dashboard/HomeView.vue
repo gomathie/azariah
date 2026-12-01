@@ -35,10 +35,12 @@ const quick = computed<{ to: { name: string; query?: Record<string, string> }; l
 
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
 const range = computed(() => {
-  const today = localDate()
+  // "Today" as the shop counts it (its own time zone), the same way the books file entries.
+  const tz = business.current?.timezone
+  const today = localDate(new Date(), tz)
   if (period.value === 'today') return { from: today, to: today }
-  if (period.value === 'week') return { from: startOfWeek(), to: today }
-  return { from: startOfMonth(), to: today }
+  if (period.value === 'week') return { from: startOfWeek(new Date(), tz), to: today }
+  return { from: startOfMonth(new Date(), tz), to: today }
 })
 // Adding the account balances the database returned; shown as one "money available" figure.
 const available = computed(() =>
