@@ -22,7 +22,7 @@ const { main, other } = useAddChoices()
         <span class="text-3xl font-bold leading-none" aria-hidden="true">{{ item.tone === 'in' ? '+' : '−' }}</span>
         <span>
           <span class="block text-lg font-bold">{{ item.label }}</span>
-          <span class="block text-sm text-white/85">{{ item.hint }}</span>
+          <span class="block text-sm text-white">{{ item.hint }}</span>
         </span>
       </RouterLink>
     </div>

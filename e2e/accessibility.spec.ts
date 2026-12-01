@@ -40,3 +40,32 @@ test('everyday screens have no serious accessibility problems', async ({ page })
     expect(await seriousProblems(page), path).toEqual([])
   }
 })
+
+test('documents, daybook, accounts and the add panel have no serious accessibility problems', async ({ page }) => {
+  await signUpAndCreateBusiness(page)
+  await page.goto('/add/receipt')
+  await page.getByLabel('Amount received').fill('80')
+  await page.getByLabel('What did you sell?').fill('Sugar')
+  await page.getByRole('button', { name: 'Make receipt' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Receipt' })).toBeVisible()
+  await expect(page.getByText('Sugar')).toBeVisible()
+  expect(await seriousProblems(page), 'receipt').toEqual([])
+
+  for (const [path, heading] of [
+    ['/daybook', 'Daybook'],
+    ['/accounts', 'Money accounts'],
+    ['/add', 'Add'],
+  ] as const) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+    expect(await seriousProblems(page), path).toEqual([])
+  }
+})
+
+test('the phone add panel has no serious accessibility problems', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await signUpAndCreateBusiness(page)
+  await page.getByRole('button', { name: 'Add', exact: true }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  expect(await seriousProblems(page)).toEqual([])
+})
