@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-01 — Dates are counted in the shop's time zone
+
+- **Why:** a new browser test (reports) failed on a machine set to UTC-7: the sale was filed by the database under the shop's date (`occurred_at at time zone businesses.timezone`, Accra: 1 December), while the report defaulted to the phone's month (November). Home ("today", "this week"), the daybook's Today/Yesterday, reports and account statements all used the phone's zone.
+- **How:** `src/utils/dates.ts`: `localDate`, `startOfMonth`, `startOfWeek` and `friendlyDate` take an optional IANA zone (unknown names fall back to the phone's date); new `addDays` does calendar arithmetic in UTC. The four screens pass `business.current?.timezone`. The admin console's shop list keeps the phone's zone (it lists many shops).
+- **Benefit:** the screens agree with the books for anyone, anywhere, around midnight.
+- **Trade-off:** none for Ghanaian phones (Accra is UTC+0 with no daylight saving); the change matters for travelling owners, support staff abroad, and future markets.
+- **Verification:** `dates.spec.ts` (5 cases, fixed moments across Accra, Denver and Auckland); `settings-and-reports.spec.ts` passes on the UTC-7 machine that exposed it. Unit 114 PASS; Playwright 32 of 32.
+
 ## 2026-12-01 — Fixes from the Supabase advisors
 
 - **Why:** the security and performance advisors on the cloud project flagged a callable trigger function, foreign keys used in joins without a leading index, and RLS policies that re-read the user per row.
