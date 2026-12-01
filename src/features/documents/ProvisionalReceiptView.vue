@@ -104,10 +104,6 @@ function shareWhatsApp() {
   ]
   window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener')
 }
-
-function printReceipt() {
-  window.print()
-}
 </script>
 
 <template>
@@ -196,22 +192,14 @@ function printReceipt() {
         </footer>
       </article>
 
-      <div class="grid grid-cols-2 gap-3 no-print">
-        <button
-          type="button"
-          class="min-h-12 inline-flex items-center justify-center rounded-2xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-900 font-semibold px-4"
-          @click="shareWhatsApp"
-        >
-          {{ t('documents.shareWhatsApp') }}
-        </button>
-        <button
-          type="button"
-          class="min-h-12 inline-flex items-center justify-center rounded-2xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-900 font-semibold px-4"
-          @click="printReceipt"
-        >
-          {{ t('documents.print') }}
-        </button>
-      </div>
+      <!-- No PDF until it has a number; it can be shared, clearly marked provisional. -->
+      <button
+        type="button"
+        class="w-full min-h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4"
+        @click="shareWhatsApp"
+      >
+        {{ t('documents.shareWhatsApp') }}
+      </button>
     </template>
   </section>
 </template>

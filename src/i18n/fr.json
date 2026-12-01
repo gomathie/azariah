@@ -413,7 +413,8 @@
     "provisionalIssueFailed": "La vente est dans vos comptes, mais le reçu n’a pas pu être créé. Créez-le depuis Ajouter, Reçu, Déjà dans le journal.",
     "provisionalNotAccepted": "Cette vente n’a pas été acceptée, il n’y a donc pas de reçu. Ouvrez Synchronisation pour voir pourquoi.",
     "provisionalNotFound": "Ce reçu provisoire n’est pas sur ce téléphone.",
-    "shareProvisionalFrom": "Reçu provisoire de {shop} (pas encore de numéro)"
+    "shareProvisionalFrom": "Reçu provisoire de {shop} (pas encore de numéro)",
+    "whatsapp": "WhatsApp"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",

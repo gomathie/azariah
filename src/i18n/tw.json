@@ -413,7 +413,8 @@
     "provisionalIssueFailed": "Adetɔn no wɔ wo nkrataa mu, nanso yɛantumi anyɛ krataa no. Yɛ no firi Fa ka ho, Krataa, Ɛwɔ da biara nwoma mu dada.",
     "provisionalNotAccepted": "Wɔannye adetɔn yi, enti krataa biara nni hɔ. Bue Sync hwɛ deɛ enti.",
     "provisionalNotFound": "Krataa yi nni fon yi so.",
-    "shareProvisionalFrom": "Krataa firi {shop} (nni nɔma ɛ)"
+    "shareProvisionalFrom": "Krataa firi {shop} (nni nɔma ɛ)",
+    "whatsapp": "WhatsApp"
   },
   "errors": {
     "generic": "Biribi ankɔ yiye. Yɛsrɛ wo san sɔ hwɛ.",

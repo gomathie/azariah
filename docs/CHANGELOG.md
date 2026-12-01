@@ -8,7 +8,8 @@
 
 ### Changed
 
-- **Receipts with no connection.** If the network is down when you make a receipt for a sale paid now, Azaria saves the sale on your phone and shows a **provisional receipt** you can share or print. It is clearly marked and has no number yet. Once the phone syncs, the real, numbered receipt is made automatically.
+- Invoices and receipts now use the approved paper look: a teal ribbon, the number in a small tag, your shop's details, the amount in a dark card (with a tick only when fully paid), and the real stamp. Each one has two buttons: **Download PDF** and **WhatsApp**. The Print button is gone.
+- **Receipts with no connection.** If the network is down when you make a receipt for a sale paid now, Azaria saves the sale on your phone and shows a **provisional receipt** you can share on WhatsApp. It is clearly marked and has no number yet. Once the phone syncs, the real, numbered receipt is made automatically.
 - Invoices and receipts have a new, cleaner look, on screen and as a PDF: your shop's initials and name, the real payment stamp (Paid, Part paid, Not paid yet or Cancelled), the number, date and customer, **Paid into** (Cash, Mobile Money, Bank or Cheque), what it was for, and the totals. The footer reads "Made with azariabooks.com". Amounts in the PDF now have thousands commas (GHS 1,500.00).
 - You can add your **shop phone** under Settings, then Business settings. It is printed on every invoice and receipt, including ones made before.
 

@@ -118,7 +118,7 @@ describe('document pdf', () => {
 
   it('prints the real stamp and no claim of verification', async () => {
     const text = pdfText(await buildDocumentPdf(invoice, labels))
-    expect(text).toContain('Part paid')
+    expect(text).toContain('PART PAID')
     expect(text).not.toContain('PAID IN FULL')
     expect(text).not.toMatch(/VERIFIED|Official|Auth Ref/)
   })

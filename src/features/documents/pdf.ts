@@ -1,4 +1,4 @@
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage, type RGB } from 'pdf-lib'
+import { PDFDocument, StandardFonts, degrees, rgb, type PDFFont, type PDFPage, type RGB } from 'pdf-lib'
 import type { ShopDocument } from '@/features/documents/api'
 import { toMajorString } from '@/utils/money'
 
@@ -97,8 +97,9 @@ function roundedRect(page: PDFPage, x: number, y: number, w: number, h: number, 
 }
 
 /**
- * Design A ("Clean"), chosen by the owner on 2026-12-01: shop badge and name, the real payment
- * stamp, number / date / customer / paid into, what it is for, the totals, and a footer.
+ * The approved receipt design (2026-12-01): a paper card with a teal ribbon, the shop's badge and
+ * name, the real payment stamp, date / number / paid into, the customer, what it is for, the amount
+ * in a dark band, and a footer. Nothing on it is invented: lines with no data are left out.
  * Nothing on it is invented: lines with no data are left out.
  */
 export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfLabels): Promise<Uint8Array> {
@@ -138,8 +139,27 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
     },
   }[state]
 
-  const left = 56
-  const right = 595.28 - 56
+  // The paper card, as on screen: a light border, a teal ribbon on top, everything inside.
+  const cardX = 68
+  const cardW = 595.28 - cardX * 2
+  const cardTop = 841.89 - 60
+  const cardBottom = 70
+  page.drawRectangle({ x: cardX, y: cardBottom, width: cardW, height: cardTop - cardBottom, color: white, borderColor: line, borderWidth: 1 })
+  page.drawRectangle({ x: cardX, y: cardTop - 6, width: cardW, height: 6, color: brand })
+
+  // Faint watermark: the document's own name. It claims nothing else.
+  const watermark = pdfSafe(labels.title).toUpperCase()
+  page.drawText(watermark, {
+    x: 595.28 / 2 - bold.widthOfTextAtSize(watermark, 60) * 0.35,
+    y: 841.89 / 2 - 120,
+    size: 60,
+    font: bold,
+    color: rgb(241 / 255, 245 / 255, 249 / 255),
+    rotate: degrees(35),
+  })
+
+  const left = cardX + 28
+  const right = cardX + cardW - 28
   const width = right - left
   const text = (value: string, x: number, y: number, size: number, font: PDFFont, color: RGB) =>
     page.drawText(pdfSafe(value), { x, y, size, font, color })
@@ -147,109 +167,136 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
     const safe = pdfSafe(value)
     page.drawText(safe, { x: x - font.widthOfTextAtSize(safe, size), y, size, font, color })
   }
+  const textCentre = (value: string, y: number, size: number, font: PDFFont, color: RGB) => {
+    const safe = pdfSafe(value)
+    page.drawText(safe, { x: 595.28 / 2 - font.widthOfTextAtSize(safe, size) / 2, y, size, font, color })
+  }
   const rule = (y: number, thickness = 1, color = line) =>
     page.drawLine({ start: { x: left, y }, end: { x: right, y }, thickness, color })
+  const dashed = (y: number) => {
+    for (let x = left; x < right; x += 7) {
+      page.drawLine({ start: { x, y }, end: { x: Math.min(x + 4, right), y }, thickness: 1, color: rgb(203 / 255, 213 / 255, 225 / 255) })
+    }
+  }
 
-  let y = 841.89 - 56
+  let y = cardTop - 34
 
-  // Header: the shop's badge, name and phone; on the right, what this is and its stamp.
-  roundedRect(page, left, y - 48, 48, 48, 12, brand)
+  // Header: the shop's badge and name (in teal); "Receipt · number" and the phone below;
+  // on the right, the stamp from the real figures.
+  roundedRect(page, left, y - 44, 44, 44, 10, brand)
   const initials = pdfSafe(shopInitials(paper.business_name)) || '?'
   page.drawText(initials, {
-    x: left + 24 - bold.widthOfTextAtSize(initials, 17) / 2,
-    y: y - 30,
-    size: 17,
+    x: left + 22 - bold.widthOfTextAtSize(initials, 16) / 2,
+    y: y - 28,
+    size: 16,
     font: bold,
     color: white,
   })
-  const nameLines = wrapToWidth(paper.business_name, bold, 17, 250)
-  let nameY = y - 16
+  const stampText = pdfSafe(labels.stamp).toUpperCase()
+  const stampWidth = Math.max(110, bold.widthOfTextAtSize(stampText, 10) + 28)
+  const nameWidth = width - 58 - stampWidth - 12
+  const nameLines = wrapToWidth(paper.business_name, bold, 17, nameWidth)
+  let nameY = y - 12
   for (const nameLine of nameLines.slice(0, 2)) {
-    text(nameLine, left + 62, nameY, 17, bold, ink)
+    text(nameLine, left + 58, nameY, 17, bold, brand)
     nameY -= 20
   }
-  if (paper.business_phone) text(paper.business_phone, left + 62, nameY + 2, 11, regular, muted)
+  text(`${labels.title} · ${paper.display_number}`, left + 58, nameY + 2, 11, regular, ink)
+  if (paper.business_phone) text(paper.business_phone, left + 58, nameY - 13, 10, regular, muted)
 
-  textRight(labels.title, right, y - 22, 26, bold, ink)
-  const stampText = pdfSafe(labels.stamp)
-  const stampWidth = bold.widthOfTextAtSize(stampText, 10) + 22
-  roundedRect(page, right - stampWidth, y - 52, stampWidth, 20, 10, stampColours.fill, stampColours.border)
-  text(stampText, right - stampWidth + 11, y - 45, 10, bold, stampColours.text)
+  page.drawRectangle({
+    x: right - stampWidth,
+    y: y - 38,
+    width: stampWidth,
+    height: 30,
+    color: stampColours.fill,
+    borderColor: stampColours.text,
+    borderWidth: 1.5,
+  })
+  page.drawText(stampText, {
+    x: right - stampWidth / 2 - bold.widthOfTextAtSize(stampText, 10) / 2,
+    y: y - 27,
+    size: 10,
+    font: bold,
+    color: stampColours.text,
+  })
 
-  y -= 84
-
-  // Customer, number, date and where the money went, in one row.
+  y = Math.min(nameY - 30, y - 70)
   rule(y)
-  const meta: [string, string][] = []
-  if (paper.contact_name) meta.push([labels.customer, paper.contact_name])
-  meta.push([labels.number, paper.display_number])
-  meta.push([labels.date, labels.dateValue ?? paper.business_date])
+
+  // Date, number, customer and where the money went.
+  const meta: [string, string][] = [
+    [labels.date, labels.dateValue ?? paper.business_date],
+    [labels.number, paper.display_number],
+  ]
   if (paper.paid_into && labels.paidInto) meta.push([labels.paidInto, paper.paid_into])
   const column = width / meta.length
+  y -= 24
   meta.forEach(([label, value], index) => {
     const x = left + index * column
-    text(label.toUpperCase(), x, y - 22, 8.5, bold, muted)
-    wrapToWidth(value, bold, 11.5, column - 12)
-      .slice(0, 2)
-      .forEach((valueLine, lineIndex) => text(valueLine, x, y - 38 - lineIndex * 14, 11.5, bold, ink))
+    text(label.toUpperCase(), x, y, 8.5, bold, muted)
+    text(value, x, y - 16, 11, bold, ink)
   })
-  y -= 68
-  rule(y)
-
   y -= 34
-
-  // What it is for, with the amount, as one row of a simple table.
-  text((paper.description ? labels.details : labels.title).toUpperCase(), left, y, 8.5, bold, muted)
-  textRight((labels.amount ?? labels.saleAmount).toUpperCase(), right, y, 8.5, bold, muted)
-  y -= 10
-  rule(y)
-  y -= 22
-  textRight(labels.total, right, y, 12, bold, ink)
-  const detailLines = paper.description ? wrapToWidth(paper.description, regular, 12, width - 140) : ['']
-  for (const detailLine of detailLines.slice(0, 8)) {
-    text(detailLine, left, y, 12, regular, ink)
-    y -= 17
+  if (paper.contact_name) {
+    y -= 8
+    text(labels.customer.toUpperCase(), left, y, 8.5, bold, muted)
+    wrapToWidth(paper.contact_name, bold, 12, width).slice(0, 2).forEach((nameLine, index) => {
+      text(nameLine, left, y - 16 - index * 15, 12, bold, ink)
+    })
+    y -= 34
   }
 
-  y -= 18
-
-  // Totals, on the right.
-  const totalsLeft = right - 250
-  if (paper.kind === 'invoice') {
-    text(labels.saleAmount, totalsLeft, y, 12, regular, muted)
-    textRight(labels.total, right, y, 12, bold, ink)
-    y -= 22
-    if (labels.received) {
-      text(labels.moneyReceived, totalsLeft, y, 12, regular, muted)
-      textRight(labels.received, right, y, 12, bold, ink)
-      y -= 16
+  // What it is for, in a light box, only when the shop wrote it down.
+  if (paper.description) {
+    const detailLines = wrapToWidth(paper.description, regular, 11.5, width - 32).slice(0, 8)
+    const boxHeight = 34 + detailLines.length * 15
+    y -= 10
+    page.drawRectangle({ x: left, y: y - boxHeight, width, height: boxHeight, color: soft, borderColor: line, borderWidth: 1 })
+    text(labels.details.toUpperCase(), left + 16, y - 18, 8.5, bold, muted)
+    let lineY = y - 34
+    for (const detailLine of detailLines) {
+      text(detailLine, left + 16, lineY, 11.5, regular, ink)
+      lineY -= 15
     }
-    if (labels.outstanding && paper.outstanding_minor > 0) {
-      page.drawLine({ start: { x: totalsLeft, y }, end: { x: right, y }, thickness: 2, color: ink })
-      y -= 26
-      text(labels.customerOwes, totalsLeft, y, 13, bold, ink)
-      textRight(labels.outstanding, right, y, 20, bold, brandDark)
-      y -= 20
-    }
+    y -= boxHeight + 20
   } else {
-    page.drawLine({ start: { x: totalsLeft, y }, end: { x: right, y }, thickness: 2, color: ink })
-    y -= 26
-    text(labels.moneyReceived, totalsLeft, y, 13, bold, ink)
-    textRight(labels.total, right, y, 20, bold, brandDark)
-    y -= 20
+    y -= 8
   }
 
   if (state === 'cancelled') {
-    y -= 24
-    roundedRect(page, left, y - 10, width, 32, 8, soft)
-    text(labels.cancelled, left + 14, y + 1, 12, bold, stampColours.text)
+    text(labels.cancelled, left, y, 12, bold, stampColours.text)
+    y -= 22
   }
 
-  // Footer.
-  const footerY = 56
-  rule(footerY + 22)
-  text(labels.thanks, left, footerY, 11, bold, ink)
-  textRight(labels.madeWith, right, footerY, 9.5, regular, muted)
+  // The amount, in a dark band.
+  const bandHeight = 62
+  page.drawRectangle({ x: left, y: y - bandHeight, width, height: bandHeight, color: brandDark })
+  text((paper.kind === 'invoice' ? labels.saleAmount : labels.moneyReceived).toUpperCase(), left + 18, y - 22, 8.5, bold, rgb(153 / 255, 246 / 255, 228 / 255))
+  text(labels.total, left + 18, y - 48, 21, bold, white)
+  y -= bandHeight + 24
+
+  // On an invoice, what came in and what is still owed.
+  if (paper.kind === 'invoice') {
+    if (labels.received) {
+      text(labels.moneyReceived, left, y, 11.5, regular, muted)
+      textRight(labels.received, right, y, 11.5, bold, ink)
+      y -= 20
+    }
+    if (labels.outstanding && paper.outstanding_minor > 0) {
+      rule(y + 6, 1.5, ink)
+      y -= 14
+      text(labels.customerOwes, left, y, 12.5, bold, ink)
+      textRight(labels.outstanding, right, y, 16, bold, brandDark)
+      y -= 20
+    }
+  }
+
+  // Footer, at the bottom of the card.
+  const footerY = cardBottom + 34
+  dashed(footerY + 26)
+  textCentre(labels.thanks, footerY, 10.5, bold, ink)
+  textCentre(labels.madeWith, footerY - 14, 8.5, regular, muted)
 
   return pdf.save()
 }

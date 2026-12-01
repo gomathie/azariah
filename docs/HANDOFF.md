@@ -3,6 +3,12 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-01 — Documents take the approved look from the `receipt` branch, without its made-up data
+
+- **Why:** the owner approved the look of 404kernel's `receipt` branch and asked to drop the Print button, keeping Download PDF and WhatsApp.
+- **How:** `DocumentView.vue` and `pdf.ts` now follow that look (teal ribbon, number tag, dashed rules, faint title watermark, amount in a dark card or band, centred footer). Kept from design A and the fixes before it: shop initials instead of the Azaria logo, the stamp from `paymentState()` (never "paid" unless nothing is owed), the tick only when paid, `Paid into`, the shop phone, and no stand-in data. No Print on the document or the provisional receipt.
+- **Verification:** unit 109 PASS, Playwright suite PASS; a real part-paid invoice and a paid receipt were made in a browser and both PDFs read back.
+
 ## 2026-12-01 — Provisional receipts while offline: never a number, real receipt after sync
 
 - **Why:** a trader with no network still needs something to hand over. The earlier attempt (`092aaac`) gave offline receipts random numbers kept only in the browser, which are not in the books and can repeat.

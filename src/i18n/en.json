@@ -413,7 +413,8 @@
     "provisionalIssueFailed": "The sale is in your books, but the receipt could not be made. Make it from Add, Receipt, Already in the daybook.",
     "provisionalNotAccepted": "This sale was not accepted, so there is no receipt. Open Sync to see why.",
     "provisionalNotFound": "This provisional receipt is not on this phone.",
-    "shareProvisionalFrom": "Provisional receipt from {shop} (no number yet)"
+    "shareProvisionalFrom": "Provisional receipt from {shop} (no number yet)",
+    "whatsapp": "WhatsApp"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

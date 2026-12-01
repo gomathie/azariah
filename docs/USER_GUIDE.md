@@ -95,7 +95,7 @@ Choose the dates, then tap **Download PDF** or **Download Excel** to keep or sha
 
 - You can save a **sale** or an **expense** with no connection. Azaria says "Saved on this device".
 - When you are back online, open the daybook and tap **Sync**, or open Sync status from Settings.
-- **Receipts with no connection:** under **+**, then **Receipt**, with **Paid now**, Azaria saves the sale on the phone and shows a **provisional receipt**. It is clearly marked, has no number yet, and you can share it on WhatsApp or print it. When the phone is back online and syncs, the numbered receipt is made for you; open it from the provisional receipt.
+- **Receipts with no connection:** under **+**, then **Receipt**, with **Paid now**, Azaria saves the sale on the phone and shows a **provisional receipt**. It is clearly marked, has no number yet, and you can share it on WhatsApp. When the phone is back online and syncs, the numbered receipt is made for you; open it from the provisional receipt.
 - A payment, a transfer, an invoice PDF and reports need a connection.
 - An entry saved only on the phone can be lost if you clear the browser's data or lose the phone. Sync as soon as you can.
 
