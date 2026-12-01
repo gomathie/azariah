@@ -23,6 +23,7 @@
 
 ### Fixed
 
+- Easier to read: the account rows on Home and some small grey text on the welcome page now have stronger contrast, and the language picker is announced by screen readers.
 - Home, the daybook, reports and account statements now count "today", "this week" and "this month" by your shop's own clock. Before, a phone set to another time zone could leave late-evening sales out of today or out of the month.
 - A test version had made the invoice and receipt page open without signing in, and showed a made-up "paid" receipt for any number typed into the address. The page is private again and only ever shows a real document from your books.
 - A wrong password no longer lets anyone in. A test build had started showing a made-up shop with made-up figures, and receipts with numbers that were not in your books, whenever the connection failed; all of that is removed and never reached the live site.

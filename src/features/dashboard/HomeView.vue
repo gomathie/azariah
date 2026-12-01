@@ -91,7 +91,7 @@ watch(
           <li v-for="account in summary.accounts" :key="account.id">
             <RouterLink
               :to="{ name: 'account-statement', params: { accountId: account.id } }"
-              class="flex items-center justify-between gap-3 rounded-xl bg-white/10 hover:bg-white/20 px-3 min-h-12"
+              class="flex items-center justify-between gap-3 rounded-xl bg-brand-800 hover:bg-brand-900 px-3 min-h-12"
             >
               <span>{{ account.name }}</span>
               <span class="font-medium tabular-nums">{{ formatMoney(BigInt(account.balance_minor), currency, locale) }}</span>

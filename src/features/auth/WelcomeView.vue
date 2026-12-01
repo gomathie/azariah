@@ -260,6 +260,7 @@ const questions = computed(() => {
           <!-- Language selector -->
           <div class="relative">
             <select
+              :aria-label="t('profile.language')"
               class="appearance-none rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700 py-1.5 pl-2.5 pr-6 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-600"
               :value="locale"
               @change="setLocale(($event.target as HTMLSelectElement).value)"
@@ -404,7 +405,7 @@ const questions = computed(() => {
                 <div class="size-10 rounded-xl bg-brand-50 text-brand-800 flex items-center justify-center font-bold">
                   <AppIcon :name="q.icon" class="size-5" />
                 </div>
-                <span class="text-xs font-mono font-bold text-slate-400">{{ q.number }}</span>
+                <span class="text-xs font-mono font-bold text-slate-500">{{ q.number }}</span>
               </div>
               <h3 class="text-base font-bold text-slate-900 pt-1">{{ q.question }}</h3>
               <p class="text-sm text-slate-600 leading-relaxed">{{ q.description }}</p>
@@ -444,7 +445,7 @@ const questions = computed(() => {
         <div class="flex items-center gap-2.5">
           <BrandMark class="size-6" />
           <span class="font-bold text-slate-900 text-sm">{{ t('app.name') }}</span>
-          <span class="text-slate-400">&bull;</span>
+          <span class="text-slate-500" aria-hidden="true">&bull;</span>
           <span>{{ t('app.tagline') }}</span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-6 font-medium text-slate-600">
@@ -453,7 +454,7 @@ const questions = computed(() => {
           <RouterLink :to="{ name: 'login' }" class="hover:text-brand-800 transition-colors">{{ t('auth.signIn') }}</RouterLink>
           <RouterLink :to="{ name: 'signup' }" class="hover:text-brand-800 transition-colors">{{ t('auth.signUp') }}</RouterLink>
         </div>
-        <div class="text-slate-400">
+        <div class="text-slate-500">
           &copy; 2026 Azaria. All rights reserved.
         </div>
       </div>

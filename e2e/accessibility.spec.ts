@@ -1,0 +1,42 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+import { signUpAndCreateBusiness } from './helpers'
+
+// Automated accessibility checks (WCAG 2.1 A and AA rules from axe-core) on the main screens.
+// Only serious and critical problems fail the test; axe cannot find everything, so this is a
+// floor, not a substitute for trying the app with a screen reader.
+
+async function seriousProblems(page: Page) {
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  return results.violations
+    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .map((v) => `${v.id} (${v.impact}): ${v.help} — ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`)
+}
+
+test('public pages have no serious accessibility problems', async ({ page }) => {
+  await page.goto('/welcome')
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+  expect(await seriousProblems(page)).toEqual([])
+
+  await page.goto('/r/AAAAAAAAAAAAAAAAAAAAAA')
+  await expect(page.getByText('This link does not work')).toBeVisible()
+  expect(await seriousProblems(page)).toEqual([])
+})
+
+test('everyday screens have no serious accessibility problems', async ({ page }) => {
+  await signUpAndCreateBusiness(page)
+  // Each screen is checked once its own page heading is showing.
+  const screens: [string, string][] = [
+    ['/', 'Home'],
+    ['/add/sale', 'Add sale'],
+    ['/add/expense', 'Add expense'],
+    ['/customers', 'Customers'],
+    ['/reports', 'Reports'],
+    ['/settings/business', 'Business settings'],
+  ]
+  for (const [path, heading] of screens) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+    expect(await seriousProblems(page), path).toEqual([])
+  }
+})

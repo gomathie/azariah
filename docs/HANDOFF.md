@@ -3,6 +3,13 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-01 — Automated accessibility checks
+
+- **Why:** the app had no accessibility checks; traders include people with weak eyesight and cheap, dim screens.
+- **How:** `@axe-core/playwright` 4.10.2 (dev only, pinned) and `e2e/accessibility.spec.ts`, which fails on serious or critical WCAG 2.1 A/AA problems on the landing page, a customer link, Home, both forms, customers, reports and business settings. Fixed what it found: the landing language picker had no name; grey card numbers and footer text were too faint (`slate-400` to `slate-500`); white text on the Home account rows was too faint (rows now `brand-800`).
+- **Limits:** axe finds perhaps a third of problems; it is a floor, not a screen-reader test.
+- **Verification:** 4 of 4 (both screen sizes); full Playwright 40 of 40.
+
 ## 2026-12-01 — The installed app offers new versions ("A new version is ready")
 
 - **Why:** the service worker was set to `registerType: 'prompt'` with no prompt. A new version downloaded and then waited until every Azaria window was closed, which on a phone can be days, so fixes (including today's removal of the public fake-receipt page) could reach installed apps late.
