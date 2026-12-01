@@ -3,6 +3,13 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-01 — The installed app offers new versions ("A new version is ready")
+
+- **Why:** the service worker was set to `registerType: 'prompt'` with no prompt. A new version downloaded and then waited until every Azaria window was closed, which on a phone can be days, so fixes (including today's removal of the public fake-receipt page) could reach installed apps late.
+- **How:** `src/lib/pwa/update.ts` registers the worker with `onNeedRefresh` and checks for a new version hourly and whenever the app comes back into view; `UpdateBanner.vue` (in `App.vue`) shows "A new version of Azaria is ready" with Update and Later. Update switches to the new worker and reloads. Nothing reloads by itself, so nobody loses what they are typing; entries saved offline (IndexedDB) are kept.
+- **Checked on the live site at the same time:** the current worker installs, activates, controls the page and opens the app offline (an earlier quick check that said otherwise was wrong: it gave up before activation).
+- **Verification:** on a production build served locally, a second build was published under an open page: the banner appeared, Update applied it, and no worker was left waiting. `UpdateBanner.spec.ts` (2). Unit 116 PASS; Playwright 36 of 36.
+
 ## 2026-12-01 — Dates are counted in the shop's time zone
 
 - **Why:** a new browser test (reports) failed on a machine set to UTC-7: the sale was filed by the database under the shop's date (`occurred_at at time zone businesses.timezone`, Accra: 1 December), while the report defaulted to the phone's month (November). Home ("today", "this week"), the daybook's Today/Yesterday, reports and account statements all used the phone's zone.

@@ -1,6 +1,6 @@
 import './assets/main.css'
 import './lib/pwa/install'
-import { registerSW } from 'virtual:pwa-register'
+import { startUpdateChecks } from './lib/pwa/update'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
@@ -10,7 +10,8 @@ import router from './router'
 import { i18n } from './i18n'
 import { startMonitoring } from './lib/monitoring'
 
-registerSW({ immediate: true })
+// New versions download in the background; UpdateBanner offers to switch to them.
+void startUpdateChecks()
 
 const app = createApp(App)
 

@@ -2,6 +2,7 @@
 import { RouterView } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useOnline } from '@vueuse/core'
+import UpdateBanner from '@/components/UpdateBanner.vue'
 
 const { t } = useI18n()
 const online = useOnline()
@@ -15,5 +16,6 @@ const online = useOnline()
   >
     {{ t('app.offline') }}
   </div>
+  <UpdateBanner />
   <RouterView />
 </template>

@@ -8,6 +8,7 @@
 
 ### Changed
 
+- When a new version of Azaria is ready, a bar at the top says so, with **Update** and **Later**. Before, the installed app could keep an old version until it was fully closed.
 - **Customer links (Azaria Plus).** Send a customer a private link to an invoice or receipt. They open it on any phone, with no account, see the document as it stands in your books, and can download the PDF. With Plus, the WhatsApp button sends the link. Stop sharing turns a link off for good.
 - Invoices and receipts now use the approved paper look: a teal ribbon, the number in a small tag, your shop's details, the amount in a dark card (with a tick only when fully paid), and the real stamp. Each one has two buttons: **Download PDF** and **WhatsApp**. The Print button is gone.
 - **Receipts with no connection.** If the network is down when you make a receipt for a sale paid now, Azaria saves the sale on your phone and shows a **provisional receipt** you can share on WhatsApp. It is clearly marked and has no number yet. Once the phone syncs, the real, numbered receipt is made automatically.

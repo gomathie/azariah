@@ -12,7 +12,10 @@
     "optional": "facultatif",
     "today": "Aujourd'hui",
     "all": "Tout",
-    "yesterday": "Hier"
+    "yesterday": "Hier",
+    "updateReady": "Une nouvelle version d’Azaria est prête.",
+    "updateNow": "Mettre à jour",
+    "updateLater": "Plus tard"
   },
   "install": {
     "title": "Installer l'application",

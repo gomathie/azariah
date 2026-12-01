@@ -12,7 +12,10 @@
     "optional": "ɛnyɛ ɔhyɛ",
     "today": "Ɛnnɛ",
     "all": "Ne nyinaa",
-    "yesterday": "Ɛnnora"
+    "yesterday": "Ɛnnora",
+    "updateReady": "Azaria foforo bi ayɛ krado.",
+    "updateNow": "Yɛ no foforo",
+    "updateLater": "Akyiri yi"
   },
   "install": {
     "title": "Fa to fon so",
