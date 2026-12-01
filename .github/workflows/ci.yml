@@ -4,9 +4,19 @@ on:
   push:
   pull_request:
 
+# The checks only read the code.
+permissions:
+  contents: read
+
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,7 +29,8 @@ jobs:
       - run: npx vitest run
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Same version as package.json, so CI and local runs match.
+          version: 3.1.0
       - name: Start local Supabase
         run: npx supabase start -x studio,imgproxy,edge-runtime,pgbouncer,realtime,storage-api,vector,logflare
       - name: SQL tests
