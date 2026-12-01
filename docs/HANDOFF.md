@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-01 — Fixes from the Supabase advisors
+
+- **Why:** the security and performance advisors on the cloud project flagged a callable trigger function, foreign keys used in joins without a leading index, and RLS policies that re-read the user per row.
+- **How:** `20261201000300_advisor_fixes.sql`: revoke EXECUTE on `handle_new_user()` from anon and authenticated (revoking from PUBLIC alone left Supabase's own grants); indexes on `money_movements(money_account_id)`, `documents(transaction_id)`, `transactions(reverses_transaction_id)` and `transactions(category_id)`; `profiles` policies use `(select auth.uid())`.
+- **Left as is, on purpose:** the 57 "signed-in users can execute a SECURITY DEFINER function" warnings are the app's RPCs, each checking membership or admin rights; tables with RLS and no policy are closed on purpose (reached only through functions); the other unindexed keys are `created_by`-style columns never joined on. Leaked-password protection is an Auth setting for the owner (Authentication, then Passwords, in the Supabase dashboard).
+- **Verification:** `0023_advisor_fixes.test.sql` (7); SQL 23 files, 433 PASS; Playwright 22 of 22 (sign-up runs through the trigger).
+- **Rollback:** drop the four indexes; the revoke and policy change are safe to keep.
+
 ## 2026-12-01 — Customer share links for documents (Azaria Plus)
 
 - **Why:** the owner asked for a secure link a customer can open, under Azaria Plus. The earlier public page (`092aaac`) showed made-up receipts for guessable numbers; this design must not.
