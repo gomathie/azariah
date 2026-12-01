@@ -92,6 +92,17 @@ See ADR-010.
 - Known limit: a signed-in owner can try discount codes one after another. Codes are at least six characters and are never listed, but there is no rate limit yet. Give out codes that are hard to guess.
 - Checked by `supabase/tests/0018_billing.test.sql` (53 assertions), `src/features/billing/__tests__` (16 tests), and a local run of the three functions with a dummy key on 2026-11-23.
 
+## Customer share links
+
+A shop member can share one invoice or receipt with a customer through a link (`/r/<code>`), an Azaria Plus feature.
+
+- The code is 22 random URL-safe characters (128 bits from `gen_random_bytes`). Document numbers never work as links, so nobody can try `RCT-0001`, `RCT-0002`, and so on.
+- `document_shares` has no grants. Members make, read and stop links only through `rpc_share_document`, `rpc_get_document_share` and `rpc_stop_sharing_document` (each checks membership; making one also checks `has_plus`). Every share and stop is audited.
+- `public_get_shared_document` is the only function anonymous visitors can call. It returns the document's display fields (no ids) for an active link, and the same empty answer for a code that is wrong, made up or stopped.
+- Stopping a link is final; sharing again makes a new code. A link keeps working if the shop's Plus later lapses, so a customer is not cut off from a receipt they were sent.
+- `/r/*` is sent with `X-Robots-Tag: noindex` and `Referrer-Policy: no-referrer`, and the page adds a `robots` noindex tag.
+- The page never shows a stand-in document: a failed or stopped link says so.
+
 ## Isolation
 
 Every business table has `business_id` and row level security. `auto_expose_new_tables` is false, so a new table stays hidden until its grant and policy are written. Tests for the earlier tables are in `supabase/tests/0003_rls.test.sql`.

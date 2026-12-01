@@ -3,6 +3,15 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-01 — Customer share links for documents (Azaria Plus)
+
+- **Why:** the owner asked for a secure link a customer can open, under Azaria Plus. The earlier public page (`092aaac`) showed made-up receipts for guessable numbers; this design must not.
+- **How:** migration `20261201000200_document_share_links.sql`: `document_shares` (no grants, one active link per document), 22-character codes from `gen_random_bytes(16)`, `rpc_share_document` (owner, manager or staff; needs `has_plus`; returns the active link if one exists), `rpc_stop_sharing_document` (never needs Plus; final), `rpc_get_document_share`, and `public_get_shared_document` (the only anon function; display fields only, no ids). App: `/r/:token` (`SharedDocumentView.vue`), a shared `DocumentCard.vue` and `useDocumentDisplay.ts` so the shop's and the customer's views cannot drift, a link panel on `DocumentView.vue`, `_headers` noindex and no-referrer for `/r/*`. `stamp`/initials helpers moved to `documentText.ts` so screens that need them do not load pdf-lib.
+- **Benefit:** a customer gets the real document from the domain, which is harder to fake than a screenshot; nothing can be found by guessing.
+- **Trade-off:** links do not expire by themselves (owner's choice); the shop stops them. A link keeps working if Plus lapses. Guessing is not rate-limited, but 128 bits makes it pointless.
+- **Verification:** SQL `0022_document_share_links.test.sql` (25), suite 22 files, 426 PASS. Playwright `share-link.spec.ts` (stranger sees the document and the PDF; made-up codes and a stopped link show nothing). Unit 109 PASS. Playwright 20 of 20, three runs in a row.
+- **Rollback:** drop the four functions and the table; the app hides the link panel when `rpc_get_document_share` fails.
+
 ## 2026-12-01 — Documents take the approved look from the `receipt` branch, without its made-up data
 
 - **Why:** the owner approved the look of 404kernel's `receipt` branch and asked to drop the Print button, keeping Download PDF and WhatsApp.
