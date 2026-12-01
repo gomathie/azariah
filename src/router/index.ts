@@ -52,6 +52,14 @@ const router = createRouter({
       meta: { requiresAuth: true, titleKey: 'onboarding.title' },
     },
     {
+      // A customer's view of one shared invoice or receipt. Open to anyone holding the link; the
+      // database shows a document only for an active, unguessable link code (no sign-in needed).
+      path: '/r/:token',
+      name: 'shared-document',
+      component: () => import('@/features/documents/SharedDocumentView.vue'),
+      meta: { titleKey: 'documents.sharedTitle' },
+    },
+    {
       path: '/about',
       name: 'about',
       component: () => import('@/features/guide/GuideView.vue'),

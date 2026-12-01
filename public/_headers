@@ -10,6 +10,11 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
+# Customer share links: keep them out of search engines, and never pass the link on to other sites.
+/r/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+
 # Hashed build files never change, so phones on slow networks can keep them.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

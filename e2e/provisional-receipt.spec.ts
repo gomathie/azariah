@@ -8,7 +8,9 @@ test('a receipt made offline is provisional, then becomes a numbered receipt aft
   await expect(page.getByRole('option', { name: 'Mobile Money' })).toBeAttached()
   // Let the form finish loading the provisional page in the background, as it does on any phone
   // that was online a moment ago (the installed app has every screen already).
-  await page.waitForLoadState('networkidle')
+  await page.waitForFunction(() =>
+    performance.getEntriesByType('resource').some((entry) => entry.name.includes('ProvisionalReceiptView')),
+  )
 
   await page.context().setOffline(true)
   await page.getByLabel('Amount received').fill('245')

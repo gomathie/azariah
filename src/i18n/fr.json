@@ -414,7 +414,24 @@
     "provisionalNotAccepted": "Cette vente n’a pas été acceptée, il n’y a donc pas de reçu. Ouvrez Synchronisation pour voir pourquoi.",
     "provisionalNotFound": "Ce reçu provisoire n’est pas sur ce téléphone.",
     "shareProvisionalFrom": "Reçu provisoire de {shop} (pas encore de numéro)",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "linkTitle": "Lien client",
+    "linkIntro": "Créez un lien privé que votre client peut ouvrir sur n’importe quel téléphone pour voir ce document et le télécharger. Seules les personnes ayant le lien peuvent le voir.",
+    "makeLink": "Créer un lien client",
+    "linkOn": "Toute personne ayant ce lien peut voir ce document. Arrêtez le partage pour le désactiver définitivement.",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Copié",
+    "stopSharing": "Arrêter le partage",
+    "linkNeedsPlus": "Avec Azaria Plus, envoyez à vos clients un lien privé vers ce document au lieu d’un long message.",
+    "seePlus": "Voir Azaria Plus",
+    "linkMessage": "{kind} {number} de {shop} :",
+    "sharedTitle": "Document partagé",
+    "sharedLoading": "Ouverture…",
+    "sharedMissing": "Ce lien ne fonctionne pas",
+    "sharedMissingHint": "La boutique l’a peut-être arrêté, ou il a été mal saisi. Demandez à la boutique de le renvoyer.",
+    "sharedOffline": "Pas de connexion",
+    "sharedOfflineHint": "Vérifiez votre réseau et rouvrez le lien.",
+    "sharedFooter": "Partagé avec azariabooks.com"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
@@ -435,7 +452,8 @@
     "AZ_DISCOUNT_INVALID": "Ce code n'est pas valable, ou il a expiré.",
     "AZ_DISCOUNT_EXISTS": "Ce code existe déjà. Choisissez-en un autre.",
     "AZ_PAYMENT_UNAVAILABLE": "Le paiement n'est pas disponible pour le moment. Réessayez dans un instant.",
-    "AZ_ACCOUNT_HAS_MONEY": "Il reste de l’argent dedans. Déplacez-le d’abord vers un autre compte (Comptes d'argent, puis Déplacer de l'argent), puis désactivez-le."
+    "AZ_ACCOUNT_HAS_MONEY": "Il reste de l’argent dedans. Déplacez-le d’abord vers un autre compte (Comptes d'argent, puis Déplacer de l'argent), puis désactivez-le.",
+    "AZ_PLUS_REQUIRED": "Cette fonction demande Azaria Plus. Voir Azaria Plus dans Paramètres."
   },
   "add": {
     "everyday": "Tous les jours",

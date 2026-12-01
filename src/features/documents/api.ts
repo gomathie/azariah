@@ -39,3 +39,43 @@ export async function getDocument(businessId: string, documentId: string): Promi
     p_document_id: documentId,
   })
 }
+
+/** The active share link code of a document, or null when it is not shared. */
+export async function getDocumentShare(businessId: string, documentId: string): Promise<string | null> {
+  const data = await callRpc<{ token: string | null }>('rpc_get_document_share', {
+    p_business_id: businessId,
+    p_document_id: documentId,
+  })
+  return data?.token ?? null
+}
+
+/** Makes (or returns) the share link of a document. Needs Azaria Plus; the database checks. */
+export async function shareDocument(businessId: string, documentId: string): Promise<string> {
+  const data = await callRpc<{ token: string }>('rpc_share_document', {
+    p_client_operation_id: crypto.randomUUID(),
+    p_business_id: businessId,
+    p_document_id: documentId,
+  })
+  return data.token
+}
+
+/** Turns a document's share link off. The old link never works again. */
+export async function stopSharingDocument(businessId: string, documentId: string): Promise<void> {
+  await callRpc('rpc_stop_sharing_document', {
+    p_client_operation_id: crypto.randomUUID(),
+    p_business_id: businessId,
+    p_document_id: documentId,
+  })
+}
+
+/** What a customer sees through a link. Null when the link is not active. Works without signing in. */
+export async function getSharedDocument(token: string): Promise<Omit<ShopDocument, 'document_id' | 'transaction_id'> | null> {
+  return callRpc<Omit<ShopDocument, 'document_id' | 'transaction_id'> | null>('public_get_shared_document', {
+    p_token: token,
+  })
+}
+
+/** The full web address of a share link, on this site. */
+export function shareUrl(token: string): string {
+  return `${window.location.origin}/r/${token}`
+}

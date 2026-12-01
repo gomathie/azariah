@@ -1,26 +1,38 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
-import { getDocument, type ShopDocument } from '@/features/documents/api'
-import { buildDocumentPdf, downloadPdf, paymentState, pdfMoney, shopInitials } from '@/features/documents/pdf'
+import DocumentCard from '@/features/documents/DocumentCard.vue'
+import {
+  getDocument,
+  getDocumentShare,
+  shareDocument,
+  shareUrl,
+  stopSharingDocument,
+  type ShopDocument,
+} from '@/features/documents/api'
+import { useDocumentDisplay } from '@/features/documents/useDocumentDisplay'
 import { RpcError } from '@/lib/supabase/rpc'
+import { useBillingStore } from '@/stores/billing'
 import { useBusinessStore } from '@/stores/business'
-import { minorUnitFor } from '@/utils/locales'
-import { formatMoney } from '@/utils/money'
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const route = useRoute()
 const business = useBusinessStore()
+const billing = useBillingStore()
 const paper = ref<ShopDocument | null>(null)
 const error = ref<string | null>(null)
-const downloading = ref(false)
+const { title, downloading, download, summaryLines } = useDocumentDisplay(paper)
 
-const title = computed(() =>
-  paper.value ? t(paper.value.kind === 'invoice' ? 'documents.invoice' : 'documents.receipt') : t('documents.title'),
-)
+// Customer link (Azaria Plus). The database decides who has Plus and makes the link.
+const token = ref<string | null>(null)
+const plusKnown = ref(false)
+const linkBusy = ref(false)
+const copied = ref(false)
+const link = computed(() => (token.value ? shareUrl(token.value) : null))
+const hasPlus = computed(() => billing.hasPlus)
 
 // Only a real document from the shop's books is ever shown. If it cannot be loaded, say so;
 // never put a stand-in in its place (a made-up "paid" receipt is a forgery waiting to happen).
@@ -29,104 +41,118 @@ watch(
   async ([id, documentId]) => {
     if (!id || typeof documentId !== 'string') return
     error.value = null
+    token.value = null
     try {
       paper.value = await getDocument(id, documentId)
     } catch (e) {
       paper.value = null
       error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
+      return
+    }
+    // The link panel is extra: if Plus or the link cannot be read, the document still shows.
+    try {
+      if (billing.businessId !== id) await billing.load(id)
+      plusKnown.value = true
+      token.value = await getDocumentShare(id, documentId)
+    } catch {
+      plusKnown.value = billing.businessId === id
     }
   },
   { immediate: true },
 )
 
-const STAMP_KEY = {
-  cancelled: 'documents.cancelled',
-  paid: 'documents.stampPaid',
-  part: 'documents.stampPartPaid',
-  unpaid: 'documents.stampUnpaid',
-} as const
-const state = computed(() => (paper.value ? paymentState(paper.value) : null))
-const stamp = computed(() => (state.value ? t(STAMP_KEY[state.value]) : ''))
-const initials = computed(() => (paper.value ? shopInitials(paper.value.business_name) : ''))
-const stampClass = computed(() =>
-  state.value === 'paid'
-    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-    : state.value === 'cancelled'
-      ? 'bg-rose-50 text-rose-800 border-rose-200'
-      : 'bg-amber-50 text-amber-900 border-amber-300',
-)
-
-function money(minor: number): string {
-  return formatMoney(BigInt(minor), paper.value?.currency_code ?? 'GHS', locale.value)
+function showError(e: unknown) {
+  error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
 }
 
-function fileMoney(minor: number): string {
-  const currency = paper.value?.currency_code ?? 'GHS'
-  return pdfMoney(minor, currency, minorUnitFor(currency))
-}
-
-function niceDate(iso: string): string {
-  const date = new Date(`${iso}T12:00:00`)
-  return Number.isNaN(date.getTime())
-    ? iso
-    : new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short', year: 'numeric' }).format(date)
-}
-
-async function download() {
-  if (!paper.value) return
-  downloading.value = true
+async function onDownload() {
   error.value = null
   try {
-    const bytes = await buildDocumentPdf(paper.value, {
-      title: title.value,
-      customer: paper.value.kind === 'invoice' ? t('documents.billTo') : t('documents.customer'),
-      saleAmount: t('documents.saleAmount'),
-      moneyReceived: t('documents.moneyReceived'),
-      customerOwes: t('documents.customerOwes'),
-      cancelled: t('documents.cancelled'),
-      total: fileMoney(paper.value.total_minor),
-      received: paper.value.kind === 'invoice' ? fileMoney(paper.value.received_minor) : null,
-      outstanding: paper.value.outstanding_minor > 0 ? fileMoney(paper.value.outstanding_minor) : null,
-      stamp: stamp.value,
-      date: t('documents.date'),
-      dateValue: niceDate(paper.value.business_date),
-      number: t('documents.number'),
-      details: t('documents.details'),
-      amount: t('documents.amount'),
-      paidInto: t('documents.paidInto'),
-      thanks: t('documents.thanks'),
-      madeWith: t('documents.madeWith'),
-    })
-    downloadPdf(bytes, `${paper.value.display_number}.pdf`)
+    await download()
   } catch {
     error.value = t('errors.generic')
-  } finally {
-    downloading.value = false
   }
 }
 
-function shareWhatsApp() {
+async function ensureLink(): Promise<string> {
+  const id = business.current?.id
   const doc = paper.value
-  if (!doc) return
-  const lines = [
-    `*${t('documents.shareFrom', { kind: title.value, shop: doc.business_name })}*`,
-    ...(doc.business_phone ? [doc.business_phone] : []),
-    '',
-    `• ${t('documents.number')}: ${doc.display_number}`,
-    `• ${t('documents.date')}: ${niceDate(doc.business_date)}`,
-    ...(doc.contact_name ? [`• ${t('documents.customer')}: ${doc.contact_name}`] : []),
-    ...(doc.description ? [`• ${t('documents.details')}: ${doc.description}`] : []),
-    `• ${doc.kind === 'invoice' ? t('documents.saleAmount') : t('documents.moneyReceived')}: ${money(doc.total_minor)}`,
-    ...(doc.kind === 'invoice' ? [`• ${t('documents.moneyReceived')}: ${money(doc.received_minor)}`] : []),
-    ...(doc.outstanding_minor > 0 ? [`• ${t('documents.customerOwes')}: ${money(doc.outstanding_minor)}`] : []),
-    ...(doc.paid_into ? [`• ${t('documents.paidInto')}: ${doc.paid_into}`] : []),
-    `• ${stamp.value}`,
-    '',
-    t('documents.thanks'),
-  ]
-  window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener')
+  if (!id || !doc) throw new Error('no document')
+  if (!token.value) token.value = await shareDocument(id, doc.document_id)
+  return shareUrl(token.value)
 }
 
+/**
+ * With Plus, WhatsApp sends a short message with the customer link. Without it, the document is
+ * written out as text. The WhatsApp window is opened first, while the tap still counts, so phones
+ * and browsers do not block it while the link is being made.
+ */
+async function shareWhatsApp() {
+  const doc = paper.value
+  if (!doc) return
+  error.value = null
+  if (!hasPlus.value) {
+    window.open(`https://wa.me/?text=${encodeURIComponent(summaryLines().join('\n'))}`, '_blank', 'noopener')
+    return
+  }
+  const win = window.open('', '_blank')
+  try {
+    linkBusy.value = true
+    const url = await ensureLink()
+    const text = `${t('documents.linkMessage', { kind: title.value, number: doc.display_number, shop: doc.business_name })}\n${url}`
+    const target = `https://wa.me/?text=${encodeURIComponent(text)}`
+    if (win) {
+      win.opener = null
+      win.location.href = target
+    } else {
+      window.location.href = target
+    }
+  } catch (e) {
+    win?.close()
+    showError(e)
+  } finally {
+    linkBusy.value = false
+  }
+}
+
+async function makeLink() {
+  error.value = null
+  linkBusy.value = true
+  try {
+    await ensureLink()
+  } catch (e) {
+    showError(e)
+  } finally {
+    linkBusy.value = false
+  }
+}
+
+async function copyLink() {
+  if (!link.value) return
+  try {
+    await navigator.clipboard.writeText(link.value)
+    copied.value = true
+    window.setTimeout(() => (copied.value = false), 2500)
+  } catch {
+    error.value = t('errors.generic')
+  }
+}
+
+async function stopSharing() {
+  const id = business.current?.id
+  const doc = paper.value
+  if (!id || !doc) return
+  error.value = null
+  linkBusy.value = true
+  try {
+    await stopSharingDocument(id, doc.document_id)
+    token.value = null
+  } catch (e) {
+    showError(e)
+  } finally {
+    linkBusy.value = false
+  }
+}
 </script>
 
 <template>
@@ -134,106 +160,7 @@ function shareWhatsApp() {
   <section class="p-4 md:p-6 space-y-4 max-w-lg mx-auto">
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
 
-    <article
-      v-if="paper"
-      class="relative bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.06),0_8px_24px_rgba(15,23,42,0.06)]"
-    >
-      <!-- Accent ribbon across the top. -->
-      <div class="h-2 bg-gradient-to-r from-brand-700 via-emerald-600 to-brand-800" aria-hidden="true" />
-
-      <!-- Faint watermark: the document's own name, nothing more. -->
-      <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <span class="text-slate-100 font-black text-5xl tracking-widest uppercase -rotate-45 whitespace-nowrap">{{ title }}</span>
-      </div>
-
-      <div class="relative px-6 py-6 space-y-5">
-        <header class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div
-              class="size-11 shrink-0 rounded-xl bg-brand-700 text-white flex items-center justify-center font-extrabold tracking-wide"
-              aria-hidden="true"
-            >
-              {{ initials }}
-            </div>
-            <div class="min-w-0">
-              <p class="font-bold text-slate-900 leading-tight truncate">{{ paper.business_name }}</p>
-              <p class="mt-1 flex flex-wrap items-center gap-2">
-                <span class="text-xs font-mono font-bold text-brand-900 bg-brand-50 border border-brand-200 rounded px-2 py-0.5">
-                  {{ paper.display_number }}
-                </span>
-                <span class="text-sm text-slate-600">{{ title }}</span>
-              </p>
-              <p v-if="paper.business_phone" class="mt-1 text-sm text-slate-600">{{ paper.business_phone }}</p>
-            </div>
-          </div>
-          <span class="shrink-0 text-xs font-bold border rounded-full px-2.5 py-1" :class="stampClass">{{ stamp }}</span>
-        </header>
-
-        <div class="border-t border-dashed border-slate-300" aria-hidden="true" />
-
-        <dl class="grid grid-cols-2 gap-x-3 gap-y-4">
-          <div>
-            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">{{ t('documents.date') }}</dt>
-            <dd class="mt-0.5 text-sm font-semibold text-slate-900">{{ niceDate(paper.business_date) }}</dd>
-          </div>
-          <div v-if="paper.paid_into">
-            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">{{ t('documents.paidInto') }}</dt>
-            <dd class="mt-0.5 text-sm font-semibold text-slate-900">{{ paper.paid_into }}</dd>
-          </div>
-          <div v-if="paper.contact_name" class="col-span-2">
-            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-600">
-              {{ paper.kind === 'invoice' ? t('documents.billTo') : t('documents.customer') }}
-            </dt>
-            <dd class="mt-0.5 text-sm font-bold text-slate-900 break-words">{{ paper.contact_name }}</dd>
-          </div>
-        </dl>
-
-        <div v-if="paper.description" class="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 space-y-1">
-          <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">{{ t('documents.details') }}</p>
-          <p class="text-sm font-semibold text-slate-900 break-words">{{ paper.description }}</p>
-        </div>
-
-        <!-- The amount, in a dark card. The tick shows only when nothing is owed. -->
-        <div class="rounded-xl bg-gradient-to-br from-brand-900 to-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3 shadow-sm">
-          <div class="min-w-0">
-            <p class="text-xs font-semibold uppercase tracking-wide text-brand-100">
-              {{ paper.kind === 'invoice' ? t('documents.saleAmount') : t('documents.moneyReceived') }}
-            </p>
-            <p class="mt-0.5 text-3xl font-extrabold tracking-tight break-words">{{ money(paper.total_minor) }}</p>
-          </div>
-          <span
-            v-if="state === 'paid'"
-            class="size-10 shrink-0 rounded-full bg-white/15 flex items-center justify-center"
-            :aria-label="stamp"
-            role="img"
-          >
-            <svg class="size-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-        </div>
-
-        <dl v-if="paper.kind === 'invoice'" class="space-y-2.5 text-sm">
-          <div class="flex justify-between gap-3">
-            <dt class="text-slate-600">{{ t('documents.moneyReceived') }}</dt>
-            <dd class="font-semibold text-slate-900">{{ money(paper.received_minor) }}</dd>
-          </div>
-          <div v-if="paper.outstanding_minor > 0" class="flex justify-between items-baseline gap-3 pt-2.5 border-t-2 border-slate-900">
-            <dt class="font-bold text-slate-900">{{ t('documents.customerOwes') }}</dt>
-            <dd class="text-xl font-extrabold text-brand-800">{{ money(paper.outstanding_minor) }}</dd>
-          </div>
-        </dl>
-
-        <p v-if="state === 'cancelled'" class="text-sm font-bold text-rose-800">{{ t('documents.cancelled') }}</p>
-
-        <div class="border-t border-dashed border-slate-300" aria-hidden="true" />
-
-        <footer class="text-center space-y-1">
-          <p class="text-sm font-semibold text-slate-900">{{ t('documents.thanks') }}</p>
-          <p class="text-xs text-slate-600">{{ t('documents.madeWith') }}</p>
-        </footer>
-      </div>
-    </article>
+    <DocumentCard v-if="paper" :paper="paper" />
 
     <!-- Two ways to send it: a PDF to keep, or straight to WhatsApp. -->
     <div v-if="paper" class="grid grid-cols-2 gap-3">
@@ -241,7 +168,7 @@ function shareWhatsApp() {
         type="button"
         class="min-h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 disabled:opacity-50"
         :disabled="downloading"
-        @click="download"
+        @click="onDownload"
       >
         <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -252,8 +179,9 @@ function shareWhatsApp() {
       </button>
       <button
         type="button"
-        class="min-h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4"
+        class="min-h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 disabled:opacity-50"
         :aria-label="t('documents.shareWhatsApp')"
+        :disabled="linkBusy"
         @click="shareWhatsApp"
       >
         <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -261,6 +189,58 @@ function shareWhatsApp() {
         </svg>
         <span>{{ t('documents.whatsapp') }}</span>
       </button>
+    </div>
+
+    <!-- Customer link: Azaria Plus. -->
+    <div v-if="paper && plusKnown" class="rounded-2xl border border-slate-200 bg-white px-4 py-4 space-y-3">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="font-semibold text-slate-900">{{ t('documents.linkTitle') }}</h2>
+        <span class="text-xs font-bold rounded-full px-2 py-0.5 bg-amber-50 text-amber-900 border border-amber-300">Plus</span>
+      </div>
+
+      <template v-if="hasPlus && link">
+        <p class="text-sm text-slate-600">{{ t('documents.linkOn') }}</p>
+        <p class="text-sm font-mono break-all rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-slate-900">{{ link }}</p>
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            class="min-h-12 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-900"
+            @click="copyLink"
+          >
+            {{ copied ? t('documents.linkCopied') : t('documents.copyLink') }}
+          </button>
+          <button
+            type="button"
+            class="min-h-12 rounded-xl border border-rose-300 bg-white hover:bg-rose-50 font-semibold text-rose-800 disabled:opacity-50"
+            :disabled="linkBusy"
+            @click="stopSharing"
+          >
+            {{ t('documents.stopSharing') }}
+          </button>
+        </div>
+      </template>
+
+      <template v-else-if="hasPlus">
+        <p class="text-sm text-slate-600">{{ t('documents.linkIntro') }}</p>
+        <button
+          type="button"
+          class="w-full min-h-12 rounded-xl border border-brand-500 bg-white hover:bg-brand-50 font-semibold text-brand-800 disabled:opacity-50"
+          :disabled="linkBusy"
+          @click="makeLink"
+        >
+          {{ t('documents.makeLink') }}
+        </button>
+      </template>
+
+      <template v-else>
+        <p class="text-sm text-slate-600">{{ t('documents.linkNeedsPlus') }}</p>
+        <RouterLink
+          :to="{ name: 'plus' }"
+          class="block text-center min-h-12 leading-[3rem] rounded-xl border border-brand-500 bg-white hover:bg-brand-50 font-semibold text-brand-800"
+        >
+          {{ t('documents.seePlus') }}
+        </RouterLink>
+      </template>
     </div>
   </section>
 </template>

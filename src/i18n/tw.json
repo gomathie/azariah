@@ -414,7 +414,24 @@
     "provisionalNotAccepted": "Wɔannye adetɔn yi, enti krataa biara nni hɔ. Bue Sync hwɛ deɛ enti.",
     "provisionalNotFound": "Krataa yi nni fon yi so.",
     "shareProvisionalFrom": "Krataa firi {shop} (nni nɔma ɛ)",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "linkTitle": "Adetɔfoɔ link",
+    "linkIntro": "Yɛ link a ɛyɛ wo nko wo deɛ a wo adetɔfoɔ betumi abue wɔ fon biara so ahwɛ krataa yi na wɔatwe. Wɔn a wɔwɔ link no nko ara na wobehu.",
+    "makeLink": "Yɛ adetɔfoɔ link",
+    "linkOn": "Obiara a ɔwɔ link yi betumi ahu krataa yi. Gyae kyɛ no na ɛnyɛ adwuma bio.",
+    "copyLink": "Kopi link no",
+    "linkCopied": "Wɔakopi",
+    "stopSharing": "Gyae kyɛ",
+    "linkNeedsPlus": "Wɔ Azaria Plus mu no, fa link a ɛyɛ wo nko wo deɛ kɔma adetɔfoɔ sene nkrasɛm tenten.",
+    "seePlus": "Hwɛ Azaria Plus",
+    "linkMessage": "{kind} {number} firi {shop}:",
+    "sharedTitle": "Krataa a wɔakyɛ",
+    "sharedLoading": "Ɛrebue…",
+    "sharedMissing": "Link yi nyɛ adwuma",
+    "sharedMissingHint": "Ebia sotɔɔ no agyae, anaa wɔankyerɛw no yie. Ka kyerɛ sotɔɔ no ma wɔnsoma bio.",
+    "sharedOffline": "Intanɛt nni hɔ",
+    "sharedOfflineHint": "Hwɛ wo intanɛt na bue link no bio.",
+    "sharedFooter": "Wɔde azariabooks.com akyɛ"
   },
   "errors": {
     "generic": "Biribi ankɔ yiye. Yɛsrɛ wo san sɔ hwɛ.",
@@ -435,7 +452,8 @@
     "AZ_DISCOUNT_INVALID": "Koodu yi nyɛ papa, anaa ne bere atwam.",
     "AZ_DISCOUNT_EXISTS": "Saa koodu no wɔ hɔ dedaw. Paw foforo.",
     "AZ_PAYMENT_UNAVAILABLE": "Akatua ntumi nkɔ so seesei. San sɔ hwɛ kakra akyi.",
-    "AZ_ACCOUNT_HAS_MONEY": "Sika da so wɔ mu. Fa kɔ akawnt foforo so kan (Sika akorae, afei Yi sika kɔ baabi), na afei dum."
+    "AZ_ACCOUNT_HAS_MONEY": "Sika da so wɔ mu. Fa kɔ akawnt foforo so kan (Sika akorae, afei Yi sika kɔ baabi), na afei dum.",
+    "AZ_PLUS_REQUIRED": "Yei hia Azaria Plus. Hwɛ Azaria Plus wɔ Settings mu."
   },
   "add": {
     "everyday": "Da biara",

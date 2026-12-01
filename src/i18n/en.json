@@ -414,7 +414,24 @@
     "provisionalNotAccepted": "This sale was not accepted, so there is no receipt. Open Sync to see why.",
     "provisionalNotFound": "This provisional receipt is not on this phone.",
     "shareProvisionalFrom": "Provisional receipt from {shop} (no number yet)",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "linkTitle": "Customer link",
+    "linkIntro": "Make a private link your customer can open on any phone to see this document and download it. Only people with the link can see it.",
+    "makeLink": "Make a customer link",
+    "linkOn": "Anyone with this link can see this document. Stop sharing to turn it off for good.",
+    "copyLink": "Copy link",
+    "linkCopied": "Copied",
+    "stopSharing": "Stop sharing",
+    "linkNeedsPlus": "With Azaria Plus, send customers a private link to this document instead of a long message.",
+    "seePlus": "See Azaria Plus",
+    "linkMessage": "{kind} {number} from {shop}:",
+    "sharedTitle": "Shared document",
+    "sharedLoading": "Opening…",
+    "sharedMissing": "This link does not work",
+    "sharedMissingHint": "It may have been stopped by the shop, or typed wrongly. Ask the shop to send it again.",
+    "sharedOffline": "No connection",
+    "sharedOfflineHint": "Check your network and open the link again.",
+    "sharedFooter": "Shared with azariabooks.com"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -435,7 +452,8 @@
     "AZ_DISCOUNT_INVALID": "This code is not valid, or it has run out.",
     "AZ_DISCOUNT_EXISTS": "That code already exists. Choose another.",
     "AZ_PAYMENT_UNAVAILABLE": "Payment is not available right now. Please try again in a moment.",
-    "AZ_ACCOUNT_HAS_MONEY": "There is still money in it. Move it to another account first (Money accounts, then Move money), then turn it off."
+    "AZ_ACCOUNT_HAS_MONEY": "There is still money in it. Move it to another account first (Money accounts, then Move money), then turn it off.",
+    "AZ_PLUS_REQUIRED": "This needs Azaria Plus. See Azaria Plus in Settings."
   },
   "add": {
     "everyday": "Every day",
