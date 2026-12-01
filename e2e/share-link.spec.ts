@@ -45,3 +45,31 @@ test('a customer link shows one real document without sign-in, until sharing sto
   await expect(customerPage.getByText('Rice and oil')).toHaveCount(0)
   await customer.close()
 })
+
+test('without the link functions, the panel hides and WhatsApp sends the document as text', async ({ page }) => {
+  // As on a database that does not have share links yet.
+  await page.route('**/rest/v1/rpc/rpc_get_document_share', (route) =>
+    route.fulfill({ status: 404, contentType: 'application/json', body: '{"message":"function not found"}' }),
+  )
+  // Keep the test off the real WhatsApp site.
+  await page.context().route(/https:\/\/(wa\.me|api\.whatsapp\.com)\//, (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: '<p>WhatsApp</p>' }),
+  )
+  await signUpAndCreateBusiness(page)
+  await page.goto('/add/receipt')
+  await page.getByLabel('Amount received').fill('80')
+  await page.getByLabel('What did you sell?').fill('Sugar')
+  await page.getByRole('button', { name: 'Make receipt' }).click()
+  await expect(page.getByText(/RCT-\d+/).first()).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Customer link' })).toHaveCount(0)
+
+  const [whatsapp] = await Promise.all([
+    page.context().waitForEvent('page'),
+    page.getByRole('button', { name: 'Share on WhatsApp' }).click(),
+  ])
+  const sent = decodeURIComponent(whatsapp.url())
+  expect(sent).toMatch(/^https:\/\/wa\.me\//)
+  expect(sent).toContain('Sugar')
+  expect(sent).not.toContain('/r/')
+  await whatsapp.close()
+})

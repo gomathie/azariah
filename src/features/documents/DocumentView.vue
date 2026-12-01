@@ -28,11 +28,13 @@ const { title, downloading, download, summaryLines } = useDocumentDisplay(paper)
 
 // Customer link (Azaria Plus). The database decides who has Plus and makes the link.
 const token = ref<string | null>(null)
-const plusKnown = ref(false)
+/** Links work only once the database has them; until then the panel stays hidden and WhatsApp sends text. */
+const linksAvailable = ref(false)
 const linkBusy = ref(false)
 const copied = ref(false)
 const link = computed(() => (token.value ? shareUrl(token.value) : null))
 const hasPlus = computed(() => billing.hasPlus)
+const useLinks = computed(() => linksAvailable.value && hasPlus.value)
 
 // Only a real document from the shop's books is ever shown. If it cannot be loaded, say so;
 // never put a stand-in in its place (a made-up "paid" receipt is a forgery waiting to happen).
@@ -42,6 +44,7 @@ watch(
     if (!id || typeof documentId !== 'string') return
     error.value = null
     token.value = null
+    linksAvailable.value = false
     try {
       paper.value = await getDocument(id, documentId)
     } catch (e) {
@@ -49,13 +52,14 @@ watch(
       error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
       return
     }
-    // The link panel is extra: if Plus or the link cannot be read, the document still shows.
+    // The link panel is extra: if Plus or the link cannot be read, the document still shows,
+    // and WhatsApp falls back to sending the document as text.
     try {
       if (billing.businessId !== id) await billing.load(id)
-      plusKnown.value = true
       token.value = await getDocumentShare(id, documentId)
+      linksAvailable.value = true
     } catch {
-      plusKnown.value = billing.businessId === id
+      linksAvailable.value = false
     }
   },
   { immediate: true },
@@ -91,7 +95,7 @@ async function shareWhatsApp() {
   const doc = paper.value
   if (!doc) return
   error.value = null
-  if (!hasPlus.value) {
+  if (!useLinks.value) {
     window.open(`https://wa.me/?text=${encodeURIComponent(summaryLines().join('\n'))}`, '_blank', 'noopener')
     return
   }
@@ -192,7 +196,7 @@ async function stopSharing() {
     </div>
 
     <!-- Customer link: Azaria Plus. -->
-    <div v-if="paper && plusKnown" class="rounded-2xl border border-slate-200 bg-white px-4 py-4 space-y-3">
+    <div v-if="paper && linksAvailable" class="rounded-2xl border border-slate-200 bg-white px-4 py-4 space-y-3">
       <div class="flex items-center justify-between gap-3">
         <h2 class="font-semibold text-slate-900">{{ t('documents.linkTitle') }}</h2>
         <span class="text-xs font-bold rounded-full px-2 py-0.5 bg-amber-50 text-amber-900 border border-amber-300">Plus</span>
