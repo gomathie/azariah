@@ -13,6 +13,7 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - **Not narrowed:** rights that are not about one shop. A manager given `billing` could still set prices and codes for everyone; the guide says not to give it.
 - **Changed test:** `0032_plus_switch` now tags the shop to the manager before the manager switches its Plus.
 - **Checked:** SQL 33 files, 780 tests (`0033_manager_admin_scope` 24); unit 43 files, 282 tests; lint, type-check, build.
+- **Deployed on 2026-12-05 at the owner's request:** migration pushed after a dry run that listed only it; cloud and live site read back.
 
 ## 2026-12-05 — Azaria Plus switched for one shop by the team; account managers may hold admin rights
 
