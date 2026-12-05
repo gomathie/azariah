@@ -31,6 +31,8 @@ New tests in Task 3: `shop_rate_beats_manager_rate` (shop 8, manager 12.5, payme
 
 **Numbering.** Loans took ADR-012, test `0024` and the first December migrations. This plan now uses ADR-013, tests `0026_account_managers` and `0027_commissions`, and migration names dated on the day the work starts.
 
+**Live data.** Shops already exist, all without a manager. They stay unassigned until a superadmin assigns them; no commission is created for payments made before a shop was assigned. `rpc_create_business_and_owner` must keep accepting the six-argument call for one release (give the three new parameters defaults and keep the old signature as a thin wrapper), because a phone may still run the old site when the database changes. This replaces "drop the 6-argument version" in Task 2; drop it in a later migration.
+
 **Improvements from research (2026-12-05)**
 
 What programmes that pay people to bring in customers have learned, and what this plan does about it. The sources are vendor guides and trade press, so the figures are rough guides, not rules.

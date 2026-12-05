@@ -52,6 +52,14 @@ Read from `src/features/support/*` and migrations `20261123000400`–`000700`.
 - The console must work at 360 px wide and with a keyboard alone; `e2e/accessibility.spec.ts` gains the console once a local platform admin exists (owner's call, see AGENTS.md "Next").
 - Migrations local until the owner says to push. Do not commit.
 
+## Live data (added 2026-12-05)
+
+The live Admin console is in use. Changes go out in two steps so it never breaks between a database push and a site deploy.
+
+- **Add first, remove later.** The new `rpc_admin_list_businesses` signature is added *beside* the old three-argument one (Postgres allows both), and `rpc_admin_overview` stays. A later migration, pushed only after the new site is live, drops the old ones. This replaces the "dropped in the same migration" wording in Tasks 1 and 2.
+- Everything in this plan reads. No shop row, payment or right is changed by a migration.
+- New counts run over all shops; check each with `explain analyze` on a copy with 100k entries before pushing, and add an index only if the plan shows a full scan of `transactions`.
+
 ## Review Focus
 
 1. **An admin without `billing`** gets a dashboard with no money keys, and the tiles for them are not rendered. Test `dashboard_hides_money_without_right`.

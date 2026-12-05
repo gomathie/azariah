@@ -60,6 +60,11 @@ Only one thing is built: **customer links for invoices and receipts** (`/r/:toke
 - Copy in all three languages; plain words ("Try it free for 14 days", never "Unlock premium").
 - Touch targets `min-h-12`; rows are links, not divs with click handlers.
 
+## Live data (added 2026-12-05)
+
+- Part A changes screens only, except the rename function, which is new and touches a shop's name only when its owner saves a new one. Old invoices and receipts keep the name they were issued with (`documents.business_name` is a copy), so renaming never rewrites a paper already sent.
+- Part B shows nothing while payments are off, which is the live state today. Turning payments on stays a platform admin's decision (ADR-010).
+
 ## Review Focus
 
 1. **Payments off** → Home, receipts and Settings show no Plus prompt and the Settings row reads "Free for now". Test `no_prompt_when_payments_off`.

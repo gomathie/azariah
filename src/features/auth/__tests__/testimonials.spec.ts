@@ -13,10 +13,13 @@ describe('welcome page stories', () => {
     expect(item.quote.en.trim()).not.toBe('')
     expect(item.agreedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     expect(Number.isNaN(Date.parse(item.agreedOn))).toBe(false)
-    if (item.photo) {
-      expect(item.photo.startsWith('/')).toBe(true)
-      expect(existsSync(resolve(__dirname, '../../../../public', item.photo.slice(1)))).toBe(true)
-    }
+  })
+
+  it('every photo is a file that exists under public', () => {
+    const missing = TESTIMONIALS.map((item) => item.photo)
+      .filter((photo): photo is string => !!photo)
+      .filter((photo) => !photo.startsWith('/') || !existsSync(resolve(__dirname, '../../../../public', photo.slice(1))))
+    expect(missing).toEqual([])
   })
 
   it('names are not repeated', () => {
