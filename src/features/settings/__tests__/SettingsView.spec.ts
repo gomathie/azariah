@@ -77,4 +77,10 @@ describe('SettingsView', () => {
     const wrapper = await open('owner')
     expect(wrapper.find('[data-testid="group-phone"]').text()).toContain('Everything is sent')
   })
+
+  it('leaves Staff to Shop details, and Privacy to About', async () => {
+    const text = (await open('owner')).text()
+    expect(text).not.toContain('Who can use this shop')
+    expect(text).not.toContain('Privacy')
+  })
 })

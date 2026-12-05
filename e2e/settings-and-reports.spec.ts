@@ -37,11 +37,13 @@ test('Bank can be switched on for payments, then off again while empty', async (
   await expect(page.getByRole('radio', { name: 'Bank' })).toHaveCount(0)
 })
 
-test('help and privacy pages open from settings', async ({ page }) => {
+test('help opens, and privacy opens from About', async ({ page }) => {
   await signUpAndCreateBusiness(page)
   await page.goto('/help')
   await expect(page.getByRole('heading', { name: 'Help', level: 1 })).toBeVisible()
-  await page.goto('/settings/privacy')
+  // Privacy is reached from About.
+  await page.goto('/about')
+  await page.getByTestId('about-privacy').click()
   await expect(page.getByRole('heading', { name: 'Privacy and data', level: 1 })).toBeVisible()
 })
 
@@ -84,6 +86,8 @@ test('settings are grouped, and the owner can correct the shop name and their ow
   await page.getByRole('link', { name: /Shop details/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Shop details' })).toBeVisible()
   await expect(page.getByText('Ghana', { exact: true })).toBeVisible()
+  // Staff is reached from the shop's own page.
+  await expect(page.getByTestId('shop-people').getByRole('link', { name: /Staff/ })).toBeVisible()
   await page.getByLabel('Shop name').fill('Sunrise Mini Mart')
   await page.getByRole('button', { name: 'Save name' }).click()
   await expect(page.getByText('Name saved.')).toBeVisible()

@@ -393,3 +393,9 @@ Tasks 1 to 8 are built and checked. Where the build differs from the text above,
 - **Payouts:** `rpc_admin_list_payouts()` groups what is past its hold by manager; the console pays a whole group with one transaction number. `rpc_admin_list_commissions` was not needed.
 - **Shop panel:** `rpc_admin_shop_referral(business_id)` feeds an Account manager block where a superadmin assigns, moves, unlinks and sets a shop's rate.
 - **Not built:** `earning_months`, the QR code, the PDF statement, an account manager column in the shops table. The browser test is local only and skipped in CI.
+
+## Added later on 2026-12-05
+
+- **QR code.** `src/features/referrals/qr.ts` (library `qrcode-generator`, drawn on the phone as an SVG; **Save the picture** makes a PNG with the link under it).
+- **PDF statement.** `src/features/referrals/statementPdf.ts`: totals, month by month, and up to 500 earnings, read again at the moment of download. Amounts carry the currency code because the PDF font has no cedi sign.
+- Still not built: a limit on earning months.

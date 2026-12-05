@@ -24,9 +24,9 @@ A viewer can only read.
 - The time zone decides which day an entry belongs to. A sale just before midnight counts for that day in your time zone.
 - The currency is fixed when the shop is created.
 
-## People and phones
+## Staff
 
-Open Settings, then **Staff and access**.
+Open Settings, then **Shop details**, then **Staff**.
 
 - **Add a person**: enter their name and the phone they use, and choose **Staff** or **Admin**.
 - **Staff** record sales and expenses. **Admin** can also correct mistakes and add people.

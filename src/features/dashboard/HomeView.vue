@@ -6,6 +6,10 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppIcon, { type IconName } from '@/components/ui/AppIcon.vue'
 import SummaryCard from '@/features/dashboard/SummaryCard.vue'
+import SimpleHome from '@/features/dashboard/SimpleHome.vue'
+import ListenButton from '@/components/ui/ListenButton.vue'
+import { useEasyMode } from '@/features/easy/easyMode'
+import { moneyForSpeech } from '@/utils/moneySpeech'
 import EntryRow from '@/features/daybook/EntryRow.vue'
 import PlusPromptCard from '@/features/billing/PlusPromptCard.vue'
 import { getDaybook, type DaybookRow } from '@/features/daybook/api'
@@ -22,6 +26,19 @@ const error = ref<string | null>(null)
 const recent = ref<DaybookRow[]>([])
 
 const role = computed(() => business.current?.role ?? 'viewer')
+
+// Easy mode shows the simple Home; "More" opens the full one until the person leaves the page.
+const easy = useEasyMode()
+const full = ref(false)
+const simple = computed(() => easy.active.value && !full.value)
+const minorUnit = computed(() => business.current?.minor_unit ?? 2)
+/** The tour is offered once, to a person who can record things, while the shop is still empty. */
+const recentLoaded = ref(false)
+const offerTour = computed(() => !easy.tourDone.value && recentLoaded.value && recent.value.length === 0 && role.value !== 'viewer')
+function showSimple() {
+  period.value = 'today'
+  full.value = false
+}
 // A viewer can only read, so the shortcuts to record things are not offered.
 const quick = computed<{ to: { name: string; query?: Record<string, string> }; label: string; icon: IconName }[]>(() =>
   role.value === 'viewer'
@@ -69,6 +86,7 @@ watch(
     if (!id) return
     try {
       recent.value = (await getDaybook({ businessId: id, limit: 5 })).rows
+      recentLoaded.value = true
     } catch {
       recent.value = []
     }
@@ -81,12 +99,35 @@ watch(
   <PageHeader :title="t('nav.home')" />
   <section class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-    <template v-if="summary">
+    <aside v-if="offerTour" class="rounded-2xl border border-brand-200 bg-brand-50 p-4 space-y-3" data-testid="tour-offer">
+      <p class="font-semibold text-slate-900">{{ t('tour.offer') }}</p>
+      <div class="flex flex-wrap gap-2">
+        <RouterLink :to="{ name: 'tour' }" class="inline-flex items-center rounded-xl bg-brand-700 text-white font-semibold px-4 min-h-12">{{ t('tour.show') }}</RouterLink>
+        <button type="button" class="rounded-xl border border-slate-300 bg-white font-semibold px-4 min-h-12" @click="easy.finishTour()">{{ t('plus.prompt.notNow') }}</button>
+      </div>
+    </aside>
+    <SimpleHome
+      v-if="summary && simple"
+      :sold-minor="summary.sales_minor"
+      :available-minor="available"
+      :owed-minor="summary.customer_debts_minor"
+      :currency="currency"
+      :minor-unit="minorUnit"
+      :can-record="role !== 'viewer'"
+      @more="full = true"
+    />
+    <template v-else-if="summary">
+      <button v-if="easy.active.value" type="button" class="w-full min-h-12 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900" data-testid="simple-back" @click="showSimple">
+        {{ t('easy.simpleHome') }}
+      </button>
       <!-- The first thing a trader asks: how much money is there right now, and where. -->
       <article class="rounded-2xl bg-brand-700 text-white p-4 space-y-3">
-        <div>
-          <h2 class="text-sm font-medium text-brand-100">{{ t('dashboard.moneyAvailable') }}</h2>
-          <p class="text-3xl font-semibold tabular-nums break-words">{{ formatMoney(available, currency, locale) }}</p>
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm font-medium text-brand-100">{{ t('dashboard.moneyAvailable') }}</h2>
+            <p class="text-3xl font-semibold tabular-nums break-words">{{ formatMoney(available, currency, locale) }}</p>
+          </div>
+          <ListenButton light :text="`${t('dashboard.moneyAvailable')}. ${moneyForSpeech(available, currency, minorUnit, locale)}`" />
         </div>
         <ul class="space-y-1">
           <li v-for="account in summary.accounts" :key="account.id">

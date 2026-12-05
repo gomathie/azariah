@@ -273,6 +273,12 @@ const router = createRouter({
           meta: { titleKey: 'plus.returnTitle' },
         },
         {
+          path: 'tour',
+          name: 'tour',
+          component: () => import('@/features/tour/TourView.vue'),
+          meta: { titleKey: 'tour.title' },
+        },
+        {
           path: 'help',
           name: 'help',
           component: () => import('@/features/help/HelpView.vue'),

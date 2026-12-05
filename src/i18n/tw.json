@@ -319,7 +319,7 @@
   "settings": {
     "title": "Nhyehyɛeɛ",
     "business": "Adwuma no nhyehyɛeɛ",
-    "members": "Nnipa ne fon",
+    "members": "Adwumayɛfoɔ",
     "privacy": "Kokoamsɛm ne nsɛm a wɔakora",
     "export": "Twe me nsɛm nyinaa",
     "plus": "Azaria Plus",
@@ -332,7 +332,7 @@
       "records": "Wo nsɛm"
     },
     "shopDetails": "Sotɔɔ no ho nsɛm",
-    "shopDetailsHint": "Din, fon, akwan a adetɔfoɔ fa so tua",
+    "shopDetailsHint": "Din, fon, akwan a adetɔfoɔ fa so tua, adwumayɛfoɔ",
     "membersHint": "Wɔn a wɔtumi de sotɔɔ yi di dwuma",
     "accountsHint": "Nsam sika, Mobile Money ne sikakorabea",
     "plusFree": "Ɛyɛ kwa seesei",
@@ -373,7 +373,7 @@
     "passwordSaved": "Wɔasesa password no."
   },
   "members": {
-    "title": "Nnipa ne fon",
+    "title": "Adwumayɛfoɔ",
     "intro": "Fa onipa ne fon a ɔde yɛ adwuma ka ho. Adwumayɛfoɔ twerɛ adetɔn ne ɛka. Adwumayɛfoɔ ntumi ntwa biribi mu, wɔntumi mfrɛ wura foforo, na wɔntumi ntwe adwuma no nsɛm nyinaa. Ɔhwɛfoɔ tumi siesie mfomsoɔ.",
     "name": "Onipa",
     "namePlaceholder": "sɛ: Kofi",
@@ -509,7 +509,8 @@
     "AZ_PLUS_REQUIRED": "Yei hia Azaria Plus. Hwɛ Azaria Plus wɔ Nhyehyɛeɛ mu.",
     "AZ_EXCEEDS_LOAN": "Yei boro deɛ aka sɛ wotua wɔ bosea no so.",
     "AZ_LOAN_HAS_REPAYMENTS": "Woatua bosea yi bi. Twa sika a woatua no mu kan, ansa na woatwa bosea no mu.",
-    "AZ_CODE_TAKEN": "Akawnt sohwɛfoɔ foforo de koodu yi di dwuma dada."
+    "AZ_CODE_TAKEN": "Akawnt sohwɛfoɔ foforo de koodu yi di dwuma dada.",
+    "AZ_UNDO_SENT": "Wɔde yei akɔ dada. Bue wɔ da nhoma no mu na twa mu."
   },
   "add": {
     "everyday": "Da biara",
@@ -876,6 +877,14 @@
       "customerLinks": {
         "title": "Link ma wo odetɔni",
         "body": "Soma invoice anaa risiti sɛ link a ɛyɛ kokoam. Wo odetɔni bue wɔ fon biara so na ɔtumi twe."
+      },
+      "listen": {
+        "title": "Azaria kenkan ma wo",
+        "body": "Mia kasamu no na tie krataa no din anaa sika no, wɔ English anaa French mu."
+      },
+      "easy": {
+        "title": "Kwan a ɛnyɛ den",
+        "body": "Fie krataa a ɛnyɛ den a ɛwɔ mia akɛseɛ, ne adetɔn a wode nɔma ne mfonini twerɛ."
       }
     },
     "alwaysFree": "Ɛyɛ kwa daa, sɛ wowɔ Plus oo, wonni bi oo: adetɔn ne ɛka a wotwerɛ, wɔn a wɔde wo ka, da biara nwoma, amanneɛbɔ, ne wo nsɛm a wotwe.",
@@ -1005,6 +1014,86 @@
     "rowCancelled": "Wɔatwa mu: wɔsan de sotɔɔ no akatua maa no",
     "rowWaiting": "Wɔbɛtumi atua firi {date}",
     "rowPayable": "Ɛsɛ sɛ wɔtua",
-    "more": "Kyerɛ pii"
+    "more": "Kyerɛ pii",
+    "qrTitle": "Wo QR koodu",
+    "qrHint": "Printi anaa fa kyerɛ wɔ wo fon so. Sotɔɔ wura de ne kamera hwɛ so na ɛde no kɔ wo link no so.",
+    "qrSave": "Sie mfonini no",
+    "qrAlt": "Wo link no QR koodu, koodu {code}",
+    "statement": "Twe wo akontaa krataa (PDF)",
+    "statementTitle": "Akawnt sohwɛfoɔ akontaa krataa",
+    "statementSubtitle": "Koodu {code} · wɔyɛɛ no {date}",
+    "statementNone": "Wonnyaa hwee da.",
+    "statementCut": "Deɛ ɛwɔ ha yɛ nea ɛtwa toɔ {n} nko ara.",
+    "colEarned": "Deɛ woanya",
+    "colDate": "Da",
+    "colShop": "Sotɔɔ",
+    "colShare": "Wo kyɛfa",
+    "colAmount": "Sika",
+    "colState": "Baabi a aduru",
+    "rowState": {
+      "paid": "Wɔatua wo",
+      "cancelled": "Wɔatwa mu",
+      "waiting": "Ɛretwɛn",
+      "payable": "Ayɛ krado sɛ wɔtua"
+    }
+  },
+  "listen": {
+    "label": "Tie",
+    "noVoice": "Twi nne nni hɔ da. Sesa kasa no kɔ English anaa French na tie."
+  },
+  "easy": {
+    "title": "Kwan a ɛnyɛ den",
+    "hint": "Fie krataa a ɛnyɛ den, ne adetɔn a wode nɔma ne mfonini twerɛ.",
+    "needsPlus": "Ɛka Azaria Plus ho.",
+    "pad": "Nɔma mia",
+    "padBack": "Pepa",
+    "padPoint": "Tɔ",
+    "paidNow": "Deɛ watua seesei",
+    "didTheyPay": "Watua anaa?",
+    "fullForm": "Fa krataa a ɛwie pɛyɛ no",
+    "simpleForm": "Fa krataa a ɛnyɛ den no",
+    "savedOnPhone": "Wɔasie wɔ fon yi so",
+    "savedSpoken": "Wɔatwerɛ adetɔn no. {amount}.",
+    "undoneSpoken": "Wɔayi afiri hɔ. Wɔantwerɛ {amount}.",
+    "undone": "Wɔayi afiri hɔ",
+    "undoneNote": "Wɔantwerɛ hwee.",
+    "another": "Fa adetɔn foforo ka ho",
+    "done": "Awie",
+    "undo": "San yi",
+    "undoReason": "Wɔsan yiiɛ berɛ a wɔsiee ara pɛ",
+    "sold": "Matɔn biribi",
+    "spent": "Masɛe sika",
+    "owesMe": "Wɔn a wɔde me ka",
+    "soldToday": "Deɛ matɔn nnɛ",
+    "more": "Pii",
+    "simpleHome": "San kɔ deɛ ɛnyɛ den no so"
+  },
+  "tour": {
+    "title": "Nsrahwɛ tiawa",
+    "hint": "Nkrataa nan a ɛkyerɛ sɛdeɛ Azaria yɛ adwuma",
+    "offer": "Woyɛ foforo wɔ ha? Hwɛ sɛdeɛ Azaria yɛ adwuma wɔ simma baako mu.",
+    "show": "Kyerɛ me",
+    "progress": "Krataa {n} wɔ {total} mu",
+    "back": "San kɔ akyi",
+    "next": "Deɛ ɛdi hɔ",
+    "done": "Awie",
+    "skip": "Twa nsrahwɛ no mu",
+    "turnOnEasy": "Sɔ kwan a ɛnyɛ den no",
+    "sale": {
+      "title": "Twerɛ adetɔn",
+      "body": "Mia Fa ka ho, afei Sika a ɛba mu. Twerɛ sika no na mia Kora."
+    },
+    "spend": {
+      "title": "Twerɛ sika a wosɛe",
+      "body": "Mia Fa ka ho, afei Sika a ɛfiri mu. Twerɛ deɛ wotuaeɛ na mia Kora."
+    },
+    "owes": {
+      "title": "Hwɛ wɔn a wɔde wo ka",
+      "body": "Bue Adetɔfoɔ. Obiara kyerɛ deɛ aka a ɔde wo."
+    },
+    "listen": {
+      "title": "Mia kasamu no na tie",
+      "body": "Baabiara a wohunu kasamu no, mia so na Azaria bɛkenkan nsɛm no anaa sika no ama wo."
+    }
   }
 }

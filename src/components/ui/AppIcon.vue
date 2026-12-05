@@ -21,6 +21,13 @@ export type IconName =
   | 'paper'
   | 'logout'
   | 'shield'
+  | 'speaker'
+  | 'check'
+  | 'cash'
+  | 'phone'
+  | 'clock'
+  | 'half'
+  | 'backspace'
 
 defineProps<{ name: IconName }>()
 
@@ -45,6 +52,13 @@ const PATHS: Record<IconName, string[]> = {
   paper: ['M7 3.5h7l4 4v13H7z', 'M14 3.5v4h4', 'M10 12h5', 'M10 15.5h5'],
   logout: ['M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4', 'M16 17l5-5-5-5', 'M21 12H9'],
   shield: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'],
+  speaker: ['M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z', 'M15.5 9a4 4 0 0 1 0 6', 'M18 6.5a7.5 7.5 0 0 1 0 11'],
+  check: ['M5 12.5 10 17.5 19 7'],
+  cash: ['M3 7h18v10H3z', 'M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', 'M6 10v4', 'M18 10v4'],
+  phone: ['M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3z', 'M11 18h2'],
+  clock: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 7.5V12l3 2'],
+  half: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 3v18', 'M12 7.5h6.7', 'M12 12h9', 'M12 16.5h6.7'],
+  backspace: ['M8.5 5H20v14H8.5L3 12z', 'M12 9.5l5 5', 'M17 9.5l-5 5'],
 }
 </script>
 

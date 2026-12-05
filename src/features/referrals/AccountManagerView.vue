@@ -12,6 +12,7 @@ import BrandMark from '@/components/BrandMark.vue'
 import StatusPill from '@/features/support/ui/StatusPill.vue'
 import { getMyEarnings, getMyShops, type Earning, type EarningMonth, type EarningTotals, type ReferredShop } from '@/features/referrals/api'
 import { joinLink, whatsappLink } from '@/features/referrals/referral'
+import { QR_QUIET, qrMatrix, qrPath, qrPng } from '@/features/referrals/qr'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useAuthStore } from '@/stores/auth'
 import { useBusinessStore } from '@/stores/business'
@@ -35,6 +36,84 @@ const loading = ref(true)
 const loadingMore = ref(false)
 const error = ref<string | null>(null)
 const copied = ref(false)
+const makingStatement = ref(false)
+
+/** The link as a QR code, for a poster or a card: a shop owner points their camera at it. */
+const qr = computed(() => (link.value ? qrMatrix(link.value) : null))
+const qrBox = computed(() => (qr.value ? qr.value.length + QR_QUIET * 2 : 0))
+
+function saveFile(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = name
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+async function saveQr() {
+  if (!qr.value || !me.value) return
+  const blob = await qrPng(qr.value, `azariabooks.com/join/${me.value.code}`)
+  if (blob) saveFile(blob, `azaria-${me.value.code}.png`)
+  else error.value = t('errors.generic')
+}
+
+/** At most this many earnings go into one statement; the page says so when there are more. */
+const STATEMENT_ROWS = 500
+
+async function downloadStatement() {
+  if (!me.value || makingStatement.value) return
+  makingStatement.value = true
+  error.value = null
+  try {
+    // Everything is read again so the paper matches the books at this moment.
+    const first = await getMyEarnings()
+    let rows = first?.rows ?? []
+    let last = rows.length === 25 ? rows.at(-1) : undefined
+    while (last && rows.length < STATEMENT_ROWS) {
+      const next = (await getMyEarnings(last.created_at))?.rows ?? []
+      rows = [...rows, ...next]
+      last = next.length === 25 ? next.at(-1) : undefined
+    }
+    const { buildStatementPdf, earningState, monthsForPdf, statementMoney, totalsForPdf } = await import('@/features/referrals/statementPdf')
+    const now = new Date()
+    const bytes = await buildStatementPdf({
+      labels: {
+        title: t('partner.statementTitle'),
+        subtitle: t('partner.statementSubtitle', { code: me.value.code, date: day(now.toISOString()) }),
+        rate: t('partner.rate', { percent: rate(me.value.effectivePercent) }),
+        payable: t('partner.payable'),
+        waiting: t('partner.waiting'),
+        paidOut: t('partner.paidOut'),
+        byMonth: t('partner.byMonth'),
+        monthEarned: t('partner.colEarned'),
+        monthPaid: t('partner.paidOut'),
+        each: t('partner.recent'),
+        date: t('partner.colDate'),
+        shop: t('partner.colShop'),
+        share: t('partner.colShare'),
+        amount: t('partner.colAmount'),
+        state: t('partner.colState'),
+        none: t('partner.statementNone'),
+        cut: last ? t('partner.statementCut', { n: STATEMENT_ROWS }) : null,
+      },
+      totals: totalsForPdf(first?.totals ?? []),
+      months: monthsForPdf(first?.months ?? [], monthName),
+      rows: rows.map((row) => ({
+        date: day(row.created_at),
+        shop: row.shop_name,
+        share: t('partner.shareOf', { percent: rate(row.percent), amount: statementMoney(row.base_amount_minor, row.currency_code) }),
+        amount: statementMoney(row.amount_minor, row.currency_code),
+        state: t(`partner.rowState.${earningState(row, now)}`),
+      })),
+    })
+    saveFile(new Blob([bytes.slice()], { type: 'application/pdf' }), `azaria-statement-${me.value.code}.pdf`)
+  } catch (e) {
+    error.value = message(e)
+  } finally {
+    makingStatement.value = false
+  }
+}
 
 const message = (e: unknown) =>
   e instanceof RpcError ? t(e.i18nKey) : navigator.onLine ? t('errors.generic') : t('errors.network')
@@ -148,6 +227,26 @@ onMounted(() => void load())
         <p class="text-sm text-brand-50">{{ t('partner.howItWorks') }}</p>
       </section>
 
+      <!-- The same link as a picture to print -->
+      <section v-if="qr" class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-wrap items-center gap-4" aria-labelledby="partner-qr">
+        <svg
+          :viewBox="`0 0 ${qrBox} ${qrBox}`"
+          class="size-40 shrink-0 rounded-lg border border-slate-200 bg-white"
+          role="img"
+          :aria-label="t('partner.qrAlt', { code: me.code })"
+          data-testid="partner-qr"
+          shape-rendering="crispEdges"
+        >
+          <rect :width="qrBox" :height="qrBox" fill="#fff" />
+          <path :d="qrPath(qr)" fill="#0f172a" />
+        </svg>
+        <div class="flex-1 min-w-48 space-y-2">
+          <h2 id="partner-qr" class="text-lg font-semibold text-slate-900">{{ t('partner.qrTitle') }}</h2>
+          <p class="text-slate-700">{{ t('partner.qrHint') }}</p>
+          <AppButton type="button" variant="secondary" @click="saveQr">{{ t('partner.qrSave') }}</AppButton>
+        </div>
+      </section>
+
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
       <AppAlert v-if="!me.paymentsOn" kind="info" data-testid="partner-payments-off">{{ t('partner.paymentsOff') }}</AppAlert>
 
@@ -169,6 +268,9 @@ onMounted(() => void load())
             <p class="text-xl font-semibold text-slate-900 tabular-nums break-words">{{ formatMoney(total.paid_out_minor, total.currency_code) }}</p>
           </div>
         </div>
+        <AppButton type="button" variant="secondary" :loading="makingStatement" data-testid="partner-statement" @click="downloadStatement">
+          {{ t('partner.statement') }}
+        </AppButton>
         <p class="text-sm text-slate-600">
           {{ t('partner.rules', { days: me.holdDays, min: formatMoney(me.minPayoutMinor, shownTotals[0]?.currency_code ?? 'GHS') }, me.holdDays) }}
         </p>

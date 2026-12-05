@@ -6,6 +6,7 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import AppSwitch from '@/components/ui/AppSwitch.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppButton from '@/components/ui/AppButton.vue'
+import SettingsRow from '@/components/ui/SettingsRow.vue'
 import {
   getBusinessPhone,
   getPaymentMethods,
@@ -23,6 +24,7 @@ import { useCatalogStore } from '@/stores/catalog'
 const { t, locale } = useI18n()
 const business = useBusinessStore()
 const catalog = useCatalogStore()
+const rows = 'divide-y divide-slate-200 bg-white rounded-xl border border-slate-200 overflow-hidden'
 
 // Cash and Mobile Money are always there. Bank and Cheque are off until the shop needs them,
 // so the money choice on every form stays short.
@@ -238,5 +240,12 @@ async function toggle(method: PaymentMethod, next: boolean) {
       </ul>
       <p v-if="!canChange" class="text-sm text-slate-600">{{ t('payMethods.ownerOnly') }}</p>
     </div>
+
+    <section class="space-y-2" data-testid="shop-people">
+      <h2 class="text-lg font-semibold text-slate-900">{{ t('settings.members') }}</h2>
+      <div :class="rows">
+        <SettingsRow icon="people" :title="t('settings.members')" :hint="t('settings.membersHint')" :to="{ name: 'members' }" />
+      </div>
+    </section>
   </section>
 </template>

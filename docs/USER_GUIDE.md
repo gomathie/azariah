@@ -119,18 +119,31 @@ The round button at the top right opens your menu: your shop, another shop if yo
 
 Settings is arranged in groups:
 
-- **Your shop**: Shop details (name, phone, ways customers pay), People and phones, Money accounts.
+- **Your shop**: Shop details (name, phone, ways customers pay, and **Staff**: who can use the shop), Money accounts.
 - **Azaria Plus**: what you have now. "Free for now" means Azaria is free for everyone at the moment.
 - **This phone**: the language, and **Saved on this phone**, which shows entries still waiting to be sent.
 - **You**: your profile, and Sign out.
-- **Help**: the guides, Help, About Azaria and Privacy.
+- **Help**: the guides, Help and About Azaria. **Privacy and data** opens from the bottom of About.
 - **Your records** (owner only): Download all my data.
 
 ## Azaria Plus
 
 Recording sales and spending, seeing who owes you, the daybook, reports and downloading your data are free and stay free.
 
-Azaria Plus adds **customer links**: send a customer a private link to an invoice or receipt, which they open on any phone with no account. The Azaria Plus screen shows what you get, lets you **try it free** with no payment, and shows the price. While Azaria is free for everyone, you already have Plus and nothing asks you to pay.
+Azaria Plus adds three things:
+
+- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the page title or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off.
+- **Easy mode.** Turn it on in Settings, under **This phone**. Home becomes three large buttons (**I sold something**, **I spent money**, **Who owes me**) with what you sold today; **More** opens the full Home. A sale is typed on a number pad on the screen, with pictures for paid in full, partly paid and not paid yet, so no keyboard is needed. Each person chooses easy mode on their own phone.
+- **Customer links**: send a customer a private link to an invoice or receipt, which they open on any phone with no account.
+
+The Azaria Plus screen shows what you get, lets you **try it free** with no payment, and shows the price. While Azaria is free for everyone, you already have Plus and nothing asks you to pay.
+
+## Undo, and the short tour
+
+These are free for everyone.
+
+- **Undo.** Straight after a sale is saved, an owner or an admin sees **Undo**. Tap it and the sale is taken back: nothing is deleted, the daybook shows the entry as reversed. A sale still waiting on the phone is simply removed. Staff do not see Undo.
+- **Short tour.** A new shop is offered four screens that show how to record a sale, record spending, see who owes you, and listen. Open it again from Settings, under **Help**.
 
 ## If someone told you about Azaria
 
@@ -141,7 +154,8 @@ When you set up your shop there is one optional line: **Who told you about Azari
 An account manager brings shops to Azaria. If the Azaria team has made you one, the round button at the top right has a line **Account manager**. That page shows:
 
 - **Your code** and your link. Tap **Share on WhatsApp** or **Copy link**. A shop that signs up with your link, or types your code at set-up, is yours.
-- **What you earn**: your share of what your shops pay for Azaria Plus. **Waiting** is earned but still inside the waiting days; **Ready to pay** can be paid to you; **Paid to you** has been sent, with the transaction number on each line.
+- **Your QR code**: the same link as a picture. Show it on your phone, or tap **Save the picture** and print it. A shop owner points their camera at it and lands on your link.
+- **What you earn**: your share of what your shops pay for Azaria Plus. **Waiting** is earned but still inside the waiting days; **Ready to pay** can be paid to you; **Paid to you** has been sent, with the transaction number on each line. **Download statement (PDF)** gives you all of this on paper.
 - **Shops you brought**, with those that need a visit first: Plus ending within a week, then shops that have not started, then shops gone quiet. **Message on WhatsApp** opens a ready message; you choose the person.
 
 You do not see any shop's sales, customers or money.

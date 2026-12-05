@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { PASSWORD, signUpAndCreateBusiness, uniqueEmail } from './helpers'
@@ -93,6 +94,27 @@ test('a shop that signs up through a manager link is theirs, and what a shop say
 
   await page.goto('/partner')
   await expect(page.getByTestId('partner-shop').filter({ hasText: named })).toBeVisible()
+})
+
+test('a manager has a QR code of their link and can download a statement', async ({ page }) => {
+  const code = newCode()
+  const { email } = await signUpAndCreateBusiness(page, 'Zqj Paper Shop')
+  makeManager(email, code)
+  await page.reload()
+  await page.goto('/partner')
+  await expect(page.getByTestId('partner-code')).toHaveText(code)
+  // The code is drawn on the phone: dark squares inside a white border.
+  const qr = page.getByTestId('partner-qr')
+  await expect(qr).toHaveAttribute('aria-label', new RegExp(code))
+  expect(((await qr.locator('path').getAttribute('d')) ?? '').length).toBeGreaterThan(500)
+
+  const [picture] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save the picture' }).click()])
+  expect(picture.suggestedFilename()).toBe(`azaria-${code}.png`)
+
+  const [statement] = await Promise.all([page.waitForEvent('download'), page.getByTestId('partner-statement').click()])
+  expect(statement.suggestedFilename()).toBe(`azaria-statement-${code}.pdf`)
+  const path = await statement.path()
+  expect(readFileSync(path).subarray(0, 5).toString()).toBe('%PDF-')
 })
 
 test('an ordinary shop owner has no account manager page', async ({ page }) => {

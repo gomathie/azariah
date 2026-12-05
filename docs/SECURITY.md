@@ -131,6 +131,10 @@ The app never shows the text of an error. That text is written for developers an
 
 The database's address and its public key are in every copy of the app by design; what protects the data is sign-in and the row rules, not hiding the address. Showing it in an error was still wrong: it confuses people and tells them nothing they can act on.
 
+## Reading aloud and QR codes
+
+The listen button uses the phone's own voice (the browser's speech engine); the words are not sent to Azaria or to anyone else by the app. An account manager's QR code is worked out and drawn in the browser, and holds only their public join link. Easy mode and "tour seen" are kept in the phone's storage under the person's id, and hold no figure from the books.
+
 ## If something looks wrong
 
 Stop using the affected business, export a copy if an owner still can, and review `audit_events` for `transaction.reversed`, `membership.invited`, `export.created`, and every action that starts with `support.`. There is no hosted incident process yet because there is no production project.

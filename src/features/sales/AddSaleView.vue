@@ -9,13 +9,21 @@ import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
 import ChoiceButtons from '@/components/ui/ChoiceButtons.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
+import ListenButton from '@/components/ui/ListenButton.vue'
+import NumberPad from '@/components/ui/NumberPad.vue'
+import PictureChoices from '@/components/ui/PictureChoices.vue'
+import type { IconName } from '@/components/ui/AppIcon.vue'
+import SavedSheet from '@/features/sales/SavedSheet.vue'
+import { canUndo, type UndoTarget } from '@/features/sales/undo'
+import { useEasyMode } from '@/features/easy/easyMode'
+import { moneyForSpeech } from '@/utils/moneySpeech'
 import CustomerPicker from '@/features/customers/CustomerPicker.vue'
 import { createSale } from '@/features/sales/api'
 import { isSavedOnDevice } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
-import { formatMoney } from '@/utils/money'
+import { formatMoney, parseMoney } from '@/utils/money'
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -45,6 +53,63 @@ const showMore = ref(false)
 const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const loading = ref(false)
+
+// Easy mode (Azaria Plus): the same sale, entered with a number pad and pictures. It fills the
+// same fields and saves through the same function as the full form.
+const easy = useEasyMode()
+const simple = ref(easy.active.value)
+const amountText = ref('')
+const receivedText = ref('')
+/** Which figure the number pad is typing into. */
+const typing = ref<'amount' | 'received'>('amount')
+const padText = computed({
+  get: () => (typing.value === 'amount' ? amountText.value : receivedText.value),
+  set: (text: string) => {
+    if (typing.value === 'amount') {
+      amountText.value = text
+      amount.value = parseMoney(text, minorUnit.value)
+    } else {
+      receivedText.value = text
+      received.value = parseMoney(text, minorUnit.value)
+    }
+  },
+})
+const paidState = computed({
+  get: () => mode.value,
+  set: (next: string) => {
+    if (next === 'none') payWith.value = 'later'
+    else {
+      if (payWith.value === 'later' || !payWith.value) payWith.value = catalog.accounts[0]?.id ?? ''
+      partPaid.value = next === 'part'
+    }
+    typing.value = next === 'part' ? 'received' : 'amount'
+  },
+})
+const paidOptions = computed<{ value: string; label: string; icon: IconName }[]>(() => [
+  { value: 'all', label: t('sale.receivedAll'), icon: 'check' },
+  { value: 'part', label: t('sale.receivedPart'), icon: 'half' },
+  { value: 'none', label: t('sale.receivedNone'), icon: 'clock' },
+])
+const accountIcon = (type: string): IconName => (type === 'cash' ? 'cash' : type === 'mobile_money' ? 'phone' : 'payment')
+const accountOptions = computed(() => catalog.accounts.map((a) => ({ value: a.id, label: a.name, icon: accountIcon(a.type) })))
+const shownText = (text: string) => (text === '' ? '0' : text)
+const speakable = (minor: bigint | null) => (minor === null ? '' : moneyForSpeech(minor, currency.value, minorUnit.value, locale.value))
+
+/** Set once a sale is saved in the simple layout; shows the tick, the amount and Undo. */
+const saved = ref<{ amountMinor: bigint; offline: boolean; target: UndoTarget } | null>(null)
+function startAgain() {
+  saved.value = null
+  amount.value = null
+  received.value = null
+  amountText.value = ''
+  receivedText.value = ''
+  typing.value = 'amount'
+  partPaid.value = false
+  contactId.value = null
+  payWith.value = catalog.accounts[0]?.id ?? ''
+  when.value = nowLocalInput()
+  error.value = null
+}
 
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
@@ -120,9 +185,18 @@ async function submit() {
       note: note.value.trim() || null,
     })
     const offline = isSavedOnDevice(result)
+    const target: UndoTarget = isSavedOnDevice(result)
+      ? { clientOperationId: result.clientOperationId }
+      : { transactionId: result.transaction_id }
+    if (simple.value) {
+      saved.value = { amountMinor: amount.value, offline, target }
+      return
+    }
     if (offline) notice.value = t('sync.savedOnDevice')
     try {
-      await router.push({ name: 'daybook', query: { saved: offline ? 'offline' : 'sale' } })
+      // The daybook's "saved" note offers Undo, so it is told which entry this was.
+      const which = 'transactionId' in target ? { tx: target.transactionId } : { op: target.clientOperationId }
+      await router.push({ name: 'daybook', query: { saved: offline ? 'offline' : 'sale', ...which } })
     } catch {
       // Offline, the next screen may not be downloaded yet. The note stays on this page.
       if (!offline) error.value = t('errors.generic')
@@ -143,7 +217,77 @@ function nowLocalInput(): string {
 
 <template>
   <PageHeader :title="t('sale.add')" back />
-  <form class="p-4 space-y-5 max-w-lg" @submit.prevent="submit">
+
+  <!-- Easy mode: number pad and pictures. No keyboard is needed for a sale paid in full. -->
+  <form v-if="simple" class="p-4 space-y-5 max-w-lg mx-auto" data-testid="easy-sale" @submit.prevent="submit">
+    <!-- Each figure is a button that says where the pad types; its speaker sits beside it, not inside. -->
+    <div class="grid gap-2" :class="mode === 'part' ? 'grid-cols-2' : 'grid-cols-1'">
+      <div class="relative">
+        <button
+          type="button"
+          class="w-full rounded-2xl border-2 bg-white px-3 py-3 text-left"
+          :class="typing === 'amount' ? 'border-brand-700' : 'border-slate-200'"
+          :aria-pressed="typing === 'amount'"
+          data-testid="easy-amount"
+          @click="typing = 'amount'"
+        >
+          <span class="block pr-10 text-sm font-medium text-slate-700">{{ t('sale.amount') }}</span>
+          <span class="block text-4xl font-semibold tabular-nums break-all text-slate-900">{{ shownText(amountText) }}</span>
+          <span class="block text-sm text-slate-600">{{ currency }}</span>
+        </button>
+        <ListenButton class="absolute top-1 right-1" :text="`${t('sale.amount')}. ${speakable(amount)}`" />
+      </div>
+      <div v-if="mode === 'part'" class="relative">
+        <button
+          type="button"
+          class="w-full rounded-2xl border-2 bg-white px-3 py-3 text-left"
+          :class="typing === 'received' ? 'border-brand-700' : 'border-slate-200'"
+          :aria-pressed="typing === 'received'"
+          data-testid="easy-received"
+          @click="typing = 'received'"
+        >
+          <span class="block pr-10 text-sm font-medium text-slate-700">{{ t('easy.paidNow') }}</span>
+          <span class="block text-4xl font-semibold tabular-nums break-all text-slate-900">{{ shownText(receivedText) }}</span>
+          <span class="block text-sm text-slate-600">{{ currency }}</span>
+        </button>
+        <ListenButton class="absolute top-1 right-1" :text="`${t('easy.paidNow')}. ${speakable(received)}`" />
+      </div>
+    </div>
+    <NumberPad v-model="padText" :minor-unit="minorUnit" />
+    <PictureChoices v-model="paidState" :legend="t('easy.didTheyPay')" name="easy-paid" :options="paidOptions" />
+    <PictureChoices
+      v-if="mode !== 'none' && accountOptions.length > 1"
+      v-model="payWith"
+      :legend="t('sale.paidHow')"
+      name="easy-account"
+      :options="accountOptions"
+    />
+    <p v-if="credit !== null && credit > 0n" class="text-lg font-semibold text-slate-900">
+      {{ t('sale.onCredit') }}: {{ formatMoney(credit, currency, locale) }}
+    </p>
+    <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
+    <div
+      class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
+    >
+      <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
+      <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+      <button type="button" class="w-full text-sm text-brand-800 underline min-h-11" @click="simple = false">{{ t('easy.fullForm') }}</button>
+    </div>
+    <SavedSheet
+      v-if="saved && business.current"
+      :business-id="business.current.id"
+      :amount-minor="saved.amountMinor"
+      :currency="currency"
+      :minor-unit="minorUnit"
+      :offline="saved.offline"
+      :target="saved.target"
+      :may-undo="canUndo(business.current.role)"
+      @again="startAgain"
+      @done="router.replace({ name: 'home' })"
+    />
+  </form>
+
+  <form v-else class="p-4 space-y-5 max-w-lg" @submit.prevent="submit">
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
     <MoneyInput v-model="amount" :label="t('sale.amount')" :currency="currency" :minor-unit="minorUnit" />
     <ChoiceButtons v-model="payWith" :legend="t('sale.paidHow')" name="pay-with" :options="payOptions" />
@@ -187,6 +331,9 @@ function nowLocalInput(): string {
     >
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
       <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+      <button v-if="easy.active.value" type="button" class="w-full text-sm text-brand-800 underline min-h-11" @click="simple = true">
+        {{ t('easy.simpleForm') }}
+      </button>
     </div>
   </form>
 </template>

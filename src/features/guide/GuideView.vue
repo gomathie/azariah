@@ -395,6 +395,12 @@ function marked(span: Span): { text: string; hit: boolean }[] {
               class="block rounded-xl bg-brand-700 text-white font-semibold px-4 min-h-14 leading-[3.5rem] text-center"
               >{{ t('guide.readUser') }}</RouterLink
             >
+            <RouterLink
+              :to="{ name: 'privacy' }"
+              class="mt-3 block rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold px-4 min-h-14 leading-[3.5rem] text-center"
+              data-testid="about-privacy"
+              >{{ t('settings.privacy') }}</RouterLink
+            >
           </div>
         </template>
         <p v-else-if="!error" class="text-slate-600">{{ t('app.loading') }}</p>

@@ -2,6 +2,7 @@
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import BrandMark from '@/components/BrandMark.vue'
+import ListenButton from '@/components/ui/ListenButton.vue'
 import ProfileMenu from '@/components/ui/ProfileMenu.vue'
 import { useAuthStore } from '@/stores/auth'
 
@@ -25,6 +26,7 @@ const auth = useAuthStore()
       </button>
       <BrandMark v-if="!back" class="size-9 shrink-0 md:hidden" />
       <h1 class="text-lg font-semibold text-slate-900 truncate flex-1">{{ title }}</h1>
+      <ListenButton v-if="auth.isSignedIn" :text="title" />
       <slot name="actions" />
       <ProfileMenu v-if="auth.isSignedIn" />
     </div>

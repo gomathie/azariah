@@ -10,6 +10,8 @@ import { useBusinessStore } from '@/stores/business'
 import { useSyncStore } from '@/stores/sync'
 import { friendlyDate } from '@/utils/dates'
 import EntryRow from '@/features/daybook/EntryRow.vue'
+import { canUndo, undoSaved, type UndoTarget } from '@/features/sales/undo'
+import { errorKey } from '@/utils/errorMessage'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -28,6 +30,34 @@ const savedMessage = computed(() => {
   if (route.query.saved === 'offline') return t('sync.savedOnDevice')
   return ''
 })
+
+// Straight after a sale is saved, the note offers Undo to the people who may reverse an entry.
+const undoTarget = computed<UndoTarget | null>(() => {
+  const { tx, op } = route.query
+  if (typeof tx === 'string' && /^[0-9a-f-]{36}$/i.test(tx)) return { transactionId: tx }
+  if (typeof op === 'string' && /^[0-9a-f-]{36}$/i.test(op)) return { clientOperationId: op }
+  return null
+})
+const undoing = ref(false)
+const undone = ref(false)
+const showUndo = computed(() => !!undoTarget.value && !undone.value && !banner.value && canUndo(business.current?.role))
+
+async function undo() {
+  const id = business.current?.id
+  if (!id || !undoTarget.value || undoing.value) return
+  undoing.value = true
+  error.value = null
+  try {
+    await undoSaved(id, undoTarget.value, t('easy.undoReason'))
+    undone.value = true
+    banner.value = t('easy.undone')
+    await loadFirst()
+  } catch (e) {
+    error.value = t(errorKey(e))
+  } finally {
+    undoing.value = false
+  }
+}
 
 /** Rows arrive newest first; consecutive rows of one business date share a heading. */
 const groups = computed(() => {
@@ -92,7 +122,21 @@ const dayLabel = (iso: string) =>
     </template>
   </PageHeader>
   <section class="p-4 md:p-6 space-y-3 max-w-4xl mx-auto">
-    <AppAlert v-if="savedMessage" kind="success">{{ savedMessage }}</AppAlert>
+    <AppAlert v-if="savedMessage" kind="success">
+      <span class="flex flex-wrap items-center justify-between gap-2">
+        <span>{{ savedMessage }}</span>
+        <button
+          v-if="showUndo"
+          type="button"
+          class="min-h-11 px-3 rounded-lg border border-emerald-800 font-semibold disabled:opacity-60"
+          :disabled="undoing"
+          data-testid="undo"
+          @click="undo"
+        >
+          {{ t('easy.undo') }}
+        </button>
+      </span>
+    </AppAlert>
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <p v-if="!error && rows.length === 0" class="text-slate-600">{{ t('daybook.empty') }}</p>
     <div v-for="group in groups" :key="group.date" class="space-y-2">

@@ -119,18 +119,31 @@ Le bouton rond en haut à droite ouvre votre menu : votre boutique, une autre bo
 
 Les paramètres sont rangés par groupes :
 
-- **Votre boutique** : Détails de la boutique (nom, téléphone, moyens de paiement), Personnes et téléphones, Comptes d'argent.
+- **Votre boutique** : Détails de la boutique (nom, téléphone, moyens de paiement, et **Personnel** : qui peut utiliser la boutique), Comptes d'argent.
 - **Azaria Plus** : ce que vous avez maintenant. « Gratuit pour l'instant » veut dire qu'Azaria est gratuit pour tout le monde en ce moment.
 - **Ce téléphone** : la langue, et **Enregistré sur ce téléphone**, qui montre les entrées qui attendent d'être envoyées.
 - **Vous** : votre profil, et Se déconnecter.
-- **Aide** : les guides, Aide, À propos d'Azaria et Confidentialité.
+- **Aide** : les guides, Aide et À propos d'Azaria. **Confidentialité** s'ouvre en bas de la page À propos.
 - **Vos données** (propriétaire seulement) : Télécharger toutes mes données.
 
 ## Azaria Plus
 
 Enregistrer les ventes et les dépenses, voir qui vous doit, le journal, les rapports et le téléchargement de vos données sont gratuits et le restent.
 
-Azaria Plus ajoute les **liens clients** : envoyez à un client un lien privé vers une facture ou un reçu, qu'il ouvre sur n'importe quel téléphone, sans compte. L'écran Azaria Plus montre ce que vous obtenez, vous laisse **essayer gratuitement** sans paiement, et affiche le prix. Tant qu'Azaria est gratuit pour tout le monde, vous avez déjà Plus et rien ne vous demande de payer.
+Azaria Plus ajoute trois choses :
+
+- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit le titre de la page ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint.
+- **Mode facile.** Activez-le dans Paramètres, sous **Ce téléphone**. L'accueil devient trois grands boutons (**J'ai vendu quelque chose**, **J'ai dépensé de l'argent**, **Qui me doit de l'argent**) avec ce que vous avez vendu aujourd'hui ; **Plus** ouvre l'accueil complet. Une vente se tape sur un pavé de chiffres à l'écran, avec des images pour payé en entier, payé en partie et pas encore payé : pas besoin de clavier. Chaque personne choisit le mode facile sur son propre téléphone.
+- **Liens clients** : envoyez à un client un lien privé vers une facture ou un reçu, qu'il ouvre sur n'importe quel téléphone, sans compte.
+
+L'écran Azaria Plus montre ce que vous obtenez, vous laisse **essayer gratuitement** sans paiement, et affiche le prix. Tant qu'Azaria est gratuit pour tout le monde, vous avez déjà Plus et rien ne vous demande de payer.
+
+## Annuler, et la petite visite
+
+C'est gratuit pour tout le monde.
+
+- **Annuler.** Juste après l'enregistrement d'une vente, un propriétaire ou un administrateur voit **Annuler**. Touchez-le et la vente est reprise : rien n'est supprimé, le journal montre l'entrée comme annulée. Une vente qui attend encore sur le téléphone est simplement retirée. Le personnel ne voit pas Annuler.
+- **Petite visite.** Une nouvelle boutique se voit proposer quatre écrans qui montrent comment noter une vente, noter une dépense, voir qui vous doit de l'argent, et écouter. Rouvrez-la depuis Paramètres, sous **Aide**.
 
 ## Si quelqu'un vous a parlé d'Azaria
 
@@ -141,7 +154,8 @@ Quand vous créez votre boutique, il y a une ligne facultative : **Qui vous a pa
 Un chargé de comptes amène des boutiques sur Azaria. Si l'équipe Azaria vous a donné ce rôle, le bouton rond en haut à droite contient une ligne **Chargé de comptes**. Cette page montre :
 
 - **Votre code** et votre lien. Touchez **Partager sur WhatsApp** ou **Copier le lien**. Une boutique qui s'inscrit avec votre lien, ou saisit votre code à la création, est à vous.
-- **Ce que vous gagnez** : votre part de ce que vos boutiques paient pour Azaria Plus. **En attente** est gagné mais encore dans les jours d'attente ; **Prêt à payer** peut vous être payé ; **Payé à vous** a été envoyé, avec le numéro de transaction sur chaque ligne.
+- **Votre code QR** : le même lien en image. Montrez-le sur votre téléphone, ou touchez **Enregistrer l'image** et imprimez-le. Le commerçant le vise avec son appareil photo et arrive sur votre lien.
+- **Ce que vous gagnez** : votre part de ce que vos boutiques paient pour Azaria Plus. **En attente** est gagné mais encore dans les jours d'attente ; **Prêt à payer** peut vous être payé ; **Payé à vous** a été envoyé, avec le numéro de transaction sur chaque ligne. **Télécharger le relevé (PDF)** vous donne tout cela sur papier.
 - **Boutiques que vous avez amenées**, celles qui ont besoin d'une visite d'abord : Plus qui se termine dans la semaine, puis les boutiques qui n'ont pas commencé, puis celles devenues calmes. **Écrire sur WhatsApp** ouvre un message prêt ; vous choisissez la personne.
 
 Vous ne voyez les ventes, les clients ni l'argent d'aucune boutique.

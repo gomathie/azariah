@@ -22,6 +22,8 @@ export type AzariaErrorCode =
   | 'AZ_EXCEEDS_LOAN'
   | 'AZ_LOAN_HAS_REPAYMENTS'
   | 'AZ_CODE_TAKEN'
+  /** Raised in the app, not the database: an entry saved on the phone was already sent, so it cannot be taken out of the queue. */
+  | 'AZ_UNDO_SENT'
 
 export class RpcError extends Error {
   constructor(

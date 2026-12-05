@@ -3,6 +3,17 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-05 — Easy mode, listen, Undo, the tour; QR code and statement for account managers
+
+- **What:** phases 3 to 5 of the Azaria Plus plan and the two account-manager items. Details and every difference from the plan are in "What was built: phases 3 to 5" at the end of `docs/superpowers/plans/2026-11-23-azaria-plus-easy-mode-paystack.md`. Also, at the owner's word during the session: "People and phones" is called **Staff** and sits inside Shop details; Privacy opens from About.
+- **Why Undo is owner and manager only:** it calls `rpc_reverse_transaction`, which has always refused staff, and the Staff page tells owners "Staff cannot undo an entry". A staff-only void window would let a cashier take a sale back after pocketing the cash. Do not add one without the owner's agreement.
+- **Why easy mode is off by default and kept on the phone:** payments are off, so every shop counts as having Plus; on by default would have changed Home for every new shop on the live site. It is per person because an owner and a helper may want different screens. Trade-off: the choice does not follow a person to a new phone.
+- **Why Twi has no voice:** no phone ships one and the plan forbids the machine voice. The speaker shows switched off, with the reason, until clips are recorded.
+- **Why the speaker is not on daybook rows:** a row is a link; a button inside a link fails the accessibility check (axe caught the same fault on the easy sale screen, where the speaker now sits beside the amount button).
+- **Nothing leaves the phone:** speech uses the phone's own voice and the QR code is worked out in the browser (`qrcode-generator`, the one new dependency). No database change.
+- **Checked:** unit 39 files, 260 tests; Playwright 78 of 78 (six needed a second run with fewer workers: shop set-up timed out while every test ran at once); lint, type-check, build.
+- **Not done:** a real Android phone in each language, online and offline; Twi recordings; the market field test. Not committed, not deployed.
+
 ## 2026-12-05 — Errors are told in our own words
 
 - **What:** `src/utils/errorMessage.ts` (`errorKey`), used on sign-in, sign-up, password reset, Profile password, set-up and the quick customer form. New sentences `auth.wrongLogin`, `auth.samePassword`, `auth.weakPassword`, `auth.badEmail` in three languages. The offline queue no longer stores an error's text.

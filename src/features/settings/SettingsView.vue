@@ -5,6 +5,8 @@ import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import SettingsRow from '@/components/ui/SettingsRow.vue'
+import AppSwitch from '@/components/ui/AppSwitch.vue'
+import { useEasyMode } from '@/features/easy/easyMode'
 import { canReadAdminGuide } from '@/features/guide/access'
 import { exportBusiness } from '@/features/settings/api'
 import { LOCALE_NAMES, type Locale } from '@/i18n'
@@ -21,6 +23,7 @@ const auth = useAuthStore()
 const business = useBusinessStore()
 const billing = useBillingStore()
 const sync = useSyncStore()
+const easy = useEasyMode()
 const error = ref<string | null>(null)
 const loading = ref(false)
 
@@ -90,7 +93,6 @@ const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
       <h2 :class="heading">{{ t('settings.groups.shop') }}</h2>
       <div :class="group">
         <SettingsRow icon="home" :title="t('settings.shopDetails')" :hint="t('settings.shopDetailsHint')" :to="{ name: 'business-settings' }" />
-        <SettingsRow icon="people" :title="t('settings.members')" :hint="t('settings.membersHint')" :to="{ name: 'members' }" />
         <SettingsRow icon="payment" :title="t('nav.accounts')" :hint="t('settings.accountsHint')" :to="{ name: 'accounts' }" />
       </div>
     </section>
@@ -107,6 +109,20 @@ const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
       <div :class="group">
         <SettingsRow icon="book" :title="t('settings.language')" :value="LOCALE_NAMES[locale as Locale]" :to="{ name: 'profile' }" />
         <SettingsRow icon="transfer" :title="t('settings.saved')" :hint="waiting" :to="{ name: 'sync' }" />
+        <!-- Easy mode is an aid of Azaria Plus, chosen by each person on their own phone. -->
+        <div class="px-4 py-3 flex items-center justify-between gap-3" data-testid="easy-row">
+          <span class="min-w-0">
+            <span class="block font-medium text-slate-900">{{ t('easy.title') }}</span>
+            <span class="block text-sm text-slate-600">{{ easy.hasPlus.value ? t('easy.hint') : t('easy.needsPlus') }}</span>
+          </span>
+          <AppSwitch
+            :model-value="easy.active.value"
+            :label="t('easy.title')"
+            :state-text="easy.active.value ? t('payMethods.on') : t('payMethods.off')"
+            :disabled="!easy.hasPlus.value"
+            @toggle="easy.setOn($event)"
+          />
+        </div>
       </div>
     </section>
 
@@ -123,9 +139,9 @@ const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
       <div :class="group">
         <SettingsRow icon="book" :title="t('guide.user')" :hint="t('guide.userHint')" :to="{ name: 'guide', params: { which: 'user' } }" />
         <SettingsRow v-if="showAdminGuide" icon="book" :title="t('guide.admin')" :hint="t('guide.adminHint')" :to="{ name: 'guide', params: { which: 'admin' } }" />
+        <SettingsRow icon="speaker" :title="t('tour.title')" :hint="t('tour.hint')" :to="{ name: 'tour' }" />
         <SettingsRow icon="flag" :title="t('nav.help')" :to="{ name: 'help' }" />
         <SettingsRow icon="paper" :title="t('about.title')" :hint="t('about.hint')" :to="{ name: 'about' }" />
-        <SettingsRow icon="shield" :title="t('settings.privacy')" :to="{ name: 'privacy' }" />
       </div>
     </section>
 

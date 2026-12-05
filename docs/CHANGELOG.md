@@ -8,6 +8,11 @@
 
 ### Added
 
+- **Azaria reads to you (Azaria Plus).** Tap the speaker beside a page title or an amount and Azaria says it aloud, in English or French. There is no Twi voice yet.
+- **Easy mode (Azaria Plus).** A simple Home with three large buttons, and a sale typed on a number pad with pictures, so no keyboard is needed. Turn it on in Settings, under This phone.
+- **Undo.** Straight after a sale is saved, an owner or an admin can tap Undo to take it back.
+- **Short tour.** Four screens that show a new shop how Azaria works. It is under Settings, Help.
+- **For account managers:** a QR code of your link to show or print, and a statement of what you earned as a PDF.
 - **Nothing left on the phone.** When entries are saved on your phone with no connection, a bar at the top of every screen says how many, and Azaria sends them by itself as soon as the connection is back. You can also tap **Send now**. If you sign out while entries are still waiting, Azaria asks first.
 - **Settings in groups.** Settings is now arranged as Your shop, Azaria Plus, This phone, You, Help and Your records, each line with a short explanation.
 - **Correct your shop's name.** The owner can change the shop's name under Settings, then Shop details. Invoices and receipts already made keep the old name.
@@ -20,6 +25,7 @@
 
 ### Changed
 
+- **Settings is tidier.** "People and phones" is now called **Staff** and is inside Shop details. Privacy and data opens from the bottom of About.
 - The Twi wording was rewritten in Asante Twi. It still needs a check by a native speaker.
 - When a new version of Azaria is ready, a bar at the top says so, with **Update** and **Later**. Before, the installed app could keep an old version until it was fully closed.
 - **Customer links (Azaria Plus).** Send a customer a private link to an invoice or receipt. They open it on any phone, with no account, see the document as it stands in your books, and can download the PDF. With Plus, the WhatsApp button sends the link. Stop sharing turns a link off for good.

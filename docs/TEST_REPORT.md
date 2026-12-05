@@ -78,3 +78,7 @@ Not run: a real payment through Paystack (no key yet), so a share has only been 
 ## Not claimed
 
 Spec §16, the full Ama's Provision Shop demonstration, is not recorded as passed. No production deploy exists.
+
+## 2026-12-05: easy mode, listen, Undo, tour, QR code and statement
+
+PASS on 2026-12-05. Unit 39 files, 260 tests. Playwright 78 of 78; six passed on a second run with two workers (shop set-up timed out under full load). New: `e2e/easy-mode.spec.ts`, `e2e/sign-in-errors.spec.ts`. Not run: a real Android phone with a real voice. Commands: `npm run test:unit`, `npx playwright test` after easy mode, listen, Undo, tour, QR code and statement.

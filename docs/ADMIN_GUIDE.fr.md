@@ -24,9 +24,9 @@ Un observateur peut seulement consulter.
 - Le fuseau horaire décide à quel jour appartient une entrée. Une vente juste avant minuit compte pour ce jour-là dans votre fuseau.
 - La devise est fixée à la création de la boutique.
 
-## Personnes et téléphones
+## Personnel
 
-Ouvrez Paramètres, puis **Personnel et accès**.
+Ouvrez Paramètres, puis **Détails de la boutique**, puis **Personnel**.
 
 - **Ajouter une personne** : saisissez son nom et le téléphone qu'elle utilise, et choisissez **Personnel** ou **Administrateur**.
 - **Le personnel** enregistre les ventes et les dépenses. **L'administrateur** peut aussi corriger les erreurs et ajouter des personnes.

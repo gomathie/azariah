@@ -319,7 +319,7 @@
   "settings": {
     "title": "Paramètres",
     "business": "Paramètres de l'entreprise",
-    "members": "Personnes et téléphones",
+    "members": "Personnel",
     "privacy": "Confidentialité et données",
     "export": "Télécharger toutes mes données",
     "plus": "Azaria Plus",
@@ -332,7 +332,7 @@
       "records": "Vos données"
     },
     "shopDetails": "Détails de la boutique",
-    "shopDetailsHint": "Nom, téléphone, moyens de paiement",
+    "shopDetailsHint": "Nom, téléphone, moyens de paiement, personnel",
     "membersHint": "Qui peut utiliser cette boutique",
     "accountsHint": "Espèces, Mobile Money et banque",
     "plusFree": "Gratuit pour l’instant",
@@ -373,7 +373,7 @@
     "passwordSaved": "Mot de passe changé."
   },
   "members": {
-    "title": "Personnes et téléphones",
+    "title": "Personnel",
     "intro": "Ajoutez une personne et le téléphone qu'elle utilise. Le personnel note les ventes et les dépenses. Le personnel ne peut pas annuler une entrée, inviter un propriétaire, ni télécharger toute l'entreprise. Un admin peut corriger les erreurs.",
     "name": "Personne",
     "namePlaceholder": "p. ex. Kofi",
@@ -509,7 +509,8 @@
     "AZ_PLUS_REQUIRED": "Cette fonction demande Azaria Plus. Voir Azaria Plus dans Paramètres.",
     "AZ_EXCEEDS_LOAN": "C’est plus que ce qu’il reste à payer sur le prêt.",
     "AZ_LOAN_HAS_REPAYMENTS": "Ce prêt a des remboursements. Annulez d’abord les remboursements, puis le prêt.",
-    "AZ_CODE_TAKEN": "Un autre chargé de comptes utilise déjà ce code."
+    "AZ_CODE_TAKEN": "Un autre chargé de comptes utilise déjà ce code.",
+    "AZ_UNDO_SENT": "Cette entrée a déjà été envoyée. Ouvrez-la dans le journal pour l’annuler."
   },
   "add": {
     "everyday": "Tous les jours",
@@ -876,6 +877,14 @@
       "customerLinks": {
         "title": "Un lien pour votre client",
         "body": "Envoyez une facture ou un reçu sous forme de lien privé. Votre client l’ouvre sur n’importe quel téléphone et peut le télécharger."
+      },
+      "listen": {
+        "title": "Azaria vous fait la lecture",
+        "body": "Touchez le haut-parleur et écoutez le titre de la page ou le montant, en anglais ou en français."
+      },
+      "easy": {
+        "title": "Mode facile",
+        "body": "Un accueil simple avec de grands boutons, et une vente notée avec un pavé de chiffres et des images."
       }
     },
     "alwaysFree": "Toujours gratuit, avec ou sans Plus : enregistrer ventes et dépenses, voir qui vous doit, le journal, les rapports et le téléchargement de vos données.",
@@ -1005,6 +1014,86 @@
     "rowCancelled": "Annulé : le paiement de la boutique a été remboursé",
     "rowWaiting": "Peut être payé à partir du {date}",
     "rowPayable": "Prêt à payer",
-    "more": "Afficher plus"
+    "more": "Afficher plus",
+    "qrTitle": "Votre code QR",
+    "qrHint": "Imprimez-le ou montrez-le sur votre téléphone. Le commerçant le vise avec son appareil photo et arrive sur votre lien.",
+    "qrSave": "Enregistrer l’image",
+    "qrAlt": "Code QR de votre lien, code {code}",
+    "statement": "Télécharger le relevé (PDF)",
+    "statementTitle": "Relevé du chargé de comptes",
+    "statementSubtitle": "Code {code} · fait le {date}",
+    "statementNone": "Rien de gagné pour le moment.",
+    "statementCut": "Seuls les {n} derniers gains figurent ici.",
+    "colEarned": "Gagné",
+    "colDate": "Date",
+    "colShop": "Boutique",
+    "colShare": "Votre part",
+    "colAmount": "Montant",
+    "colState": "Où cela en est",
+    "rowState": {
+      "paid": "Payé",
+      "cancelled": "Annulé",
+      "waiting": "En attente",
+      "payable": "Prêt à payer"
+    }
+  },
+  "listen": {
+    "label": "Écouter",
+    "noVoice": "Il n’y a pas encore de voix en twi. Passez en anglais ou en français pour écouter."
+  },
+  "easy": {
+    "title": "Mode facile",
+    "hint": "Un accueil simple, et une vente avec un pavé de chiffres et des images.",
+    "needsPlus": "Fait partie d’Azaria Plus.",
+    "pad": "Pavé de chiffres",
+    "padBack": "Effacer",
+    "padPoint": "Virgule",
+    "paidNow": "Payé maintenant",
+    "didTheyPay": "Le client a-t-il payé ?",
+    "fullForm": "Utiliser le formulaire complet",
+    "simpleForm": "Utiliser le formulaire simple",
+    "savedOnPhone": "Enregistré sur ce téléphone",
+    "savedSpoken": "Vente enregistrée. {amount}.",
+    "undoneSpoken": "Retiré. {amount} n’a pas été enregistré.",
+    "undone": "Retiré",
+    "undoneNote": "Rien n’a été enregistré.",
+    "another": "Ajouter une autre vente",
+    "done": "Terminé",
+    "undo": "Annuler",
+    "undoReason": "Annulé juste après l’enregistrement",
+    "sold": "J’ai vendu quelque chose",
+    "spent": "J’ai dépensé de l’argent",
+    "owesMe": "Qui me doit de l’argent",
+    "soldToday": "Vendu aujourd’hui",
+    "more": "Plus",
+    "simpleHome": "Revenir à la vue simple"
+  },
+  "tour": {
+    "title": "Petite visite",
+    "hint": "Quatre écrans qui montrent comment marche Azaria",
+    "offer": "Nouveau ici ? Voyez comment marche Azaria en une minute.",
+    "show": "Montrez-moi",
+    "progress": "Écran {n} sur {total}",
+    "back": "Retour",
+    "next": "Suivant",
+    "done": "Terminé",
+    "skip": "Passer la visite",
+    "turnOnEasy": "Activer le mode facile",
+    "sale": {
+      "title": "Noter une vente",
+      "body": "Touchez Ajouter, puis Entrée d’argent. Tapez le montant et touchez Enregistrer."
+    },
+    "spend": {
+      "title": "Noter l’argent dépensé",
+      "body": "Touchez Ajouter, puis Sortie d’argent. Tapez ce que vous avez payé et touchez Enregistrer."
+    },
+    "owes": {
+      "title": "Voir qui vous doit de l’argent",
+      "body": "Ouvrez Clients. Chaque personne montre ce qu’elle doit encore."
+    },
+    "listen": {
+      "title": "Touchez le haut-parleur pour écouter",
+      "body": "Partout où vous voyez le haut-parleur, touchez-le et Azaria lit les mots ou le montant à voix haute."
+    }
   }
 }

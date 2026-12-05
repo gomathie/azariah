@@ -2,7 +2,7 @@
 
 Written 2026-11-23. Status: phases 1 and 2 (billing and Paystack) and discount codes are built and checked locally
 on 2026-11-23, at the owner's request, with the section 2 recommendations assumed and placeholder prices. No payment
-has been made against Paystack yet (task 2.3). Phases 3 to 7 are not started. This plan is separate from the MVP plan
+has been made against Paystack yet (task 2.3). Phases 3 to 5 were built on 2026-12-05 (see "What was built: phases 3 to 5" at the end). Phases 6 and 7 are not started. This plan is separate from the MVP plan
 (`2026-11-16-azaria-mvp.md`); do not start it until the owner has answered the decisions in section 2.
 
 ## 1. Goal
@@ -248,3 +248,17 @@ release should be phases 1 to 3 together.
 - Paystack, Mobile Money in Ghana (authorisations are not reusable): https://paystack.com/docs/v2/gh/payments/channels/mobile-money
 - Paystack, Subscriptions: https://paystack.com/docs/payments/subscriptions/
 - Paystack support, "Pay with Mobile Money": https://support.paystack.com/hc/en-us/articles/360012174020-Pay-with-Mobile-Money
+
+## What was built: phases 3 to 5 (2026-12-05)
+
+Built and checked locally. No database change. Where the build differs from sections 3 and 6:
+
+- **Listen (phase 3).** `src/utils/speak.ts` (the phone's own voice), `src/utils/amountWords.ts` (amounts in words, English and French, bigint), `ListenButton.vue`. The speaker is on every page title, the Home totals, the summary cards, the easy sale amounts, the saved sheet, the Plus benefits (free there) and the tour (free there). It is not on form labels or on daybook rows: a row is a link, and a button inside a link is not allowed.
+- **Twi (3.4).** No clips exist, so in Twi the speaker is shown switched off with the reason. No machine voice ships.
+- **Picture sale (4.1).** A second layout of `AddSaleView.vue` with `NumberPad.vue` and `PictureChoices.vue`; same `rpc_create_sale`. A sale paid in full needs no keyboard. A sale on credit still needs the customer's name typed once, the first time.
+- **Saved sheet and Undo (4.2, 4.3).** `SavedSheet.vue` in the easy layout; on the full form the daybook's "Sale recorded" note carries the Undo button. Undo uses the existing `rpc_reverse_transaction`, so it is for an owner or a manager only, as the Staff page has always said ("Staff cannot undo an entry"). No new function was added: letting staff void their own sales would open the theft the existing rule closes. A sale still in the offline queue is taken out of the queue.
+- **Simple Home (5.1).** `SimpleHome.vue`. The choice is kept per person on the phone (`azaria.easy.<user id>` in localStorage), not in the database, and it is **off by default**. The plan said on by default for new Plus shops; with payments off every shop counts as having Plus, so that would have changed Home for every new shop on the live site.
+- **Tour (5.2).** `TourView.vue` at `/tour`: four screens, a moving finger, read aloud after each tap. Offered once on Home to a shop with no entries, and always under Settings, Help. It is free, not Plus only.
+- **Offline.** `src/features/easy/plus.ts` keeps the last answer about Plus on the phone: until the paid date plus seven days, or thirty days when there is no end date.
+- **Tests.** Unit: `amountWords`, `numberPad`, `easy`, `undo`. Browser: `e2e/easy-mode.spec.ts` (five tests, with axe on the simple Home, the easy sale and the tour).
+- **Not done.** The check on a real Android phone in each language, online and offline (the browser tests use a stand-in voice). Twi recordings. The field test (phase 6).
