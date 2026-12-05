@@ -95,3 +95,13 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
 - Why: the owner will employ a support team to serve shops and wants them able to fix a shop's records directly, with himself deciding who may do what.
 - Cost accepted: one stolen admin password with `edit_shops` exposes and can alter every shop. Two-step sign-in for admins should come before the team grows.
 - Rule for later work: a new admin function names the right it needs with `assert_platform_admin('<right>')`, or `assert_super_admin()`. A new table that holds rights is closed to the API. `supabase/tests/0016_support_access.test.sql` pins who can do what.
+
+## ADR-012 Loans are money owed, not sales or spending
+
+- Decided on 2026-12-05 after shop feedback: there was no way to record a loan, so shops booked it as a sale or as owner money, and booked each payment back as an expense.
+- Two kinds of entry, `loan_received` and `loan_repayment`, move money without counting as a sale or as spending. `loans` holds who lent and how much; `loan_repayments` ties each payment to its loan. What is still owed comes from `v_loan_balances` (ADR-003), never from a stored balance.
+- Interest and charges are a real cost. The person says how much of a payment was interest; that part is saved as an ordinary `expense` in the category "Loan interest", so every report counts it with no change to the report functions. The rest reduces the loan.
+- A loan taken before the shop used Azaria is recorded with no money account: the loan exists, no balance changes.
+- Owner and manager only, as for undoing an entry. A payment may not take off more than is owed (`AZ_EXCEEDS_LOAN`). A loan with payments cannot be undone until its payments are (`AZ_LOAN_HAS_REPAYMENTS`); the check is a trigger on `transactions`, so `rpc_reverse_transaction` is unchanged.
+- Ruled out: a generic "other money in" entry (nothing would show what is left to pay); storing an outstanding amount on the loan; interest as a separate kind of entry (reports would each need to learn it).
+- Not covered: money the shop lends to others, due dates and reminders.

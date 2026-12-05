@@ -64,6 +64,12 @@ A cheque you receive stays under Cheque until you take it to the bank; then use 
 
 When you pay cash into Mobile Money or the bank, tap **Add**, then **Move money**. Choose the two accounts and the amount. Your sales and expenses do not change; only the two balances do.
 
+## Loans
+
+When you borrow money for the business, tap **Add**, then **Loans**, then **I took a loan**. Enter who lent you the money, how much, and where the money went. A loan is not a sale, so your sales do not change.
+
+Each time you pay some back, open the loan and tap **Pay back**. Enter all the money you paid. If part of it was interest or charges, enter that part too: it is saved as spending under "Loan interest", and the rest comes off the loan. The Loans screen and Home show what is still to pay.
+
 ## The daybook
 
 The daybook lists everything, newest first, grouped by day.

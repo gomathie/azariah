@@ -55,6 +55,15 @@ Audit actions added: `billing.trial_started`, `billing.paid`, `billing.discount_
 - `email_confirmations`: one row per person whose email is proved. `user_id` (primary key, the Supabase Auth user), `email` (lower case; a row for an older address does not count), `confirmed_at`. Not tied to a shop. No grant and no policy: only `rpc_email_confirmation()` reads or writes it.
 - `rpc_email_confirmation()` returns `{confirmed, email}` for the signed-in person. It writes the row only when the signed session shows the person came in through a code or link sent to the mailbox, or when Supabase's own confirmation email was followed.
 
+### Loans (2026-12-05)
+
+| Table | What it holds |
+|---|---|
+| `loans` | `business_id`, `lender_name` (1 to 120), `principal_minor`, `currency_code`, `taken_on`, `note`, `transaction_id` (the `loan_received` entry, unique), `created_by`. One row per loan. Members read; only `rpc_record_loan` writes. |
+| `loan_repayments` | `business_id`, `loan_id`, `transaction_id` (the `loan_repayment` entry, unique), `principal_minor`. The part of a payment that came off the loan. Interest is not here; it is an `expense` entry. Members read; only `rpc_record_loan_repayment` writes. |
+
+Transaction kinds added: `loan_received`, `loan_repayment`. Audit actions added: `loan.recorded`, `loan.repaid`. Error codes added: `AZ_EXCEEDS_LOAN`, `AZ_LOAN_HAS_REPAYMENTS`.
+
 ## Status
 
 - Transaction status: `posted` or `reversed`. A reversal is a new posted transaction of kind `reversal`. The original becomes `reversed`.
@@ -66,6 +75,7 @@ Audit actions added: `billing.trial_started`, `billing.paid`, `billing.discount_
 
 - `v_account_balances`: sum of movements for each account. There is no stored balance.
 - `v_customer_balances`: receivable amount minus allocations, ignoring reversed receivables.
+- `v_loan_balances`: one row per loan whose entry still stands, with `repaid_minor` (posted payments only) and `outstanding_minor`. An undone loan is absent.
 
 ## Dates
 

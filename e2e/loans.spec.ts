@@ -8,6 +8,9 @@ test('a loan is recorded, part is paid back with interest, and Home shows what i
   await signUpAndCreateBusiness(page)
 
   await openAdd(page)
+  // On a phone the less frequent choices are folded under "Other things".
+  const more = page.getByRole('button', { name: 'Other things' })
+  if (await more.isVisible()) await more.click()
   await page.getByRole('link', { name: /Loans/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Loans' })).toBeVisible()
   await expect(page.getByText('No loans yet')).toBeVisible()

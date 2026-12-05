@@ -18,6 +18,12 @@ CSV cells that start with `=`, `+`, `-`, or `@` are prefixed with `'` so a sprea
 
 The cash-movement check for scenarios A–H expects net 26500 minor units (GHS 265) with the transfer present and not counted. That SQL test is written and has not been run.
 
+## Loans (2026-12-05)
+
+- A loan received and a loan payment are not in Sales, Money received, Operating expenses or Stock purchases. They are in Cash movement and in net cash movement, because money did move.
+- Interest or charges paid on a loan are an `expense` in the category "Loan interest", so they are in Operating expenses.
+- The dashboard key `loans_owed_minor` is the sum of `outstanding_minor` from `v_loan_balances`. Like customer debts, it is the current figure, not limited by the date range.
+
 ## Breakdowns and downloads (2026-11-22)
 
 Each total above is unchanged. Four reports now also return `lines`, grouped in the database:

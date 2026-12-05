@@ -32,6 +32,8 @@ test('everyday screens have no serious accessibility problems', async ({ page })
     ['/add/expense', 'Add expense'],
     ['/customers', 'Customers'],
     ['/reports', 'Reports'],
+    ['/loans', 'Loans'],
+    ['/loans/new', 'I took a loan'],
     ['/settings/business', 'Business settings'],
   ]
   for (const [path, heading] of screens) {

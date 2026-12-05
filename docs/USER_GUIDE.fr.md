@@ -64,6 +64,12 @@ Un chèque reçu reste sous Chèque jusqu’à ce que vous le déposiez ; utilis
 
 Quand vous déposez des espèces sur Mobile Money ou à la banque, touchez **Ajouter**, puis **Déplacer de l'argent**. Choisissez les deux comptes et le montant. Vos ventes et vos dépenses ne changent pas ; seuls les deux soldes changent.
 
+## Prêts
+
+Quand vous empruntez de l'argent pour le commerce, touchez **Ajouter**, puis **Prêts**, puis **J'ai pris un prêt**. Indiquez qui vous a prêté l'argent, combien, et où l'argent est allé. Un prêt n'est pas une vente : vos ventes ne changent pas.
+
+Chaque fois que vous remboursez, ouvrez le prêt et touchez **Rembourser**. Saisissez tout l'argent payé. Si une part était des intérêts ou des frais, saisissez-la aussi : elle est enregistrée comme dépense sous « Loan interest », et le reste est retiré du prêt. L'écran Prêts et l'Accueil montrent ce qu'il reste à payer.
+
 ## Le journal
 
 Le journal liste tout, du plus récent au plus ancien, regroupé par jour.

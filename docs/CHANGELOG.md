@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Loans.** Record money you borrow for the business and each payment back, under **Add**, then **Loans**. A loan is kept out of your sales, and paying it back is kept out of your spending. If part of a payment was interest or charges, enter that part and it is saved as spending under "Loan interest". The Loans screen and Home show what is still to pay. For a loan you took before using Azaria, choose "I already received this money". Owners and managers only.
+
 ### Changed
 
 - When a new version of Azaria is ready, a bar at the top says so, with **Update** and **Later**. Before, the installed app could keep an old version until it was fully closed.
