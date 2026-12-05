@@ -105,7 +105,9 @@ Local stack, branch `develop`, uncommitted.
 | E2E-1205P | `npx playwright test --workers=3` | 79 of 82 in the full run; the three failures (`accessibility` public pages, `account-manager` sign-up through a link, `add-sale` partly paid) passed on a rerun with two workers. No spec covers the new control. |
 | LINT-1205P | `npm run lint`, `npm run type-check`, `npm run build` | PASS. |
 
-Not run: the migration against the cloud database.
+| CLOUD-1205P | `supabase db push --dry-run --remote`, then `db push --remote` | Dry run listed only `20261211000100`; pushed; second dry run: up to date. Read back: table with RLS on and no grants, function closed to visitors. Live site carries the new wording. |
+
+Not run: the switch on a live shop.
 
 ## Not run
 

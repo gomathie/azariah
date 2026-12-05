@@ -12,7 +12,7 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - **Trade-off the owner should know:** an admin right covers every shop. A person with `plus` can give Plus to any shop, not only shops they brought. It earns them nothing (no payment, no share) and is audited with a reason, but it is free Plus. Limiting the right to a manager's own shops is not built.
 - **Off wins over everything:** a shop switched off has no Plus even while payments are off for everyone. Do not "fix" this; it is the point of the off switch.
 - **Checked:** SQL 32 files, 756 tests (`0032_plus_switch` 21; `0016` now expects five rights for a superadmin); unit 42 files, 279 tests (two unrelated date and money tests timed out in the full run under load and passed alone); Playwright 82 of 82 (three failed under load in the full run and passed on a rerun with two workers); lint, type-check, build.
-- **Not deployed.** Push `20261211000100` (dry run, owner's go-ahead) before a site that holds this work is built from `main`. No browser test covers the control (the support console specs need a local platform admin).
+- **Deployed on 2026-12-05 at the owner's request:** `20261211000100` pushed after a dry run that listed only it; cloud read back; live site read back. No browser test covers the control (the support console specs need a local platform admin).
 
 ## 2026-12-05 — Password change, security review, voice off by default
 
