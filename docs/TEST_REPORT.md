@@ -92,7 +92,7 @@ Local stack, branch `develop`, uncommitted.
 | LINT-1205S | `npm run lint`, `npm run type-check`, `npm run build` | PASS. |
 | ADVISOR-1205S | Supabase security advisor, cloud, read only | No errors. Warnings: leaked-password protection is off; functions that run with the database's rights are callable by signed-in people (by design, ADR-002; each checks the caller). |
 
-Not run: the hardening migration against the cloud database (not pushed). The cloud auth settings were not changed; they are dashboard switches.
+Cloud, night of 2026-12-05: the dry run listed only `20261210000100`; pushed at the owner's request; a read-only query found no function open to everyone, two functions callable by visitors, no direct update on `businesses`, four new cleaning triggers and two new limits. The live bundle carries the new password wording. The cloud auth settings were not changed; they are dashboard switches.
 
 ## Not run
 
