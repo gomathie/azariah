@@ -94,6 +94,16 @@ Local stack, branch `develop`, uncommitted.
 
 Cloud, night of 2026-12-05: the dry run listed only `20261210000100`; pushed at the owner's request; a read-only query found no function open to everyone, two functions callable by visitors, no direct update on `businesses`, four new cleaning triggers and two new limits. The live bundle carries the new password wording. The cloud auth settings were not changed; they are dashboard switches.
 
+## Account manager with admin rights: own shops only (2026-12-05)
+
+Local stack, branch `develop`.
+
+| ID | Command | Result |
+|---|---|---|
+| SQL-1205S | `supabase test db` | PASS. 33 files, 780 tests. New: `0033_manager_admin_scope` (24). Changed: `0032_plus_switch` tags the shop first. |
+| UNIT-1205S | `npm run test:unit` | PASS. 43 files, 282 tests. New: `SupportConsoleView.spec.ts` (3). |
+| LINT-1205S | `npm run lint`, `npm run type-check`, `npm run build` | PASS. |
+
 ## Azaria Plus switched for one shop (2026-12-05)
 
 Local stack, branch `develop`, uncommitted.

@@ -58,6 +58,8 @@ export const useBusinessStore = defineStore('business', () => {
   const superAdmin = ref(false)
   /** What this admin may do: view_shops, edit_shops, suspend_shops, billing, plus. Set by a superadmin. */
   const adminRights = ref<string[]>([])
+  /** True for an admin who is also an account manager: the database shows them only the shops tagged to them. */
+  const ownShopsOnly = ref(false)
   /** Not an admin role: an account manager sees their own code, shops and earnings, never a shop's books. */
   const accountManager = ref<AccountManagerInfo | null>(null)
   /**
@@ -103,17 +105,19 @@ export const useBusinessStore = defineStore('business', () => {
       }
       // A database without the support migration simply has no admins; that must not block sign-in.
       try {
-        const who = await callRpc<{ is_platform_admin?: boolean; is_super?: boolean; rights?: string[] }>(
+        const who = await callRpc<{ is_platform_admin?: boolean; is_super?: boolean; rights?: string[]; own_shops_only?: boolean }>(
           'rpc_admin_whoami',
           {},
         )
         platformAdmin.value = who?.is_platform_admin === true
         superAdmin.value = who?.is_super === true
         adminRights.value = Array.isArray(who?.rights) ? who.rights : []
+        ownShopsOnly.value = who?.own_shops_only === true
       } catch {
         platformAdmin.value = false
         superAdmin.value = false
         adminRights.value = []
+        ownShopsOnly.value = false
       }
       // The same for account managers: a database without them, or a failed call, means "not one".
       try {
@@ -210,6 +214,7 @@ export const useBusinessStore = defineStore('business', () => {
     platformAdmin.value = false
     superAdmin.value = false
     adminRights.value = []
+    ownShopsOnly.value = false
     accountManager.value = null
     supportBusiness.value = null
     loaded.value = false
@@ -232,6 +237,7 @@ export const useBusinessStore = defineStore('business', () => {
     platformAdmin,
     superAdmin,
     adminRights,
+    ownShopsOnly,
     accountManager,
     can,
     supportBusiness,

@@ -965,7 +965,13 @@ isOneToOne: true
                 }
           }
           Functions: {
-            "admin_shop_activity":
+            "admin_own_shops_only":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"admin_sees_shop":
+{ Args: { "p_business_id": string }; Returns: boolean
+                           },
+"admin_shop_activity":
 { Args: { "p_last_entry": string }; Returns: string
                            },
 "apply_customer_deposit":
@@ -973,6 +979,12 @@ isOneToOne: true
                            },
 "assert_account_manager":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"assert_admin_sees_all":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"assert_admin_sees_shop":
+{ Args: { "p_business_id": string }; Returns: undefined
                            },
 "assert_member":
 { Args: { "p_business_id": string,"p_roles"?: (Database["public"]['Enums']["business_role"])[] }; Returns: undefined

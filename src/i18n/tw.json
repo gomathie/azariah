@@ -835,7 +835,9 @@
     "shopPlusTurnOff": "Dum Plus",
     "shopPlusFollow": "San kɔ mmara a ɛwɔ hɔ daa no so",
     "shopPlusOnHint": "Sotɔɔ no nya Plus a ɛntua hwee. Ka deɛ nti.",
-    "shopPlusOffHint": "Sotɔɔ no hwere Plus, sɛ atua mpo a. Ka deɛ nti."
+    "shopPlusOffHint": "Sotɔɔ no hwere Plus, sɛ atua mpo a. Ka deɛ nti.",
+    "ownShopsOnly": "Wohunu sotɔɔ a wode baa Azaria no nko ara.",
+    "adminOwnShops": "Ɔyɛ ɔhwɛfoɔ nso: ohunu sotɔɔ a wɔde ahyɛ ne nsa no nko ara."
   },
   "home": {
     "quickLabel": "Ntɛm dwumadie",

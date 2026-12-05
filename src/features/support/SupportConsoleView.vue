@@ -17,7 +17,8 @@ import { useBusinessStore } from '@/stores/business'
 /**
  * The admin console: an overview, then one section each for shops, accounts, discount codes,
  * payments, account managers and the team. Sections follow the admin's rights; the database refuses anything a
- * hidden section would have done.
+ * hidden section would have done. An admin who is also an account manager gets the shops tagged to them and
+ * nothing that covers the whole platform.
  */
 type Section = 'overview' | 'shops' | 'accounts' | 'discounts' | 'payments' | 'managers' | 'admins'
 const ICONS = {
@@ -35,9 +36,9 @@ const route = useRoute()
 const business = useBusinessStore()
 
 const sections = computed<Section[]>(() => [
-  'overview',
+  ...(business.ownShopsOnly ? ([] as const) : (['overview'] as const)),
   'shops',
-  'accounts',
+  ...(business.ownShopsOnly ? ([] as const) : (['accounts'] as const)),
   ...(business.can('billing') ? (['discounts', 'payments'] as const) : []),
   ...(business.superAdmin ? (['managers', 'admins'] as const) : []),
 ])
@@ -45,11 +46,14 @@ const sections = computed<Section[]>(() => [
 /** The open section lives in the address, so Back and reload keep the admin where they were. */
 const section = computed<Section>(() => {
   const wanted = route.query.section
-  return typeof wanted === 'string' && (sections.value as string[]).includes(wanted) ? (wanted as Section) : 'overview'
+  return typeof wanted === 'string' && (sections.value as string[]).includes(wanted) ? (wanted as Section) : (sections.value[0] ?? 'shops')
 })
 
 /** Sections are places, not tabs: each is a link with its own address. */
-const link = (next: Section): RouteLocationRaw => ({ name: 'support-console', query: next === 'overview' ? {} : { section: next } })
+const link = (next: Section): RouteLocationRaw => ({
+  name: 'support-console',
+  query: next === sections.value[0] ? {} : { section: next },
+})
 </script>
 
 <template>
@@ -115,6 +119,7 @@ const link = (next: Section): RouteLocationRaw => ({ name: 'support-console', qu
         <header class="space-y-1">
           <p class="text-2xl font-semibold text-slate-900">{{ t(`support.${section}`) }}</p>
           <p class="text-slate-600">{{ t(`support.about.${section}`) }}</p>
+          <p v-if="business.ownShopsOnly" class="text-slate-600" data-testid="own-shops-only">{{ t('support.ownShopsOnly') }}</p>
         </header>
 
         <DashboardPanel v-if="section === 'overview'" />

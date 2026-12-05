@@ -3,13 +3,24 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-05 — An account manager with admin rights sees only their own shops
+
+- **Owner's word:** "managers see only shops under them or tagged to them". This closes the trade-off noted in the entry below (an admin right used to cover every shop).
+- **How:** migration `20261212000100_manager_admin_scope.sql`. `admin_own_shops_only()` is true for an admin who is not a superadmin and has a row in `account_managers` (active or not). `admin_sees_shop(id)` is checked in both shop lists, in `rpc_admin_open_business`, in the Plus, payments and status switches, and inside `has_support_access` and `has_support_edit`. The dashboard, the overview and both accounts lists refuse a limited admin. `rpc_admin_whoami` and `rpc_admin_list_admins` carry `own_shops_only`; the console drops Overview and Accounts and opens on Shops.
+- **Why no switch for it:** one rule is easier to hold in the head than a setting per person. Someone who must see every shop should not be an account manager, or should be a superadmin.
+- **Why a turned-off manager stays limited:** switching a manager off stops new shops and earnings; it must not widen what they see.
+- **Why the check is also in `has_support_access`:** a shop stays open for two hours. Without it a manager would keep reading a shop for up to two hours after it was moved to someone else.
+- **Not narrowed:** rights that are not about one shop. A manager given `billing` could still set prices and codes for everyone; the guide says not to give it.
+- **Changed test:** `0032_plus_switch` now tags the shop to the manager before the manager switches its Plus.
+- **Checked:** SQL 33 files, 780 tests (`0033_manager_admin_scope` 24); unit 43 files, 282 tests; lint, type-check, build.
+
 ## 2026-12-05 — Azaria Plus switched for one shop by the team; account managers may hold admin rights
 
 - **Owner's decisions, asked and answered on 2026-12-05:** "Team only" may switch Plus for a shop, "On and off" (so the team can also give Plus without payment), and then: "about the account managers, it should be a right we can give them to do admin tasks". These amend ADR-010 and ADR-013; both amendments are written there.
 - **How:** migration `20261211000100_plus_switch.sql`. Table `business_plus_switches`; `has_plus` and `rpc_billing_status` read it first; `rpc_admin_set_business_plus(business, 'on' | 'off' | 'default', reason)` needs the new right `plus`; the shop lists carry `plus_mode`. The shop panel in the Admin console has the control; the shop's Azaria Plus screen says the team set it and sells nothing meanwhile.
 - **Why a new right and not `billing`:** so the owner can give exactly this to a person (an account manager, a field helper) without also giving them prices and discount codes.
 - **Why account managers get no power of their own:** the owner asked for "a right we can give them". Nothing was added to the account-manager role; a superadmin adds the same person to the team with chosen rights. This keeps ADR-013's separation (two tables) and ADR-011's rule that only a superadmin sets rights.
-- **Trade-off the owner should know:** an admin right covers every shop. A person with `plus` can give Plus to any shop, not only shops they brought. It earns them nothing (no payment, no share) and is audited with a reason, but it is free Plus. Limiting the right to a manager's own shops is not built.
+- **Trade-off the owner should know:** an admin right covers every shop. A person with `plus` can give Plus to any shop, not only shops they brought. It earns them nothing (no payment, no share) and is audited with a reason, but it is free Plus. Limiting the right to a manager's own shops was built later the same day (entry above).
 - **Off wins over everything:** a shop switched off has no Plus even while payments are off for everyone. Do not "fix" this; it is the point of the off switch.
 - **Checked:** SQL 32 files, 756 tests (`0032_plus_switch` 21; `0016` now expects five rights for a superadmin); unit 42 files, 279 tests (two unrelated date and money tests timed out in the full run under load and passed alone); Playwright 82 of 82 (three failed under load in the full run and passed on a rerun with two workers); lint, type-check, build.
 - **Deployed on 2026-12-05 at the owner's request:** `20261211000100` pushed after a dry run that listed only it; cloud read back; live site read back. No browser test covers the control (the support console specs need a local platform admin).

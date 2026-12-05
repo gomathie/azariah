@@ -97,7 +97,14 @@ See ADR-010.
 - Only a platform admin with the right `plus` can switch Plus on or off for a shop (`rpc_admin_set_business_plus`). A superadmin gives that right; a shop owner, staff, an admin with other rights and an account manager without it are refused (`0032_plus_switch`).
 - Switching on or off needs a reason. The change, who made it and the reason are in the audit trail.
 - The table has no grants. A shop reads only whether the team set it (`plus_set` in its billing status), never the reason.
-- Giving the right to a person lets them give Plus to any shop without payment. Give it to few people.
+- Giving the right to a person lets them give Plus to any shop without payment. Give it to few people. An account manager who holds it can use it only on shops tagged to them (below).
+
+## An account manager with admin rights
+
+- An admin who is also an account manager, and not a superadmin, sees and acts on the shops tagged to them and no other (`0033_manager_admin_scope`). The database decides this; the console only hides what would be refused.
+- It holds in the two shop lists, in opening a shop, in the Plus, payments and suspend switches, and in the row-level check behind an opened shop, so moving a shop away closes it to them at once.
+- The dashboard and the accounts list are refused to them: both cover every shop and every person.
+- Rights that are not about one shop (prices, discount codes, payments for everyone) are not narrowed by this. Do not give `billing` to an account manager unless they should set prices for everyone.
 
 ## Customer share links
 

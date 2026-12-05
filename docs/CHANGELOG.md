@@ -13,6 +13,7 @@
 
 ### Added
 
+- **For the Azaria team:** an account manager who is given admin rights sees only the shops tagged to them.
 - **For the Azaria team:** Azaria Plus can be switched on or off for one shop, with a reason, by an admin who has been given that right. An account manager can be given admin rights too.
 - **Deposits.** When a customer pays ahead, or pays more than they owe, you can keep the extra as a deposit. Azaria uses it to pay for what they buy next, and shows **Paid ahead** on the customer and **Customers paid ahead** on Home.
 - **For the Azaria team:** a limit on how many months a shop earns for its account manager. It is empty (no limit) until a superadmin sets it.

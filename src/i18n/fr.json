@@ -835,7 +835,9 @@
     "shopPlusTurnOff": "Désactiver Plus",
     "shopPlusFollow": "Revenir à la règle habituelle",
     "shopPlusOnHint": "La boutique obtient Plus sans payer. Dites pourquoi.",
-    "shopPlusOffHint": "La boutique perd Plus même si elle a payé. Dites pourquoi."
+    "shopPlusOffHint": "La boutique perd Plus même si elle a payé. Dites pourquoi.",
+    "ownShopsOnly": "Vous voyez seulement les boutiques que vous avez amenées sur Azaria.",
+    "adminOwnShops": "Aussi chargé de comptes : voit seulement les boutiques qui lui sont attribuées."
   },
   "home": {
     "quickLabel": "Actions rapides",

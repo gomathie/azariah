@@ -83,8 +83,10 @@ select is(public.rpc_billing_status(:'biz') ->> 'plus_set', null, 'and nothing s
 -- An account manager can be given the right by a superadmin -----------------------------------------------------------
 select tests.authenticate(:'super');
 select public.rpc_admin_save_admin('zqp-am@example.test', array['view_shops', 'plus']);
+-- Since 20261212000100 a manager with admin rights acts only on shops tagged to them.
+select public.rpc_admin_assign_shop(:'biz', :'am', 'Shop brought by this manager');
 select tests.authenticate(:'am');
-select is(public.rpc_admin_set_business_plus(:'biz', 'on', 'Shop I look after') ->> 'plus_mode', 'on', 'an account manager given the right can switch Plus');
+select is(public.rpc_admin_set_business_plus(:'biz', 'on', 'Shop I look after') ->> 'plus_mode', 'on', 'an account manager given the right can switch Plus for a shop tagged to them');
 select tests.clear_auth();
 select is((select count(*) from public.audit_events where business_id = :'biz' and action = 'billing.shop_plus_set'), 4::bigint, 'every change is in the audit trail');
 select is((select data ->> 'reason' from public.audit_events where business_id = :'biz' and action = 'billing.shop_plus_set' and data ->> 'mode' = 'off'), 'Refunded after a dispute', 'with its reason');

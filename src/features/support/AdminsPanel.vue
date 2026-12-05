@@ -175,6 +175,9 @@ onMounted(() => void load())
             </label>
           </template>
         </fieldset>
+        <p v-if="admin.own_shops_only" class="text-sm text-slate-600" data-testid="admin-own-shops">
+          {{ t('support.adminOwnShops') }}
+        </p>
         <div v-if="!admin.is_me" class="flex flex-wrap gap-2">
           <template v-if="removing === admin.user_id">
             <AppButton type="button" variant="danger" :loading="busy === admin.user_id" @click="remove(admin)">

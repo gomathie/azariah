@@ -119,6 +119,8 @@ export interface TeamAdmin {
   note: string | null
   created_at: string
   is_me: boolean
+  /** Also an account manager and not a superadmin: limited to the shops tagged to them. */
+  own_shops_only?: boolean
 }
 
 /** Everyone on the support team. Superadmin only. */

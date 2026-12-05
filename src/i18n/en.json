@@ -835,7 +835,9 @@
     "shopPlusTurnOff": "Switch Plus off",
     "shopPlusFollow": "Go back to the usual rule",
     "shopPlusOnHint": "The shop gets Plus without paying. Say why.",
-    "shopPlusOffHint": "The shop loses Plus even if it paid. Say why."
+    "shopPlusOffHint": "The shop loses Plus even if it paid. Say why.",
+    "ownShopsOnly": "You see only the shops you brought to Azaria.",
+    "adminOwnShops": "Also an account manager: sees only the shops tagged to them."
   },
   "home": {
     "quickLabel": "Quick actions",
