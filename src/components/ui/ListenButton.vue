@@ -1,13 +1,14 @@
 <script setup lang="ts">
 /**
  * A speaker button that reads a piece of text aloud in the chosen language (Azaria Plus).
- * Shown only where it can work: hidden without Plus or on a phone that cannot speak;
+ * Shown only where it can work: hidden without Plus, when the person switched it off in
+ * Settings, or on a phone that cannot speak;
  * shown but switched off in Twi, with the reason, until recorded Twi clips exist.
  */
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import { usePlus } from '@/features/easy/plus'
+import { useEasyMode } from '@/features/easy/easyMode'
 import { speak, speechState } from '@/utils/speak'
 
 const props = defineProps<{
@@ -20,9 +21,9 @@ const props = defineProps<{
 }>()
 
 const { t, locale } = useI18n()
-const { hasPlus } = usePlus()
+const { listening } = useEasyMode()
 const state = computed(() => speechState(locale.value))
-const shown = computed(() => (props.free || hasPlus.value) && state.value !== 'unsupported' && props.text.trim() !== '')
+const shown = computed(() => (props.free || listening.value) && state.value !== 'unsupported' && props.text.trim() !== '')
 const off = computed(() => state.value === 'no_voice')
 </script>
 

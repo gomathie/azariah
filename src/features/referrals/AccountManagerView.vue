@@ -128,6 +128,8 @@ const kind = (type: string) => (kindKnown.includes(type) ? t(`onboarding.types.$
 const shownTotals = computed<EarningTotals[]>(() =>
   totals.value.length ? totals.value : [{ currency_code: 'GHS', waiting_minor: 0, payable_minor: 0, paid_out_minor: 0 }],
 )
+/** True once payments from this shop no longer earn the manager a share. */
+const earningOver = (shop: ReferredShop) => !!shop.earns_until && new Date(shop.earns_until).getTime() <= Date.now()
 const endsSoon = (shop: ReferredShop) => shop.plus_days_left !== null && shop.plus_days_left <= 7
 
 const shareText = computed(() => t('partner.shareMessage', { link: link.value }))
@@ -273,6 +275,7 @@ onMounted(() => void load())
         </AppButton>
         <p class="text-sm text-slate-600">
           {{ t('partner.rules', { days: me.holdDays, min: formatMoney(me.minPayoutMinor, shownTotals[0]?.currency_code ?? 'GHS') }, me.holdDays) }}
+          <template v-if="me.earningMonths">{{ t('partner.earnFor', { months: me.earningMonths }, me.earningMonths) }}</template>
         </p>
       </section>
 
@@ -294,6 +297,9 @@ onMounted(() => void load())
               <template v-if="shop.plus_days_left !== null && endsSoon(shop)">{{ t('partner.plusEnds', { days: shop.plus_days_left }, shop.plus_days_left) }}</template>
               <template v-else-if="shop.plus_until && shop.plus_days_left !== null">{{ t('partner.plusUntil', { date: day(shop.plus_until) }) }}</template>
               <template v-else>{{ t('partner.noPlus') }}</template>
+            </p>
+            <p v-if="shop.earns_until" class="text-sm text-slate-700" data-testid="partner-earns-until">
+              {{ t(earningOver(shop) ? 'partner.earningEnded' : 'partner.earnsUntil', { date: day(shop.earns_until) }) }}
             </p>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="text-sm text-slate-700">

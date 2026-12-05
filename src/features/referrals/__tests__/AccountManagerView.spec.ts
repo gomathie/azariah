@@ -31,9 +31,9 @@ const shop = (over: Partial<ReferredShop>): ReferredShop => ({
 })
 const nothing: MyEarnings = { totals: [], months: [], rows: [] }
 
-async function open(paymentsOn = true) {
+async function open(paymentsOn = true, earningMonths: number | null = null) {
   setActivePinia(createPinia())
-  useBusinessStore().accountManager = { code: 'KOFI7', effectivePercent: 5, paymentsOn, holdDays: 14, minPayoutMinor: 5000 }
+  useBusinessStore().accountManager = { code: 'KOFI7', effectivePercent: 5, paymentsOn, holdDays: 14, minPayoutMinor: 5000, earningMonths }
   const wrapper = mount(AccountManagerView, {
     global: { plugins: [i18n], stubs: { RouterLink: { template: '<a><slot /></a>' } } },
   })
@@ -90,6 +90,28 @@ describe('the account manager page', () => {
     expect(decodeURIComponent(rows[0]?.find('a').attributes('href') ?? '')).toContain('Ama Salon')
     // A shop that is using Azaria and is not about to lapse needs no message.
     expect(rows[1]?.find('a').exists()).toBe(false)
+  })
+
+  it('earning_limit: says how long a shop earns and when each shop stops', async () => {
+    answers.shops = {
+      total: 2,
+      rows: [
+        shop({ name: 'Still Earning', earns_until: '2999-01-01T00:00:00Z' }),
+        shop({ name: 'Time Over', earns_until: '2020-01-01T00:00:00Z' }),
+      ],
+    }
+    const wrapper = await open(true, 6)
+    expect(wrapper.text()).toContain('You earn from a shop for 6 months after it joins.')
+    const lines = wrapper.findAll('[data-testid="partner-earns-until"]')
+    expect(lines[0]?.text()).toContain('You earn from this shop until')
+    expect(lines[1]?.text()).toContain('Your earning time for this shop ended on')
+  })
+
+  it('earning_limit: with no limit nothing about it is shown', async () => {
+    answers.shops = { total: 1, rows: [shop({ earns_until: null })] }
+    const wrapper = await open()
+    expect(wrapper.text()).not.toContain('You earn from a shop for')
+    expect(wrapper.find('[data-testid="partner-earns-until"]').exists()).toBe(false)
   })
 
   it('a shop that never started gets a message too', async () => {

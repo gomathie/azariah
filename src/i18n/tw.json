@@ -159,10 +159,11 @@
     "overFix": "Daabi, mɛsesa sika no",
     "overYes": "Aane, menyaa {typed}",
     "overQ2": "{extra} a ɛboro so no yɛ deɛn ho sika?",
-    "overWhy": "Akatua tumi tua ka a odetɔni no de nko ara. Deɛ ɛboro so no, wɔntwerɛ no sɛ akatua. Sɛ ɔtɔɔ ade foforo a, fa ka ho sɛ adetɔn.",
+    "overWhy": "Akatua tua ka a odetɔni no de. Deɛ ɛboro so no, wobɛtumi akora ama no sɛ sika a watua ato hɔ: ɛtua deɛ ɔbɛtɔ bio. Sɛ ɔtɔɔ ade foforo dada a, fa ka ho sɛ adetɔn.",
     "overOnlyOwed": "Twerɛ {owed} a ɔde no nko ara",
     "overNewSale": "Ɔtɔɔ ade foforo. Fa saa adetɔn no ka ho",
-    "overBack": "San kɔ akyi"
+    "overBack": "San kɔ akyi",
+    "overKeep": "Kora {extra} ma {name} sɛ sika a watua ato hɔ"
   },
   "transfer": {
     "title": "Yi sika kɔ baabi",
@@ -188,7 +189,8 @@
     },
     "profitNote": "Sɛ woyi ɛka firi adetɔn mu a, deɛ aka no nyɛ wo mfasoɔ. Nneɛma a aka, adetɔn a wɔntuaa ho ka ɛ ne wura no sika nyinaa sesa no.",
     "periodLabel": "Berɛ",
-    "loansOwed": "Bosea a ɛda wo so"
+    "loansOwed": "Bosea a ɛda wo so",
+    "customerDeposits": "Sika a adetɔfoɔ atua ato hɔ"
   },
   "daybook": {
     "title": "Da biara nwoma",
@@ -217,7 +219,9 @@
       "opening_balance": "Sika a ɛwɔ hɔ mfitiaseɛ",
       "reversal": "Deɛ wɔatwa mu",
       "loan_received": "Bosea a wobɔeɛ",
-      "loan_repayment": "Bosea a wotuaeɛ"
+      "loan_repayment": "Bosea a wotuaeɛ",
+      "deposit_received": "Sika a odetɔni atua ato hɔ",
+      "deposit_used": "Wɔde sika a watua ato hɔ atua"
     },
     "notPaid": "Ɔntuaa ɛ: {amount}",
     "transferRoute": "{from} kɔ {to}"
@@ -246,7 +250,13 @@
     "updated": "Wɔasesa {name}.",
     "choosePayer": "Paw odetɔni a ɔtuaeɛ no.",
     "nameTooLong": "Din no ware dodo.",
-    "phoneInvalid": "Twerɛ fon nɔma; nɔma, ntam ne + ( ) . - nko ara."
+    "phoneInvalid": "Twerɛ fon nɔma; nɔma, ntam ne + ( ) . - nko ara.",
+    "paidAhead": "Watua ato hɔ",
+    "paidAheadBy": "Watua ato hɔ {amount}",
+    "paidAheadHint": "Sɛ ɔtɔ ade bio a, twerɛ adetɔn no wɔ ne din mu sɛ “Ɔntuaa ɛ”. Azaria de sika yi tua.",
+    "useDeposit": "Fa sika a watua ato hɔ no tua ka a ɔde",
+    "depositSaved": "Wɔakora sika no ama odetɔni no",
+    "depositUsed": "Sika a watua ato hɔ no atua ka a na ɔde"
   },
   "accounts": {
     "title": "Sika akorae",
@@ -510,7 +520,10 @@
     "AZ_EXCEEDS_LOAN": "Yei boro deɛ aka sɛ wotua wɔ bosea no so.",
     "AZ_LOAN_HAS_REPAYMENTS": "Woatua bosea yi bi. Twa sika a woatua no mu kan, ansa na woatwa bosea no mu.",
     "AZ_CODE_TAKEN": "Akawnt sohwɛfoɔ foforo de koodu yi di dwuma dada.",
-    "AZ_UNDO_SENT": "Wɔde yei akɔ dada. Bue wɔ da nhoma no mu na twa mu."
+    "AZ_UNDO_SENT": "Wɔde yei akɔ dada. Bue wɔ da nhoma no mu na twa mu.",
+    "AZ_PAY_DEBT_FIRST": "Odetɔni yi da so de ka. Twerɛ akatua ma ka a ɔde no kan.",
+    "AZ_NOTHING_TO_USE": "Sika biara nni hɔ a watua ato hɔ, anaasɛ ɔmfa ka biara.",
+    "AZ_DEPOSIT_USED": "Sika a watua ato hɔ na ɛtuaa yei. Twa “Wɔde sika a watua ato hɔ atua” no mu kan."
   },
   "add": {
     "everyday": "Da biara",
@@ -801,7 +814,9 @@
       "shopRateOwn": "Ɔnya {percent}% firi sotɔɔ yi mu (wɔahyɛ ama sotɔɔ yi)",
       "shopRate": "Kyɛfa ma sotɔɔ yi (%)",
       "shopRateHint": "Gyae hɔ kwa na fa sohwɛfoɔ no kyɛfa.",
-      "futureOnly": "Yei sesa akatua a ɛbɛba nko ara."
+      "futureOnly": "Yei sesa akatua a ɛbɛba nko ara.",
+      "earningMonths": "Abosome a sotɔɔ ma kyɛfa",
+      "earningMonthsHint": "Berɛ tenten a ɔhwɛfoɔ nya kyɛfa firi sotɔɔ bi mu, firi da a ɛbɛyɛɛ ne deɛ. Gyae no hunu sɛ anohyetoɔ biara nni hɔ a."
     }
   },
   "home": {
@@ -1035,11 +1050,16 @@
       "cancelled": "Wɔatwa mu",
       "waiting": "Ɛretwɛn",
       "payable": "Ayɛ krado sɛ wɔtua"
-    }
+    },
+    "earnFor": "Wonya kyɛfa firi sotɔɔ bi mu bosome {months} wɔ ne ba akyi. | Wonya kyɛfa firi sotɔɔ bi mu abosome {months} wɔ ne ba akyi.",
+    "earnsUntil": "Wonya kyɛfa firi sotɔɔ yi mu kɔsi {date}",
+    "earningEnded": "Wo kyɛfa berɛ ma sotɔɔ yi baa awieɛ {date}"
   },
   "listen": {
     "label": "Tie",
-    "noVoice": "Twi nne nni hɔ da. Sesa kasa no kɔ English anaa French na tie."
+    "noVoice": "Twi nne nni hɔ da. Sesa kasa no kɔ English anaa French na tie.",
+    "title": "Kenkan ma me",
+    "hint": "Bɔtɔn bi kenkan nsɛmti ne sika dodoɔ ma wo, wɔ English anaa French mu."
   },
   "easy": {
     "title": "Kwan a ɛnyɛ den",

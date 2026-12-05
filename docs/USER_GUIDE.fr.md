@@ -57,7 +57,11 @@ Un chèque reçu reste sous Chèque jusqu’à ce que vous le déposiez ; utilis
 - **Voir ce qu'un client doit** : touchez son nom. Vous voyez chaque vente à crédit, chaque paiement et ce qu'il doit encore.
 - **Enregistrer un paiement** : sur la page du client touchez **Enregistrer un paiement**, ou touchez **Ajouter**, puis **Enregistrer un paiement** et choisissez le client. Saisissez le montant et le compte qui a reçu l'argent.
 - Un paiement réduit ce que le client doit. Ce n'est pas une nouvelle vente, donc vos ventes ne comptent pas deux fois.
-- Vous ne pouvez pas enregistrer plus que ce que le client doit. Si vous écrivez plus, Azaria pose deux questions : le montant est-il juste, et à quoi sert le surplus. Vous pouvez alors changer le montant, enregistrer seulement ce qui est dû, ou ajouter la nouvelle vente.
+- Si vous écrivez plus que ce que le client doit, Azaria pose deux questions : le montant est-il juste, et à quoi sert le surplus. Vous pouvez alors changer le montant, **garder le surplus comme acompte**, enregistrer seulement ce qui est dû, ou ajouter la nouvelle vente.
+- **Un acompte** est de l'argent qu'un client paie d'avance. Enregistrez-le de la même façon : **Enregistrer un paiement**, écrivez le montant, puis choisissez **Garder ... comme acompte**. Cela marche aussi pour un client qui ne doit rien. La page du client affiche alors **Payé d'avance** au lieu de « Doit encore ».
+- **Utiliser un acompte** : quand ce client achète, ajoutez la vente à son nom et choisissez **Pas encore payé**. Azaria la paie avec l'acompte et le journal affiche **Payé avec l'acompte**. Si la vente dépasse l'acompte, le client doit le reste.
+- Un acompte est de l'argent dans votre compte, mais pas encore une vente. L'accueil affiche **Payé d'avance par les clients** tant que vous en gardez.
+- Pour annuler une vente payée avec un acompte, annulez d'abord l'entrée **Payé avec l'acompte**.
 - **Envoyer un rappel** : si le client a un numéro de téléphone, « Envoyer un rappel » ouvre WhatsApp avec un message poli. Vous décidez de l'envoyer ou non.
 
 ## Déplacer de l'argent entre comptes
@@ -132,7 +136,7 @@ Enregistrer les ventes et les dépenses, voir qui vous doit, le journal, les rap
 
 Azaria Plus ajoute trois choses :
 
-- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit le titre de la page ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint.
+- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit le titre de la page ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint. Pour cacher les haut-parleurs sur votre téléphone, ouvrez Paramètres et désactivez **Lecture à voix haute** sous Azaria Plus.
 - **Mode facile.** Activez-le dans Paramètres, sous **Ce téléphone**. L'accueil devient trois grands boutons (**J'ai vendu quelque chose**, **J'ai dépensé de l'argent**, **Qui me doit de l'argent**) avec ce que vous avez vendu aujourd'hui ; **Plus** ouvre l'accueil complet. Une vente se tape sur un pavé de chiffres à l'écran, avec des images pour payé en entier, payé en partie et pas encore payé : pas besoin de clavier. Chaque personne choisit le mode facile sur son propre téléphone.
 - **Liens clients** : envoyez à un client un lien privé vers une facture ou un reçu, qu'il ouvre sur n'importe quel téléphone, sans compte.
 
@@ -157,6 +161,7 @@ Un chargé de comptes amène des boutiques sur Azaria. Si l'équipe Azaria vous 
 - **Votre code QR** : le même lien en image. Montrez-le sur votre téléphone, ou touchez **Enregistrer l'image** et imprimez-le. Le commerçant le vise avec son appareil photo et arrive sur votre lien.
 - **Ce que vous gagnez** : votre part de ce que vos boutiques paient pour Azaria Plus. **En attente** est gagné mais encore dans les jours d'attente ; **Prêt à payer** peut vous être payé ; **Payé à vous** a été envoyé, avec le numéro de transaction sur chaque ligne. **Télécharger le relevé (PDF)** vous donne tout cela sur papier.
 - **Boutiques que vous avez amenées**, celles qui ont besoin d'une visite d'abord : Plus qui se termine dans la semaine, puis les boutiques qui n'ont pas commencé, puis celles devenues calmes. **Écrire sur WhatsApp** ouvre un message prêt ; vous choisissez la personne.
+- Si l'équipe Azaria a fixé une limite, la page dit pendant combien de mois une boutique vous fait gagner, et chaque boutique affiche le dernier jour. Les paiements faits après ce jour ne vous rapportent rien ; ce que vous avez déjà gagné reste à vous.
 
 Vous ne voyez les ventes, les clients ni l'argent d'aucune boutique.
 

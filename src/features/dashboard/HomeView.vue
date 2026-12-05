@@ -182,6 +182,10 @@ watch(
         <RouterLink :to="{ name: 'customers' }" class="block rounded-xl">
           <SummaryCard :label="t('dashboard.customerDebts')" :minor="summary.customer_debts_minor" :currency="currency" :locale="locale" />
         </RouterLink>
+        <!-- Shown only when a customer has paid ahead. The shop holds this money but has not earned it yet. -->
+        <RouterLink v-if="(summary.customer_deposits_minor ?? 0) > 0" :to="{ name: 'customers' }" class="block rounded-xl" data-testid="home-deposits">
+          <SummaryCard :label="t('dashboard.customerDeposits')" :minor="summary.customer_deposits_minor ?? 0" :currency="currency" :locale="locale" />
+        </RouterLink>
         <!-- Shown only when the shop owes something, so shops without loans see nothing new. -->
         <RouterLink v-if="(summary.loans_owed_minor ?? 0) > 0" :to="{ name: 'loans' }" class="block rounded-xl" data-testid="home-loans">
           <SummaryCard :label="t('dashboard.loansOwed')" :minor="summary.loans_owed_minor ?? 0" :currency="currency" :locale="locale" />

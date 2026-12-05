@@ -159,10 +159,11 @@
     "overFix": "No, let me change the amount",
     "overYes": "Yes, I received {typed}",
     "overQ2": "What is the extra {extra} for?",
-    "overWhy": "A payment can only cover what the customer owes. The extra is not saved as a payment. If they bought something new, add it as a sale.",
+    "overWhy": "A payment covers what the customer owes. The extra can be kept as a deposit: it pays for what they buy next. If they already bought something new, add it as a sale.",
     "overOnlyOwed": "Record only the {owed} they owe",
     "overNewSale": "They bought something new. Add that sale",
-    "overBack": "Go back"
+    "overBack": "Go back",
+    "overKeep": "Keep {extra} as a deposit for {name}"
   },
   "transfer": {
     "title": "Move money",
@@ -188,7 +189,8 @@
     },
     "profitNote": "Sales minus spending is not your profit. Stock on hand, credit sales and owner money change the picture.",
     "periodLabel": "Period",
-    "loansOwed": "You owe on loans"
+    "loansOwed": "You owe on loans",
+    "customerDeposits": "Customers paid ahead"
   },
   "daybook": {
     "title": "Daybook",
@@ -217,7 +219,9 @@
       "opening_balance": "Opening balance",
       "reversal": "Reversal",
       "loan_received": "Loan received",
-      "loan_repayment": "Loan paid back"
+      "loan_repayment": "Loan paid back",
+      "deposit_received": "Deposit from customer",
+      "deposit_used": "Paid from deposit"
     },
     "notPaid": "Not yet paid: {amount}",
     "transferRoute": "{from} to {to}"
@@ -246,7 +250,13 @@
     "updated": "{name} updated.",
     "choosePayer": "Choose the customer who paid.",
     "nameTooLong": "The name is too long.",
-    "phoneInvalid": "Enter a phone number using digits, spaces and + ( ) . - only."
+    "phoneInvalid": "Enter a phone number using digits, spaces and + ( ) . - only.",
+    "paidAhead": "Paid ahead",
+    "paidAheadBy": "Paid ahead {amount}",
+    "paidAheadHint": "When they buy next, add the sale under their name as “Not paid yet”. Azaria pays it from this money.",
+    "useDeposit": "Use the deposit to pay what they owe",
+    "depositSaved": "Deposit kept for the customer",
+    "depositUsed": "The deposit paid what they owed"
   },
   "accounts": {
     "title": "Money accounts",
@@ -510,7 +520,10 @@
     "AZ_EXCEEDS_LOAN": "This is more than what is left to pay on the loan.",
     "AZ_LOAN_HAS_REPAYMENTS": "This loan has payments. Undo the payments first, then the loan.",
     "AZ_CODE_TAKEN": "Another account manager already uses this code.",
-    "AZ_UNDO_SENT": "This entry was already sent. Open it in the daybook to cancel it."
+    "AZ_UNDO_SENT": "This entry was already sent. Open it in the daybook to cancel it.",
+    "AZ_PAY_DEBT_FIRST": "This customer still owes. Record a payment for what they owe first.",
+    "AZ_NOTHING_TO_USE": "There is no deposit to use, or nothing is owed.",
+    "AZ_DEPOSIT_USED": "A deposit paid for this. Undo the “Paid from deposit” entry first."
   },
   "add": {
     "everyday": "Every day",
@@ -801,7 +814,9 @@
       "shopRateOwn": "Earns {percent}% from this shop (set for this shop)",
       "shopRate": "Rate for this shop (%)",
       "shopRateHint": "Leave empty to use the manager's rate.",
-      "futureOnly": "This changes future payments only."
+      "futureOnly": "This changes future payments only.",
+      "earningMonths": "Months a shop earns",
+      "earningMonthsHint": "How long a manager earns from a shop, counted from the day it became theirs. Leave empty for no limit."
     }
   },
   "home": {
@@ -1035,11 +1050,16 @@
       "cancelled": "Cancelled",
       "waiting": "Waiting",
       "payable": "Ready to pay"
-    }
+    },
+    "earnFor": "You earn from a shop for {months} month after it joins. | You earn from a shop for {months} months after it joins.",
+    "earnsUntil": "You earn from this shop until {date}",
+    "earningEnded": "Your earning time for this shop ended on {date}"
   },
   "listen": {
     "label": "Listen",
-    "noVoice": "There is no Twi voice yet. Change the language to English or French to listen."
+    "noVoice": "There is no Twi voice yet. Change the language to English or French to listen.",
+    "title": "Read aloud",
+    "hint": "A speaker button says titles and amounts aloud, in English or French."
   },
   "easy": {
     "title": "Easy mode",

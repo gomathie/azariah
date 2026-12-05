@@ -112,8 +112,18 @@ Account managers bring shops to Azaria and earn a share when those shops pay for
 - The four tables (`account_managers`, `account_manager_settings`, `shop_referrals`, `commissions`) have no grants and no policies. Only functions touch them.
 - Only a superadmin adds a manager, sets a rate, assigns or moves a shop, records a payout or cancels a share. Each of these is in the audit trail.
 - A share is written only inside `billing_mark_paid`, which no API role can call. The browser cannot create, change or pay a share.
+- The limit on earning months is set only by a superadmin (`rpc_admin_save_commission_settings`) and is applied inside the database when a payment is marked paid; a manager can read it and cannot change it.
 - `public_referral_inviter(code)` is the one function a visitor without an account may call. For a code in use it returns the manager's first name, and only if they set a name themselves; never an email, and nothing for an unknown code.
 - A link at `/join/<code>` stores the code in the browser for 60 days. It holds no personal data.
+
+## Customer deposits
+
+Money a customer pays ahead (ADR-014).
+
+- `customer_deposits`, `deposit_uses` and `v_customer_deposits` can be read by members of the shop only. Nobody writes to them directly; `rpc_record_deposit` and `rpc_use_deposit` check the caller's role in the shop (owner, manager or staff) and that the customer and the money account belong to that shop.
+- A deposit is used automatically by a trigger in the database, never by the browser, so the phone cannot decide how much of a deposit pays a debt.
+- A shop opened by a support admin to look takes no deposit (tested in `0016_support_access`).
+- Each deposit and each use is in the audit trail (`deposit.received`, `deposit.used`).
 
 ## Isolation
 

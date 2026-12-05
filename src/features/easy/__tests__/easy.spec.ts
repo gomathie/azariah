@@ -7,17 +7,20 @@ describe('easy mode choice', () => {
   beforeEach(() => localStorage.clear())
 
   it('is off until the person turns it on, and is kept per person', () => {
-    expect(readEasy('ama')).toEqual({ on: false, tourDone: false })
-    writeEasy('ama', { on: true, tourDone: true })
-    expect(readEasy('ama')).toEqual({ on: true, tourDone: true })
-    expect(readEasy('kofi')).toEqual({ on: false, tourDone: false })
+    expect(readEasy('ama')).toEqual({ on: false, tourDone: false, listenOff: false })
+    writeEasy('ama', { on: true, tourDone: true, listenOff: false })
+    expect(readEasy('ama')).toEqual({ on: true, tourDone: true, listenOff: false })
+    // Reading aloud stays on until the person switches it off.
+    writeEasy('ama', { on: true, tourDone: true, listenOff: true })
+    expect(readEasy('ama').listenOff).toBe(true)
+    expect(readEasy('kofi')).toEqual({ on: false, tourDone: false, listenOff: false })
   })
 
   it('survives a broken or missing store, and nobody signed in', () => {
     localStorage.setItem('azaria.easy.ama', '{not json')
-    expect(readEasy('ama')).toEqual({ on: false, tourDone: false })
-    expect(readEasy(null)).toEqual({ on: false, tourDone: false })
-    expect(() => writeEasy(null, { on: true, tourDone: false })).not.toThrow()
+    expect(readEasy('ama')).toEqual({ on: false, tourDone: false, listenOff: false })
+    expect(readEasy(null)).toEqual({ on: false, tourDone: false, listenOff: false })
+    expect(() => writeEasy(null, { on: true, tourDone: false, listenOff: false })).not.toThrow()
   })
 })
 

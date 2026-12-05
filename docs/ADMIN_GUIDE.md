@@ -105,5 +105,5 @@ Open **Account managers** in the Admin console.
 - **To pay** lists what each manager can be paid today. A share waits 14 days after the shop's payment, so a refund in that time costs nobody. Pay the person by Mobile Money or bank, type the **transaction number**, and tap **Mark as paid**. "Below the minimum" marks small amounts you may prefer to let add up.
 - If a shop's payment was refunded, open **Show each payment** and tap **Cancel this share**. A share already paid out cannot be cancelled.
 - The switch beside a manager turns them off: their code stops linking shops and they earn nothing new. What they already earned stays.
-- **Rules for everyone**: the default rate, the waiting days and the minimum payout. A change never touches shares already earned.
+- **Rules for everyone**: the default rate, the waiting days, the minimum payout, and **Months a shop earns**. Leave the months empty and a shop earns for its manager for as long as it stays theirs. Type a number (1 to 120) and each shop earns only for that many months from the day it became the manager's; this covers shops already linked too, so tell your managers before you set it. A change never touches shares already earned.
 - While payments are off for everyone, shops are linked but nothing is earned. The manager's page says so.

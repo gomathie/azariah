@@ -54,7 +54,7 @@ describe('AccountManagersPanel', () => {
     calls.list = []
     calls.answers = {
       rpc_admin_list_account_managers: {
-        settings: { default_percent: 5, hold_days: 14, min_payout_minor: 5000 },
+        settings: { default_percent: 5, hold_days: 14, min_payout_minor: 5000, earning_months: null },
         rows: [manager({}), manager({ user_id: 'am-2', email: 'ama@example.test', code: 'AMA22', percent: 12.5, effective_percent: 12.5 })],
       },
       rpc_admin_list_unassigned_shops: [
@@ -133,5 +133,30 @@ describe('AccountManagersPanel', () => {
     await flushPromises()
     expect(wrapper.text()).toContain('Type a rate between 0 and 50')
     expect(calls.list.some((c) => c.name === 'rpc_admin_save_account_manager')).toBe(false)
+  })
+  it('earning_months: a limit that is not 1 to 120 whole months is refused before anything is sent', async () => {
+    const wrapper = await open()
+    const form = wrapper.findAll('form').find((f) => f.find('[data-testid="am-earning-months"]').exists())
+    const months = form?.find('[data-testid="am-earning-months"]')
+    await (months?.element.tagName === 'INPUT' ? months : months?.find('input'))?.setValue('0')
+    await form?.trigger('submit')
+    await flushPromises()
+    expect(calls.list.some((c) => c.name === 'rpc_admin_save_commission_settings')).toBe(false)
+  })
+
+  it('earning_months: the limit is sent with the other rules, and empty means no limit', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const wrapper = await open()
+    const form = wrapper.findAll('form').find((f) => f.find('[data-testid="am-earning-months"]').exists())
+    const months = form?.find('[data-testid="am-earning-months"]')
+    const input = months?.element.tagName === 'INPUT' ? months : months?.find('input')
+    await form?.trigger('submit')
+    await flushPromises()
+    await input?.setValue('12')
+    await form?.trigger('submit')
+    await flushPromises()
+    const sent = calls.list.filter((c) => c.name === 'rpc_admin_save_commission_settings').map((c) => c.params.p_earning_months)
+    expect(sent).toEqual([null, 12])
+    confirm.mockRestore()
   })
 })

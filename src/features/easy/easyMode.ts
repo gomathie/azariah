@@ -15,16 +15,18 @@ export interface EasyChoice {
   on: boolean
   /** The short tour was seen or put away, so it is not offered again. */
   tourDone: boolean
+  /** The person switched the speaker buttons off. Absent means on, as it was before the switch existed. */
+  listenOff: boolean
 }
 
 const KEY = (userId: string) => `azaria.easy.${userId}`
-const NONE: EasyChoice = { on: false, tourDone: false }
+const NONE: EasyChoice = { on: false, tourDone: false, listenOff: false }
 
 export function readEasy(userId: string | null | undefined): EasyChoice {
   if (!userId) return { ...NONE }
   try {
     const raw = JSON.parse(localStorage.getItem(KEY(userId)) ?? 'null') as Partial<EasyChoice> | null
-    return { on: raw?.on === true, tourDone: raw?.tourDone === true }
+    return { on: raw?.on === true, tourDone: raw?.tourDone === true, listenOff: raw?.listenOff === true }
   } catch {
     return { ...NONE }
   }
@@ -65,6 +67,9 @@ export function useEasyMode() {
     /** Easy screens are shown: chosen, and the shop has Plus. */
     active: computed(() => choice.value.on && hasPlus.value),
     tourDone: computed(() => choice.value.tourDone),
+    /** Speaker buttons are shown: not switched off, and the shop has Plus. */
+    listening: computed(() => !choice.value.listenOff && hasPlus.value),
+    setListening: (on: boolean) => save({ listenOff: !on }),
     setOn: (on: boolean) => save({ on }),
     finishTour: () => save({ tourDone: true }),
   }

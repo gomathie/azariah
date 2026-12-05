@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "account_manager_settings": {
                   Row: {
-                    "default_percent": number,"hold_days": number,"id": boolean,"min_payout_minor": number,"updated_at": string
+                    "default_percent": number,"earning_months": number | null,"hold_days": number,"id": boolean,"min_payout_minor": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "default_percent"?: number,"hold_days"?: number,"id"?: boolean,"min_payout_minor"?: number,"updated_at"?: string
+                    "default_percent"?: number,"earning_months"?: number | null,"hold_days"?: number,"id"?: boolean,"min_payout_minor"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "default_percent"?: number,"hold_days"?: number,"id"?: boolean,"min_payout_minor"?: number,"updated_at"?: string
+                    "default_percent"?: number,"earning_months"?: number | null,"hold_days"?: number,"id"?: boolean,"min_payout_minor"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -363,6 +363,70 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "credit_allocations_transaction_id_fkey"
+      columns: ["transaction_id"]
+isOneToOne: false
+      referencedRelation: "transactions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"customer_deposits": {
+                  Row: {
+                    "amount_minor": number,"business_id": string,"contact_id": string,"created_at": string,"created_by": string,"currency_code": string,"id": string,"transaction_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_minor": number,"business_id": string,"contact_id": string,"created_at"?: string,"created_by": string,"currency_code": string,"id"?: string,"transaction_id": string
+                  }
+                  Update: {
+                    "amount_minor"?: number,"business_id"?: string,"contact_id"?: string,"created_at"?: string,"created_by"?: string,"currency_code"?: string,"id"?: string,"transaction_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "customer_deposits_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "customer_deposits_contact_id_fkey"
+      columns: ["contact_id"]
+isOneToOne: false
+      referencedRelation: "contacts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "customer_deposits_transaction_id_fkey"
+      columns: ["transaction_id"]
+isOneToOne: true
+      referencedRelation: "transactions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"deposit_uses": {
+                  Row: {
+                    "amount_minor": number,"business_id": string,"created_at": string,"deposit_id": string,"id": string,"transaction_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_minor": number,"business_id": string,"created_at"?: string,"deposit_id": string,"id"?: string,"transaction_id": string
+                  }
+                  Update: {
+                    "amount_minor"?: number,"business_id"?: string,"created_at"?: string,"deposit_id"?: string,"id"?: string,"transaction_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "deposit_uses_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "deposit_uses_deposit_id_fkey"
+      columns: ["deposit_id"]
+isOneToOne: false
+      referencedRelation: "customer_deposits"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "deposit_uses_transaction_id_fkey"
       columns: ["transaction_id"]
 isOneToOne: false
       referencedRelation: "transactions"
@@ -838,6 +902,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"v_customer_deposits": {
+                  Row: {
+                    "business_id": string,"contact_id": string,"deposit_minor": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "customer_deposits_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "customer_deposits_contact_id_fkey"
+      columns: ["contact_id"]
+isOneToOne: false
+      referencedRelation: "contacts"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"v_loan_balances": {
                   Row: {
                     "business_id": string,"created_at": string,"currency_code": string,"lender_name": string,"loan_id": string,"note": string | null,"outstanding_minor": number | null,"principal_minor": number,"repaid_minor": number | null,"taken_on": string,"transaction_id": string
@@ -863,6 +947,9 @@ isOneToOne: true
           Functions: {
             "admin_shop_activity":
 { Args: { "p_last_entry": string }; Returns: string
+                           },
+"apply_customer_deposit":
+{ Args: { "p_business_id": string,"p_contact_id": string }; Returns: number
                            },
 "assert_account_manager":
 { Args: Record<PropertyKey, never>; Returns: undefined
@@ -977,6 +1064,9 @@ isOneToOne: true
 "record_commission":
 { Args: { "p_payment_id": string }; Returns: undefined
                            },
+"referral_earns_until":
+{ Args: { "p_assigned_at": string }; Returns: string
+                           },
 "rpc_add_shop_person":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_device_name": string,"p_name": string,"p_role": string }; Returns: Json
                            },
@@ -1039,6 +1129,8 @@ isOneToOne: true
                            },
 "rpc_admin_save_commission_settings":
 { Args: { "p_default_percent": number,"p_hold_days": number,"p_min_payout_minor": number }; Returns: Json
+                           } |
+{ Args: { "p_default_percent": number,"p_earning_months": number,"p_hold_days": number,"p_min_payout_minor": number }; Returns: Json
                            },
 "rpc_admin_search_accounts":
 { Args: { "p_before"?: string,"p_filter"?: string,"p_limit"?: number,"p_search"?: string }; Returns: Json
@@ -1139,6 +1231,9 @@ isOneToOne: true
 "rpc_record_collection":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_contact_id": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
                            },
+"rpc_record_deposit":
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_contact_id": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
+                           },
 "rpc_record_expense":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
                            },
@@ -1202,6 +1297,9 @@ isOneToOne: true
 "rpc_update_business_name":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_name": string }; Returns: Json
                            },
+"rpc_use_deposit":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_contact_id": string }; Returns: Json
+                           },
 "sync_record":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_kind": string,"p_result": Json }; Returns: Json
                            },
@@ -1210,7 +1308,7 @@ isOneToOne: true
                            }
           }
           Enums: {
-            "account_type": "cash"|"mobile_money"|"bank"|"other"|"cheque","business_role": "owner"|"manager"|"staff"|"viewer","category_kind": "sale"|"operating_expense"|"stock_purchase","membership_status": "active"|"invited"|"removed","transaction_kind": "sale"|"collection"|"expense"|"stock_purchase"|"transfer"|"owner_contribution"|"owner_withdrawal"|"opening_balance"|"reversal"|"loan_received"|"loan_repayment","transaction_status": "posted"|"reversed"
+            "account_type": "cash"|"mobile_money"|"bank"|"other"|"cheque","business_role": "owner"|"manager"|"staff"|"viewer","category_kind": "sale"|"operating_expense"|"stock_purchase","membership_status": "active"|"invited"|"removed","transaction_kind": "sale"|"collection"|"expense"|"stock_purchase"|"transfer"|"owner_contribution"|"owner_withdrawal"|"opening_balance"|"reversal"|"loan_received"|"loan_repayment"|"deposit_received"|"deposit_used","transaction_status": "posted"|"reversed"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1330,7 +1428,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_type": ["cash", "mobile_money", "bank", "other", "cheque"],"business_role": ["owner", "manager", "staff", "viewer"],"category_kind": ["sale", "operating_expense", "stock_purchase"],"membership_status": ["active", "invited", "removed"],"transaction_kind": ["sale", "collection", "expense", "stock_purchase", "transfer", "owner_contribution", "owner_withdrawal", "opening_balance", "reversal", "loan_received", "loan_repayment"],"transaction_status": ["posted", "reversed"]
+            "account_type": ["cash", "mobile_money", "bank", "other", "cheque"],"business_role": ["owner", "manager", "staff", "viewer"],"category_kind": ["sale", "operating_expense", "stock_purchase"],"membership_status": ["active", "invited", "removed"],"transaction_kind": ["sale", "collection", "expense", "stock_purchase", "transfer", "owner_contribution", "owner_withdrawal", "opening_balance", "reversal", "loan_received", "loan_repayment", "deposit_received", "deposit_used"],"transaction_status": ["posted", "reversed"]
           }
         }
 } as const

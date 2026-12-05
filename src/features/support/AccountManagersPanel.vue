@@ -54,6 +54,7 @@ const editRate = ref('')
 const ruleRate = ref('')
 const ruleDays = ref('')
 const ruleMin = ref('')
+const ruleMonths = ref('')
 const rulesError = ref<string | null>(null)
 // assigning and paying
 const assignTo = ref<Record<string, string>>({})
@@ -103,6 +104,7 @@ async function load() {
       ruleRate.value = rate(settings.value.default_percent)
       ruleDays.value = String(settings.value.hold_days)
       ruleMin.value = toMajorString(settings.value.min_payout_minor, 2)
+      ruleMonths.value = settings.value.earning_months ? String(settings.value.earning_months) : ''
     }
   } catch (e) {
     error.value = message(e)
@@ -173,12 +175,16 @@ async function saveRules() {
   const percent = parsePercent(ruleRate.value)
   const days = Number(ruleDays.value)
   const min = parseMoney(ruleMin.value, 2)
-  if (percent === undefined || percent === null || !Number.isInteger(days) || days < 0 || days > 90 || min === null || min < 0n) {
+  // Empty means no limit; otherwise whole months from 1 to 120, the same rule the database keeps.
+  const monthsText = ruleMonths.value.trim()
+  const months = monthsText === '' ? null : Number(monthsText)
+  const monthsOk = months === null || (/^\d+$/.test(monthsText) && months >= 1 && months <= 120)
+  if (percent === undefined || percent === null || !Number.isInteger(days) || days < 0 || days > 90 || min === null || min < 0n || !monthsOk) {
     rulesError.value = t('support.am.rulesInvalid')
     return
   }
   if (!window.confirm(t('support.am.confirmRules'))) return
-  await run('rules', () => saveCommissionSettings({ default_percent: percent, hold_days: days, min_payout_minor: Number(min) }), t('support.am.rulesSaved'))
+  await run('rules', () => saveCommissionSettings({ default_percent: percent, hold_days: days, min_payout_minor: Number(min), earning_months: months }), t('support.am.rulesSaved'))
 }
 
 const canAssign = (shop: UnassignedShop) => !!assignTo.value[shop.business_id] && (assignWhy.value[shop.business_id] ?? '').trim().length >= 3
@@ -330,10 +336,11 @@ onMounted(() => void load())
     <section v-if="settings" class="space-y-2" aria-labelledby="am-rules">
       <h2 id="am-rules" class="text-lg font-semibold text-slate-900">{{ t('support.am.rules') }}</h2>
       <form class="rounded-xl border border-slate-200 bg-white p-4 space-y-3" novalidate @submit.prevent="saveRules">
-        <div class="grid gap-3 md:grid-cols-3">
+        <div class="grid gap-3 md:grid-cols-2">
           <AppInput v-model="ruleRate" :label="t('support.am.defaultRate')" :hint="t('support.am.defaultRateHint')" inputmode="decimal" :maxlength="5" required />
           <AppInput v-model="ruleDays" :label="t('support.am.holdDays')" :hint="t('support.am.holdDaysHint')" inputmode="numeric" :maxlength="2" required />
           <AppInput v-model="ruleMin" :label="t('support.am.minPayout')" :hint="t('support.am.minPayoutHint')" inputmode="decimal" :maxlength="12" required />
+          <AppInput v-model="ruleMonths" :label="t('support.am.earningMonths')" :hint="t('support.am.earningMonthsHint')" inputmode="numeric" :maxlength="3" data-testid="am-earning-months" />
         </div>
         <AppAlert v-if="rulesError" kind="error">{{ rulesError }}</AppAlert>
         <AppButton type="submit" variant="secondary" :loading="busy === 'rules'">{{ t('app.save') }}</AppButton>

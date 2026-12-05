@@ -6,6 +6,7 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
+import { getDeposits } from '@/features/customers/api'
 import { getSupabase } from '@/lib/supabase/client'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore, type CatalogContact } from '@/stores/catalog'
@@ -17,6 +18,8 @@ const route = useRoute()
 const business = useBusinessStore()
 const catalog = useCatalogStore()
 const owed = ref<Record<string, number>>({})
+/** What each customer has paid ahead. */
+const ahead = ref<Record<string, number>>({})
 const error = ref<string | null>(null)
 
 /** null = form closed, 'new' = adding, otherwise the id of the customer being edited. */
@@ -47,6 +50,7 @@ watch(
         .eq('business_id', id)
       if (queryError) throw queryError
       owed.value = Object.fromEntries((data ?? []).map((row) => [row.contact_id, row.outstanding_minor ?? 0]))
+      ahead.value = await getDeposits(id)
     } catch {
       error.value = navigator.onLine ? t('errors.generic') : t('errors.network')
     }
@@ -167,7 +171,9 @@ async function save() {
             >{{
               (owed[contact.id] ?? 0) > 0
                 ? formatMoney(BigInt(owed[contact.id] ?? 0), currency, locale)
-                : t('customers.noDebt')
+                : (ahead[contact.id] ?? 0) > 0
+                  ? t('customers.paidAheadBy', { amount: formatMoney(BigInt(ahead[contact.id] ?? 0), currency, locale) })
+                  : t('customers.noDebt')
             }}</span
           >
         </RouterLink>

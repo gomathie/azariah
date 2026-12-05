@@ -66,6 +66,19 @@ All on the local stack, branch `develop`, with the work of 2026-12-05 uncommitte
 
 Not run: a real payment through Paystack (no key yet), so a share has only been earned in SQL tests and never from a live payment. `admin-console.spec.ts` and `account-manager.spec.ts` do not run in CI.
 
+## Deposits, earning months, read-aloud switch (2026-12-05)
+
+All on the local stack, branch `develop`, uncommitted.
+
+| ID | Command | Result |
+|---|---|---|
+| SQL-1205D | `supabase test db` | PASS. 30 files, 719 tests. New: `0029_deposits` (41), `0030_earning_months` (17); two more in `0016_support_access`. |
+| UNIT-1205D | `npm run test:unit` | PASS. 40 files, 269 tests. |
+| E2E-1205D | `npx playwright test` | PASS. 80 of 80 in the full run except two (`daybook` reverse a sale, `share-link` without the link functions) that failed under load and passed on a rerun with two workers. New: `deposits.spec.ts`; one more test in `easy-mode.spec.ts` (run afterwards with `daybook`, `share-link` and `settings-and-reports`: 30 of 30). `accessibility.spec.ts` 8 of 8 after the last change. |
+| LINT-1205D | `npm run lint`, `npm run type-check`, `npm run build` | PASS. Lint: 0 errors, 3 older warnings. |
+
+Not run: the three migrations against the cloud database (not pushed; no dry run in this session). A deposit has not been tried on a real phone.
+
 ## Not run
 
 | ID | What is on disk | Status |

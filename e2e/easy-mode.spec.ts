@@ -149,3 +149,17 @@ test('in Twi the speaker is shown switched off, with the reason', async ({ page 
   await expect(speaker).toBeDisabled()
   await expect(speaker).toHaveAttribute('aria-label', /Twi/)
 })
+
+test('read aloud is switched off under Azaria Plus in Settings, and the speakers go away', async ({ page }) => {
+  await captureSpeech(page)
+  await signUpAndCreateBusiness(page)
+  await expect(page.getByTestId('listen').first()).toBeVisible()
+  await page.goto('/settings')
+  const row = page.getByTestId('group-plus').getByTestId('listen-row')
+  await expect(row.getByRole('switch')).toHaveAttribute('aria-checked', 'true')
+  await row.getByRole('switch').click()
+  await expect(row.getByRole('switch')).toHaveAttribute('aria-checked', 'false')
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+  await expect(page.getByTestId('listen')).toHaveCount(0)
+})

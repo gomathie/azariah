@@ -57,7 +57,11 @@ A cheque you receive stays under Cheque until you take it to the bank; then use 
 - **See what a customer owes**: tap their name. You see each credit sale, each payment, and what they still owe.
 - **Record a payment**: on the customer's page tap **Record payment**, or tap **Add**, then **Record payment** and choose the customer. Enter the amount and where the money went.
 - A payment lowers what the customer owes. It is not a new sale, so your sales do not go up twice.
-- You cannot record more than the customer owes. If you type more, Azaria asks two questions: whether the amount is right, and what the extra is for. You can then change the amount, record only what they owe, or add the new sale they bought.
+- If you type more than the customer owes, Azaria asks two questions: whether the amount is right, and what the extra is for. You can then change the amount, **keep the extra as a deposit**, record only what they owe, or add the new sale they bought.
+- **A deposit** is money a customer pays ahead. Record it the same way: **Record payment**, type the amount, and choose **Keep ... as a deposit**. It works for a customer who owes nothing too. The customer's page then shows **Paid ahead** instead of "Still owes".
+- **Using a deposit**: when that customer buys, add the sale under their name and choose **Not paid yet**. Azaria pays it from the deposit by itself and the daybook shows **Paid from deposit**. If the sale is bigger than the deposit, the customer owes the rest.
+- A deposit is money in your account but not yet a sale. Home shows **Customers paid ahead** while you hold any.
+- To undo a sale that a deposit paid for, undo the **Paid from deposit** entry first.
 - **Send a reminder**: if the customer has a phone number, "Send reminder" opens WhatsApp with a polite message. You decide whether to send it.
 
 ## Move money between accounts
@@ -132,7 +136,7 @@ Recording sales and spending, seeing who owes you, the daybook, reports and down
 
 Azaria Plus adds three things:
 
-- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the page title or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off.
+- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the page title or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off. To hide the speakers on your phone, open Settings and switch off **Read aloud** under Azaria Plus.
 - **Easy mode.** Turn it on in Settings, under **This phone**. Home becomes three large buttons (**I sold something**, **I spent money**, **Who owes me**) with what you sold today; **More** opens the full Home. A sale is typed on a number pad on the screen, with pictures for paid in full, partly paid and not paid yet, so no keyboard is needed. Each person chooses easy mode on their own phone.
 - **Customer links**: send a customer a private link to an invoice or receipt, which they open on any phone with no account.
 
@@ -157,6 +161,7 @@ An account manager brings shops to Azaria. If the Azaria team has made you one, 
 - **Your QR code**: the same link as a picture. Show it on your phone, or tap **Save the picture** and print it. A shop owner points their camera at it and lands on your link.
 - **What you earn**: your share of what your shops pay for Azaria Plus. **Waiting** is earned but still inside the waiting days; **Ready to pay** can be paid to you; **Paid to you** has been sent, with the transaction number on each line. **Download statement (PDF)** gives you all of this on paper.
 - **Shops you brought**, with those that need a visit first: Plus ending within a week, then shops that have not started, then shops gone quiet. **Message on WhatsApp** opens a ready message; you choose the person.
+- If the Azaria team has set a limit, the page says for how many months a shop earns for you, and each shop shows the last day. Payments a shop makes after that day earn you nothing; what you already earned stays yours.
 
 You do not see any shop's sales, customers or money.
 

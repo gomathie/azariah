@@ -159,10 +159,11 @@
     "overFix": "Non, je change le montant",
     "overYes": "Oui, j’ai reçu {typed}",
     "overQ2": "À quoi servent les {extra} en plus ?",
-    "overWhy": "Un paiement ne peut couvrir que ce que le client doit. Le surplus n’est pas enregistré comme paiement. S’il a acheté autre chose, ajoutez une vente.",
+    "overWhy": "Un paiement couvre ce que le client doit. Le surplus peut être gardé comme acompte : il paie son prochain achat. S’il a déjà acheté autre chose, ajoutez une vente.",
     "overOnlyOwed": "Enregistrer seulement les {owed} dus",
     "overNewSale": "Il a acheté autre chose. Ajouter cette vente",
-    "overBack": "Retour"
+    "overBack": "Retour",
+    "overKeep": "Garder {extra} comme acompte pour {name}"
   },
   "transfer": {
     "title": "Déplacer de l'argent",
@@ -188,7 +189,8 @@
     },
     "profitNote": "Ventes moins dépenses n'est pas votre bénéfice. Le stock, les ventes à crédit et l'argent du propriétaire changent le tableau.",
     "periodLabel": "Période",
-    "loansOwed": "Vous devez sur vos prêts"
+    "loansOwed": "Vous devez sur vos prêts",
+    "customerDeposits": "Payé d’avance par les clients"
   },
   "daybook": {
     "title": "Journal",
@@ -217,7 +219,9 @@
       "opening_balance": "Solde d'ouverture",
       "reversal": "Annulation",
       "loan_received": "Prêt reçu",
-      "loan_repayment": "Prêt remboursé"
+      "loan_repayment": "Prêt remboursé",
+      "deposit_received": "Acompte d’un client",
+      "deposit_used": "Payé avec l’acompte"
     },
     "notPaid": "Pas encore payé : {amount}",
     "transferRoute": "{from} vers {to}"
@@ -246,7 +250,13 @@
     "updated": "{name} mis à jour.",
     "choosePayer": "Choisissez le client qui a payé.",
     "nameTooLong": "Le nom est trop long.",
-    "phoneInvalid": "Saisissez un numéro avec des chiffres, des espaces et + ( ) . - uniquement."
+    "phoneInvalid": "Saisissez un numéro avec des chiffres, des espaces et + ( ) . - uniquement.",
+    "paidAhead": "Payé d’avance",
+    "paidAheadBy": "Payé d’avance {amount}",
+    "paidAheadHint": "À son prochain achat, ajoutez la vente à son nom avec « Pas encore payé ». Azaria la paie avec cet argent.",
+    "useDeposit": "Utiliser l’acompte pour payer ce qu’il doit",
+    "depositSaved": "Acompte gardé pour le client",
+    "depositUsed": "L’acompte a payé ce qu’il devait"
   },
   "accounts": {
     "title": "Comptes d'argent",
@@ -510,7 +520,10 @@
     "AZ_EXCEEDS_LOAN": "C’est plus que ce qu’il reste à payer sur le prêt.",
     "AZ_LOAN_HAS_REPAYMENTS": "Ce prêt a des remboursements. Annulez d’abord les remboursements, puis le prêt.",
     "AZ_CODE_TAKEN": "Un autre chargé de comptes utilise déjà ce code.",
-    "AZ_UNDO_SENT": "Cette entrée a déjà été envoyée. Ouvrez-la dans le journal pour l’annuler."
+    "AZ_UNDO_SENT": "Cette entrée a déjà été envoyée. Ouvrez-la dans le journal pour l’annuler.",
+    "AZ_PAY_DEBT_FIRST": "Ce client doit encore de l’argent. Enregistrez d’abord un paiement pour ce qu’il doit.",
+    "AZ_NOTHING_TO_USE": "Il n’y a pas d’acompte à utiliser, ou rien n’est dû.",
+    "AZ_DEPOSIT_USED": "Un acompte a payé ceci. Annulez d’abord l’entrée « Payé avec l’acompte »."
   },
   "add": {
     "everyday": "Tous les jours",
@@ -801,7 +814,9 @@
       "shopRateOwn": "Gagne {percent} % sur cette boutique (fixé pour cette boutique)",
       "shopRate": "Taux pour cette boutique (%)",
       "shopRateHint": "Laissez vide pour utiliser le taux du chargé de comptes.",
-      "futureOnly": "Cela ne change que les paiements à venir."
+      "futureOnly": "Cela ne change que les paiements à venir.",
+      "earningMonths": "Mois de gains par boutique",
+      "earningMonthsHint": "Durée pendant laquelle un chargé de comptes gagne sur une boutique, à partir du jour où elle est devenue la sienne. Laissez vide pour ne pas limiter."
     }
   },
   "home": {
@@ -1035,11 +1050,16 @@
       "cancelled": "Annulé",
       "waiting": "En attente",
       "payable": "Prêt à payer"
-    }
+    },
+    "earnFor": "Vous gagnez sur une boutique pendant {months} mois après son inscription. | Vous gagnez sur une boutique pendant {months} mois après son inscription.",
+    "earnsUntil": "Vous gagnez sur cette boutique jusqu’au {date}",
+    "earningEnded": "Votre période de gains pour cette boutique s’est terminée le {date}"
   },
   "listen": {
     "label": "Écouter",
-    "noVoice": "Il n’y a pas encore de voix en twi. Passez en anglais ou en français pour écouter."
+    "noVoice": "Il n’y a pas encore de voix en twi. Passez en anglais ou en français pour écouter.",
+    "title": "Lecture à voix haute",
+    "hint": "Un bouton haut-parleur lit les titres et les montants, en anglais ou en français."
   },
   "easy": {
     "title": "Mode facile",

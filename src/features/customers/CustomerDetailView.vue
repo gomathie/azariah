@@ -4,7 +4,9 @@ import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
-import { getCustomerStatement, type StatementRow } from '@/features/customers/api'
+import AppButton from '@/components/ui/AppButton.vue'
+import { getCustomerMoney, getCustomerStatement, payFromDeposit, type StatementRow } from '@/features/customers/api'
+import { errorKey } from '@/utils/errorMessage'
 import { getSupabase } from '@/lib/supabase/client'
 import { useBusinessStore } from '@/stores/business'
 import { formatMoney } from '@/utils/money'
@@ -19,11 +21,45 @@ const error = ref<string | null>(null)
 
 const contactId = computed(() => String(route.params.contactId))
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
-const outstanding = computed(() => rows.value.at(-1)?.balance_minor ?? 0)
+/** What the customer owes and what they have paid ahead, from the books. Both are above zero only after an entry was undone. */
+const outstanding = ref(0n)
+const deposit = ref(0n)
+const using = ref(false)
+const usedNote = ref(false)
+const canWrite = computed(() => business.current?.role !== 'viewer')
+const money = (minor: bigint | number) => formatMoney(BigInt(minor), currency.value, locale.value)
+/** Statement lines name a deposit 'deposit'; the daybook's word for it is reused. */
+const kindLabel = (kind: string) => t(`daybook.kinds.${kind === 'deposit' ? 'deposit_received' : kind}`)
+
+async function load(businessId: string) {
+  const [statement, sums] = await Promise.all([
+    getCustomerStatement(businessId, contactId.value),
+    getCustomerMoney(businessId, contactId.value),
+  ])
+  rows.value = statement
+  outstanding.value = sums.owedMinor
+  deposit.value = sums.depositMinor
+}
+
+async function useDeposit() {
+  const businessId = business.current?.id
+  if (!businessId) return
+  error.value = null
+  using.value = true
+  try {
+    await payFromDeposit(businessId, contactId.value)
+    await load(businessId)
+    usedNote.value = true
+  } catch (e) {
+    error.value = t(errorKey(e))
+  } finally {
+    using.value = false
+  }
+}
 const reminder = computed(() =>
   t('customers.reminderText', {
     name: name.value,
-    amount: formatMoney(BigInt(outstanding.value), currency.value, locale.value),
+    amount: money(outstanding.value),
     business: business.current?.name ?? '',
   }),
 )
@@ -49,7 +85,7 @@ watch(
       if (contactError) throw contactError
       name.value = data?.name ?? ''
       phone.value = data?.phone ?? null
-      rows.value = await getCustomerStatement(businessId, contactId.value)
+      await load(businessId)
     } catch {
       error.value = t('errors.generic')
     }
@@ -62,11 +98,20 @@ watch(
   <PageHeader :title="name || t('customers.title')" back />
   <section class="p-4 space-y-4 max-w-lg">
     <AppAlert v-if="route.query.saved === 'payment'" kind="success">{{ t('collection.saved') }}</AppAlert>
+    <AppAlert v-if="route.query.saved === 'deposit'" kind="success">{{ t('customers.depositSaved') }}</AppAlert>
+    <AppAlert v-if="usedNote" kind="success">{{ t('customers.depositUsed') }}</AppAlert>
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-    <p class="text-slate-700">
+    <p v-if="outstanding > 0n || deposit === 0n" class="text-slate-700">
       {{ t('customers.stillOwes') }}:
-      {{ formatMoney(BigInt(outstanding), currency, locale) }}
+      {{ money(outstanding) }}
     </p>
+    <p v-if="deposit > 0n" class="text-slate-700" data-testid="paid-ahead">
+      {{ t('customers.paidAhead') }}: {{ money(deposit) }}
+      <span class="block text-sm text-slate-600">{{ t('customers.paidAheadHint') }}</span>
+    </p>
+    <AppButton v-if="canWrite && deposit > 0n && outstanding > 0n" block variant="secondary" :loading="using" data-testid="use-deposit" @click="useDeposit">
+      {{ t('customers.useDeposit') }}
+    </AppButton>
     <RouterLink
       :to="{ name: 'record-payment', params: { contactId } }"
       class="block rounded-xl bg-brand-700 text-white font-semibold min-h-14 leading-[3.5rem] text-center"
@@ -76,14 +121,15 @@ watch(
     <ul class="divide-y divide-slate-200 bg-white rounded-xl border border-slate-200">
       <li v-for="(row, index) in rows" :key="index" class="px-4 py-3 text-sm">
         <span class="block text-slate-500">{{ row.date }}</span>
-        <span class="block text-slate-900">{{ row.description || t(`daybook.kinds.${row.kind}`) }}</span>
+        <span class="block text-slate-900">{{ row.description || kindLabel(row.kind) }}</span>
         <span v-if="row.debit_minor > 0" class="block">{{ t('customers.added') }}: {{ formatMoney(BigInt(row.debit_minor), currency, locale) }}</span>
         <span v-if="row.credit_minor > 0" class="block">{{ t('customers.paid') }}: {{ formatMoney(BigInt(row.credit_minor), currency, locale) }}</span>
-        <span class="block">{{ t('customers.stillOwes') }}: {{ formatMoney(BigInt(row.balance_minor), currency, locale) }}</span>
+        <span v-if="row.balance_minor < 0" class="block">{{ t('customers.paidAhead') }}: {{ money(-row.balance_minor) }}</span>
+        <span v-else class="block">{{ t('customers.stillOwes') }}: {{ money(row.balance_minor) }}</span>
       </li>
     </ul>
-    <p class="text-sm text-slate-600">{{ reminder }}</p>
-    <a v-if="whatsAppHref" :href="whatsAppHref" class="inline-block py-3 text-brand-800 underline" target="_blank" rel="noopener">{{
+    <p v-if="outstanding > 0n" class="text-sm text-slate-600">{{ reminder }}</p>
+    <a v-if="whatsAppHref && outstanding > 0n" :href="whatsAppHref" class="inline-block py-3 text-brand-800 underline" target="_blank" rel="noopener">{{
       t('customers.remind')
     }}</a>
   </section>

@@ -16,6 +16,8 @@ export interface DashboardSummary {
   customer_debts_minor: number
   /** What the shop still owes on loans. Missing on a database without the loans migration. */
   loans_owed_minor?: number
+  /** What customers have paid ahead. Absent on a database older than deposits. */
+  customer_deposits_minor?: number
   accounts: DashboardAccount[]
 }
 

@@ -8,7 +8,7 @@ import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
-import { getCustomerStatement, recordCollection } from '@/features/customers/api'
+import { getCustomerMoney, recordCollection, recordDeposit, splitPayment } from '@/features/customers/api'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
@@ -26,6 +26,8 @@ const accountId = ref('')
 const note = ref('')
 const when = ref(nowLocalInput())
 const outstanding = ref(0n)
+/** What this customer has already paid ahead. */
+const deposit = ref(0n)
 const debtReady = ref<Promise<void> | null>(null)
 const error = ref<string | null>(null)
 const loading = ref(false)
@@ -39,8 +41,9 @@ watch(
     debtReady.value = (async () => {
       await catalog.load(id)
       if (!accountId.value && catalog.accounts[0]) accountId.value = catalog.accounts[0].id
-      const rows = await getCustomerStatement(id, contactId.value)
-      outstanding.value = BigInt(rows.at(-1)?.balance_minor ?? 0)
+      const money = await getCustomerMoney(id, contactId.value)
+      outstanding.value = money.owedMinor
+      deposit.value = money.depositMinor
     })().catch(() => {
       error.value = t('errors.generic')
     })
@@ -49,9 +52,10 @@ watch(
 )
 
 /**
- * A payment above the debt is never saved; the database refuses it too (AZ_EXCEEDS_DEBT).
+ * A payment above the debt is never saved as a payment; the database refuses it too (AZ_EXCEEDS_DEBT).
  * Two questions, not a bare error, so the person sees what they typed against what is owed
- * and picks what they meant: fix the amount, record only the debt, or add the sale they forgot.
+ * and picks what they meant: fix the amount, keep the extra as a deposit for the customer,
+ * record only the debt, or add the sale they forgot.
  */
 const overStep = ref<0 | 1 | 2>(0)
 const overPanel = ref<HTMLElement | null>(null)
@@ -92,22 +96,40 @@ async function submit() {
   await save(amount.value)
 }
 
-async function save(amountMinor: bigint) {
+/**
+ * Saves what goes to the debt as a payment and, when asked, the rest as a deposit. These are two
+ * entries. If the first is saved and the second fails, the screen is left showing only what is
+ * still to save (nothing owed, the extra as the amount), so trying again cannot save the payment twice.
+ */
+async function save(amountMinor: bigint, keepExtra = false) {
   const current = business.current
   if (!current) return
   overStep.value = 0
   loading.value = true
+  const entry = {
+    businessId: current.id,
+    occurredAt: new Date(when.value).toISOString(),
+    contactId: contactId.value,
+    moneyAccountId: accountId.value,
+    note: note.value.trim() || null,
+  }
+  const { payMinor, depositMinor } = keepExtra
+    ? splitPayment(amountMinor, outstanding.value)
+    : { payMinor: amountMinor, depositMinor: 0n }
   try {
-    await recordCollection({
-      clientOperationId: crypto.randomUUID(),
-      businessId: current.id,
-      occurredAt: new Date(when.value).toISOString(),
-      contactId: contactId.value,
-      amountMinor,
-      moneyAccountId: accountId.value,
-      note: note.value.trim() || null,
+    if (payMinor > 0n) {
+      await recordCollection({ ...entry, clientOperationId: crypto.randomUUID(), amountMinor: payMinor })
+      outstanding.value -= payMinor
+      amount.value = depositMinor > 0n ? depositMinor : amount.value
+    }
+    if (depositMinor > 0n) {
+      await recordDeposit({ ...entry, clientOperationId: crypto.randomUUID(), amountMinor: depositMinor })
+    }
+    await router.push({
+      name: 'customer-detail',
+      params: { contactId: contactId.value },
+      query: { saved: depositMinor > 0n ? 'deposit' : 'payment' },
     })
-    await router.push({ name: 'customer-detail', params: { contactId: contactId.value }, query: { saved: 'payment' } })
   } catch (e) {
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
   } finally {
@@ -127,6 +149,9 @@ function nowLocalInput(): string {
   <form class="p-4 space-y-4 max-w-lg" @submit.prevent="submit">
     <p class="text-slate-700">
       {{ t('collection.outstanding') }}: {{ formatMoney(outstanding, currency, locale) }}
+    </p>
+    <p v-if="deposit > 0n" class="text-slate-700" data-testid="paid-ahead">
+      {{ t('customers.paidAhead') }}: {{ formatMoney(deposit, currency, locale) }}
     </p>
     <MoneyInput v-model="amount" :label="t('collection.amount')" :currency="currency" :minor-unit="minorUnit" />
     <AppSelect
@@ -166,7 +191,10 @@ function nowLocalInput(): string {
       <template v-else>
         <h2 id="over-title" class="text-lg font-semibold text-slate-900">{{ t('collection.overQ2', overWords) }}</h2>
         <p class="text-slate-700">{{ t('collection.overWhy') }}</p>
-        <AppButton v-if="outstanding > 0n" block @click="save(outstanding)">
+        <AppButton block data-testid="keep-deposit" @click="save(amount ?? 0n, true)">
+          {{ t('collection.overKeep', overWords) }}
+        </AppButton>
+        <AppButton v-if="outstanding > 0n" block variant="secondary" @click="save(outstanding)">
           {{ t('collection.overOnlyOwed', overWords) }}
         </AppButton>
         <AppButton block variant="secondary" @click="router.push({ name: 'add-sale' })">

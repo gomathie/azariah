@@ -8,6 +8,8 @@
 
 ### Added
 
+- **Deposits.** When a customer pays ahead, or pays more than they owe, you can keep the extra as a deposit. Azaria uses it to pay for what they buy next, and shows **Paid ahead** on the customer and **Customers paid ahead** on Home.
+- **For the Azaria team:** a limit on how many months a shop earns for its account manager. It is empty (no limit) until a superadmin sets it.
 - **Azaria reads to you (Azaria Plus).** Tap the speaker beside a page title or an amount and Azaria says it aloud, in English or French. There is no Twi voice yet.
 - **Easy mode (Azaria Plus).** A simple Home with three large buttons, and a sale typed on a number pad with pictures, so no keyboard is needed. Turn it on in Settings, under This phone.
 - **Undo.** Straight after a sale is saved, an owner or an admin can tap Undo to take it back.
@@ -25,6 +27,8 @@
 
 ### Changed
 
+- **Read aloud has its own switch.** It is in Settings, under Azaria Plus. Switch it off and the speaker buttons go away on your phone.
+- **Undoing a payment puts the debt back.** Before, the money was taken back but the customer still showed as paid.
 - **Settings is tidier.** "People and phones" is now called **Staff** and is inside Shop details. Privacy and data opens from the bottom of About.
 - The Twi wording was rewritten in Asante Twi. It still needs a check by a native speaker.
 - When a new version of Azaria is ready, a bar at the top says so, with **Update** and **Later**. Before, the installed app could keep an old version until it was fully closed.

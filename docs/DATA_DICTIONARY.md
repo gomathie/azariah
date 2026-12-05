@@ -16,6 +16,8 @@ Amounts are minor units (`bigint`). GHS uses 2, so 100.00 is stored as 10000. A 
 | `transactions` | One business event |
 | `money_movements` | The signed change to one account |
 | `receivables` | What a credit sale added to a customer's debt |
+| `customer_deposits` | Money a customer paid ahead (ADR-014): `business_id`, `contact_id`, `amount_minor`, `currency_code`, `transaction_id` (the `deposit_received` entry, unique), `created_by`. Members read; only `rpc_record_deposit` writes. |
+| `deposit_uses` | Each time part of a deposit paid a debt: `deposit_id`, `transaction_id` (the `deposit_used` entry), `amount_minor`. Written only by the database. |
 | `credit_allocations` | How a payment, or a reversal, was applied to a receivable |
 | `attachments` | Reserved for a future file. No upload screen yet |
 | `audit_events` | Who did what, including reversals and exports |
@@ -68,7 +70,7 @@ Transaction kinds added: `loan_received`, `loan_repayment`. Audit actions added:
 
 | Table | What it holds |
 |---|---|
-| `account_manager_settings` | One row: `default_percent` (5), `hold_days` (14), `min_payout_minor` (5000). |
+| `account_manager_settings` | One row: `default_percent` (5), `hold_days` (14), `min_payout_minor` (5000), `earning_months` (empty = no limit; 1 to 120 = months a shop earns for its manager, counted from `shop_referrals.assigned_at`). |
 | `account_managers` | `user_id`, `code` (4 to 12 capitals and digits, unique), `percent` (null follows the default), `active`, `note`, `added_by`. |
 | `shop_referrals` | One row per shop at most: `business_id`, `account_manager_id` (null when only a hint is kept), `percent` (null follows the manager), `source` (`code`, `link`, `admin`), `heard_from` (what the owner typed at set-up), `assigned_by`, `assigned_at`. |
 | `commissions` | One row per paid payment of a linked shop: `payment_id` (unique), `account_manager_id`, `business_id`, `base_amount_minor`, `percent`, `amount_minor`, `currency_code`, `status` (`owed`, `paid_out`, `cancelled`), `payable_at`, `paid_out_at`, `paid_out_by`, `payout_reference`, `cancel_reason`. |
@@ -92,6 +94,7 @@ All four are closed to the API. Audit actions added: `account_manager.saved`, `.
 
 - `v_account_balances`: sum of movements for each account. There is no stored balance.
 - `v_customer_balances`: receivable amount minus allocations, ignoring reversed receivables.
+- `v_customer_deposits`: per customer, deposits minus what was used from them, counting only entries that still stand. A customer with nothing paid ahead has no row. The dashboard key `customer_deposits_minor` is its sum.
 - `v_loan_balances`: one row per loan whose entry still stands, with `repaid_minor` (posted payments only) and `outstanding_minor`. An undone loan is absent.
 
 ## Dates

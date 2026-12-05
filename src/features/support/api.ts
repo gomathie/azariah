@@ -288,6 +288,8 @@ export interface CommissionSettings {
   /** Days between a payment and the day its share may be paid out. */
   hold_days: number
   min_payout_minor: number
+  /** Months a shop earns for its manager, from the day it became theirs. null means no limit. */
+  earning_months: number | null
 }
 
 export const listAccountManagers = () =>
@@ -309,6 +311,7 @@ export const saveCommissionSettings = (settings: CommissionSettings) =>
     p_default_percent: settings.default_percent,
     p_hold_days: settings.hold_days,
     p_min_payout_minor: settings.min_payout_minor,
+    p_earning_months: settings.earning_months,
   })
 
 /** A shop with no manager whose owner named someone at set-up. */

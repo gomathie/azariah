@@ -73,6 +73,16 @@ describe('SettingsView', () => {
     expect(wrapper.find('[data-testid="group-plus"]').text()).toContain('Try it free')
   })
 
+  it('read aloud sits under Azaria Plus, and is switched off without Plus', async () => {
+    const wrapper = await open('owner')
+    const row = wrapper.find('[data-testid="group-plus"] [data-testid="listen-row"]')
+    expect(row.exists()).toBe(true)
+    expect(row.text()).toContain('Read aloud')
+    billing.status = { ...billing.status, payments_on: true, has_plus: false, trial_available: true }
+    const without = await open('owner')
+    expect(without.find('[data-testid="listen-row"]').text()).toContain('Part of Azaria Plus')
+  })
+
   it('says everything is sent when nothing waits on this phone', async () => {
     const wrapper = await open('owner')
     expect(wrapper.find('[data-testid="group-phone"]').text()).toContain('Everything is sent')

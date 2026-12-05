@@ -41,3 +41,9 @@ Each total above is unchanged. Four reports now also return `lines`, grouped in 
 - Downloads are PDF and Excel. Both carry the shop name, the report name, the period, and "Amounts in <currency code>". Amounts are plain numbers so a spreadsheet can add them; counts are whole numbers. A cell that begins with `=` is stored as text, never as a formula.
 - CSV is no longer offered. `src/utils/csv.ts` stays in the code, unused.
 - Checked by `supabase/tests/0015_report_breakdowns.test.sql`, `src/features/reports/__tests__/build.spec.ts`, `src/utils/__tests__/xlsx.spec.ts`, and by opening two downloaded workbooks in Excel 16 and one PDF on 2026-11-22.
+
+## Deposits (added 2026-12-05)
+
+- A deposit (`deposit_received`) is money from a customer, so it counts in **Money received** on Home and in the money-received report, on the day it was paid. It is not a sale and never counts in sales.
+- A "Paid from deposit" entry (`deposit_used`) moves no money and counts in neither sales nor money received; the sale it pays was counted as a sale on its own day.
+- The dashboard key `customer_deposits_minor` is the sum of `v_customer_deposits`: what the shop holds for customers today. Like customer debts, it is the current position, not a figure for the chosen dates.

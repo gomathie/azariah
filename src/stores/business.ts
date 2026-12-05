@@ -32,6 +32,8 @@ export interface AccountManagerInfo {
   paymentsOn: boolean
   holdDays: number
   minPayoutMinor: number
+  /** Months a shop earns for its manager. null means no limit. */
+  earningMonths: number | null
 }
 
 const STORAGE_KEY = 'azaria.business'
@@ -121,6 +123,7 @@ export const useBusinessStore = defineStore('business', () => {
           payments_on?: boolean
           hold_days?: number
           min_payout_minor?: number
+          earning_months?: number | null
         } | null>('rpc_my_account_manager', {})
         accountManager.value =
           am && typeof am.code === 'string'
@@ -130,6 +133,7 @@ export const useBusinessStore = defineStore('business', () => {
                 paymentsOn: am.payments_on === true,
                 holdDays: Number(am.hold_days ?? 0),
                 minPayoutMinor: Number(am.min_payout_minor ?? 0),
+                earningMonths: typeof am.earning_months === 'number' ? am.earning_months : null,
               }
             : null
       } catch {

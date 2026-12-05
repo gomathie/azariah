@@ -101,6 +101,20 @@ const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
       <h2 :class="heading">{{ t('settings.groups.plus') }}</h2>
       <div :class="group">
         <SettingsRow icon="flag" :title="t('settings.plus')" :value="plusState" :to="{ name: 'plus' }" />
+        <!-- Reading aloud is an aid of Azaria Plus, so its switch sits with Plus. Kept per person on the phone. -->
+        <div class="px-4 py-3 flex items-center justify-between gap-3" data-testid="listen-row">
+          <span class="min-w-0">
+            <span class="block font-medium text-slate-900">{{ t('listen.title') }}</span>
+            <span class="block text-sm text-slate-600">{{ easy.hasPlus.value ? t('listen.hint') : t('easy.needsPlus') }}</span>
+          </span>
+          <AppSwitch
+            :model-value="easy.listening.value"
+            :label="t('listen.title')"
+            :state-text="easy.listening.value ? t('payMethods.on') : t('payMethods.off')"
+            :disabled="!easy.hasPlus.value"
+            @toggle="easy.setListening($event)"
+          />
+        </div>
       </div>
     </section>
 

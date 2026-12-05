@@ -8,6 +8,7 @@ export interface MyAccountManager {
   payments_on: boolean
   hold_days: number
   min_payout_minor: number
+  earning_months?: number | null
 }
 
 export const getMyAccountManager = () => callRpc<MyAccountManager | null>('rpc_my_account_manager', {})
@@ -24,6 +25,8 @@ export interface ReferredShop {
   last_paid_at: string | null
   earned_minor: number
   currency_code: string
+  /** The last day this shop's payments earn the manager a share. null or absent means no limit. */
+  earns_until?: string | null
 }
 
 export const getMyShops = () => callRpc<{ total: number; rows: ReferredShop[] }>('rpc_my_referred_shops', { p_limit: 100 })

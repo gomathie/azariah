@@ -22,6 +22,9 @@ export type AzariaErrorCode =
   | 'AZ_EXCEEDS_LOAN'
   | 'AZ_LOAN_HAS_REPAYMENTS'
   | 'AZ_CODE_TAKEN'
+  | 'AZ_PAY_DEBT_FIRST'
+  | 'AZ_NOTHING_TO_USE'
+  | 'AZ_DEPOSIT_USED'
   /** Raised in the app, not the database: an entry saved on the phone was already sent, so it cannot be taken out of the queue. */
   | 'AZ_UNDO_SENT'
 
