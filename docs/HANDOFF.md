@@ -16,7 +16,7 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - **Trade-offs:** no receipt for a deposit; deposits are not in "Download all my data"; a deposit only pays a sale recorded as not paid (or part paid) under the customer's name, not a cash sale; recording a deposit needs a connection, as recording a payment does.
 - **Checked:** SQL 30 files, 719 tests (`0029_deposits` 41, `0030_earning_months` 17, two more in `0016`); unit 40 files, 268 tests; `e2e/deposits.spec.ts` on phone and computer; lint and type-check.
 - **Read aloud switch (owner's word, 2026-12-05: "voice listening goes under plus"):** the speaker buttons were already shown only with Plus; they now also have an on/off switch in Settings, in the Azaria Plus group. On by default, so nothing changes for a shop until someone switches it off; kept per person on the phone beside the easy-mode choice (`listenOff` in `azaria.easy.<userId>`). The speakers on the Azaria Plus screen and the tour stay, because they show what Plus gives. Easy mode's switch was left under This phone; the owner named only the voice.
-- **Not deployed.** The cloud database lacks the three migrations. Push them (dry run, owner's go-ahead) before a site that holds this work is built from `main`: without them the payment screen's deposit choice and the rules form would fail on the live site.
+- **Deployed late on 2026-12-05 at the owner's request:** the three migrations were pushed after a dry run that listed only them, the cloud database was read back, and the live site carries the new wording. No deposit has been recorded on the live site yet.
 
 ## 2026-12-05 — Easy mode, listen, Undo, the tour; QR code and statement for account managers
 

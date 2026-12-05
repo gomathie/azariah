@@ -77,7 +77,7 @@ All on the local stack, branch `develop`, uncommitted.
 | E2E-1205D | `npx playwright test` | PASS. 80 of 80 in the full run except two (`daybook` reverse a sale, `share-link` without the link functions) that failed under load and passed on a rerun with two workers. New: `deposits.spec.ts`; one more test in `easy-mode.spec.ts` (run afterwards with `daybook`, `share-link` and `settings-and-reports`: 30 of 30). `accessibility.spec.ts` 8 of 8 after the last change. |
 | LINT-1205D | `npm run lint`, `npm run type-check`, `npm run build` | PASS. Lint: 0 errors, 3 older warnings. |
 
-Not run: the three migrations against the cloud database (not pushed; no dry run in this session). A deposit has not been tried on a real phone.
+Cloud, late on 2026-12-05: `supabase db push --dry-run --remote` listed only `20261209000100`, `20261209000200`, `20261209000300`; they were pushed at the owner's request; a second dry run says up to date; a read-only query found the new tables (RLS on), functions and extended functions. The live bundle carries the new wording. Not run: a deposit on the live site, and a real phone.
 
 ## Not run
 
