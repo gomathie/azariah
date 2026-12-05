@@ -380,7 +380,11 @@
     "password": "Changer le mot de passe",
     "passwordAgain": "Saisissez encore le nouveau mot de passe",
     "passwordMismatch": "Les deux mots de passe ne sont pas identiques.",
-    "passwordSaved": "Mot de passe changé."
+    "passwordSaved": "Mot de passe changé. Les autres téléphones ont été déconnectés.",
+    "currentPassword": "Mot de passe actuel",
+    "currentHint": "Oublié ? Déconnectez-vous et touchez « Mot de passe oublié ? ».",
+    "currentNeeded": "Écrivez d’abord votre mot de passe actuel.",
+    "currentWrong": "Le mot de passe actuel n’est pas le bon."
   },
   "members": {
     "title": "Personnel",

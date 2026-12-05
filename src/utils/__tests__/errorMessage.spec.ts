@@ -53,4 +53,9 @@ describe('errorKey', () => {
   it('falls back to the general sentence', () => {
     expect(errorKey(new Error('boom'))).toBe('errors.generic')
   })
+  it('a wrong or missing current password gets its own sentence, not the sign-in one', () => {
+    expect(errorKey({ code: 'current_password_invalid', message: 'Current password required when setting new password.' })).toBe('profile.currentWrong')
+    expect(errorKey({ code: 'current_password_required' })).toBe('profile.currentWrong')
+    expect(errorKey({ code: 'current_password_mismatch' })).toBe('profile.currentWrong')
+  })
 })

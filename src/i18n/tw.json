@@ -380,7 +380,11 @@
     "password": "Sesa password",
     "passwordAgain": "Twerɛ password foforo no bio",
     "passwordMismatch": "Password mmienu no nyɛ pɛ.",
-    "passwordSaved": "Wɔasesa password no."
+    "passwordSaved": "Wɔasesa password no. Wɔayi fon afoforɔ no afiri mu.",
+    "currentPassword": "Password a wode reyɛ adwuma seesei",
+    "currentHint": "Wo werɛ afiri? Firi mu na mia “Wo werɛ afiri password no?”.",
+    "currentNeeded": "Twerɛ wo password a wode reyɛ adwuma seesei kan.",
+    "currentWrong": "Password a wode reyɛ adwuma seesei no nyɛ."
   },
   "members": {
     "title": "Adwumayɛfoɔ",

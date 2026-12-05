@@ -15,6 +15,7 @@ export function errorKey(err: unknown): string {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'errors.network'
   if (/fetch|network|load failed|ECONN|ETIMEDOUT|timeout|AuthRetryableFetchError/i.test(text)) return 'errors.network'
   if (e?.status === 429 || /rate.?limit|security purposes|over_(email|request|sms)/i.test(text)) return 'emailConfirm.wait'
+  if (/current_password|current password/i.test(text)) return 'profile.currentWrong'
   if (/invalid_credentials|invalid login credentials/i.test(text)) return 'auth.wrongLogin'
   if (/same_password|different from the old/i.test(text)) return 'auth.samePassword'
   if (/weak_password|password (is )?(known to be )?(weak|too short)|should be at least/i.test(text)) return 'auth.weakPassword'

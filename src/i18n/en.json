@@ -380,7 +380,11 @@
     "password": "Change password",
     "passwordAgain": "Type the new password again",
     "passwordMismatch": "The two passwords are not the same.",
-    "passwordSaved": "Password changed."
+    "passwordSaved": "Password changed. Other phones were signed out.",
+    "currentPassword": "Current password",
+    "currentHint": "Forgot it? Sign out and tap “Forgot password?”.",
+    "currentNeeded": "Type your current password first.",
+    "currentWrong": "The current password is not right."
   },
   "members": {
     "title": "Staff",

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openAdd, signUpAndCreateBusiness } from './helpers'
+import { openAdd, PASSWORD, signUpAndCreateBusiness } from './helpers'
 
 // Plan Task 19 (help, privacy, settings, French core screens) and the 2026-11-22 browser checks
 // for customers and reports, which until now were only checked by hand.
@@ -99,7 +99,16 @@ test('settings are grouped, and the owner can correct the shop name and their ow
   await page.getByRole('button', { name: 'Save name' }).click()
   await expect(page.getByText('Name saved.')).toBeVisible()
 
+  // Without the current password nothing is changed; a wrong one is refused.
   await page.getByLabel('New password', { exact: true }).fill('password-456')
+  await page.getByLabel('Type the new password again').fill('password-456')
+  await page.getByRole('button', { name: 'Update password' }).click()
+  await expect(page.getByText('Type your current password first.')).toBeVisible()
+  await page.getByLabel('Current password').fill('not-my-password')
+  await page.getByRole('button', { name: 'Update password' }).click()
+  await expect(page.getByText('The current password is not right.')).toBeVisible()
+
+  await page.getByLabel('Current password').fill(PASSWORD)
   await page.getByLabel('Type the new password again').fill('password-457')
   await page.getByRole('button', { name: 'Update password' }).click()
   await expect(page.getByText('The two passwords are not the same.')).toBeVisible()

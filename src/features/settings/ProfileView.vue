@@ -64,6 +64,7 @@ async function saveName() {
 }
 
 // Password
+const currentPassword = ref('')
 const password = ref('')
 const again = ref('')
 const passwordSaving = ref(false)
@@ -74,11 +75,18 @@ async function savePassword() {
   if (passwordSaving.value) return
   passwordSaved.value = false
   const problem = passwordProblem(password.value, again.value)
-  passwordError.value = problem === 'short' ? t('auth.passwordHint') : problem === 'mismatch' ? t('profile.passwordMismatch') : null
-  if (problem) return
+  passwordError.value = !currentPassword.value
+    ? t('profile.currentNeeded')
+    : problem === 'short'
+      ? t('auth.passwordHint')
+      : problem === 'mismatch'
+        ? t('profile.passwordMismatch')
+        : null
+  if (passwordError.value) return
   passwordSaving.value = true
   try {
-    await auth.updatePassword(password.value)
+    await auth.changePassword(currentPassword.value, password.value)
+    currentPassword.value = ''
     password.value = ''
     again.value = ''
     passwordSaved.value = true
@@ -117,6 +125,7 @@ async function signOut() {
     <section class="space-y-3">
       <h2 class="text-lg font-semibold text-slate-900">{{ t('profile.password') }}</h2>
       <form class="space-y-3" novalidate @submit.prevent="savePassword">
+        <AppInput v-model="currentPassword" :label="t('profile.currentPassword')" :hint="t('profile.currentHint')" type="password" autocomplete="current-password" />
         <AppInput v-model="password" :label="t('auth.newPassword')" :hint="t('auth.passwordHint')" type="password" autocomplete="new-password" />
         <AppInput v-model="again" :label="t('profile.passwordAgain')" type="password" autocomplete="new-password" />
         <AppAlert v-if="passwordSaved" kind="success">{{ t('profile.passwordSaved') }}</AppAlert>

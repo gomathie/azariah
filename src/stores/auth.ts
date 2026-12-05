@@ -70,11 +70,34 @@ export const useAuthStore = defineStore('auth', () => {
     if (error) throw error
   }
 
+  /**
+   * Changing the password while signed in asks for the current one, so a person who picks up
+   * an unlocked phone cannot lock its owner out. The current password is checked twice: here,
+   * by signing in with it, and by the auth server (`require_current_password`), which is the
+   * check that cannot be skipped. Every other phone is then signed out.
+   * The reset link from an email does not come through here; that person proved who they are by email.
+   */
+  async function changePassword(current: string, next: string) {
+    const email = user.value?.email
+    if (!email || !current) throw { code: 'current_password_mismatch' }
+    const check = await getSupabase().auth.signInWithPassword({ email, password: current })
+    if (check.error) {
+      if (/invalid_credentials|invalid login credentials/i.test(`${check.error.code ?? ''} ${check.error.message}`)) {
+        throw { code: 'current_password_mismatch' }
+      }
+      throw check.error
+    }
+    const { error } = await getSupabase().auth.updateUser({ password: next, current_password: current })
+    if (error) throw error
+    // Best effort: the password is already changed if this fails.
+    await getSupabase().auth.signOut({ scope: 'others' }).catch(() => undefined)
+  }
+
   async function signOut() {
     const { error } = await getSupabase().auth.signOut()
     if (error) throw error
     session.value = null
   }
 
-  return { session, user, isSignedIn, emailLinkFailed, ready, signIn, signUp, resetPassword, updatePassword, signOut }
+  return { session, user, isSignedIn, emailLinkFailed, ready, signIn, signUp, resetPassword, updatePassword, changePassword, signOut }
 })
