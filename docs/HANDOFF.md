@@ -12,7 +12,7 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - **Why the speaker is not on daybook rows:** a row is a link; a button inside a link fails the accessibility check (axe caught the same fault on the easy sale screen, where the speaker now sits beside the amount button).
 - **Nothing leaves the phone:** speech uses the phone's own voice and the QR code is worked out in the browser (`qrcode-generator`, the one new dependency). No database change.
 - **Checked:** unit 39 files, 260 tests; Playwright 78 of 78 (six needed a second run with fewer workers: shop set-up timed out while every test ran at once); lint, type-check, build.
-- **Not done:** a real Android phone in each language, online and offline; Twi recordings; the market field test. Not committed, not deployed.
+- **Not done:** a real Android phone in each language, online and offline; Twi recordings; the market field test. Deployed on 2026-12-05 at the owner's request; the new wording was read back from the live site.
 
 ## 2026-12-05 — Errors are told in our own words
 
