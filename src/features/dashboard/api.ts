@@ -14,6 +14,8 @@ export interface DashboardSummary {
   stock_purchases_minor: number
   net_cash_movement_minor: number
   customer_debts_minor: number
+  /** What the shop still owes on loans. Missing on a database without the loans migration. */
+  loans_owed_minor?: number
   accounts: DashboardAccount[]
 }
 

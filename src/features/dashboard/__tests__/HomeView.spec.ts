@@ -5,8 +5,12 @@ import { i18n } from '@/i18n'
 import { useBusinessStore } from '@/stores/business'
 import HomeView from '../HomeView.vue'
 
+// Extra keys a test wants on the dashboard answer, such as what is owed on loans.
+const extra = vi.hoisted(() => ({ value: {} as Record<string, number> }))
+
 vi.mock('@/features/dashboard/api', () => ({
   getDashboard: async () => ({
+    ...extra.value,
     sales_minor: 20000,
     money_received_minor: 20000,
     operating_expenses_minor: 2500,
@@ -25,6 +29,7 @@ describe('HomeView', () => {
   let pinia: ReturnType<typeof createPinia>
 
   beforeEach(() => {
+    extra.value = {}
     pinia = createPinia()
     setActivePinia(pinia)
     i18n.global.locale.value = 'en'
@@ -61,5 +66,32 @@ describe('HomeView', () => {
     expect(text).toContain('Customer debts')
     expect(text).toContain('is not your profit')
     expect(text).not.toMatch(/Sales\s*[−-]\s*Spending\s*=\s*Profit/)
+  })
+
+  const mountHome = () =>
+    mount(HomeView, {
+      global: { plugins: [pinia, i18n], stubs: { RouterLink: { template: '<a><slot /></a>' } } },
+    })
+
+  it('shows what is owed on loans when the shop owes something', async () => {
+    extra.value = { loans_owed_minor: 75000 }
+    const wrapper = mountHome()
+    await flushPromises()
+    const card = wrapper.find('[data-testid="home-loans"]')
+    expect(card.exists()).toBe(true)
+    expect(card.text()).toContain('You owe on loans')
+    expect(card.text()).toContain('750.00')
+  })
+
+  it('shows nothing about loans when nothing is owed, or the database is older', async () => {
+    extra.value = { loans_owed_minor: 0 }
+    const none = mountHome()
+    await flushPromises()
+    expect(none.find('[data-testid="home-loans"]').exists()).toBe(false)
+
+    extra.value = {}
+    const older = mountHome()
+    await flushPromises()
+    expect(older.find('[data-testid="home-loans"]').exists()).toBe(false)
   })
 })

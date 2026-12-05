@@ -181,7 +181,8 @@
       "month": "Ce mois"
     },
     "profitNote": "Ventes moins dépenses n'est pas votre bénéfice. Le stock, les ventes à crédit et l'argent du propriétaire changent le tableau.",
-    "periodLabel": "Période"
+    "periodLabel": "Période",
+    "loansOwed": "Vous devez sur vos prêts"
   },
   "daybook": {
     "title": "Journal",
@@ -208,7 +209,9 @@
       "owner_contribution": "Apport du propriétaire",
       "owner_withdrawal": "Retrait du propriétaire",
       "opening_balance": "Solde d'ouverture",
-      "reversal": "Annulation"
+      "reversal": "Annulation",
+      "loan_received": "Prêt reçu",
+      "loan_repayment": "Prêt remboursé"
     },
     "notPaid": "Pas encore payé : {amount}",
     "transferRoute": "{from} vers {to}"
@@ -456,7 +459,9 @@
     "AZ_DISCOUNT_EXISTS": "Ce code existe déjà. Choisissez-en un autre.",
     "AZ_PAYMENT_UNAVAILABLE": "Le paiement n'est pas disponible pour le moment. Réessayez dans un instant.",
     "AZ_ACCOUNT_HAS_MONEY": "Il reste de l’argent dedans. Déplacez-le d’abord vers un autre compte (Comptes d'argent, puis Déplacer de l'argent), puis désactivez-le.",
-    "AZ_PLUS_REQUIRED": "Cette fonction demande Azaria Plus. Voir Azaria Plus dans Paramètres."
+    "AZ_PLUS_REQUIRED": "Cette fonction demande Azaria Plus. Voir Azaria Plus dans Paramètres.",
+    "AZ_EXCEEDS_LOAN": "C’est plus que ce qu’il reste à payer sur le prêt.",
+    "AZ_LOAN_HAS_REPAYMENTS": "Ce prêt a des remboursements. Annulez d’abord les remboursements, puis le prêt."
   },
   "add": {
     "everyday": "Tous les jours",
@@ -473,7 +478,8 @@
     "moneyInHint": "Une vente, payée maintenant ou plus tard",
     "moneyOut": "Sortie d’argent",
     "moneyOutHint": "Une dépense, ou du stock à revendre",
-    "other": "Autres opérations"
+    "other": "Autres opérations",
+    "loanHint": "L’argent emprunté et son remboursement"
   },
   "owner": {
     "title": "Argent du propriétaire",
@@ -726,5 +732,42 @@
     "turnedOn": "{name} est activé. Vous pouvez le choisir quand vous enregistrez de l’argent.",
     "turnedOff": "{name} est désactivé.",
     "ownerOnly": "Seul le propriétaire ou un gérant peut modifier ceci."
+  },
+  "loans": {
+    "title": "Prêts",
+    "one": "Prêt",
+    "add": "J’ai pris un prêt",
+    "saved": "Prêt enregistré",
+    "paymentSaved": "Remboursement enregistré",
+    "hint": "Un prêt n’est pas une vente. C’est de l’argent que vous allez rembourser.",
+    "lender": "Qui vous a prêté l’argent ?",
+    "lenderHint": "Une personne, une banque ou un groupe",
+    "amount": "Combien avez-vous emprunté ?",
+    "account": "Où est allé l’argent ?",
+    "receivedEarlier": "J’ai déjà reçu cet argent",
+    "receivedEarlierHint": "Pour un prêt pris avant d’utiliser Azaria. Votre caisse et votre Mobile Money ne changent pas.",
+    "note": "Note",
+    "stillToPay": "Reste à payer",
+    "borrowed": "Emprunté",
+    "paidBack": "Remboursé",
+    "borrowedOn": "{amount} empruntés · {date}",
+    "takenOn": "Emprunté {date}",
+    "paidOff": "Remboursé",
+    "paidOffLong": "Ce prêt est entièrement remboursé.",
+    "payBack": "Rembourser",
+    "payments": "Remboursements",
+    "noPayments": "Aucun remboursement pour le moment.",
+    "seeEntry": "Voir le prêt dans le journal",
+    "emptyTitle": "Aucun prêt pour le moment",
+    "emptyBody": "Quand vous empruntez de l’argent pour le commerce, notez-le ici. Azaria ne le compte pas dans vos ventes et montre ce qu’il reste à payer.",
+    "owedTo": "Reste à payer à {name}",
+    "paidAmount": "Combien avez-vous payé ?",
+    "interest": "Quelle part était des intérêts ou des frais ?",
+    "interestHint": "Laissez vide s’il n’y en avait pas",
+    "paidFrom": "Payé depuis",
+    "splitLoan": "{amount} sont retirés du prêt.",
+    "splitInterest": "{amount} sont enregistrés comme dépense (Loan interest).",
+    "interestTooMuch": "Les intérêts ne peuvent pas dépasser ce que vous avez payé.",
+    "tooMuch": "C’est plus que les {amount} qui restent à payer. Si le surplus était des intérêts ou des frais, saisissez-le comme intérêts."
   }
 }

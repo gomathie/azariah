@@ -2,17 +2,52 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Load `.claude/skills/vue-supabase-offline-pwa/SKILL.md` before any task.
 
-**Goal:** A superadmin can make someone an account manager. The account manager shares a personal code or link, every shop that signs up through it is assigned to them, and each time an assigned shop pays for Azaria Plus they earn a commission: 10% by default, or the rate the superadmin set for them.
+**Goal:** A superadmin can make someone an account manager. The account manager shares a personal code or link, every shop that signs up through it is assigned to them, and each time an assigned shop pays for Azaria Plus they earn a commission: 5% by default, or the rate the superadmin set for that shop or for that manager (amended 2026-12-05, see "Amendment").
 
 **Architecture:** Account managers live in their own table, outside `platform_admins`. Reason: `rpc_admin_list_accounts`, `rpc_admin_list_businesses` and `rpc_admin_overview` admit *any* platform admin without a named right, so an account manager added as an admin would see every account and every shop. A shop is linked to at most one manager in `shop_referrals`. The link is written when the shop is created (from a typed code or a remembered link) or later by a superadmin. A commission row is written inside `billing_mark_paid`, which is the one place a payment becomes paid (ADR-010). The rate is copied onto the row at that moment, so a later rate change never rewrites history. Account managers see their own shops' names, Plus status and payments, never the shops' books.
 
 **Tech Stack:** Supabase Postgres (SECURITY DEFINER `rpc_*`, pgTAP), Vue 3 + TS, Pinia, vue-i18n (en, fr, tw), Vitest, Playwright.
 
-**Spec:** the owner's request of 2026-12-01 (quoted under "Owner's request" below), plus ADR-010 and ADR-011 in `docs/architecture/ADR.md`. The new ADR-012 written in Task 1 records the decisions.
+**Spec:** the owner's request of 2026-12-01 (quoted under "Owner's request" below), plus ADR-010 and ADR-011 in `docs/architecture/ADR.md`. The new ADR-013 written in Task 1 records the decisions (ADR-012 is loans).
 
 ## Owner's request (2026-12-01)
 
 > In the superadmins, I want a user called the account manager. The account manager onboards users of the app, and when a user makes payment they get either 10% by default or the percentage set for them by the superadmin. They onboard new clients/shops with their referral code, and these shop accounts are assigned to them. If a user signs up without any referral code, we can still find out who shared with them so they can be assigned. Account managers can share their own links for people to sign up.
+
+## Amendment (2026-12-05)
+
+The owner's message of 2026-12-05 changes two things and asks how to make the role work better. Where this section and the text below disagree, this section wins.
+
+> Any payment made by a customer/shop should allocate a set percentage to the account manager, and by default it is 5% and may differ for each client/shop they bring.
+
+**Changed**
+
+| # | Was | Now |
+|---|---|---|
+| D12 | Default 10%. | Default **5%**. |
+| D13 | One rate per manager. | A rate can be set **per shop**. Order: the shop's rate, else the manager's rate, else the default. `shop_referrals` gains `percent numeric(5,2) null check (percent between 0 and 50)`; `rpc_admin_assign_shop` gains `p_percent numeric default null`; new `rpc_admin_set_shop_commission(p_business_id uuid, p_percent numeric /* null = follow the manager */)` (superadmin, audited as `commission.shop_rate_set`). `record_commission` uses `coalesce(shop_referrals.percent, account_manager_percent(manager))`. The manager's shop list and the console's shop drawer show each shop's rate. |
+
+New tests in Task 3: `shop_rate_beats_manager_rate` (shop 8, manager 12.5, payment 8000 → 640), `shop_rate_null_follows_manager`, `shop_rate_change_does_not_touch_old_rows`.
+
+**Numbering.** Loans took ADR-012, test `0024` and the first December migrations. This plan now uses ADR-013, tests `0026_account_managers` and `0027_commissions`, and migration names dated on the day the work starts.
+
+**Improvements from research (2026-12-05)**
+
+What programmes that pay people to bring in customers have learned, and what this plan does about it. The sources are vendor guides and trade press, so the figures are rough guides, not rules.
+
+| Finding | What it means here | In this plan |
+|---|---|---|
+| Pay on money collected, never on sign-ups. | Already the design (D1, D2). A sign-up alone earns nothing, which removes the reason to register fake shops. | Kept. |
+| Refunds and reversed payments must take the commission back, usually by setting it against the next payout. | `rpc_admin_cancel_commission` exists for a refund. | **Add:** a commission is "owed" but only *payable* 14 days after the payment (`payable_at`), so a refund inside two weeks never needs money back from a manager. The console's payout list shows payable rows only. Owner can set the days in `account_manager_settings.hold_days` (default 14). |
+| Programmes write down how long a customer keeps earning for the partner: 12 months, 24 months or for life. An unwritten rule causes disputes. | D1 says "for as long as the shop stays assigned". The owner's 2026-12-05 words ("any payment made") match that. | **Kept as for life**, written in ADR-013. `account_manager_settings.earning_months` (null = no limit) is added so the owner can limit it later without a migration; a limit applies only to shops linked after it is set. |
+| A minimum payout avoids many tiny transfers. | Manual MoMo payouts cost time and fees. | **Add:** `min_payout_minor` setting (default GHS 50.00 = 5000). The payout list groups by manager and marks who is above the line. |
+| The best agent networks recruit trusted local people and keep helping the merchant after sign-up; engagement that ends at onboarding is the common failure. | A manager should see which of their shops are stuck, not only which paid. | **Add to the manager's page:** for each shop, a state from facts already allowed by D9 plus one new one: "Not started" (no entry yet), "Using it" (entry in the last 7 days), "Gone quiet" (none for 14 days), and "Plus ends in N days". No money or entry details. Sort so shops that need a visit are first. |
+| Renewals are where recurring commission is won or lost. | Managers earn on every renewal, so they are the cheapest reminder there is. | **Add:** "Ends soon" list at the top of the manager's page with a WhatsApp button that opens a ready message with the shop's upgrade link. |
+| A person trusts a link more when it names who sent it. | `/join/<CODE>` currently shows the normal sign-up. | **Add:** the join page says "Invited by <manager's display name>" (name only, via `rpc_check_referral_code`). |
+| Sharing must be one tap. | Code and link exist. | **Add:** a QR code of the link on the manager's page (drawn in the browser, no service), and "Share on WhatsApp". |
+| Partners need to check their own earnings. | D9 lists commissions. | **Add:** a monthly statement on the manager's page (earned, payable, paid to you, with the payout reference), downloadable as PDF with the existing `pdf-lib` helper. |
+
+**Not added, on purpose:** tiers and bonuses (too early to tune), automatic payouts (D4 stands), commission on sign-up or on activation alone (invites fake shops).
 
 ## Decisions taken (owner can overturn before Task 1 starts)
 
@@ -35,7 +70,7 @@ Payments are off for everyone until a platform admin turns them on (ADR-010). Un
 ## Global Constraints
 
 - Money is `bigint` minor units in the database and TS (ADR-001); commission = `floor(amount_minor * percent / 100)`, `percent` is `numeric(5,2)` between 0 and 50.
-- Default rate: **10**, stored in `account_manager_settings.default_percent`.
+- Default rate: **5**, stored in `account_manager_settings.default_percent`. The rate for a payment is the shop's own rate if set, else the manager's, else the default.
 - Every new table: RLS on, `revoke all … from anon, authenticated`, no policies; only functions touch it (ADR-004, ADR-011 rule "a new table that holds rights is closed to the API").
 - Every new function: `security definer`, `set search_path = public, pg_temp`, `revoke all … from public, anon`, then `grant execute … to authenticated` only for `rpc_*` functions the browser calls.
 - Superadmin functions start with `perform public.assert_super_admin();`. Manager functions start with `perform public.assert_account_manager();`.
@@ -74,7 +109,7 @@ Payments are off for everyone until a platform admin turns them on (ADR-010). Un
 | `src/stores/business.ts` | Pass referral to `rpc_create_business_and_owner`; `accountManager` flag (Tasks 5–6) |
 | `src/router/index.ts` | `/join/:code`, `/partner` with `meta.requiresAccountManager` (Tasks 5–6) |
 | `e2e/account-manager.spec.ts` | End-to-end check (Task 8) |
-| `docs/architecture/ADR.md` (ADR-012), `docs/SECURITY.md`, `docs/ADMIN_GUIDE.md` (+`.fr.md`), `docs/HANDOFF.md`, `docs/CHANGELOG.md`, `AGENTS.md` | Docs, in the task that changes the behaviour |
+| `docs/architecture/ADR.md` (ADR-013), `docs/SECURITY.md`, `docs/ADMIN_GUIDE.md` (+`.fr.md`), `docs/HANDOFF.md`, `docs/CHANGELOG.md`, `AGENTS.md` | Docs, in the task that changes the behaviour |
 
 ---
 
@@ -83,12 +118,12 @@ Payments are off for everyone until a platform admin turns them on (ADR-010). Un
 **Files:**
 - Create: `supabase/migrations/20261202000100_account_managers.sql`
 - Create: `supabase/tests/0024_account_managers.test.sql`
-- Modify: `docs/architecture/ADR.md` (add ADR-012 from the Decisions table), `docs/SECURITY.md` (section "Account managers")
+- Modify: `docs/architecture/ADR.md` (add ADR-013 from the Decisions table), `docs/SECURITY.md` (section "Account managers")
 
 **Interfaces:**
 - Produces tables:
   - `account_managers(user_id uuid pk → auth.users on delete cascade, code text unique not null check (code ~ '^[A-Z0-9]{4,12}$'), percent numeric(5,2) null check (percent between 0 and 50), active boolean not null default true, note text check (length ≤ 200), added_by uuid, created_at, updated_at)`. A null `percent` means "use the default".
-  - `account_manager_settings(id boolean pk default true check (id), default_percent numeric(5,2) not null default 10 check between 0 and 50, updated_at)`, seeded with one row.
+  - `account_manager_settings(id boolean pk default true check (id), default_percent numeric(5,2) not null default 5 check between 0 and 50, updated_at)`, seeded with one row.
 - Produces helpers (not granted to the browser): `is_account_manager() returns boolean` (active row for `auth.uid()`), `assert_account_manager() returns void` (raises `AZ_FORBIDDEN`), `account_manager_percent(p_user_id uuid) returns numeric` (`coalesce(percent, default_percent)`), `normalise_referral_code(p_code text) returns text` (upper case, strips everything except A–Z and 0–9; empty → null), `new_referral_code() returns text` (D10 alphabet, retries on clash).
 - Produces RPCs (superadmin):
   - `rpc_admin_save_account_manager(p_email text, p_percent numeric default null, p_code text default null, p_note text default null) returns jsonb`: creates or updates by email; the account must already exist (`AZ_NOT_FOUND`); a custom code that is taken raises `AZ_CODE_TAKEN`; a new manager without a code gets `new_referral_code()`; reactivates if inactive. Returns `{user_id, email, code, percent, effective_percent, active}`.
@@ -114,7 +149,7 @@ Payments are off for everyone until a platform admin turns them on (ADR-010). Un
 
 - [ ] **Step 4: Run** `npx supabase migration up` and then `npx supabase test db`. Expected: all files PASS, 0024 included.
 
-- [ ] **Step 5: Write ADR-012** from the Decisions table (one bullet per decision, plus "Ruled out: making account managers platform admins; paying commission on list price; automatic payouts"). In `SECURITY.md`, add the "Account managers" section: what they can see (D9) and that the tables are closed to the API. Run `npm run lint` and `npm run type-check`. Expected: PASS.
+- [ ] **Step 5: Write ADR-013** from the Decisions table (one bullet per decision, plus "Ruled out: making account managers platform admins; paying commission on list price; automatic payouts"). In `SECURITY.md`, add the "Account managers" section: what they can see (D9) and that the tables are closed to the API. Run `npm run lint` and `npm run type-check`. Expected: PASS.
 
 - [ ] **Step 6: Commit** (owner): `feat(db): account managers and commission rates`
 
@@ -172,7 +207,7 @@ Payments are off for everyone until a platform admin turns them on (ADR-010). Un
 - Produces `record_commission(p_payment_id uuid) returns void` (not granted): does nothing when `amount_minor = 0`, the shop has no manager, or the manager is inactive; otherwise inserts with `percent = account_manager_percent(manager)` and `amount_minor = floor(base * percent / 100)` using `on conflict (payment_id) do nothing`, then audits `commission.earned`.
 
 - [ ] **Step 1: Write the failing tests** in `0025_commissions.test.sql`. Set up a paid payment by calling `rpc_billing_start_payment` and then `billing_apply_payment` as `service_role`, the way `0018_billing.test.sql` does.
-  - `default_ten_percent`: a GHS 80.00 payment (`8000`) by a linked shop gives a commission of `800`, `percent = 10`, `status = 'owed'`.
+  - `default_five_percent`: a GHS 80.00 payment (`8000`) by a linked shop gives a commission of `400`, `percent = 5`, `status = 'owed'`.
   - `custom_rate`: a manager at 12.5 on `8000` gives `1000`.
   - `rounds_down`: a 7.5% rate on `3333` gives `249`.
   - `discount_base`: a 25% discount code on `8000` gives a base of `6000` and a commission of `600`.
@@ -268,7 +303,7 @@ Payments are off for everyone until a platform admin turns them on (ADR-010). Un
 
 What the page shows, top to bottom:
 1. **Your code** in large letters, with buttons Copy link, Share on WhatsApp (`https://wa.me/?text=` with the message "Keep your shop's books on your phone with Azaria: <link>") and Copy code.
-2. **Your rate:** "You earn 10% of what your shops pay."
+2. **Your rate:** "You earn 5% of what your shops pay." (the default; a shop with its own rate shows that rate on its row)
 3. If payments are off: "Shops do not pay yet, so nothing is earned yet."
 4. **Earned:** owed and paid-out totals.
 5. **Shops you brought:** name, kind, joined date, Plus until and paid total; "Show more" uses keyset paging.

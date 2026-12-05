@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(81);
+select plan(83);
 
 create schema if not exists tests;
 grant usage on schema tests to anon, authenticated;
@@ -81,6 +81,8 @@ select is((select count(*) from public.transactions where business_id = :'biz_a'
 select is((public.rpc_get_dashboard_summary(:'biz_a', current_date - 1, current_date + 1) ->> 'sales_minor'), '10000', 'the admin reads the open shop''s dashboard');
 select is((select count(*) from public.transactions where business_id = :'biz_b'), 0::bigint, 'opening Shop A does not open Shop B');
 select throws_like(format($$select public.rpc_create_sale(gen_random_uuid(), %L, now(), 100, 100, %L, null, null, 'x', null)$$, :'biz_a', :'cash_a'), '%AZ_FORBIDDEN%', 'a shop opened to look cannot be written to, even by a superadmin');
+select throws_like(format($$select public.rpc_record_loan(gen_random_uuid(), %L, now(), 100, %L, 'Planted lender', null)$$, :'biz_a', :'cash_a'), '%AZ_FORBIDDEN%', 'a shop opened to look takes no loan');
+select throws_like(format($$select public.rpc_record_loan_repayment(gen_random_uuid(), %L, gen_random_uuid(), now(), 100, 0, %L, null)$$, :'biz_a', :'cash_a'), '%AZ_FORBIDDEN%', 'a shop opened to look takes no loan payment');
 select throws_ok(format($$insert into public.contacts (business_id, name) values (%L, 'Planted')$$, :'biz_a'), '42501', null, 'a shop opened to look takes no direct insert');
 
 -- 4. Opened for changes: the superadmin can do what the owner can -------------------------------------

@@ -192,6 +192,30 @@ const router = createRouter({
           meta: { titleKey: 'accounts.statement' },
         },
         {
+          path: 'loans',
+          name: 'loans',
+          component: () => import('@/features/loans/LoansView.vue'),
+          meta: { titleKey: 'loans.title' },
+        },
+        {
+          path: 'loans/new',
+          name: 'loan-new',
+          component: () => import('@/features/loans/LoanFormView.vue'),
+          meta: { titleKey: 'loans.add' },
+        },
+        {
+          path: 'loans/:loanId',
+          name: 'loan',
+          component: () => import('@/features/loans/LoanDetailView.vue'),
+          meta: { titleKey: 'loans.one' },
+        },
+        {
+          path: 'loans/:loanId/repay',
+          name: 'loan-repay',
+          component: () => import('@/features/loans/LoanRepayView.vue'),
+          meta: { titleKey: 'loans.payBack' },
+        },
+        {
           path: 'settings',
           name: 'settings',
           component: () => import('@/features/settings/SettingsView.vue'),

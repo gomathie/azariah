@@ -181,7 +181,8 @@
       "month": "Ɔsram yi"
     },
     "profitNote": "Adetɔn a woayi ɛka afi mu no nyɛ wo mfaso. Nneɛma a aka, adetɔn a wontuaa ɛ ne wura no sika sesa ne nyinaa.",
-    "periodLabel": "Bere"
+    "periodLabel": "Bere",
+    "loansOwed": "Bosea a ɛda wo so"
   },
   "daybook": {
     "title": "Da biara nwoma",
@@ -208,7 +209,9 @@
       "owner_contribution": "Wura no de sika baa mu",
       "owner_withdrawal": "Wura no yii sika",
       "opening_balance": "Sika a ɛwɔ hɔ mfiase",
-      "reversal": "Mu a wɔatwa"
+      "reversal": "Mu a wɔatwa",
+      "loan_received": "Bosea a wonyae",
+      "loan_repayment": "Bosea a wotuae"
     },
     "notPaid": "Ontuaa ɛ: {amount}",
     "transferRoute": "{from} kɔ {to}"
@@ -456,7 +459,9 @@
     "AZ_DISCOUNT_EXISTS": "Saa koodu no wɔ hɔ dedaw. Paw foforo.",
     "AZ_PAYMENT_UNAVAILABLE": "Akatua ntumi nkɔ so seesei. San sɔ hwɛ kakra akyi.",
     "AZ_ACCOUNT_HAS_MONEY": "Sika da so wɔ mu. Fa kɔ akawnt foforo so kan (Sika akorae, afei Yi sika kɔ baabi), na afei dum.",
-    "AZ_PLUS_REQUIRED": "Yei hia Azaria Plus. Hwɛ Azaria Plus wɔ Settings mu."
+    "AZ_PLUS_REQUIRED": "Yei hia Azaria Plus. Hwɛ Azaria Plus wɔ Settings mu.",
+    "AZ_EXCEEDS_LOAN": "Eyi boro nea aka sɛ wotua wɔ bosea no so.",
+    "AZ_LOAN_HAS_REPAYMENTS": "Woatua bosea yi bi. Twa sika a woatua no mu kan, ansa na woatwa bosea no mu."
   },
   "add": {
     "everyday": "Da biara",
@@ -473,7 +478,8 @@
     "moneyInHint": "Adetɔn, wɔatua seesei anaa akyiri yi",
     "moneyOut": "Sika a ɛfiri mu",
     "moneyOutHint": "Sika a woasɛe, anaa nneɛma a wobɛtɔn",
-    "other": "Nneɛma foforo"
+    "other": "Nneɛma foforo",
+    "loanHint": "Sika a wobɔɔ bosea, ne ne tua"
   },
   "owner": {
     "title": "Wura no sika",
@@ -726,5 +732,42 @@
     "turnedOn": "{name} so wɔ hɔ. Wubetumi apaw bere a wokyerɛw sika.",
     "turnedOff": "{name} adum.",
     "ownerOnly": "Wura anaa ɔpanyin nko ara na obetumi asesa yei."
+  },
+  "loans": {
+    "title": "Bosea",
+    "one": "Bosea",
+    "add": "Mafa bosea",
+    "saved": "Wɔakyerɛw bosea no",
+    "paymentSaved": "Wɔakyerɛw sika a wotuae no",
+    "hint": "Bosea nyɛ adetɔn. Ɛyɛ sika a wobɛtua asan ama.",
+    "lender": "Hena na ɔmaa wo sika no?",
+    "lenderHint": "Onipa, sikakorabea anaa kuw",
+    "amount": "Wobɔɔ bosea ahe?",
+    "account": "Sika no kɔɔ he?",
+    "receivedEarlier": "Manya sika yi dedaw",
+    "receivedEarlierHint": "Fa eyi di dwuma ma bosea a wofae ansa na wohyɛɛ Azaria ase. Wo nsam sika ne Mobile Money rensesa.",
+    "note": "Nkyerɛwee",
+    "stillToPay": "Nea aka sɛ wotua",
+    "borrowed": "Bosea a wofae",
+    "paidBack": "Nea woatua",
+    "borrowedOn": "Bosea {amount} · {date}",
+    "takenOn": "Wofaa bosea {date}",
+    "paidOff": "Woatua nyinaa",
+    "paidOffLong": "Woatua bosea yi nyinaa.",
+    "payBack": "Tua bosea",
+    "payments": "Sika a woatua",
+    "noPayments": "Wontuaa biribiara ɛ.",
+    "seeEntry": "Hwɛ bosea no wɔ da biara nhoma mu",
+    "emptyTitle": "Bosea biara nni hɔ",
+    "emptyBody": "Sɛ wobɔ bosea ma adwuma no a, kyerɛw wɔ ha. Azaria mfa nka w’adetɔn ho, na ɛkyerɛ nea aka sɛ wotua.",
+    "owedTo": "Nea aka sɛ wotua ma {name}",
+    "paidAmount": "Wotuaa ahe?",
+    "interest": "Emu ahe na ɛyɛ nsiho anaa ka foforo?",
+    "interestHint": "Gyae hɔ sɛ ebi nni hɔ a",
+    "paidFrom": "Wotuae fii",
+    "splitLoan": "{amount} fi bosea no so.",
+    "splitInterest": "Wɔkyerɛw {amount} sɛ sika a wosɛee (Loan interest).",
+    "interestTooMuch": "Nsiho no ntumi nsen nea wotuae.",
+    "tooMuch": "Eyi boro {amount} a aka sɛ wotua no. Sɛ nea ɛboro so no yɛ nsiho anaa ka foforo a, kyerɛw no sɛ nsiho."
   }
 }

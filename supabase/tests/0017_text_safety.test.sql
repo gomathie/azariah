@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(26);
+select plan(28);
 
 create schema if not exists tests;
 grant usage on schema tests to anon, authenticated;
@@ -63,6 +63,9 @@ select is((select name from public.contacts where id = :'kofi'), 'Ama', 'cleanin
 select id as expcat from public.categories where business_id = :'biz' and kind = 'operating_expense' limit 1 \gset
 select (public.rpc_record_expense(gen_random_uuid(), :'biz', now(), 100, :'cash', :'expcat', 'Tro' || chr(27) || 'tro', null) ->> 'transaction_id') as exp \gset
 select is((select description from public.transactions where id = :'exp'), 'Trotro', 'cleaning runs for rows written by functions too');
+select (public.rpc_record_loan(gen_random_uuid(), :'biz', now(), 100, :'cash', 'Ko' || chr(8) || 'fi''); drop table loans; --', 'no' || chr(27) || 'te') ->> 'loan_id') as hostile_loan \gset
+select is((select lender_name from public.loans where id = :'hostile_loan'), 'Kofi''); drop table loans; --', 'a lender''s name is cleaned of control characters and kept as plain text');
+select is((select note from public.loans where id = :'hostile_loan'), 'note', 'a loan note is cleaned');
 select is(public.clean_text('Café ₵ 12,50 — "quoted" <b> = ; '' ok'), 'Café ₵ 12,50 — "quoted" <b> = ; '' ok', 'visible characters are never changed');
 
 -- 3. A phone number holds a phone number -----------------------------------------------------------

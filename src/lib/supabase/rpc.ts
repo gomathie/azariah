@@ -19,6 +19,8 @@ export type AzariaErrorCode =
   | 'AZ_PAYMENT_UNAVAILABLE'
   | 'AZ_ACCOUNT_HAS_MONEY'
   | 'AZ_PLUS_REQUIRED'
+  | 'AZ_EXCEEDS_LOAN'
+  | 'AZ_LOAN_HAS_REPAYMENTS'
 
 export class RpcError extends Error {
   constructor(

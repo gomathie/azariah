@@ -181,7 +181,8 @@
       "month": "This month"
     },
     "profitNote": "Sales minus spending is not your profit. Stock on hand, credit sales and owner money change the picture.",
-    "periodLabel": "Period"
+    "periodLabel": "Period",
+    "loansOwed": "You owe on loans"
   },
   "daybook": {
     "title": "Daybook",
@@ -208,7 +209,9 @@
       "owner_contribution": "Owner added money",
       "owner_withdrawal": "Owner took money",
       "opening_balance": "Opening balance",
-      "reversal": "Reversal"
+      "reversal": "Reversal",
+      "loan_received": "Loan received",
+      "loan_repayment": "Loan paid back"
     },
     "notPaid": "Not yet paid: {amount}",
     "transferRoute": "{from} to {to}"
@@ -456,7 +459,9 @@
     "AZ_DISCOUNT_EXISTS": "That code already exists. Choose another.",
     "AZ_PAYMENT_UNAVAILABLE": "Payment is not available right now. Please try again in a moment.",
     "AZ_ACCOUNT_HAS_MONEY": "There is still money in it. Move it to another account first (Money accounts, then Move money), then turn it off.",
-    "AZ_PLUS_REQUIRED": "This needs Azaria Plus. See Azaria Plus in Settings."
+    "AZ_PLUS_REQUIRED": "This needs Azaria Plus. See Azaria Plus in Settings.",
+    "AZ_EXCEEDS_LOAN": "This is more than what is left to pay on the loan.",
+    "AZ_LOAN_HAS_REPAYMENTS": "This loan has payments. Undo the payments first, then the loan."
   },
   "add": {
     "everyday": "Every day",
@@ -473,7 +478,8 @@
     "moneyInHint": "A sale, paid now or later",
     "moneyOut": "Money out",
     "moneyOutHint": "Spending, or stock to sell",
-    "other": "Other things"
+    "other": "Other things",
+    "loanHint": "Money you borrowed, and paying it back"
   },
   "owner": {
     "title": "Owner money",
@@ -726,5 +732,42 @@
     "turnedOn": "{name} is on. You can now choose it when you record money.",
     "turnedOff": "{name} is off.",
     "ownerOnly": "Only the owner or a manager can change this."
+  },
+  "loans": {
+    "title": "Loans",
+    "one": "Loan",
+    "add": "I took a loan",
+    "saved": "Loan recorded",
+    "paymentSaved": "Payment recorded",
+    "hint": "A loan is not a sale. It is money you will pay back.",
+    "lender": "Who lent you the money?",
+    "lenderHint": "A person, a bank or a group",
+    "amount": "How much did you borrow?",
+    "account": "Where did the money go?",
+    "receivedEarlier": "I already received this money",
+    "receivedEarlierHint": "Use this for a loan you took before you started using Azaria. Your cash and Mobile Money will not change.",
+    "note": "Note",
+    "stillToPay": "Still to pay",
+    "borrowed": "Borrowed",
+    "paidBack": "Paid back",
+    "borrowedOn": "{amount} borrowed · {date}",
+    "takenOn": "Borrowed {date}",
+    "paidOff": "Paid off",
+    "paidOffLong": "This loan is fully paid back.",
+    "payBack": "Pay back",
+    "payments": "Payments",
+    "noPayments": "No payments yet.",
+    "seeEntry": "See the loan in the daybook",
+    "emptyTitle": "No loans yet",
+    "emptyBody": "When you borrow money for the business, record it here. Azaria keeps it out of your sales and shows what is left to pay.",
+    "owedTo": "Still to pay to {name}",
+    "paidAmount": "How much did you pay?",
+    "interest": "How much of this was interest or charges?",
+    "interestHint": "Leave empty if there was none",
+    "paidFrom": "Paid from",
+    "splitLoan": "{amount} comes off the loan.",
+    "splitInterest": "{amount} is saved as spending (Loan interest).",
+    "interestTooMuch": "The interest cannot be more than what you paid.",
+    "tooMuch": "This is more than the {amount} still to pay. If the extra was interest or charges, enter it as interest."
   }
 }

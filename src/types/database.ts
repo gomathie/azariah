@@ -343,6 +343,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"document_shares": {
+                  Row: {
+                    "business_id": string,"created_at": string,"created_by": string,"document_id": string,"id": string,"revoked_at": string | null,"revoked_by": string | null,"token": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"created_by": string,"document_id": string,"id"?: string,"revoked_at"?: string | null,"revoked_by"?: string | null,"token": string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"created_by"?: string,"document_id"?: string,"id"?: string,"revoked_at"?: string | null,"revoked_by"?: string | null,"token"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "document_shares_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "document_shares_document_id_fkey"
+      columns: ["document_id"]
+isOneToOne: false
+      referencedRelation: "documents"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"documents": {
                   Row: {
                     "business_date": string,"business_id": string,"business_name": string,"client_operation_id": string,"contact_name": string | null,"created_at": string,"created_by": string,"currency_code": string,"description": string | null,"display_number": string,"id": string,"kind": string,"number": number,"outstanding_minor": number,"received_minor": number,"status": string,"total_minor": number,"transaction_id": string
@@ -382,6 +408,70 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"loan_repayments": {
+                  Row: {
+                    "business_id": string,"created_at": string,"id": string,"loan_id": string,"principal_minor": number,"transaction_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"id"?: string,"loan_id": string,"principal_minor": number,"transaction_id": string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"id"?: string,"loan_id"?: string,"principal_minor"?: number,"transaction_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "loan_repayments_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "loan_repayments_loan_id_fkey"
+      columns: ["loan_id"]
+isOneToOne: false
+      referencedRelation: "loans"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "loan_repayments_loan_id_fkey"
+      columns: ["loan_id"]
+isOneToOne: false
+      referencedRelation: "v_loan_balances"
+      referencedColumns: ["loan_id"]
+    },{
+      foreignKeyName: "loan_repayments_transaction_id_fkey"
+      columns: ["transaction_id"]
+isOneToOne: true
+      referencedRelation: "transactions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"loans": {
+                  Row: {
+                    "business_id": string,"created_at": string,"created_by": string,"currency_code": string,"id": string,"lender_name": string,"note": string | null,"principal_minor": number,"taken_on": string,"transaction_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"created_by": string,"currency_code": string,"id"?: string,"lender_name": string,"note"?: string | null,"principal_minor": number,"taken_on": string,"transaction_id": string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"created_by"?: string,"currency_code"?: string,"id"?: string,"lender_name"?: string,"note"?: string | null,"principal_minor"?: number,"taken_on"?: string,"transaction_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "loans_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "loans_transaction_id_fkey"
+      columns: ["transaction_id"]
+isOneToOne: true
+      referencedRelation: "transactions"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"money_accounts": {
                   Row: {
@@ -662,6 +752,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"v_loan_balances": {
+                  Row: {
+                    "business_id": string,"created_at": string,"currency_code": string,"lender_name": string,"loan_id": string,"note": string | null,"outstanding_minor": number | null,"principal_minor": number,"repaid_minor": number | null,"taken_on": string,"transaction_id": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "loans_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "loans_transaction_id_fkey"
+      columns: ["transaction_id"]
+isOneToOne: true
+      referencedRelation: "transactions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Functions: {
@@ -745,8 +855,14 @@ isOneToOne: false
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"new_share_token":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "post_money_event":
 { Args: { "p_amount_minor": number,"p_audit_action": string,"p_business_date": string,"p_business_id": string,"p_category_id": string,"p_category_kind": Database["public"]['Enums']["category_kind"],"p_client_operation_id": string,"p_description": string,"p_kind": Database["public"]['Enums']["transaction_kind"],"p_money_account_id": string,"p_movement_sign": number,"p_note": string,"p_occurred_at": string,"p_sync_kind": string }; Returns: Json
+                           },
+"public_get_shared_document":
+{ Args: { "p_token": string }; Returns: Json
                            },
 "rpc_add_shop_person":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_device_name": string,"p_name": string,"p_role": string }; Returns: Json
@@ -835,11 +951,20 @@ isOneToOne: false
 "rpc_get_document":
 { Args: { "p_business_id": string,"p_document_id": string }; Returns: Json
                            },
+"rpc_get_document_share":
+{ Args: { "p_business_id": string,"p_document_id": string }; Returns: Json
+                           },
+"rpc_get_loan":
+{ Args: { "p_business_id": string,"p_loan_id": string }; Returns: Json
+                           },
 "rpc_invite_member":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_email": string,"p_role": string }; Returns: Json
                            },
 "rpc_issue_document":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_kind": string,"p_transaction_id": string }; Returns: Json
+                           },
+"rpc_list_loans":
+{ Args: { "p_business_id": string }; Returns: Json
                            },
 "rpc_list_shop_people":
 { Args: { "p_business_id": string }; Returns: Json
@@ -852,6 +977,12 @@ isOneToOne: false
                            },
 "rpc_record_expense":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
+                           },
+"rpc_record_loan":
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_lender_name": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
+                           },
+"rpc_record_loan_repayment":
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_interest_minor": number,"p_loan_id": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
                            },
 "rpc_record_opening_balance":
 { Args: { "p_amount_minor": number,"p_as_of": string,"p_business_id": string,"p_client_operation_id": string,"p_money_account_id": string }; Returns: Json
@@ -886,8 +1017,20 @@ isOneToOne: false
 "rpc_reverse_transaction":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_reason": string,"p_transaction_id": string }; Returns: Json
                            },
+"rpc_set_business_phone":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_phone": string }; Returns: Json
+                           },
+"rpc_set_payment_method":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_enabled": boolean,"p_method": string }; Returns: Json
+                           },
+"rpc_share_document":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_document_id": string }; Returns: Json
+                           },
 "rpc_start_trial":
 { Args: { "p_business_id": string,"p_client_operation_id": string }; Returns: Json
+                           },
+"rpc_stop_sharing_document":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_document_id": string }; Returns: Json
                            },
 "rpc_transfer_between_accounts":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_from_account_id": string,"p_note"?: string,"p_occurred_at": string,"p_to_account_id": string }; Returns: Json
@@ -900,7 +1043,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_type": "cash"|"mobile_money"|"bank"|"other"|"cheque","business_role": "owner"|"manager"|"staff"|"viewer","category_kind": "sale"|"operating_expense"|"stock_purchase","membership_status": "active"|"invited"|"removed","transaction_kind": "sale"|"collection"|"expense"|"stock_purchase"|"transfer"|"owner_contribution"|"owner_withdrawal"|"opening_balance"|"reversal","transaction_status": "posted"|"reversed"
+            "account_type": "cash"|"mobile_money"|"bank"|"other"|"cheque","business_role": "owner"|"manager"|"staff"|"viewer","category_kind": "sale"|"operating_expense"|"stock_purchase","membership_status": "active"|"invited"|"removed","transaction_kind": "sale"|"collection"|"expense"|"stock_purchase"|"transfer"|"owner_contribution"|"owner_withdrawal"|"opening_balance"|"reversal"|"loan_received"|"loan_repayment","transaction_status": "posted"|"reversed"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1020,7 +1163,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_type": ["cash", "mobile_money", "bank", "other", "cheque"],"business_role": ["owner", "manager", "staff", "viewer"],"category_kind": ["sale", "operating_expense", "stock_purchase"],"membership_status": ["active", "invited", "removed"],"transaction_kind": ["sale", "collection", "expense", "stock_purchase", "transfer", "owner_contribution", "owner_withdrawal", "opening_balance", "reversal"],"transaction_status": ["posted", "reversed"]
+            "account_type": ["cash", "mobile_money", "bank", "other", "cheque"],"business_role": ["owner", "manager", "staff", "viewer"],"category_kind": ["sale", "operating_expense", "stock_purchase"],"membership_status": ["active", "invited", "removed"],"transaction_kind": ["sale", "collection", "expense", "stock_purchase", "transfer", "owner_contribution", "owner_withdrawal", "opening_balance", "reversal", "loan_received", "loan_repayment"],"transaction_status": ["posted", "reversed"]
           }
         }
 } as const

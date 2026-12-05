@@ -18,6 +18,8 @@ const ICONS: Record<string, IconName> = {
   transfer: 'transfer',
   owner_contribution: 'owner',
   owner_withdrawal: 'owner',
+  loan_received: 'payment',
+  loan_repayment: 'payment',
   opening_balance: 'flag',
   reversal: 'undo',
 }

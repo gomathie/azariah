@@ -137,6 +137,10 @@ watch(
         <RouterLink :to="{ name: 'customers' }" class="block rounded-xl">
           <SummaryCard :label="t('dashboard.customerDebts')" :minor="summary.customer_debts_minor" :currency="currency" :locale="locale" />
         </RouterLink>
+        <!-- Shown only when the shop owes something, so shops without loans see nothing new. -->
+        <RouterLink v-if="(summary.loans_owed_minor ?? 0) > 0" :to="{ name: 'loans' }" class="block rounded-xl" data-testid="home-loans">
+          <SummaryCard :label="t('dashboard.loansOwed')" :minor="summary.loans_owed_minor ?? 0" :currency="currency" :locale="locale" />
+        </RouterLink>
       </div>
       <p class="text-sm text-slate-600">{{ t('dashboard.profitNote') }}</p>
 

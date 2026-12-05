@@ -34,7 +34,11 @@ export function useAddChoices() {
     { to: { name: 'transfer' }, label: t('transfer.title'), hint: t('add.transferHint') },
     // The database lets only an owner or manager record owner money, so staff are not offered it.
     ...(role.value === 'owner' || role.value === 'manager'
-      ? [{ to: { name: 'owner-money' }, label: t('owner.title'), hint: t('add.ownerHint') }]
+      ? [
+          { to: { name: 'owner-money' }, label: t('owner.title'), hint: t('add.ownerHint') },
+          // Loans follow the same rule: only an owner or manager may record one.
+          { to: { name: 'loans' }, label: t('loans.title'), hint: t('add.loanHint') },
+        ]
       : []),
     { to: { name: 'add-invoice' }, label: t('documents.invoice'), hint: t('add.invoiceHint') },
     { to: { name: 'add-receipt' }, label: t('documents.receipt'), hint: t('add.receiptHint') },
