@@ -102,6 +102,17 @@ An admin with the right **Switch Azaria Plus on or off for a shop** sees **Azari
 - The shop sees "On, from the Azaria team" or "Switched off by the Azaria team" on its Azaria Plus screen, and is offered nothing to pay while the switch is set.
 - Every change is kept with your name and the reason. Switching Plus on records no payment and earns no account manager a share.
 
+## Early features for one shop
+
+Eight tools are built but hidden. A shop sees a tool only when you switch it on for that shop.
+
+- Open **Admin console**, **Shops**, find the shop and tap it. An admin with the right **Switch Azaria Plus on or off for a shop** sees **Early features for this shop**, with one switch per tool. A tap saves; a second tap switches it off again.
+- The shop also needs Azaria Plus. While Azaria is free for everyone, every shop has it.
+- The shop finds its tools under **Plus tools** on Home and in Settings the next time it opens the app.
+- Switching a tool off hides it at once and stops its public links (what a customer owes, the lender's statement). What the shop typed is kept and comes back if you switch the tool on again.
+- Every change is recorded with your name.
+- An account manager with admin rights can switch tools only for the shops tagged to them.
+
 ## Account managers (for the superadmin)
 
 An account manager brings shops to Azaria and earns a share of what those shops pay for Azaria Plus. They are not admins: they cannot open a shop or see its books.

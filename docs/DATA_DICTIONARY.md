@@ -84,6 +84,25 @@ All four are closed to the API. Audit actions added: `account_manager.saved`, `.
 - `rpc_admin_dashboard()`, `rpc_admin_search_businesses(...)`, `rpc_admin_search_accounts(...)`: reads for the Admin console. Index `transactions_day_business_idx (business_date, business_id)`. The older `rpc_admin_overview`, `rpc_admin_list_businesses` and `rpc_admin_list_accounts` are still there and can be dropped once the new console is live.
 - A shop's activity, everywhere: **active** = an entry in the last 7 days; **quiet** = has entries, none in the last 7 days; **never** = no entry.
 
+### Early features (2026-12-05, ADR-015)
+
+All ten tables have `business_id`, RLS on and no grants; only their functions read and write them.
+
+| Table | What a row is |
+|---|---|
+| `business_features` | One early feature switched on for one shop: `feature`, `enabled_at`, `enabled_by`. |
+| `collect_settings` | How customers pay the shop: `momo_number`, `momo_name`, `remind_every_days` (1 to 60, 7 if unset). |
+| `debt_reminders` | One reminder a person sent to one customer, with who and when. |
+| `customer_statement_shares` | A customer's "what you owe" link: `token`, `revoked_at`. |
+| `business_branding` | `logo` (small PNG or JPEG as text), `colour` (`#rrggbb`), `hide_footer`. |
+| `day_closes` | One count of the money: account, `expected_minor`, `counted_minor`, note, who and when. |
+| `stock_items` | One item on the shelf: `name` (unique per shop among items not removed), `quantity`, `low_at`. |
+| `stock_movements` | One change to an item: `kind` (`in`, `sold`, `count`), `quantity`, who and when. |
+| `business_statement_shares` | A lender's link: `token`, `months`, `snapshot` (the figures kept that day), `revoked_at`. |
+| `tax_settings` | `rate_percent` the owner typed (0 to 50). |
+
+Functions: `rpc_my_features`; `rpc_admin_business_features`, `rpc_admin_set_business_feature`; `rpc_collect_list`, `rpc_save_collect_settings`, `rpc_log_reminder`, `rpc_share_customer_statement`, `rpc_stop_customer_statement`, `rpc_get_customer_statement_share`, `public_get_customer_statement`; `rpc_get_branding`, `rpc_save_branding`; `rpc_close_day`, `rpc_day_summary`; `rpc_week_summary`; `rpc_stock_list`, `rpc_save_stock_item`, `rpc_stock_move`, `rpc_remove_stock_item`; `rpc_business_statement`, `rpc_share_business_statement`, `rpc_stop_business_statement`, `public_get_business_statement`; `rpc_my_shops_summary`; `rpc_tax_summary`, `rpc_save_tax_rate`. Errors: `AZ_FEATURE_OFF`, `AZ_NAME_TAKEN`, `AZ_NOT_ENOUGH_STOCK`. `document_payload` now also returns `branding`.
+
 ## Status
 
 - Transaction status: `posted` or `reversed`. A reversal is a new posted transaction of kind `reversal`. The original becomes `reversed`.

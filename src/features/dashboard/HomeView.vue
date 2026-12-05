@@ -15,6 +15,7 @@ import PlusPromptCard from '@/features/billing/PlusPromptCard.vue'
 import { getDaybook, type DaybookRow } from '@/features/daybook/api'
 import { getDashboard, type DashboardSummary } from '@/features/dashboard/api'
 import { useBusinessStore } from '@/stores/business'
+import { useFeatures } from '@/features/tools/features'
 import { formatMoney } from '@/utils/money'
 import { localDate, startOfMonth, startOfWeek } from '@/utils/dates'
 
@@ -26,6 +27,10 @@ const error = ref<string | null>(null)
 const recent = ref<DaybookRow[]>([])
 
 const role = computed(() => business.current?.role ?? 'viewer')
+
+// Plus tools the team switched on for this shop. Nothing is shown to a shop that has none.
+const features = useFeatures()
+watch(() => business.current?.id, () => void features.ensure(), { immediate: true })
 
 // Easy mode shows the simple Home; "More" opens the full one until the person leaves the page.
 const easy = useEasyMode()
@@ -192,6 +197,16 @@ watch(
         </RouterLink>
       </div>
       <p class="text-sm text-slate-600">{{ t('dashboard.profitNote') }}</p>
+
+      <RouterLink
+        v-if="features.features.value.length > 0"
+        :to="{ name: 'tools' }"
+        class="flex items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 px-4 min-h-14"
+        data-testid="home-tools"
+      >
+        <span class="font-semibold text-brand-900">{{ t('tools.title') }}</span>
+        <span aria-hidden="true" class="text-brand-800 text-xl leading-none">›</span>
+      </RouterLink>
 
       <div class="space-y-2">
         <div class="flex items-center justify-between">

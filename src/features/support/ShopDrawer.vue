@@ -25,6 +25,7 @@ import {
   type PaymentsMode,
   type ShopReferral,
 } from '@/features/support/api'
+import ShopFeatures from '@/features/support/ShopFeatures.vue'
 import StatusPill from '@/features/support/ui/StatusPill.vue'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
@@ -319,6 +320,8 @@ onBeforeUnmount(() => {
           </div>
         </form>
       </div>
+
+      <ShopFeatures v-if="business.can('plus')" :business-id="shop.id" />
 
       <div v-if="referral" class="border-t border-slate-200 pt-4 space-y-2" data-testid="shop-manager">
         <h3 class="font-semibold text-slate-900">{{ t('support.am.one') }}</h3>

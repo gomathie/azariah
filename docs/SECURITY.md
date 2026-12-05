@@ -106,6 +106,17 @@ See ADR-010.
 - The dashboard and the accounts list are refused to them: both cover every shop and every person.
 - Rights that are not about one shop (prices, discount codes, payments for everyone) are not narrowed by this. Do not give `billing` to an account manager unless they should set prices for everyone.
 
+## Early features
+
+- A tool exists for a shop only while the team's switch is on and the shop has Plus (`has_feature`, ADR-015). Every function of every tool checks it first and raises `AZ_FEATURE_OFF` (`0034_early_features`). Hidden menus are not the control.
+- The ten new tables have RLS on and no grants; they are read and written only through their functions. Only an admin with the right `plus`, who may see the shop, can set a switch, and each change is audited.
+- **What a customer owes (`/c/<code>`)** and **a statement for a lender (`/s/<code>`)** use 22 random URL-safe characters, like `/r/`. `public_get_customer_statement` and `public_get_business_statement` are the only new functions a visitor can call. They return display fields and no ids, and the same empty answer for a code that is wrong, made up, stopped, or whose feature the team switched off.
+- The customer page shows one customer's unpaid items, the shop's name and phone, and the mobile money number the shop typed. It shows nothing about other customers.
+- The lender page shows the figures kept on the day the link was made. The shop cannot edit them; making a new link stops the old one. The page says the figures come from the shop's own entries and that Azaria has not checked them against a bank.
+- **Logo and colour.** A logo is accepted only as a PNG or JPEG data URL of at most 120,000 characters, and a colour only as `#` and six lowercase hex digits; the database checks both and the app checks them again before use (`safeLogo`, `safeColour`). SVG, web addresses and anything else are refused, so a logo cannot carry script or call another site.
+- `/c/*` and `/s/*` are sent with `X-Robots-Tag: noindex` and `Referrer-Policy: no-referrer`, and the pages add a `robots` noindex tag.
+- Reminders are opened in the person's own WhatsApp. Azaria sends nothing and holds no messaging key.
+
 ## Customer share links
 
 A shop member can share one invoice or receipt with a customer through a link (`/r/<code>`), an Azaria Plus feature.

@@ -102,6 +102,17 @@ Un admin qui a le droit **Activer ou désactiver Azaria Plus pour une boutique**
 - La boutique voit « Activé par l'équipe Azaria » ou « Désactivé par l'équipe Azaria » sur son écran Azaria Plus, et rien ne lui est proposé à payer tant que le réglage est en place.
 - Chaque changement est gardé avec votre nom et la raison. Activer Plus n'enregistre aucun paiement et ne rapporte aucune part à un chargé de comptes.
 
+## Nouveautés pour une boutique
+
+Huit outils sont construits mais cachés. Une boutique ne voit un outil que si vous l'activez pour elle.
+
+- Ouvrez la **Console admin**, **Boutiques**, trouvez la boutique et touchez-la. Un admin qui a le droit **Activer ou désactiver Azaria Plus pour une boutique** voit **Nouveautés pour cette boutique**, avec un interrupteur par outil. Un geste enregistre ; un second désactive.
+- La boutique doit aussi avoir Azaria Plus. Tant qu'Azaria est gratuit pour tout le monde, toutes les boutiques l'ont.
+- La boutique trouve ses outils sous **Outils Plus**, sur l'accueil et dans Paramètres, à la prochaine ouverture de l'application.
+- Désactiver un outil le cache tout de suite et arrête ses liens publics (ce que doit un client, le relevé pour un prêteur). Ce que la boutique a saisi est gardé et revient si vous réactivez l'outil.
+- Chaque changement est enregistré avec votre nom.
+- Un chargé de comptes qui a des droits d'admin ne peut activer des outils que pour les boutiques qui lui sont rattachées.
+
 ## Chargés de comptes (pour le superadministrateur)
 
 Un chargé de comptes amène des boutiques sur Azaria et gagne une part de ce que ces boutiques paient pour Azaria Plus. Ce n'est pas un administrateur : il ne peut pas ouvrir une boutique ni voir ses comptes.

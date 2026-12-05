@@ -89,8 +89,12 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
   const regular = await pdf.embedFont(StandardFonts.Helvetica)
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold)
 
-  const brand = rgb(15 / 255, 118 / 255, 110 / 255)
-  const brandDark = rgb(17 / 255, 94 / 255, 89 / 255)
+  // The shop's own colour and logo, when the database sent them (early feature `branding`).
+  const own = /^#[0-9a-f]{6}$/.test(paper.branding?.colour ?? '') ? (paper.branding?.colour as string) : null
+  const part = (from: number) => parseInt((own as string).slice(from, from + 2), 16) / 255
+  const brand = own ? rgb(part(1), part(3), part(5)) : rgb(15 / 255, 118 / 255, 110 / 255)
+  const brandDark = own ? rgb(part(1) * 0.8, part(3) * 0.8, part(5) * 0.8) : rgb(17 / 255, 94 / 255, 89 / 255)
+  const logo = await embedLogo(pdf, paper.branding?.logo)
   const ink = rgb(15 / 255, 23 / 255, 42 / 255)
   const muted = rgb(71 / 255, 85 / 255, 105 / 255)
   const line = rgb(226 / 255, 232 / 255, 240 / 255)
@@ -162,15 +166,22 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
 
   // Header: the shop's badge and name (in teal); "Receipt · number" and the phone below;
   // on the right, the stamp from the real figures.
-  roundedRect(page, left, y - 44, 44, 44, 10, brand)
-  const initials = pdfSafe(shopInitials(paper.business_name)) || '?'
-  page.drawText(initials, {
-    x: left + 22 - bold.widthOfTextAtSize(initials, 16) / 2,
-    y: y - 28,
-    size: 16,
-    font: bold,
-    color: white,
-  })
+  if (logo) {
+    const fit = Math.min(44 / logo.width, 44 / logo.height)
+    const w = logo.width * fit
+    const h = logo.height * fit
+    page.drawImage(logo, { x: left + (44 - w) / 2, y: y - 44 + (44 - h) / 2, width: w, height: h })
+  } else {
+    roundedRect(page, left, y - 44, 44, 44, 10, brand)
+    const initials = pdfSafe(shopInitials(paper.business_name)) || '?'
+    page.drawText(initials, {
+      x: left + 22 - bold.widthOfTextAtSize(initials, 16) / 2,
+      y: y - 28,
+      size: 16,
+      font: bold,
+      color: white,
+    })
+  }
   const stampText = pdfSafe(labels.stamp).toUpperCase()
   const stampWidth = Math.max(110, bold.widthOfTextAtSize(stampText, 10) + 28)
   const nameWidth = width - 58 - stampWidth - 12
@@ -275,9 +286,21 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
   const footerY = cardBottom + 34
   dashed(footerY + 26)
   textCentre(labels.thanks, footerY, 10.5, bold, ink)
-  textCentre(labels.madeWith, footerY - 14, 8.5, regular, muted)
+  if (!paper.branding?.hide_footer) textCentre(labels.madeWith, footerY - 14, 8.5, regular, muted)
 
   return pdf.save()
+}
+
+/** The shop's logo as a picture the PDF can draw, or null when there is none or it cannot be read. */
+async function embedLogo(pdf: PDFDocument, logo: string | null | undefined) {
+  const match = /^data:image\/(png|jpeg);base64,([A-Za-z0-9+/=]+)$/.exec(logo ?? '')
+  if (!match || !match[2]) return null
+  try {
+    const bytes = Uint8Array.from(atob(match[2]), (c) => c.charCodeAt(0))
+    return match[1] === 'png' ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes)
+  } catch {
+    return null
+  }
 }
 
 export function downloadPdf(bytes: Uint8Array, filename: string) {

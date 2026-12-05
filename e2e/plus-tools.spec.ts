@@ -1,0 +1,292 @@
+import { execFileSync } from 'node:child_process'
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+import { signUpAndCreateBusiness } from './helpers'
+
+// Early features (ADR-015): tools the Azaria team switches on for one shop at a time.
+// Only the team can switch one on, so the test asks the LOCAL database container directly, the way
+// the admin console test makes its admin. It refuses anything but a throwaway test account.
+
+const DB_CONTAINER = 'supabase_db_azaria'
+const ALL = ['collect', 'branding', 'oversight', 'weekly_summary', 'stock', 'loan_record', 'branches', 'tax']
+
+function psql(sql: string) {
+  execFileSync('docker', ['exec', DB_CONTAINER, 'psql', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1', '-c', sql])
+}
+
+function switchOnLocally(email: string, features: string[]) {
+  if (!email.endsWith('@example.test')) throw new Error('only throwaway test accounts')
+  const list = features.map((f) => `'${f}'`).join(',')
+  psql(
+    `insert into public.business_features (business_id, feature)
+     select m.business_id, f from public.business_memberships m join auth.users u on u.id = m.user_id, unnest(array[${list}]) f
+     where u.email = '${email}' on conflict do nothing`,
+  )
+}
+
+function makeLocalSuperAdmin(email: string) {
+  if (!email.endsWith('@example.test')) throw new Error('only throwaway test accounts become admins')
+  psql(
+    `insert into public.platform_admins (user_id, note, is_super) select id, 'e2e', true from auth.users where email = '${email}' on conflict (user_id) do update set is_super = true`,
+  )
+}
+
+async function noSeriousProblems(page: Page) {
+  const serious = (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations.filter(
+    (v) => v.impact === 'serious' || v.impact === 'critical',
+  )
+  expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([])
+}
+
+/** A sale of 100 with 60 paid now, so Kofi owes 40. */
+async function creditSale(page: Page) {
+  await page.goto('/add/sale')
+  await page.getByLabel('Sale amount').fill('100')
+  await page.getByRole('checkbox', { name: 'Only part was paid now' }).check()
+  await page.getByLabel('Money received').fill('60')
+  await page.getByLabel('Name').fill('Kofi')
+  await page.getByRole('button', { name: 'Add customer' }).click()
+  await expect(page.getByRole('option', { name: 'Kofi', selected: true })).toBeAttached()
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByRole('status')).toContainText('Sale recorded')
+}
+
+// An 8 by 8 red PNG.
+const TINY_PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGM4o6SEFTEMLQkAvM5EAT6yk8sAAAAASUVORK5CYII=',
+  'base64',
+)
+
+test.skip(!!process.env.CI, 'needs the local database container')
+
+test('a shop sees no tool until the team switches one on', async ({ page }) => {
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Tools Hidden')
+  await expect(page.getByTestId('home-tools')).toHaveCount(0)
+  await page.goto('/tools/stock')
+  await expect(page).toHaveURL(/\/$/)
+  await page.goto('/settings')
+  await expect(page.getByTestId('settings-tools')).toHaveCount(0)
+
+  switchOnLocally(email, ['stock'])
+  await page.goto('/')
+  await page.getByTestId('home-tools').click()
+  await expect(page.getByTestId('tool-stock')).toBeVisible()
+  await expect(page.getByTestId('tool-collect')).toHaveCount(0)
+  await page.goto('/tools/tax')
+  await expect(page).toHaveURL(/\/$/)
+})
+
+test('get your money back: the list, where to pay, and the page the customer opens', async ({ page, browser, context, browserName }) => {
+  test.skip(browserName !== 'chromium')
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Collect Shop')
+  switchOnLocally(email, ['collect'])
+  await creditSale(page)
+
+  await page.goto('/tools/collect')
+  await expect(page.getByTestId('collect-total')).toContainText('40.00')
+  await expect(page.getByTestId('collect-due')).toContainText('1 customer to remind today')
+  await expect(page.getByTestId('collect-row')).toContainText('Kofi')
+  await expect(page.getByTestId('collect-row')).toContainText('Not reminded yet')
+
+  await page.getByTestId('collect-edit').click()
+  await page.getByLabel('Mobile money number').fill('0244000111')
+  await page.getByLabel('Name on the mobile money account').fill('Zqe Shop')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Mobile money 0244000111. Remind every 7 days.')).toBeVisible()
+  await noSeriousProblems(page)
+
+  // Kofi has no phone number, so the reminder is copied for the owner to paste.
+  await page.getByRole('button', { name: 'Copy the reminder' }).click()
+  await expect(page.getByText('Copied. Paste it in a message to the customer.')).toBeVisible()
+  const text = await page.evaluate(() => navigator.clipboard.readText())
+  expect(text).toContain('Hello Kofi. You owe Zqe Collect Shop')
+  expect(text).toContain('40.00')
+  expect(text).toContain('Pay by mobile money to 0244000111 (Zqe Shop).')
+  const link = text.match(/https?:\/\/\S+\/c\/[A-Za-z0-9_-]+/)![0]
+  // Reminded today, so Kofi is no longer due.
+  await expect(page.getByTestId('collect-due')).toContainText('0 customers to remind today')
+  await expect(page.getByTestId('collect-row')).toContainText('Reminded on')
+
+  // The customer, not signed in, sees what they owe and where to pay, and nothing else of the shop.
+  const customer = await browser.newContext()
+  const customerPage = await customer.newPage()
+  await customerPage.goto(new URL(link).pathname)
+  await expect(customerPage.getByText('Hello Kofi')).toBeVisible()
+  await expect(customerPage.getByTestId('shared-owed')).toContainText('40.00')
+  await expect(customerPage.getByTestId('shared-pay')).toContainText('0244000111')
+  await expect(customerPage.getByRole('link', { name: /Home|Daybook/ })).toHaveCount(0)
+  await noSeriousProblems(customerPage)
+  await customerPage.goto('/c/AAAAAAAAAAAAAAAAAAAAAA')
+  await expect(customerPage.getByText('This link does not work')).toBeVisible()
+  await customer.close()
+})
+
+test('your name on your receipts: a logo and a colour appear on a receipt', async ({ page }) => {
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Brand Shop')
+  switchOnLocally(email, ['branding'])
+  await page.goto('/tools/branding')
+  await page.getByTestId('branding-file').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: TINY_PNG })
+  await expect(page.getByTestId('branding-preview').locator('img')).toBeVisible()
+  // The owner taps the colour circle itself.
+  await page.locator('label', { has: page.getByRole('radio', { name: 'Blue' }) }).click()
+  await expect(page.getByRole('radio', { name: 'Blue' })).toBeChecked()
+  await page.getByRole('switch', { name: /Hide/ }).click()
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Saved. Your invoices and receipts now carry your look.')).toBeVisible()
+  await noSeriousProblems(page)
+
+  await page.goto('/add/receipt')
+  await page.getByLabel('Amount received').fill('50')
+  await page.getByLabel('What did you sell?').fill('Soap')
+  await page.getByRole('button', { name: 'Make receipt' }).click()
+  await expect(page.getByText(/RCT-\d+/).first()).toBeVisible()
+  await expect(page.getByTestId('document-logo')).toBeVisible()
+  await expect(page.getByTestId('document-made-with')).toHaveCount(0)
+})
+
+test("your shop's day and your week in words", async ({ page }) => {
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Day Shop')
+  switchOnLocally(email, ['oversight', 'weekly_summary'])
+  await creditSale(page)
+
+  await page.goto('/tools/day')
+  await expect(page.getByTestId('day-date')).toHaveText('Today')
+  await expect(page.getByTestId('day-sales')).toContainText('100.00')
+  await expect(page.getByText('Nobody counted the money on this day.')).toBeVisible()
+  // 60 came in as cash; the owner counts 50, so 10 is missing.
+  await page.getByLabel('What you counted').fill('50')
+  await page.getByRole('button', { name: 'Save the count' }).click()
+  await expect(page.getByTestId('day-count').getByText(/10\.00 is missing/)).toBeVisible()
+  await expect(page.getByTestId('day-count-line')).toContainText('The book says')
+  await noSeriousProblems(page)
+  await page.getByTestId('day-before').click()
+  await expect(page.getByTestId('day-sales')).toContainText('0.00')
+
+  await page.goto('/tools/week')
+  const sentences = page.getByTestId('week-sentences')
+  await expect(sentences).toContainText('this week, in 1 sale.')
+  await expect(sentences).toContainText('1 customer still owes you')
+  await expect(sentences).not.toContainText(/profit/i)
+  await noSeriousProblems(page)
+})
+
+test('stock: add an item, sell some, and see it run low', async ({ page }) => {
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Stock Shop')
+  switchOnLocally(email, ['stock'])
+  await page.goto('/tools/stock')
+  await expect(page.getByText('No items yet')).toBeVisible()
+  await page.getByTestId('stock-add').click()
+  await page.getByLabel('Name of the item').fill('Rice 5 kg')
+  await page.getByLabel('How many do you have now?').fill('10')
+  await page.getByLabel('Warn me when this many are left').fill('3')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByTestId('stock-quantity')).toHaveText('10')
+  await expect(page.getByTestId('stock-low')).toHaveCount(0)
+
+  await page.getByTestId('stock-sold').click()
+  await page.getByLabel('How many were sold?').fill('8')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByTestId('stock-quantity')).toHaveText('2')
+  await expect(page.getByTestId('stock-low')).toContainText('1 item is running low.')
+  await expect(page.getByTestId('stock-row')).toContainText('8 sold in the last 30 days')
+  await noSeriousProblems(page)
+
+  // More cannot be sold than is on the shelf.
+  await page.getByTestId('stock-sold').click()
+  await page.getByLabel('How many were sold?').fill('5')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page.getByTestId('stock-quantity')).toHaveText('2')
+})
+
+test('record for a lender: a link shows the kept figures until it is stopped', async ({ page, browser }) => {
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Lender Shop')
+  switchOnLocally(email, ['loan_record'])
+  await creditSale(page)
+  await page.goto('/tools/statement')
+  await expect(page.getByText('Money available now')).toBeVisible()
+  // A new shop shows only the months since it began.
+  await expect(page.getByTestId('statement-month')).toHaveCount(1)
+  await noSeriousProblems(page)
+  await page.getByTestId('statement-make').click()
+  const link = (await page.getByTestId('statement-link').textContent())!.trim()
+  expect(link).toMatch(/\/s\/[A-Za-z0-9_-]{22,}$/)
+
+  const lender = await browser.newContext()
+  const lenderPage = await lender.newPage()
+  await lenderPage.goto(new URL(link).pathname)
+  await expect(lenderPage.getByRole('heading', { name: 'Business statement' })).toBeVisible()
+  await expect(lenderPage.getByText('Zqe Lender Shop')).toBeVisible()
+  await expect(lenderPage.getByTestId('lender-made')).toContainText('Kept by Azaria on')
+  await expect(lenderPage.locator('main')).toContainText('100.00')
+  await noSeriousProblems(lenderPage)
+
+  await page.getByTestId('statement-stop').click()
+  await expect(page.getByTestId('statement-make')).toBeVisible()
+  await lenderPage.goto(new URL(link).pathname)
+  await expect(lenderPage.getByText('This link does not work')).toBeVisible()
+  await lender.close()
+})
+
+test('all your shops, and the tax helper', async ({ page }) => {
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Many Shop')
+  switchOnLocally(email, ['branches', 'tax'])
+  await creditSale(page)
+
+  await page.goto('/tools/shops')
+  await expect(page.getByTestId('shop-card')).toHaveCount(1)
+  await expect(page.getByTestId('shop-card')).toContainText('Zqe Many Shop')
+  await expect(page.getByTestId('shop-card')).toContainText('100.00')
+  await expect(page.getByTestId('shop-add')).toBeVisible()
+  await noSeriousProblems(page)
+
+  await page.goto('/tools/tax')
+  await expect(page.getByTestId('tax-sales')).toContainText('100.00')
+  await expect(page.getByTestId('tax-estimate')).toHaveText('—')
+  await page.getByLabel('Your rate, in percent').fill('3')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByTestId('tax-estimate')).toContainText('3.00')
+  await expect(page.getByText(/Ask GRA or an accountant/)).toBeVisible()
+  await noSeriousProblems(page)
+})
+
+test('the team switches a tool on for one shop from the admin console', async ({ page }) => {
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Switch Shop')
+  makeLocalSuperAdmin(email)
+  await page.goto('/support?section=shops')
+  await page.getByLabel('Shop name or owner email').fill(email)
+  await page.getByRole('button', { name: 'Search' }).click()
+  // Wait for the search to narrow the list to this account's one shop before opening it.
+  await expect(page.getByTestId('shop-count')).toHaveText('1 shop')
+  await page.getByRole('button', { name: /Zqe Switch Shop/ }).first().click()
+  const panel = page.getByRole('dialog')
+  const stock = panel.getByTestId('feature-stock')
+  await expect(stock).toHaveAttribute('aria-checked', 'false')
+  await stock.click()
+  await expect(stock).toHaveAttribute('aria-checked', 'true')
+  await page.keyboard.press('Escape')
+
+  await page.goto('/tools')
+  await expect(page.getByTestId('tool-stock')).toBeVisible()
+  await expect(page.getByTestId('tool-tax')).toHaveCount(0)
+})
+
+test('every tool on a phone-size and a computer-size screen', async ({ page }, testInfo) => {
+  const { email } = await signUpAndCreateBusiness(page, 'Sunrise Mini Mart')
+  switchOnLocally(email, ALL)
+  await creditSale(page)
+  await page.goto('/')
+  await expect(page.getByTestId('home-tools')).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('home.png'), fullPage: true })
+  for (const path of ['tools', 'tools/collect', 'tools/branding', 'tools/day', 'tools/week', 'tools/stock', 'tools/statement', 'tools/shops', 'tools/tax']) {
+    await page.goto(`/${path}`)
+    await expect(page).toHaveURL(new RegExp(`/${path}$`))
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByText('Loading')).toHaveCount(0)
+    // Nothing is wider than the screen.
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(overflow, path).toBeLessThanOrEqual(1)
+    await page.screenshot({ path: testInfo.outputPath(`${path.replace('/', '-')}.png`), fullPage: true })
+  }
+})

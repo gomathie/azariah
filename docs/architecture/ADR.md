@@ -136,3 +136,23 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
 - **Mutations through functions only (ADR-002), RLS and explicit grants (ADR-004).** Members read the two tables and the view; only the functions write. Staff may record a deposit, as they may record a payment. A shop a support admin opened to look takes no deposit.
 - Ruled out: saving the extra as a negative debt (it would hide a liability inside "Customer debts"); a separate "customer wallet" screen; applying a deposit to a sale paid in cash; refunds of a deposit as their own entry (undo the deposit, or record the money going out as an expense).
 - Not built: a receipt for a deposit, deposits in "Download all my data", and recording a deposit while offline (payments are also online only).
+
+## ADR-015 Early features are switched on for one shop at a time by the team
+
+- Decided on 2026-12-05 by the agent while the owner was away, from the owner's words: "build 1-8 and hide for now. we will activate for some business only". The owner should confirm or change it.
+- **What an early feature is.** A tool that is built and tested but shown to chosen shops only. There are eight: `collect` (Get your money back), `branding` (Your name on your receipts), `oversight` (Your shop's day), `weekly_summary` (Your week in words), `stock` (Stock), `loan_record` (Record for a lender), `branches` (All your shops) and `tax` (Tax helper).
+- **Two conditions.** A shop has an early feature when the team has switched it on for that shop (`business_features`) and the shop has Azaria Plus (`has_plus`, ADR-010). The switch alone never gives a paid feature for free, and Plus alone never shows an unfinished one. While payments are off every shop has Plus, so today the switch alone decides.
+- **The database decides.** Every function of a tool begins with `assert_feature`, which raises `AZ_FEATURE_OFF`. The app hides the tool, its route and its links, but hiding is for tidiness only.
+- **Who switches.** An admin with the right `plus`, for a shop they may see (ADR-011, ADR-013), through `rpc_admin_set_business_feature`. Each change is audited as `feature.set`. No reason is asked: the switch gives nothing of money value by itself.
+- **Public pages follow the switch only.** What a customer owes (`/c/<code>`) and a statement for a lender (`/s/<code>`) keep working if the shop's Plus lapses, like customer links to a receipt, and stop when the team switches the feature off or the shop stops the link.
+- **Choices inside the tools, each made for the simplest thing that is honest:**
+  - Reminders are sent by the person from their own WhatsApp. Azaria sends no message itself, so there is no sender to pay for and no message a shop did not mean to send.
+  - A logo is kept as a small picture inside the database row (PNG or JPEG, shrunk on the phone). No file storage is used.
+  - Staff count the money without being shown what the book expects; the owner and manager see both figures.
+  - Stock is kept with its own buttons and a sale does not move it. Tying stock to the sale form would lengthen the form every shop uses.
+  - A lender's link shows the figures as they were on the day it was made, kept in the row. The shop cannot change them, and a new link stops the old one.
+  - Figures of several shops are shown side by side and never added together: shops may differ in currency and the sum would mean little.
+  - The tax helper holds no tax rate. The owner types the rate they were given; the screen says it is an estimate and that Azaria files nothing.
+- **Never "Sales − Spending = Profit".** The week in words and the lender's statement give each figure in its own sentence or column and work out no difference.
+- Ruled out: one switch for all eight (the owner wants to choose per shop); a per-feature price; a self-service "try this" button for shops; automatic WhatsApp or SMS sending; a built-in tax rate.
+- Not built: stock that moves with a sale, a PDF of the lender's statement, staff-level limits on spending, Twi checked by a speaker.

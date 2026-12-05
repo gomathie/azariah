@@ -26,6 +26,9 @@ export type AzariaErrorCode =
   | 'AZ_PAY_DEBT_FIRST'
   | 'AZ_NOTHING_TO_USE'
   | 'AZ_DEPOSIT_USED'
+  | 'AZ_FEATURE_OFF'
+  | 'AZ_NAME_TAKEN'
+  | 'AZ_NOT_ENOUGH_STOCK'
   /** Raised in the app, not the database: an entry saved on the phone was already sent, so it cannot be taken out of the queue. */
   | 'AZ_UNDO_SENT'
 

@@ -135,3 +135,7 @@ Spec §16, the full Ama's Provision Shop demonstration, is not recorded as passe
 ## 2026-12-05: easy mode, listen, Undo, tour, QR code and statement
 
 PASS on 2026-12-05. Unit 39 files, 260 tests. Playwright 78 of 78; six passed on a second run with two workers (shop set-up timed out under full load). New: `e2e/easy-mode.spec.ts`, `e2e/sign-in-errors.spec.ts`. Not run: a real Android phone with a real voice. Commands: `npm run test:unit`, `npx playwright test` after easy mode, listen, Undo, tour, QR code and statement.
+
+## 2026-12-05: early features (ADR-015)
+
+PASS on 2026-12-05, local stack. SQL 34 files, 848 tests (`0034_early_features` 68). Unit 44 files, 289 tests. Lint, type-check and build. `e2e/plus-tools.spec.ts`: 9 tests on phone and computer sizes (hidden until switched on, each tool end to end, both public pages without sign-in, the admin switch, no screen wider than a phone, automated accessibility checks). Not run: a real phone, a real WhatsApp send, the cloud database (the three migrations are local only).

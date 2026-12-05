@@ -142,6 +142,19 @@ Azaria Plus ajoute trois choses :
 
 L'écran Azaria Plus montre ce que vous obtenez, vous laisse **essayer gratuitement** sans paiement, et affiche le prix. Tant qu'Azaria est gratuit pour tout le monde, vous avez déjà Plus et rien ne vous demande de payer.
 
+## Outils Plus
+
+L'équipe Azaria essaie quelques outils en plus avec un petit nombre de boutiques. Si un outil est activé pour votre boutique, **Outils Plus** apparaît sur l'accueil et dans Paramètres. Si vous ne le voyez pas, rien ne manque : votre boutique n'a pas encore d'outil.
+
+- **Récupérez votre argent.** La liste des clients qui vous doivent, ceux à relancer aujourd'hui en premier. Touchez **Envoyer le rappel sur WhatsApp** : votre WhatsApp s'ouvre avec le message déjà écrit, et vous l'envoyez. Le message contient un lien privé où le client voit ce qu'il doit. Ajoutez votre numéro mobile money sous **Comment vos clients vous paient** pour que le rappel dise où payer. Pour un client sans numéro, le bouton devient **Copier le rappel**.
+- **Votre nom sur vos reçus.** Choisissez votre logo et une couleur parmi six. Vos factures, vos reçus et leurs PDF les portent. Vous pouvez aussi retirer la ligne Azaria en bas.
+- **La journée de votre boutique.** À la fermeture, la personne présente compte l'argent et écrit le montant. Le propriétaire et le gérant voient la journée : ventes, argent reçu, dépenses, chaque comptage à côté de ce que le livre attendait, les écritures annulées, et qui a saisi quoi. **Envoyer cette journée sur WhatsApp** envoie le résumé.
+- **Votre semaine en mots.** Les sept derniers jours en quelques phrases simples, qu'Azaria peut lire à voix haute.
+- **Stock.** Ajoutez ce que vous vendez le plus et combien vous en avez. Touchez **Vendu**, **Arrivé** ou **Compter** pour le tenir à jour. Azaria signale un article qui s'épuise. Ajouter une vente ne change pas le stock.
+- **Relevé pour un prêteur.** Un relevé de 3, 6 ou 12 mois de votre activité. **Créer un lien** et envoyez-le à une banque ou à un prêteur. Le lien montre les chiffres tels qu'ils étaient ce jour-là et personne ne peut les changer. **Arrêter le lien** quand vous voulez.
+- **Toutes vos boutiques.** Si vous avez plusieurs boutiques, voyez pour chacune les ventes du jour, les ventes des 7 derniers jours, l'argent disponible et ce que les clients doivent, et ouvrez une boutique d'un seul geste.
+- **Aide pour l’impôt.** Vos ventes mois par mois. Écrivez le taux donné par votre bureau des impôts ou votre comptable pour voir une estimation. Ce n'est qu'une estimation : Azaria ne sait pas quel impôt s'applique à vous et n'envoie rien au fisc.
+
 ## Annuler, et la petite visite
 
 C'est gratuit pour tout le monde.

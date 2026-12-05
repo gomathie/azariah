@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import type { EarlyFeature } from '@/features/tools/api'
+import { useFeatures } from '@/features/tools/features'
 import { useAuthStore } from '@/stores/auth'
 import { useBusinessStore } from '@/stores/business'
 import { i18n } from '@/i18n'
@@ -15,6 +17,8 @@ declare module 'vue-router' {
     requiresPlatformAdmin?: boolean
     /** Only an account manager. The database decides; the guard only keeps the screen tidy. */
     requiresAccountManager?: boolean
+    /** An early feature the Azaria team must have switched on for the open shop (ADR-015). */
+    feature?: string
     titleKey?: string
   }
 }
@@ -60,6 +64,20 @@ const router = createRouter({
       name: 'shared-document',
       component: () => import('@/features/documents/SharedDocumentView.vue'),
       meta: { titleKey: 'documents.sharedTitle' },
+    },
+    {
+      // What a customer owes one shop, opened from a reminder. Open to anyone holding the link.
+      path: '/c/:token',
+      name: 'shared-customer-statement',
+      component: () => import('@/features/tools/SharedCustomerStatementView.vue'),
+      meta: { titleKey: 'tools.shared.title' },
+    },
+    {
+      // A business statement an owner sent to a lender. Open to anyone holding the link.
+      path: '/s/:token',
+      name: 'shared-business-statement',
+      component: () => import('@/features/tools/SharedBusinessStatementView.vue'),
+      meta: { titleKey: 'tools.statement.publicTitle' },
     },
     {
       // An account manager's link. It remembers the code on this phone and leads to sign-up.
@@ -207,6 +225,60 @@ const router = createRouter({
           meta: { titleKey: 'accounts.statement' },
         },
         {
+          path: 'tools',
+          name: 'tools',
+          component: () => import('@/features/tools/ToolsView.vue'),
+          meta: { titleKey: 'tools.title' },
+        },
+        {
+          path: 'tools/collect',
+          name: 'tool-collect',
+          component: () => import('@/features/tools/CollectView.vue'),
+          meta: { titleKey: 'tools.names.collect', feature: 'collect' },
+        },
+        {
+          path: 'tools/branding',
+          name: 'tool-branding',
+          component: () => import('@/features/tools/BrandingView.vue'),
+          meta: { titleKey: 'tools.names.branding', feature: 'branding' },
+        },
+        {
+          path: 'tools/day',
+          name: 'tool-day',
+          component: () => import('@/features/tools/DayView.vue'),
+          meta: { titleKey: 'tools.names.oversight', feature: 'oversight' },
+        },
+        {
+          path: 'tools/week',
+          name: 'tool-week',
+          component: () => import('@/features/tools/WeekView.vue'),
+          meta: { titleKey: 'tools.names.weekly_summary', feature: 'weekly_summary' },
+        },
+        {
+          path: 'tools/stock',
+          name: 'tool-stock',
+          component: () => import('@/features/tools/StockView.vue'),
+          meta: { titleKey: 'tools.names.stock', feature: 'stock' },
+        },
+        {
+          path: 'tools/statement',
+          name: 'tool-statement',
+          component: () => import('@/features/tools/StatementView.vue'),
+          meta: { titleKey: 'tools.names.loan_record', feature: 'loan_record' },
+        },
+        {
+          path: 'tools/shops',
+          name: 'tool-shops',
+          component: () => import('@/features/tools/ShopsView.vue'),
+          meta: { titleKey: 'tools.names.branches', feature: 'branches' },
+        },
+        {
+          path: 'tools/tax',
+          name: 'tool-tax',
+          component: () => import('@/features/tools/TaxView.vue'),
+          meta: { titleKey: 'tools.names.tax', feature: 'tax' },
+        },
+        {
           path: 'loans',
           name: 'loans',
           component: () => import('@/features/loans/LoansView.vue'),
@@ -331,6 +403,12 @@ router.beforeEach(async (to) => {
     if (!business.current) {
       if (business.platformAdmin) return { name: 'support-console' }
       return business.accountManager ? { name: 'partner' } : { name: 'onboarding' }
+    }
+    // A tool the team has not switched on for this shop is not a place: go Home. The database refuses it too.
+    if (to.meta.feature) {
+      const features = useFeatures()
+      await features.ensure()
+      if (!features.has(to.meta.feature as EarlyFeature)) return { name: 'home' }
     }
   }
   return true

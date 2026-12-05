@@ -142,6 +142,19 @@ Azaria Plus adds three things:
 
 The Azaria Plus screen shows what you get, lets you **try it free** with no payment, and shows the price. While Azaria is free for everyone, you already have Plus and nothing asks you to pay.
 
+## Plus tools
+
+The Azaria team is trying some extra tools with a few shops. If one is switched on for your shop, **Plus tools** appears on Home and in Settings. If you do not see it, nothing is missing: your shop does not have a tool yet.
+
+- **Get your money back.** A list of who owes you, with the ones to remind today at the top. Tap **Send reminder on WhatsApp** and your own WhatsApp opens with the message written; you press send. The message carries a private link where the customer sees what they owe. Add your mobile money number under **How customers pay you** so the reminder says where to pay. A customer with no phone number gets **Copy the reminder** instead.
+- **Your name on your receipts.** Choose your logo and one of six colours. Your invoices, receipts and their PDFs carry them. You can also take "Made with azariabooks.com" off the bottom.
+- **Your shop's day.** At closing, whoever is in the shop counts the money and types the amount. The owner and manager see the day: sales, money received, spending, each count beside what the book expected, entries that were undone, and who entered what. **Send this day on WhatsApp** sends the summary to yourself or a partner.
+- **Your week in words.** The last seven days in a few plain sentences, which Azaria can read aloud.
+- **Stock.** Add the things you sell most and how many you have. Tap **Sold**, **Arrived** or **Count** to keep it right. Azaria marks an item that is running low. Adding a sale does not change stock.
+- **Record for a lender.** A statement of 3, 6 or 12 months of your business. **Make a link** and send it to a bank or lender. The link shows the figures as they were on that day and nobody can change them. **Stop the link** whenever you like.
+- **All your shops.** If you own more than one shop, see each one's sales today, sales in the last 7 days, money available and what customers owe, and open a shop with one tap.
+- **Tax helper.** Your sales month by month. Type the rate your tax office or accountant gave you to see an estimate. It is only an estimate: Azaria does not know which tax applies to you and sends nothing to the tax office.
+
 ## Undo, and the short tour
 
 These are free for everyone.

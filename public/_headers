@@ -15,6 +15,14 @@
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
 
+# What a customer owes (/c/) and a statement for a lender (/s/): private links, same care as /r/.
+/c/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+/s/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+
 # Account manager links: nothing to index, each only leads to sign-up.
 /join/*
   X-Robots-Tag: noindex

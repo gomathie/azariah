@@ -7,6 +7,7 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import SettingsRow from '@/components/ui/SettingsRow.vue'
 import AppSwitch from '@/components/ui/AppSwitch.vue'
 import { useEasyMode } from '@/features/easy/easyMode'
+import { useFeatures } from '@/features/tools/features'
 import { canReadAdminGuide } from '@/features/guide/access'
 import { exportBusiness } from '@/features/settings/api'
 import { LOCALE_NAMES, type Locale } from '@/i18n'
@@ -24,6 +25,8 @@ const business = useBusinessStore()
 const billing = useBillingStore()
 const sync = useSyncStore()
 const easy = useEasyMode()
+const features = useFeatures()
+onMounted(() => void features.ensure())
 const error = ref<string | null>(null)
 const loading = ref(false)
 
@@ -102,6 +105,7 @@ const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
       <h2 :class="heading">{{ t('settings.groups.plus') }}</h2>
       <div :class="group">
         <SettingsRow icon="flag" :title="t('settings.plus')" :value="plusState" :to="{ name: 'plus' }" />
+        <SettingsRow v-if="features.features.value.length > 0" icon="flag" :title="t('tools.title')" :hint="t('tools.settingsHint')" :to="{ name: 'tools' }" data-testid="settings-tools" />
         <!-- Reading aloud is an aid of Azaria Plus, so its switch sits with Plus. Kept per person on the phone. -->
         <div class="px-4 py-3 flex items-center justify-between gap-3" data-testid="listen-row">
           <span class="min-w-0">

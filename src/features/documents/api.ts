@@ -18,6 +18,8 @@ export interface ShopDocument {
   business_date: string
   /** Accounts the money went into for this entry, e.g. "Mobile Money"; null when nothing was paid. */
   paid_into?: string | null
+  /** The shop's own logo and colour, when the team has switched branding on for it (ADR-015). */
+  branding?: { logo: string | null; colour: string | null; hide_footer: boolean } | null
 }
 
 export async function issueDocument(

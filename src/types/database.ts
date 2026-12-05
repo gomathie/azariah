@@ -171,6 +171,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"business_branding": {
+                  Row: {
+                    "business_id": string,"colour": string | null,"hide_footer": boolean,"logo": string | null,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"colour"?: string | null,"hide_footer"?: boolean,"logo"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "business_id"?: string,"colour"?: string | null,"hide_footer"?: boolean,"logo"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "business_branding_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: true
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"business_entitlements": {
                   Row: {
                     "business_id": string,"plus_until": string | null,"trial_used": boolean,"updated_at": string
@@ -187,6 +207,26 @@ isOneToOne: false
       foreignKeyName: "business_entitlements_business_id_fkey"
       columns: ["business_id"]
 isOneToOne: true
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"business_features": {
+                  Row: {
+                    "business_id": string,"enabled_at": string,"enabled_by": string | null,"feature": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"enabled_at"?: string,"enabled_by"?: string | null,"feature": string
+                  }
+                  Update: {
+                    "business_id"?: string,"enabled_at"?: string,"enabled_by"?: string | null,"feature"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "business_features_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
       referencedRelation: "businesses"
       referencedColumns: ["id"]
     }
@@ -271,6 +311,26 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"business_statement_shares": {
+                  Row: {
+                    "business_id": string,"created_at": string,"created_by": string | null,"id": string,"months": number,"revoked_at": string | null,"snapshot": NonNullable<Json>,"token": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"months": number,"revoked_at"?: string | null,"snapshot": NonNullable<Json>,"token": string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"months"?: number,"revoked_at"?: string | null,"snapshot"?: NonNullable<Json>,"token"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "business_statement_shares_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"businesses": {
                   Row: {
                     "business_type": string,"country_code": string,"created_at": string,"created_by": string,"currency_code": string,"id": string,"minor_unit": number,"name": string,"phone": string | null,"status": string,"timezone": string,"updated_at": string
@@ -301,6 +361,26 @@ isOneToOne: true
       foreignKeyName: "categories_business_id_fkey"
       columns: ["business_id"]
 isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"collect_settings": {
+                  Row: {
+                    "business_id": string,"momo_name": string | null,"momo_number": string | null,"remind_every_days": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"momo_name"?: string | null,"momo_number"?: string | null,"remind_every_days"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "business_id"?: string,"momo_name"?: string | null,"momo_number"?: string | null,"remind_every_days"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "collect_settings_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: true
       referencedRelation: "businesses"
       referencedColumns: ["id"]
     }
@@ -418,6 +498,90 @@ isOneToOne: false
       columns: ["transaction_id"]
 isOneToOne: true
       referencedRelation: "transactions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"customer_statement_shares": {
+                  Row: {
+                    "business_id": string,"contact_id": string,"created_at": string,"created_by": string | null,"id": string,"revoked_at": string | null,"token": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"contact_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"revoked_at"?: string | null,"token": string
+                  }
+                  Update: {
+                    "business_id"?: string,"contact_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"revoked_at"?: string | null,"token"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "customer_statement_shares_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "customer_statement_shares_contact_id_fkey"
+      columns: ["contact_id"]
+isOneToOne: false
+      referencedRelation: "contacts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"day_closes": {
+                  Row: {
+                    "business_date": string,"business_id": string,"closed_by": string | null,"counted_minor": number,"created_at": string,"expected_minor": number,"id": string,"money_account_id": string,"note": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_date": string,"business_id": string,"closed_by"?: string | null,"counted_minor": number,"created_at"?: string,"expected_minor": number,"id"?: string,"money_account_id": string,"note"?: string | null
+                  }
+                  Update: {
+                    "business_date"?: string,"business_id"?: string,"closed_by"?: string | null,"counted_minor"?: number,"created_at"?: string,"expected_minor"?: number,"id"?: string,"money_account_id"?: string,"note"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "day_closes_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "day_closes_money_account_id_fkey"
+      columns: ["money_account_id"]
+isOneToOne: false
+      referencedRelation: "money_accounts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "day_closes_money_account_id_fkey"
+      columns: ["money_account_id"]
+isOneToOne: false
+      referencedRelation: "v_account_balances"
+      referencedColumns: ["money_account_id"]
+    }
+                  ]
+                },"debt_reminders": {
+                  Row: {
+                    "business_id": string,"contact_id": string,"id": string,"sent_at": string,"sent_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"contact_id": string,"id"?: string,"sent_at"?: string,"sent_by"?: string | null
+                  }
+                  Update: {
+                    "business_id"?: string,"contact_id"?: string,"id"?: string,"sent_at"?: string,"sent_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "debt_reminders_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "debt_reminders_contact_id_fkey"
+      columns: ["contact_id"]
+isOneToOne: false
+      referencedRelation: "contacts"
       referencedColumns: ["id"]
     }
                   ]
@@ -781,6 +945,52 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"stock_items": {
+                  Row: {
+                    "business_id": string,"created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"low_at": number,"name": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_items_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"stock_movements": {
+                  Row: {
+                    "business_id": string,"created_at": string,"created_by": string | null,"id": string,"item_id": string,"kind": string,"quantity": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id": string,"kind": string,"quantity": number
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id"?: string,"kind"?: string,"quantity"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_movements_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_movements_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "stock_items"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"support_grants": {
                   Row: {
                     "business_id": string,"created_at": string,"expires_at": string,"granted_by": string,"id": string,"reason": string | null,"revoked_at": string | null,"revoked_by": string | null
@@ -837,6 +1047,26 @@ isOneToOne: false
       foreignKeyName: "sync_operations_business_id_fkey"
       columns: ["business_id"]
 isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"tax_settings": {
+                  Row: {
+                    "business_id": string,"rate_percent": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"rate_percent": number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "business_id"?: string,"rate_percent"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "tax_settings_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: true
       referencedRelation: "businesses"
       referencedColumns: ["id"]
     }
@@ -986,6 +1216,9 @@ isOneToOne: true
 "assert_admin_sees_shop":
 { Args: { "p_business_id": string }; Returns: undefined
                            },
+"assert_feature":
+{ Args: { "p_business_id": string,"p_feature": string }; Returns: undefined
+                           },
 "assert_member":
 { Args: { "p_business_id": string,"p_roles"?: (Database["public"]['Enums']["business_role"])[] }; Returns: undefined
                            },
@@ -1039,6 +1272,9 @@ isOneToOne: true
 "business_local_date":
 { Args: { "p_business_id": string,"p_occurred_at": string }; Returns: string
                            },
+"business_statement":
+{ Args: { "p_business_id": string,"p_months": number }; Returns: Json
+                           },
 "clean_text":
 { Args: { "p_text": string }; Returns: string
                            },
@@ -1051,11 +1287,23 @@ isOneToOne: true
 "currency_minor_unit":
 { Args: { "p_currency_code": string }; Returns: number
                            },
+"document_branding":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
 "document_payload":
 { Args: { "p_id": string }; Returns: Json
                            },
+"early_features":
+{ Args: Record<PropertyKey, never>; Returns: (string)[]
+                           },
+"feature_switched_on":
+{ Args: { "p_business_id": string,"p_feature": string }; Returns: boolean
+                           },
 "has_admin_right":
 { Args: { "p_right": string }; Returns: boolean
+                           },
+"has_feature":
+{ Args: { "p_business_id": string,"p_feature": string }; Returns: boolean
                            },
 "has_plus":
 { Args: { "p_business_id": string }; Returns: boolean
@@ -1084,11 +1332,25 @@ isOneToOne: true
 "normalise_referral_code":
 { Args: { "p_code": string }; Returns: string
                            },
+"open_debts":
+{ Args: { "p_business_id": string,"p_contact_id"?: string }; Returns: {
+              "amount_minor": number,"business_date": string,"contact_id": string,"description": string,"left_minor": number
+            }[]
+                           },
+"person_label":
+{ Args: { "p_user_id": string }; Returns: string
+                           },
 "plus_switch":
 { Args: { "p_business_id": string }; Returns: boolean
                            },
 "post_money_event":
 { Args: { "p_amount_minor": number,"p_audit_action": string,"p_business_date": string,"p_business_id": string,"p_category_id": string,"p_category_kind": Database["public"]['Enums']["category_kind"],"p_client_operation_id": string,"p_description": string,"p_kind": Database["public"]['Enums']["transaction_kind"],"p_money_account_id": string,"p_movement_sign": number,"p_note": string,"p_occurred_at": string,"p_sync_kind": string }; Returns: Json
+                           },
+"public_get_business_statement":
+{ Args: { "p_token": string }; Returns: Json
+                           },
+"public_get_customer_statement":
+{ Args: { "p_token": string }; Returns: Json
                            },
 "public_get_shared_document":
 { Args: { "p_token": string }; Returns: Json
@@ -1110,6 +1372,9 @@ isOneToOne: true
                            },
 "rpc_admin_billing_settings":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"rpc_admin_business_features":
+{ Args: { "p_business_id": string }; Returns: Json
                            },
 "rpc_admin_cancel_commission":
 { Args: { "p_id": string,"p_reason": string }; Returns: Json
@@ -1176,6 +1441,9 @@ isOneToOne: true
 "rpc_admin_set_account_manager_active":
 { Args: { "p_active": boolean,"p_user_id": string }; Returns: Json
                            },
+"rpc_admin_set_business_feature":
+{ Args: { "p_business_id": string,"p_feature": string,"p_on": boolean }; Returns: Json
+                           },
 "rpc_admin_set_business_payments":
 { Args: { "p_business_id": string,"p_mode": string }; Returns: Json
                            },
@@ -1209,11 +1477,20 @@ isOneToOne: true
 "rpc_billing_status":
 { Args: { "p_business_id": string }; Returns: Json
                            },
+"rpc_business_statement":
+{ Args: { "p_business_id": string,"p_months"?: number }; Returns: Json
+                           },
 "rpc_change_membership":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_membership_id": string,"p_role"?: string,"p_status"?: string }; Returns: Json
                            },
 "rpc_check_discount_code":
 { Args: { "p_business_id": string,"p_code": string }; Returns: Json
+                           },
+"rpc_close_day":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_counted_minor": number,"p_money_account_id": string,"p_note"?: string }; Returns: Json
+                           },
+"rpc_collect_list":
+{ Args: { "p_business_id": string }; Returns: Json
                            },
 "rpc_create_business_and_owner":
 { Args: { "p_business_type": string,"p_client_operation_id": string,"p_country_code": string,"p_currency_code": string,"p_heard_from"?: string,"p_name": string,"p_referral_code"?: string,"p_referral_source"?: string,"p_timezone": string }; Returns: Json
@@ -1221,14 +1498,23 @@ isOneToOne: true
 "rpc_create_sale":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_received_minor": number }; Returns: Json
                            },
+"rpc_day_summary":
+{ Args: { "p_business_id": string,"p_date"?: string }; Returns: Json
+                           },
 "rpc_email_confirmation":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "rpc_export_business_data":
 { Args: { "p_business_id": string }; Returns: Json
                            },
+"rpc_get_branding":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
 "rpc_get_customer_statement":
 { Args: { "p_business_id": string,"p_contact_id": string,"p_from"?: string,"p_to"?: string }; Returns: Json
+                           },
+"rpc_get_customer_statement_share":
+{ Args: { "p_business_id": string,"p_contact_id": string }; Returns: Json
                            },
 "rpc_get_dashboard_summary":
 { Args: { "p_business_id": string,"p_from"?: string,"p_to"?: string }; Returns: Json
@@ -1257,14 +1543,23 @@ isOneToOne: true
 "rpc_list_support_access":
 { Args: { "p_business_id": string }; Returns: Json
                            },
+"rpc_log_reminder":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_contact_id": string }; Returns: Json
+                           },
 "rpc_my_account_manager":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "rpc_my_commissions":
 { Args: { "p_before"?: string,"p_limit"?: number }; Returns: Json
                            },
+"rpc_my_features":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
 "rpc_my_referred_shops":
 { Args: { "p_limit"?: number }; Returns: Json
+                           },
+"rpc_my_shops_summary":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "rpc_record_collection":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_contact_id": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
@@ -1290,6 +1585,9 @@ isOneToOne: true
 "rpc_record_stock_purchase":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
                            },
+"rpc_remove_stock_item":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_item_id": string }; Returns: Json
+                           },
 "rpc_report_account_statement":
 { Args: { "p_business_id": string,"p_filters"?: Json,"p_from": string,"p_to": string }; Returns: Json
                            },
@@ -1314,11 +1612,29 @@ isOneToOne: true
 "rpc_reverse_transaction":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_reason": string,"p_transaction_id": string }; Returns: Json
                            },
+"rpc_save_branding":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_colour": string,"p_hide_footer": boolean,"p_logo": string }; Returns: Json
+                           },
+"rpc_save_collect_settings":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_momo_name": string,"p_momo_number": string,"p_remind_every_days": number }; Returns: Json
+                           },
+"rpc_save_stock_item":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_item_id": string,"p_low_at": number,"p_name": string,"p_quantity"?: number }; Returns: Json
+                           },
+"rpc_save_tax_rate":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_rate_percent": number }; Returns: Json
+                           },
 "rpc_set_business_phone":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_phone": string }; Returns: Json
                            },
 "rpc_set_payment_method":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_enabled": boolean,"p_method": string }; Returns: Json
+                           },
+"rpc_share_business_statement":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_months": number }; Returns: Json
+                           },
+"rpc_share_customer_statement":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_contact_id": string }; Returns: Json
                            },
 "rpc_share_document":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_document_id": string }; Returns: Json
@@ -1326,8 +1642,23 @@ isOneToOne: true
 "rpc_start_trial":
 { Args: { "p_business_id": string,"p_client_operation_id": string }; Returns: Json
                            },
+"rpc_stock_list":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
+"rpc_stock_move":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_item_id": string,"p_kind": string,"p_quantity": number }; Returns: Json
+                           },
+"rpc_stop_business_statement":
+{ Args: { "p_business_id": string,"p_client_operation_id": string }; Returns: Json
+                           },
+"rpc_stop_customer_statement":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_contact_id": string }; Returns: Json
+                           },
 "rpc_stop_sharing_document":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_document_id": string }; Returns: Json
+                           },
+"rpc_tax_summary":
+{ Args: { "p_business_id": string,"p_year"?: number }; Returns: Json
                            },
 "rpc_transfer_between_accounts":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_from_account_id": string,"p_note"?: string,"p_occurred_at": string,"p_to_account_id": string }; Returns: Json
@@ -1337,6 +1668,12 @@ isOneToOne: true
                            },
 "rpc_use_deposit":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_contact_id": string }; Returns: Json
+                           },
+"rpc_week_summary":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
+"shop_today":
+{ Args: { "p_business_id": string }; Returns: string
                            },
 "sync_record":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_kind": string,"p_result": Json }; Returns: Json
