@@ -58,7 +58,11 @@
     "checkEmail": "Check your email to confirm your account, then sign in.",
     "alreadyRegistered": "This email already has an account. Tap Sign in below. If you forgot your password, tap Forgot password on the sign-in screen.",
     "linkExpired": "That link is too old or was already used. Enter your email to get a new one.",
-    "language": "Language"
+    "language": "Language",
+    "wrongLogin": "The email or password is not right. Check both and try again.",
+    "samePassword": "That is your old password. Choose a new one.",
+    "weakPassword": "That password is too easy to guess. Choose a stronger one.",
+    "badEmail": "Check the email address and try again."
   },
   "emailConfirm": {
     "title": "Confirm your email",

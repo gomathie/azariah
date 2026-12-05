@@ -34,7 +34,7 @@ export async function syncAll(opts: { userId: string }, rpc: RpcCaller): Promise
         await db.pending_operations.update(op.id, {
           status: 'saved_on_device',
           attempts: op.attempts + 1,
-          lastError: error instanceof Error ? error.message : 'network',
+          lastError: 'network',
         })
         report.kept += 1
       }

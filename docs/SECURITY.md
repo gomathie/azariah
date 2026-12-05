@@ -125,6 +125,12 @@ Every business table has `business_id` and row level security. `auto_expose_new_
 
 The cloud project `azaria` has a database password and a secret API key. The owner holds both; neither is in the repository, in `.env` files, or in the browser. The browser uses only the publishable key. On 2026-11-22 an anonymous request to nine cloud tables was refused (401, code 42501).
 
+## What a person sees when something fails
+
+The app never shows the text of an error. That text is written for developers and can name the database's address (a failed sign-in once showed "Failed to fetch" with the address in brackets). `errorKey()` in `src/utils/errorMessage.ts` turns every failure into one of our own sentences from `src/i18n`: no connection, wrong email or password, too many tries, and a general one for anything it does not recognise. A screen shows `t(errorKey(e))`, never `e.message`. Tests: `src/utils/__tests__/errorMessage.spec.ts` and `e2e/sign-in-errors.spec.ts`.
+
+The database's address and its public key are in every copy of the app by design; what protects the data is sign-in and the row rules, not hiding the address. Showing it in an error was still wrong: it confuses people and tells them nothing they can act on.
+
 ## If something looks wrong
 
 Stop using the affected business, export a copy if an owner still can, and review `audit_events` for `transaction.reversed`, `membership.invited`, `export.created`, and every action that starts with `support.`. There is no hosted incident process yet because there is no production project.

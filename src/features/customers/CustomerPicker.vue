@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { errorKey } from '@/utils/errorMessage'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/ui/AppButton.vue'
@@ -27,7 +28,7 @@ async function addCustomer() {
     name.value = ''
     phone.value = ''
   } catch (e) {
-    error.value = e instanceof Error ? e.message : t('errors.generic')
+    error.value = t(errorKey(e))
   } finally {
     saving.value = false
   }

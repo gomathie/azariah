@@ -58,7 +58,11 @@
     "checkEmail": "Vérifiez votre e-mail pour confirmer votre compte, puis connectez-vous.",
     "alreadyRegistered": "Cet e-mail a déjà un compte. Touchez Se connecter ci-dessous. Si vous avez oublié votre mot de passe, touchez Mot de passe oublié sur l'écran de connexion.",
     "linkExpired": "Ce lien est trop ancien ou a déjà servi. Entrez votre e-mail pour en recevoir un nouveau.",
-    "language": "Langue"
+    "language": "Langue",
+    "wrongLogin": "L’e-mail ou le mot de passe n’est pas correct. Vérifiez les deux et réessayez.",
+    "samePassword": "C’est votre ancien mot de passe. Choisissez-en un nouveau.",
+    "weakPassword": "Ce mot de passe est trop facile à deviner. Choisissez-en un plus solide.",
+    "badEmail": "Vérifiez l’adresse e-mail et réessayez."
   },
   "emailConfirm": {
     "title": "Confirmez votre e-mail",

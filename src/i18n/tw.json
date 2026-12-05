@@ -58,7 +58,11 @@
     "checkEmail": "Hwɛ wo email na si wo akawnt no so dua, afei wura mu.",
     "alreadyRegistered": "Email yi wɔ akawnt dada. Mia Wura mu wɔ ase hɔ. Sɛ wo werɛ afiri wo password a, mia Wo werɛ afiri password no wɔ baabi a wowura mu no.",
     "linkExpired": "Link no akyɛ dodo anaasɛ wɔde adi dwuma dada. Twerɛ wo email na nya foforo.",
-    "language": "Kasa"
+    "language": "Kasa",
+    "wrongLogin": "Email no anaa password no nyɛ nokware. Hwɛ mmienu no na sɔ hwɛ bio.",
+    "samePassword": "Yei yɛ wo password dada no. Paw foforo.",
+    "weakPassword": "Saa password yi yɛ mmerɛ dodo. Paw deɛ ɛyɛ den.",
+    "badEmail": "Hwɛ email no yie na sɔ hwɛ bio."
   },
   "emailConfirm": {
     "title": "Si wo email so dua",

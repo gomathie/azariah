@@ -1,5 +1,6 @@
 <script setup lang="ts">
 /** The person, not the shop: their name, email, password and language. */
+import { errorKey } from '@/utils/errorMessage'
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -82,7 +83,7 @@ async function savePassword() {
     again.value = ''
     passwordSaved.value = true
   } catch (e) {
-    passwordError.value = navigator.onLine && e instanceof Error && e.message ? e.message : offlineOr('errors.generic')
+    passwordError.value = t(errorKey(e))
   } finally {
     passwordSaving.value = false
   }

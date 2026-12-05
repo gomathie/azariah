@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { errorKey } from '@/utils/errorMessage'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -29,7 +30,7 @@ async function requestEmail() {
     await auth.resetPassword(email.value.trim())
     info.value = t('auth.resetSent')
   } catch (e) {
-    error.value = e instanceof Error ? e.message : t('errors.generic')
+    error.value = t(errorKey(e))
   } finally {
     loading.value = false
   }
@@ -46,7 +47,7 @@ async function setNewPassword() {
     await auth.updatePassword(password.value)
     await router.replace({ name: 'home' })
   } catch (e) {
-    error.value = e instanceof Error ? e.message : t('errors.generic')
+    error.value = t(errorKey(e))
   } finally {
     loading.value = false
   }

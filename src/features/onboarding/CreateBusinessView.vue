@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { errorKey } from '@/utils/errorMessage'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -9,7 +10,6 @@ import AppButton from '@/components/ui/AppButton.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import { useBusinessStore, type CreateBusinessInput } from '@/stores/business'
 import { useAuthStore } from '@/stores/auth'
-import { RpcError } from '@/lib/supabase/rpc'
 import { forgetCode, referralToSend, rememberedCode } from '@/features/referrals/referral'
 
 const { t } = useI18n()
@@ -54,7 +54,7 @@ async function submit() {
     // Straight to the books. Adding people to the shop can wait; it is under Settings.
     await router.replace({ name: 'home' })
   } catch (e) {
-    error.value = e instanceof RpcError ? t(e.i18nKey) : e instanceof Error ? e.message : t('errors.generic')
+    error.value = t(errorKey(e))
   } finally {
     loading.value = false
   }

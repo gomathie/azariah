@@ -3,6 +3,13 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-05 — Errors are told in our own words
+
+- **What:** `src/utils/errorMessage.ts` (`errorKey`), used on sign-in, sign-up, password reset, Profile password, set-up and the quick customer form. New sentences `auth.wrongLogin`, `auth.samePassword`, `auth.weakPassword`, `auth.badEmail` in three languages. The offline queue no longer stores an error's text.
+- **Why:** a person signing in saw "Failed to fetch" with the database's address in brackets. Six screens printed `e.message` as it came.
+- **Checked:** unit 34 files, 200 tests; browser `sign-in-errors`, `onboarding`, `settings-and-reports` 22 of 22; lint, type-check, build.
+- **Not done:** not committed or deployed; the live site still shows the raw text until `main` is deployed.
+
 ## 2026-12-01 — Automated accessibility checks
 
 - **Why:** the app had no accessibility checks; traders include people with weak eyesight and cheap, dim screens.

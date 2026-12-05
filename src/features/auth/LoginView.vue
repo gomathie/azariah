@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { errorKey } from '@/utils/errorMessage'
 import { ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -27,7 +28,7 @@ async function submit() {
     const redirect = safeInternalPath(route.query.redirect)
     await router.replace(redirect)
   } catch (e) {
-    error.value = e instanceof Error ? e.message : t('errors.generic')
+    error.value = t(errorKey(e))
   } finally {
     loading.value = false
   }
