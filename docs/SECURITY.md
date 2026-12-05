@@ -145,6 +145,46 @@ The database's address and its public key are in every copy of the app by design
 
 The listen button uses the phone's own voice (the browser's speech engine); the words are not sent to Azaria or to anyone else by the app. An account manager's QR code is worked out and drawn in the browser, and holds only their public join link. Easy mode and "tour seen" are kept in the phone's storage under the person's id, and hold no figure from the books.
 
+## Changing a password
+
+- **While signed in**, Profile asks for the current password. It is checked by the auth server (`require_current_password = true`), which refuses a change that has no current password or a wrong one, so the check cannot be skipped by calling the API directly. The app also checks it first so the person gets a plain sentence.
+- After a change, every other phone signed in to the account is signed out.
+- **From a reset email**, no current password is asked: the person proved who they are by opening the link sent to their address. This is the way back in for someone who forgot it.
+- New passwords are at least 8 characters, in the app and on the auth server.
+- These are settings of the auth server. `supabase/config.toml` sets them for the local stack; on the cloud project they are switched on in the Supabase dashboard (Authentication), not by a migration.
+
+## Review of 2026-12-05
+
+A pass over the database, the app and the payment functions, asked for by the owner. What was looked at, and what was found.
+
+**Already in place, checked again**
+
+- Every table has row security on. Visitors without an account can read nothing and can call two functions only: a shared document by its secret link, and the first name behind an account manager's code.
+- Every function that runs with the database's rights names its search path and checks the caller (member of the shop, platform admin with a named right, or superadmin).
+- **Typed commands are text.** No function builds a query from typed text; search boxes escape `%`, `_` and `\`. A name, note or search that contains SQL, markup or a shell command is stored and shown as the characters typed (`0017_text_safety`, `0031_security_hardening`). The app has no place that renders stored text as HTML, and the site's content policy forbids inline scripts.
+- Every write that records money carries an operation id, and a repeated id returns the first answer instead of saving twice. The payment webhook checks Paystack's signature on the raw body, sets the amount itself and counts each reference once.
+
+**Closed by `20261210000100_security_hardening.sql`**
+
+- Seven helper and trigger functions were executable by everyone, the Postgres default. None could do harm when called; all are now closed to visitors.
+- A shop owner could change the shop's row directly (name, kind, country, time zone), past the function that validates and audits a rename, and with a time zone nobody checked. The direct grant and its policy are gone; the app never used them (ADR-002).
+- A limit on the size of `business_preferences.settings` (8 KB) and on the length of a profile name (120).
+- Cleaning triggers on the four tables that hold typed text but had none (`account_managers`, `commissions`, `shop_referrals`, `platform_admins`).
+
+**Closed in the app**
+
+- **A retry is the same entry.** Screens made a new operation id on every tap. If the connection dropped after the database had saved an entry but before its answer arrived, tapping Save again saved a second copy. `callRpc` now remembers the id of a write that got no answer and reuses it when exactly the same values are sent again within 15 minutes (`src/lib/supabase/operationId.ts`).
+- Changing a password asks for the current one (above).
+- Reading aloud is off until a person switches it on (Settings, Azaria Plus).
+
+**Known and left as they are**
+
+- An owner or manager can add any existing Azaria account to their own shop by its email, and is told when no account has that email. This gives the added person access to that shop, never the other way round. Sign-up already says when an email has an account (owner's decision of 2026-11-23).
+- Reasons typed by admins are kept in the audit trail as typed (trimmed, length-limited); the audit trail is read only by admins and shown as text.
+- Admins have no second sign-in step yet.
+
+**For the owner, in the Supabase dashboard (cloud)**: require the current password to change a password; minimum password length 8; leaked-password protection (needs the Pro plan).
+
 ## If something looks wrong
 
 Stop using the affected business, export a copy if an owner still can, and review `audit_events` for `transaction.reversed`, `membership.invited`, `export.created`, and every action that starts with `support.`. There is no hosted incident process yet because there is no production project.

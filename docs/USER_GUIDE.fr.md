@@ -117,7 +117,7 @@ Choisissez les dates, puis touchez **Télécharger PDF** ou **Télécharger Exce
 
 Le bouton rond en haut à droite ouvre votre menu : votre boutique, une autre boutique si vous en avez plusieurs, Profil, Paramètres, Comptes d'argent, Aide et Se déconnecter.
 
-**Profil** vous concerne : votre nom, votre e-mail, votre langue, **Changer le mot de passe** (tapez le nouveau mot de passe deux fois) et Se déconnecter.
+**Profil** vous concerne : votre nom, votre e-mail, votre langue, **Changer le mot de passe** (tapez votre mot de passe actuel, puis le nouveau deux fois ; vos autres téléphones sont déconnectés) et Se déconnecter.
 
 ## Paramètres
 
@@ -136,7 +136,7 @@ Enregistrer les ventes et les dépenses, voir qui vous doit, le journal, les rap
 
 Azaria Plus ajoute trois choses :
 
-- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit le titre de la page ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint. Pour cacher les haut-parleurs sur votre téléphone, ouvrez Paramètres et désactivez **Lecture à voix haute** sous Azaria Plus.
+- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit le titre de la page ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint. Les haut-parleurs restent cachés tant que vous n'avez pas activé **Lecture à voix haute** dans Paramètres, sous Azaria Plus.
 - **Mode facile.** Activez-le dans Paramètres, sous **Ce téléphone**. L'accueil devient trois grands boutons (**J'ai vendu quelque chose**, **J'ai dépensé de l'argent**, **Qui me doit de l'argent**) avec ce que vous avez vendu aujourd'hui ; **Plus** ouvre l'accueil complet. Une vente se tape sur un pavé de chiffres à l'écran, avec des images pour payé en entier, payé en partie et pas encore payé : pas besoin de clavier. Chaque personne choisit le mode facile sur son propre téléphone.
 - **Liens clients** : envoyez à un client un lien privé vers une facture ou un reçu, qu'il ouvre sur n'importe quel téléphone, sans compte.
 

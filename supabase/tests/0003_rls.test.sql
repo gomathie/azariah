@@ -73,7 +73,7 @@ select throws_ok(
 );
 
 -- A cannot update B's business even by id
-select lives_ok(format($$update public.businesses set name = 'Hacked' where id = %L$$, :'biz_b'), 'update of B by A runs');
+select throws_ok(format($$update public.businesses set name = 'Hacked' where id = %L$$, :'biz_b'), '42501', null, 'update of B by A is refused: a shop row changes only through functions');
 select tests.clear_auth();
 select is((select name from public.businesses where id = :'biz_b'), 'Shop B', 'B name unchanged (0 rows matched under RLS)');
 

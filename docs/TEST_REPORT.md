@@ -79,6 +79,21 @@ All on the local stack, branch `develop`, uncommitted.
 
 Cloud, late on 2026-12-05: `supabase db push --dry-run --remote` listed only `20261209000100`, `20261209000200`, `20261209000300`; they were pushed at the owner's request; a second dry run says up to date; a read-only query found the new tables (RLS on), functions and extended functions. The live bundle carries the new wording. Not run: a deposit on the live site, and a real phone.
 
+## Password change, security review, voice off by default (2026-12-05)
+
+Local stack, branch `develop`, uncommitted.
+
+| ID | Command | Result |
+|---|---|---|
+| SQL-1205S | `supabase test db` | PASS. 31 files, 735 tests. New: `0031_security_hardening` (16). Changed: `0003_rls` (a cross-shop update is now refused, not a no-op). |
+| UNIT-1205S | `npm run test:unit` | PASS. 41 files, 276 tests. New: `operationId.spec.ts`. |
+| E2E-1205S | `npx playwright test --workers=3` | PASS. 82 of 82. Changed: `settings-and-reports` (current password), `easy-mode` (voice off by default). |
+| AUTH-1205S | `curl` against the local auth server | PASS. Password change with no current password: refused (`current_password_required`). Wrong one: refused (`current_password_invalid`). Right one: 200. Session from a reset link, no current password: 200. |
+| LINT-1205S | `npm run lint`, `npm run type-check`, `npm run build` | PASS. |
+| ADVISOR-1205S | Supabase security advisor, cloud, read only | No errors. Warnings: leaked-password protection is off; functions that run with the database's rights are callable by signed-in people (by design, ADR-002; each checks the caller). |
+
+Not run: the hardening migration against the cloud database (not pushed). The cloud auth settings were not changed; they are dashboard switches.
+
 ## Not run
 
 | ID | What is on disk | Status |

@@ -117,7 +117,7 @@ Choose the dates, then tap **Download PDF** or **Download Excel** to keep or sha
 
 The round button at the top right opens your menu: your shop, another shop if you belong to more than one, Profile, Settings, Money accounts, Help and Sign out.
 
-**Profile** is about you: your name, your email, your language, **Change password** (type the new password twice) and Sign out.
+**Profile** is about you: your name, your email, your language, **Change password** (type your current password, then the new one twice; your other phones are signed out) and Sign out.
 
 ## Settings
 
@@ -136,7 +136,7 @@ Recording sales and spending, seeing who owes you, the daybook, reports and down
 
 Azaria Plus adds three things:
 
-- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the page title or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off. To hide the speakers on your phone, open Settings and switch off **Read aloud** under Azaria Plus.
+- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the page title or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off. The speakers are off until you switch on **Read aloud** in Settings, under Azaria Plus.
 - **Easy mode.** Turn it on in Settings, under **This phone**. Home becomes three large buttons (**I sold something**, **I spent money**, **Who owes me**) with what you sold today; **More** opens the full Home. A sale is typed on a number pad on the screen, with pictures for paid in full, partly paid and not paid yet, so no keyboard is needed. Each person chooses easy mode on their own phone.
 - **Customer links**: send a customer a private link to an invoice or receipt, which they open on any phone with no account.
 

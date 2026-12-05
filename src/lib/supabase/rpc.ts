@@ -1,5 +1,6 @@
 import { getSupabase } from './client'
 import { cleanPayload } from '@/utils/safe'
+import { forgetAnswered, rememberUnanswered, withStableOperationId } from './operationId'
 
 /** Error codes raised by `rpc_*` functions (see supabase/migrations). They map 1:1 to `errors.*` i18n keys. */
 export type AzariaErrorCode =
@@ -55,19 +56,28 @@ function isNetworkFailure(err: unknown): boolean {
  * Functions raise `AZ_*` codes in the message (e.g. `AZ_EXCEEDS_DEBT`), which we surface as `RpcError.code`.
  */
 export async function callRpc<T = unknown>(name: string, params: Record<string, unknown>): Promise<T> {
+  // A retry of a write that got no answer carries the id of the first try, so it is saved once.
+  const sent = withStableOperationId(name, cleanPayload(params) as Record<string, unknown>)
   let response
   try {
     // Every write goes through here, so invisible control characters are stripped in one place.
     const rpc = getSupabase().rpc as unknown as (fn: string, args: Record<string, unknown>) => Promise<unknown>
-    response = await rpc.call(getSupabase(), name, cleanPayload(params))
+    response = await rpc.call(getSupabase(), name, sent)
   } catch (err) {
+    rememberUnanswered(name, sent)
     throw new RpcError(isNetworkFailure(err) ? 'network' : 'generic', String(err), err)
   }
   const { data, error } = response as { data: T; error: { message: string; code?: string } | null }
   if (error) {
     const match = /AZ_[A-Z_]+/.exec(error.message)
-    if (match) throw new RpcError(match[0] as AzariaErrorCode, error.message, error)
+    if (match) {
+      forgetAnswered(name, sent)
+      throw new RpcError(match[0] as AzariaErrorCode, error.message, error)
+    }
+    // No code of ours: a dropped connection or a gateway error. The entry may or may not be saved.
+    rememberUnanswered(name, sent)
     throw new RpcError(isNetworkFailure(error) ? 'network' : 'generic', error.message, error)
   }
+  forgetAnswered(name, sent)
   return data
 }

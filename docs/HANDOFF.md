@@ -3,6 +3,16 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-05 — Password change, security review, voice off by default
+
+- **Password (owner's report: "anyone is able to change password without confirmation"):** Profile changed a password with only an open session, so a person holding an unlocked phone could lock its owner out. Now the current password is required, checked by the auth server (`require_current_password`) and by the app; other sessions are signed out afterwards. The reset link from an email is exempt on purpose. Do not remove the server setting and keep only the app check: the app check can be skipped by calling the API.
+- **Cloud needs the dashboard:** auth settings are not migrations. Until the owner switches "require current password" on in the cloud dashboard, the live site still asks for it and verifies it by signing in, but the server alone would not refuse a direct API call.
+- **Hardening migration `20261210000100`:** see `docs/SECURITY.md`, "Review of 2026-12-05". The revoke of direct `UPDATE` on `businesses` is deliberate; `0003_rls` now expects a refusal where it used to expect "runs and changes nothing". Rollback would reopen a write path with no validation of the time zone.
+- **Retry reuses the operation id (`operationId.ts`):** the time of the entry is left out of the match because several screens stamp "now" at each tap. Trade-off: after a write that got no answer, an identical entry made on purpose within 15 minutes is treated as the retry; once any answer arrives the next one is new.
+- **Voice (owner's word: "do not turn on voice for normal users ... let it be activated under Plus"):** reading aloud is off for everyone until a person switches it on in Settings, in the Azaria Plus group. The switch needs Plus. The speakers on the Azaria Plus screen and in the tour stay, as samples of what Plus gives. The earlier on-by-default key (`listenOff`) is ignored.
+- **Not built, waiting for the owner's answer:** a way for the Azaria team or an account manager to switch Plus aids off for one shop. Account managers cannot act on a shop today (ADR-013) and Plus is never granted by the browser (ADR-010), so this needs a decision before code.
+- **Checked:** SQL 31 files, 735 tests; unit 41 files, 276 tests; Playwright 82 of 82; lint, type-check. On the local auth server: a change with no current password and with a wrong one is refused, the right one is accepted, and a reset-link session sets a new password without it.
+
 ## 2026-12-05 — Deposits paid ahead (ADR-014) and a limit on earning months (ADR-013)
 
 - **What:** migrations `20261209000100_deposit_kinds.sql` (two entry kinds, alone because Postgres will not use a new enum value in the transaction that adds it), `20261209000200_deposits.sql` and `20261209000300_earning_months.sql`. Screens: the over-payment questions gain "Keep the extra as a deposit"; "Paid ahead" on the customer list, the customer page and the payment screen; "Customers paid ahead" on Home; a months field in the account-manager rules; the rule and each shop's last earning day on the manager's page.

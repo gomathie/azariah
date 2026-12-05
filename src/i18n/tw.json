@@ -1063,7 +1063,7 @@
     "label": "Tie",
     "noVoice": "Twi nne nni hɔ da. Sesa kasa no kɔ English anaa French na tie.",
     "title": "Kenkan ma me",
-    "hint": "Bɔtɔn bi kenkan nsɛmti ne sika dodoɔ ma wo, wɔ English anaa French mu."
+    "hint": "Ɛde bɔtɔn bi ba a ɛkenkan nsɛmti ne sika dodoɔ ma wo, wɔ English anaa French mu."
   },
   "easy": {
     "title": "Kwan a ɛnyɛ den",
@@ -1117,7 +1117,7 @@
     },
     "listen": {
       "title": "Mia kasamu no na tie",
-      "body": "Baabiara a wohunu kasamu no, mia so na Azaria bɛkenkan nsɛm no anaa sika no ama wo."
+      "body": "Wɔ Nhyehyɛeɛ mu, Azaria Plus ase, sɔ Kenkan ma me. Afei mia kasamu no na Azaria bɛkenkan nsɛm no anaa sika no ama wo."
     }
   }
 }

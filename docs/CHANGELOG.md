@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+### Security
+
+- If the connection drops while you save and you tap Save again, the entry is saved once, not twice.
+- A review of the database closed several ways round the app's own checks. Nothing changes on your screens.
+
 ### Added
 
 - **Deposits.** When a customer pays ahead, or pays more than they owe, you can keep the extra as a deposit. Azaria uses it to pay for what they buy next, and shows **Paid ahead** on the customer and **Customers paid ahead** on Home.
@@ -27,7 +32,8 @@
 
 ### Changed
 
-- **Read aloud has its own switch.** It is in Settings, under Azaria Plus. Switch it off and the speaker buttons go away on your phone.
+- **Read aloud is switched on by you.** It is off until you turn it on in Settings, under Azaria Plus.
+- **Changing your password asks for your current one**, and signs your other phones out. If you forgot it, use "Forgot password?" on the sign-in screen.
 - **Undoing a payment puts the debt back.** Before, the money was taken back but the customer still showed as paid.
 - **Settings is tidier.** "People and phones" is now called **Staff** and is inside Shop details. Privacy and data opens from the bottom of About.
 - The Twi wording was rewritten in Asante Twi. It still needs a check by a native speaker.

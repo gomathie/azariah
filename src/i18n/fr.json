@@ -1063,7 +1063,7 @@
     "label": "Écouter",
     "noVoice": "Il n’y a pas encore de voix en twi. Passez en anglais ou en français pour écouter.",
     "title": "Lecture à voix haute",
-    "hint": "Un bouton haut-parleur lit les titres et les montants, en anglais ou en français."
+    "hint": "Affiche un bouton haut-parleur qui lit les titres et les montants, en anglais ou en français."
   },
   "easy": {
     "title": "Mode facile",
@@ -1117,7 +1117,7 @@
     },
     "listen": {
       "title": "Touchez le haut-parleur pour écouter",
-      "body": "Partout où vous voyez le haut-parleur, touchez-le et Azaria lit les mots ou le montant à voix haute."
+      "body": "Dans Paramètres, sous Azaria Plus, activez Lecture à voix haute. Touchez ensuite un haut-parleur et Azaria lit les mots ou le montant à voix haute."
     }
   }
 }

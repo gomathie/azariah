@@ -1063,7 +1063,7 @@
     "label": "Listen",
     "noVoice": "There is no Twi voice yet. Change the language to English or French to listen.",
     "title": "Read aloud",
-    "hint": "A speaker button says titles and amounts aloud, in English or French."
+    "hint": "Shows a speaker button that says titles and amounts aloud, in English or French."
   },
   "easy": {
     "title": "Easy mode",
@@ -1117,7 +1117,7 @@
     },
     "listen": {
       "title": "Tap the speaker to listen",
-      "body": "Wherever you see the speaker, tap it and Azaria reads the words or the amount aloud."
+      "body": "In Settings, under Azaria Plus, switch on Read aloud. Then tap a speaker and Azaria reads the words or the amount aloud."
     }
   }
 }

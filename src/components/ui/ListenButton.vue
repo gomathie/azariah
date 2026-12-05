@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
  * A speaker button that reads a piece of text aloud in the chosen language (Azaria Plus).
- * Shown only where it can work: hidden without Plus, when the person switched it off in
- * Settings, or on a phone that cannot speak;
+ * Shown only where it can work: hidden without Plus, until the person switches it on in
+ * Settings (under Azaria Plus), or on a phone that cannot speak;
  * shown but switched off in Twi, with the reason, until recorded Twi clips exist.
  */
 import { computed } from 'vue'
