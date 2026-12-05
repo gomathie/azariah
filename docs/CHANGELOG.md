@@ -13,6 +13,7 @@
 
 ### Added
 
+- **For the Azaria team:** Azaria Plus can be switched on or off for one shop, with a reason, by an admin who has been given that right. An account manager can be given admin rights too.
 - **Deposits.** When a customer pays ahead, or pays more than they owe, you can keep the extra as a deposit. Azaria uses it to pay for what they buy next, and shows **Paid ahead** on the customer and **Customers paid ahead** on Home.
 - **For the Azaria team:** a limit on how many months a shop earns for its account manager. It is empty (no limit) until a superadmin sets it.
 - **Azaria reads to you (Azaria Plus).** Tap the speaker beside a page title or an amount and Azaria says it aloud, in English or French. There is no Twi voice yet.

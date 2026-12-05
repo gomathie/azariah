@@ -92,6 +92,16 @@ Cette partie s'adresse au personnel d'assistance de la plateforme.
 - **Désactiver** arrête un code tout de suite. Le temps qu'une boutique a déjà obtenu avec le code reste acquis.
 - La liste des boutiques montre jusqu'à quand chaque boutique a Plus. Vous ne pouvez pas activer Plus vous-même pour une boutique ; donnez un code au propriétaire.
 
+## Azaria Plus pour une boutique
+
+Un admin qui a le droit **Activer ou désactiver Azaria Plus pour une boutique** voit **Azaria Plus pour cette boutique** dans le panneau de la boutique.
+
+- **Activer Plus** : la boutique a toutes les fonctions Plus sans payer. Pour un cadeau, une démonstration ou une boutique que vous aidez. Écrivez la raison.
+- **Désactiver Plus** : la boutique n'a aucune fonction Plus, même si elle a payé et même quand Azaria est gratuit pour tout le monde. En cas d'abus ou après un remboursement. Écrivez la raison.
+- **Revenir à la règle habituelle** : la boutique a Plus quand elle a du temps payé ou un essai, ou tant que les paiements sont désactivés.
+- La boutique voit « Activé par l'équipe Azaria » ou « Désactivé par l'équipe Azaria » sur son écran Azaria Plus, et rien ne lui est proposé à payer tant que le réglage est en place.
+- Chaque changement est gardé avec votre nom et la raison. Activer Plus n'enregistre aucun paiement et ne rapporte aucune part à un chargé de comptes.
+
 ## Chargés de comptes (pour le superadministrateur)
 
 Un chargé de comptes amène des boutiques sur Azaria et gagne une part de ce que ces boutiques paient pour Azaria Plus. Ce n'est pas un administrateur : il ne peut pas ouvrir une boutique ni voir ses comptes.
@@ -105,5 +115,6 @@ Ouvrez **Chargés de comptes** dans la Console d'administration.
 - **À payer** liste ce que chaque chargé de comptes peut recevoir aujourd'hui. Une part attend 14 jours après le paiement de la boutique, pour qu'un remboursement dans ce délai ne coûte rien à personne. Payez la personne par Mobile Money ou par banque, tapez le **numéro de transaction** et touchez **Marquer comme payé**. « Sous le minimum » signale les petits montants que vous pouvez laisser s'accumuler.
 - Si le paiement d'une boutique a été remboursé, ouvrez **Afficher chaque paiement** et touchez **Annuler cette part**. Une part déjà payée ne peut pas être annulée.
 - L'interrupteur à côté d'un chargé de comptes l'arrête : son code ne lie plus de boutiques et il ne gagne plus rien de nouveau. Ce qu'il a déjà gagné reste.
+- **Un chargé de comptes qui aide aussi comme admin** : ajoutez-le dans **Équipe** avec les droits utiles, par exemple « Ouvrir les boutiques et regarder » et « Activer ou désactiver Azaria Plus pour une boutique ». Sa page de chargé de comptes et ses droits d'admin sont séparés ; retirer l'un laisse l'autre.
 - **Règles pour tous** : le taux par défaut, les jours d'attente, le paiement minimum et les **Mois de gains par boutique**. Laissez les mois vides et une boutique fait gagner son chargé de comptes tant qu'elle reste la sienne. Écrivez un nombre (1 à 120) et chaque boutique ne fait gagner que pendant ce nombre de mois à partir du jour où elle est devenue la sienne ; cela vaut aussi pour les boutiques déjà liées, alors prévenez vos chargés de comptes avant. Un changement ne touche jamais les parts déjà gagnées.
 - Tant que les paiements sont désactivés pour tout le monde, les boutiques sont liées mais rien n'est gagné. La page du chargé de comptes le dit.

@@ -92,6 +92,16 @@ This part is for platform support staff.
 - **Switch off** stops a code at once. Time a shop already got with the code stays.
 - The shop list shows until when each shop has Plus. You cannot turn Plus on for a shop yourself; give the owner a code.
 
+## Azaria Plus for one shop
+
+An admin with the right **Switch Azaria Plus on or off for a shop** sees **Azaria Plus for this shop** in the shop's panel.
+
+- **Switch Plus on**: the shop has every Plus feature without paying. Use it for a gift, a demo or a shop you are helping. Type the reason.
+- **Switch Plus off**: the shop has no Plus feature, even if it paid and even while Azaria is free for everyone. Use it for abuse or after a refund. Type the reason.
+- **Go back to the usual rule**: the shop has Plus when it has paid time or a trial, or while payments are off.
+- The shop sees "On, from the Azaria team" or "Switched off by the Azaria team" on its Azaria Plus screen, and is offered nothing to pay while the switch is set.
+- Every change is kept with your name and the reason. Switching Plus on records no payment and earns no account manager a share.
+
 ## Account managers (for the superadmin)
 
 An account manager brings shops to Azaria and earns a share of what those shops pay for Azaria Plus. They are not admins: they cannot open a shop or see its books.
@@ -105,5 +115,6 @@ Open **Account managers** in the Admin console.
 - **To pay** lists what each manager can be paid today. A share waits 14 days after the shop's payment, so a refund in that time costs nobody. Pay the person by Mobile Money or bank, type the **transaction number**, and tap **Mark as paid**. "Below the minimum" marks small amounts you may prefer to let add up.
 - If a shop's payment was refunded, open **Show each payment** and tap **Cancel this share**. A share already paid out cannot be cancelled.
 - The switch beside a manager turns them off: their code stops linking shops and they earn nothing new. What they already earned stays.
+- **An account manager who also helps as admin**: add them under **Team** with the rights they need, for example "Open shops and look" and "Switch Azaria Plus on or off for a shop". Their account-manager page and their admin rights are separate; taking one away leaves the other.
 - **Rules for everyone**: the default rate, the waiting days, the minimum payout, and **Months a shop earns**. Leave the months empty and a shop earns for its manager for as long as it stays theirs. Type a number (1 to 120) and each shop earns only for that many months from the day it became the manager's; this covers shops already linked too, so tell your managers before you set it. A change never touches shares already earned.
 - While payments are off for everyone, shops are linked but nothing is earned. The manager's page says so.

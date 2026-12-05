@@ -82,6 +82,7 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
 - Plus features are aids, not locks. No bookkeeping action is refused because a shop has not paid.
 - The Paystack secret key lives only in Edge Function secrets.
 - Ruled out: Paystack's pop-up script; trusting the return address or the webhook body without the verify call; a boolean entitlement; letting support grant Plus by hand.
+- **Amended 2026-12-05 by the owner: the team can switch Plus for one shop.** A platform admin who holds the right `plus` (given by a superadmin, ADR-011) can set a shop to **on** (it has Plus whatever it paid: a gift, a demo, a shop being helped), **off** (it has no Plus whatever it paid, even while payments are off for everyone: abuse, a refund), or back to the usual rule. On and off need a reason; every change is audited (`billing.shop_plus_set`). `has_plus` and `rpc_billing_status` read the switch first (`business_plus_switches`). What has not changed: a shop's own browser can never give itself Plus, a payment still becomes paid only in `billing_apply_payment`, and the switch records no payment and earns no account manager a share.
 
 ## ADR-011 The support team opens any shop, with rights set by a superadmin
 
@@ -120,6 +121,7 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
 - Ruled out: making account managers platform admins (the admin lists admit any admin); paying on list price or on sign-up; automatic payouts through Paystack; tiers and bonuses; letting a shop owner or a manager change the link.
 - **A limit on earning months (added 2026-12-05).** `account_manager_settings.earning_months` is empty by default, which means no limit, as before. When a superadmin sets it (1 to 120), a shop's payments earn its manager a share only until that many months after the day the shop became theirs (`shop_referrals.assigned_at`). It is one number for everyone and it covers every shop, including shops linked before it was set: a rule that differs by link date would be hard to explain to a manager, and no share had been earned on the live site when this was built. A payment after the last day earns nothing; shares already earned are never touched. Moving a shop to another manager starts the count again for the new manager. The manager's page states the rule and the last earning day of each shop.
 - The QR code of the link and the PDF statement were added on 2026-12-05.
+- **Amended 2026-12-05 by the owner: an account manager can be given admin rights.** Being an account manager still gives no admin power by itself. A superadmin may add the same person to the support team with chosen rights (for example `view_shops` and `plus`), exactly as for anyone else (ADR-011). The two roles sit in two tables and are given and taken away separately. An admin right covers every shop, not only the shops that manager brought; limiting it to their own shops is not built.
 
 ## ADR-014 Money a customer pays ahead is a deposit, kept apart from sales and debts
 

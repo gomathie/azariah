@@ -92,6 +92,13 @@ See ADR-010.
 - Known limit: a signed-in owner can try discount codes one after another. Codes are at least six characters and are never listed, but there is no rate limit yet. Give out codes that are hard to guess.
 - Checked by `supabase/tests/0018_billing.test.sql` (53 assertions), `src/features/billing/__tests__` (16 tests), and a local run of the three functions with a dummy key on 2026-11-23.
 
+## Azaria Plus switched by the team
+
+- Only a platform admin with the right `plus` can switch Plus on or off for a shop (`rpc_admin_set_business_plus`). A superadmin gives that right; a shop owner, staff, an admin with other rights and an account manager without it are refused (`0032_plus_switch`).
+- Switching on or off needs a reason. The change, who made it and the reason are in the audit trail.
+- The table has no grants. A shop reads only whether the team set it (`plus_set` in its billing status), never the reason.
+- Giving the right to a person lets them give Plus to any shop without payment. Give it to few people.
+
 ## Customer share links
 
 A shop member can share one invoice or receipt with a customer through a link (`/r/<code>`), an Azaria Plus feature.

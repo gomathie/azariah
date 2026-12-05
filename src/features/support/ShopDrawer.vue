@@ -18,6 +18,7 @@ import {
   listAccountManagers,
   parsePercent,
   setShopPayments,
+  setShopPlus,
   setShopStatus,
   type AccountManagerRow,
   type DirectoryShopRow,
@@ -37,7 +38,7 @@ const router = useRouter()
 const business = useBusinessStore()
 const panel = ref<HTMLElement | null>(null)
 const closeButton = ref<HTMLButtonElement | null>(null)
-const busy = ref<'open' | 'edit' | 'status' | 'assign' | null>(null)
+const busy = ref<'open' | 'edit' | 'status' | 'assign' | 'plus' | null>(null)
 const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const suspending = ref(false)
@@ -46,7 +47,9 @@ const reasonError = ref<string | null>(null)
 
 const canBill = computed(() => business.can('billing'))
 const activity = computed(() => activityOf(props.shop))
-const hasPlus = computed(() => !!props.shop.plus_until && new Date(props.shop.plus_until) > new Date())
+const hasPlus = computed(
+  () => props.shop.plus_mode === 'on' || (props.shop.plus_mode !== 'off' && !!props.shop.plus_until && new Date(props.shop.plus_until) > new Date()),
+)
 const pays = computed(() => props.shop.payments_mode === 'on' || (props.shop.payments_mode !== 'off' && props.generalOn))
 
 const message = (e: unknown) =>
@@ -80,6 +83,34 @@ async function changePayments(mode: PaymentsMode) {
     notice.value = t('support.shopPaymentsSaved', { name: props.shop.name })
   } catch (e) {
     error.value = message(e)
+  }
+}
+
+// Azaria Plus for this shop alone. Switching it on or off needs a reason; it is kept in the audit trail.
+const plusMode = computed<PaymentsMode>(() => props.shop.plus_mode ?? 'default')
+const plusChoice = ref<PaymentsMode | null>(null)
+const plusReason = ref('')
+const plusError = ref<string | null>(null)
+
+async function savePlus(mode: PaymentsMode) {
+  plusError.value = null
+  if (mode !== 'default' && plusReason.value.trim().length < 3) {
+    plusError.value = t('support.reasonNeeded')
+    return
+  }
+  busy.value = 'plus'
+  error.value = null
+  notice.value = null
+  try {
+    await setShopPlus(props.shop.id, mode, mode === 'default' ? null : plusReason.value.trim())
+    emit('changed', { ...props.shop, plus_mode: mode })
+    notice.value = t('support.shopPaymentsSaved', { name: props.shop.name })
+    plusChoice.value = null
+    plusReason.value = ''
+  } catch (e) {
+    error.value = message(e)
+  } finally {
+    busy.value = null
   }
 }
 
@@ -263,6 +294,30 @@ onBeforeUnmount(() => {
         <button v-else type="button" class="min-h-12 text-sm text-brand-700 underline" @click="changePayments('default')">
           {{ t('support.shopPaymentsFollow') }}
         </button>
+      </div>
+
+      <div v-if="business.can('plus')" class="rounded-xl bg-slate-50 px-3 py-3 space-y-2" data-testid="shop-plus">
+        <p class="text-slate-900">
+          {{ t('support.shopPlus') }}:
+          <strong>{{ t(`support.shopPlusMode.${plusMode}`) }}</strong>
+        </p>
+        <div v-if="plusChoice === null" class="flex flex-wrap gap-2">
+          <AppButton v-if="plusMode !== 'on'" type="button" variant="secondary" @click="plusChoice = 'on'">{{ t('support.shopPlusTurnOn') }}</AppButton>
+          <AppButton v-if="plusMode !== 'off'" type="button" variant="secondary" @click="plusChoice = 'off'">{{ t('support.shopPlusTurnOff') }}</AppButton>
+          <AppButton v-if="plusMode !== 'default'" type="button" variant="ghost" :loading="busy === 'plus'" @click="savePlus('default')">
+            {{ t('support.shopPlusFollow') }}
+          </AppButton>
+        </div>
+        <form v-else class="space-y-2" novalidate @submit.prevent="savePlus(plusChoice)">
+          <AppInput v-model="plusReason" :label="t('support.reason')" :hint="t(plusChoice === 'on' ? 'support.shopPlusOnHint' : 'support.shopPlusOffHint')" :maxlength="500" required />
+          <AppAlert v-if="plusError" kind="error">{{ plusError }}</AppAlert>
+          <div class="flex gap-2">
+            <AppButton type="submit" :variant="plusChoice === 'off' ? 'danger' : 'primary'" :loading="busy === 'plus'">
+              {{ t(plusChoice === 'on' ? 'support.shopPlusTurnOn' : 'support.shopPlusTurnOff') }}
+            </AppButton>
+            <AppButton type="button" variant="ghost" @click="plusChoice = null">{{ t('app.cancel') }}</AppButton>
+          </div>
+        </form>
       </div>
 
       <div v-if="referral" class="border-t border-slate-200 pt-4 space-y-2" data-testid="shop-manager">

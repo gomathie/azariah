@@ -352,7 +352,9 @@
     "language": "Langue",
     "saved": "Enregistré sur ce téléphone",
     "savedNone": "Tout est envoyé",
-    "exportHint": "Une copie de tout ce que contient cette boutique, à garder"
+    "exportHint": "Une copie de tout ce que contient cette boutique, à garder",
+    "plusByTeamOn": "Activé par l’équipe Azaria",
+    "plusByTeamOff": "Désactivé par l’équipe Azaria"
   },
   "businessSettings": {
     "title": "Détails de la boutique",
@@ -661,7 +663,8 @@
       "view_shops": "Ouvrir les boutiques et consulter",
       "edit_shops": "Ajouter ou modifier tout dans les boutiques",
       "suspend_shops": "Suspendre et réactiver des boutiques",
-      "billing": "Codes de réduction, paiements et prix"
+      "billing": "Codes de réduction, paiements et prix",
+      "plus": "Activer ou désactiver Azaria Plus pour une boutique"
     },
     "accounts": "Comptes",
     "accountSearch": "E-mail",
@@ -821,7 +824,18 @@
       "futureOnly": "Cela ne change que les paiements à venir.",
       "earningMonths": "Mois de gains par boutique",
       "earningMonthsHint": "Durée pendant laquelle un chargé de comptes gagne sur une boutique, à partir du jour où elle est devenue la sienne. Laissez vide pour ne pas limiter."
-    }
+    },
+    "shopPlus": "Azaria Plus pour cette boutique",
+    "shopPlusMode": {
+      "default": "La règle habituelle",
+      "on": "Activé par l’équipe",
+      "off": "Désactivé par l’équipe"
+    },
+    "shopPlusTurnOn": "Activer Plus",
+    "shopPlusTurnOff": "Désactiver Plus",
+    "shopPlusFollow": "Revenir à la règle habituelle",
+    "shopPlusOnHint": "La boutique obtient Plus sans payer. Dites pourquoi.",
+    "shopPlusOffHint": "La boutique perd Plus même si elle a payé. Dites pourquoi."
   },
   "home": {
     "quickLabel": "Actions rapides",

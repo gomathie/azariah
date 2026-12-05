@@ -56,7 +56,7 @@ export const useBusinessStore = defineStore('business', () => {
   const platformAdmin = ref(false)
   /** True for a superadmin, who holds every right and manages the support team. */
   const superAdmin = ref(false)
-  /** What this admin may do: view_shops, edit_shops, suspend_shops, billing. Set by a superadmin. */
+  /** What this admin may do: view_shops, edit_shops, suspend_shops, billing, plus. Set by a superadmin. */
   const adminRights = ref<string[]>([])
   /** Not an admin role: an account manager sees their own code, shops and earnings, never a shop's books. */
   const accountManager = ref<AccountManagerInfo | null>(null)

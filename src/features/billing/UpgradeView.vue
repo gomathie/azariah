@@ -170,7 +170,14 @@ watch(() => business.current?.id, () => void load(), { immediate: true })
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
     <p v-if="loading && !status" class="text-slate-600">{{ t('app.loading') }}</p>
 
-    <template v-if="status && !status.payments_on">
+    <!-- The Azaria team set Plus for this shop: paying would change nothing, so nothing is sold here. -->
+    <template v-if="status?.plus_set">
+      <AppAlert :kind="status.plus_set === 'on' ? 'success' : 'warning'" data-testid="plus-by-team">
+        {{ t(status.plus_set === 'on' ? 'settings.plusByTeamOn' : 'settings.plusByTeamOff') }}
+      </AppAlert>
+    </template>
+
+    <template v-else-if="status && !status.payments_on">
       <AppAlert kind="success">{{ t('plus.freeForNow') }}</AppAlert>
       <p class="text-slate-700">{{ t('plus.freeForNowLater') }}</p>
     </template>

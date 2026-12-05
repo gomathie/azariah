@@ -70,6 +70,7 @@ Transaction kinds added: `loan_received`, `loan_repayment`. Audit actions added:
 
 | Table | What it holds |
 |---|---|
+| `business_plus_switches` | Azaria Plus set for one shop by the team (ADR-010, amended): `business_id`, `plus_on`, `reason` (3 to 500), `updated_at`, `updated_by`. No row means the usual rule. No grants; only `rpc_admin_set_business_plus` writes. |
 | `account_manager_settings` | One row: `default_percent` (5), `hold_days` (14), `min_payout_minor` (5000), `earning_months` (empty = no limit; 1 to 120 = months a shop earns for its manager, counted from `shop_referrals.assigned_at`). |
 | `account_managers` | `user_id`, `code` (4 to 12 capitals and digits, unique), `percent` (null follows the default), `active`, `note`, `added_by`. |
 | `shop_referrals` | One row per shop at most: `business_id`, `account_manager_id` (null when only a hint is kept), `percent` (null follows the manager), `source` (`code`, `link`, `admin`), `heard_from` (what the owner typed at set-up), `assigned_by`, `assigned_at`. |

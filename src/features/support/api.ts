@@ -9,6 +9,8 @@ export interface DirectoryShop {
   business_type: string
   /** 'default' follows the switch for everyone; 'on' and 'off' are set for this shop alone. */
   payments_mode?: PaymentsMode
+  /** Azaria Plus for this shop as the team set it: 'on', 'off', or 'default' for the usual rule (paid time, trial, or payments off). */
+  plus_mode?: PaymentsMode
   country_code: string
   currency_code: string
   status: 'active' | 'suspended' | 'archived'
@@ -106,7 +108,7 @@ export const updateBillingProduct = (code: string, amountMinor: number, active: 
     p_active: active,
   })
 
-export const ADMIN_RIGHTS = ['view_shops', 'edit_shops', 'suspend_shops', 'billing'] as const
+export const ADMIN_RIGHTS = ['view_shops', 'edit_shops', 'suspend_shops', 'billing', 'plus'] as const
 export type AdminRight = (typeof ADMIN_RIGHTS)[number]
 
 export interface TeamAdmin {
@@ -139,6 +141,14 @@ export const setShopPayments = (businessId: string, mode: PaymentsMode) =>
   callRpc<{ id: string; payments_mode: PaymentsMode }>('rpc_admin_set_business_payments', {
     p_business_id: businessId,
     p_mode: mode,
+  })
+
+/** Switches Azaria Plus on or off for one shop, or back to the usual rule. Needs the 'plus' right; a reason is kept in the audit trail. */
+export const setShopPlus = (businessId: string, mode: PaymentsMode, reason: string | null) =>
+  callRpc<{ id: string; plus_mode: PaymentsMode }>('rpc_admin_set_business_plus', {
+    p_business_id: businessId,
+    p_mode: mode,
+    p_reason: reason,
   })
 
 export interface Account {

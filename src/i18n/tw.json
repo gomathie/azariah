@@ -352,7 +352,9 @@
     "language": "Kasa",
     "saved": "Deɛ wɔakora wɔ fon yi so",
     "savedNone": "Ne nyinaa akɔ",
-    "exportHint": "Sotɔɔ yi mu nsɛm nyinaa bi a wode bɛsie"
+    "exportHint": "Sotɔɔ yi mu nsɛm nyinaa bi a wode bɛsie",
+    "plusByTeamOn": "Azaria kuo no asɔ",
+    "plusByTeamOff": "Azaria kuo no adum"
   },
   "businessSettings": {
     "title": "Sotɔɔ no ho nsɛm",
@@ -661,7 +663,8 @@
       "view_shops": "Bue sotɔɔ na hwɛ",
       "edit_shops": "Fa ka ho anaa sesa biribiara wɔ sotɔɔ mu",
       "suspend_shops": "Gyina sotɔɔ na san bue",
-      "billing": "Ntesoɔ koodu, akatua ne boɔ"
+      "billing": "Ntesoɔ koodu, akatua ne boɔ",
+      "plus": "Sɔ anaa dum Azaria Plus ma sotɔɔ bi"
     },
     "accounts": "Akawnt",
     "accountSearch": "Email",
@@ -821,7 +824,18 @@
       "futureOnly": "Yei sesa akatua a ɛbɛba nko ara.",
       "earningMonths": "Abosome a sotɔɔ ma kyɛfa",
       "earningMonthsHint": "Berɛ tenten a ɔhwɛfoɔ nya kyɛfa firi sotɔɔ bi mu, firi da a ɛbɛyɛɛ ne deɛ. Gyae no hunu sɛ anohyetoɔ biara nni hɔ a."
-    }
+    },
+    "shopPlus": "Azaria Plus ma sotɔɔ yi",
+    "shopPlusMode": {
+      "default": "Mmara a ɛwɔ hɔ daa",
+      "on": "Kuo no asɔ",
+      "off": "Kuo no adum"
+    },
+    "shopPlusTurnOn": "Sɔ Plus",
+    "shopPlusTurnOff": "Dum Plus",
+    "shopPlusFollow": "San kɔ mmara a ɛwɔ hɔ daa no so",
+    "shopPlusOnHint": "Sotɔɔ no nya Plus a ɛntua hwee. Ka deɛ nti.",
+    "shopPlusOffHint": "Sotɔɔ no hwere Plus, sɛ atua mpo a. Ka deɛ nti."
   },
   "home": {
     "quickLabel": "Ntɛm dwumadie",

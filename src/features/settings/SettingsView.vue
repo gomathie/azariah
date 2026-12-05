@@ -34,6 +34,7 @@ const showAdminGuide = computed(() => canReadAdminGuide(business.current?.role, 
 const plusState = computed(() => {
   const s = billing.businessId === business.current?.id ? billing.status : null
   if (!s) return ''
+  if (s.plus_set) return t(s.plus_set === 'on' ? 'settings.plusByTeamOn' : 'settings.plusByTeamOff')
   if (!s.payments_on) return t('settings.plusFree')
   if (s.has_plus && s.plus_until) {
     const date = new Intl.DateTimeFormat(dateLocale(locale.value), { day: 'numeric', month: 'long' }).format(new Date(s.plus_until))

@@ -3,6 +3,17 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-05 — Azaria Plus switched for one shop by the team; account managers may hold admin rights
+
+- **Owner's decisions, asked and answered on 2026-12-05:** "Team only" may switch Plus for a shop, "On and off" (so the team can also give Plus without payment), and then: "about the account managers, it should be a right we can give them to do admin tasks". These amend ADR-010 and ADR-013; both amendments are written there.
+- **How:** migration `20261211000100_plus_switch.sql`. Table `business_plus_switches`; `has_plus` and `rpc_billing_status` read it first; `rpc_admin_set_business_plus(business, 'on' | 'off' | 'default', reason)` needs the new right `plus`; the shop lists carry `plus_mode`. The shop panel in the Admin console has the control; the shop's Azaria Plus screen says the team set it and sells nothing meanwhile.
+- **Why a new right and not `billing`:** so the owner can give exactly this to a person (an account manager, a field helper) without also giving them prices and discount codes.
+- **Why account managers get no power of their own:** the owner asked for "a right we can give them". Nothing was added to the account-manager role; a superadmin adds the same person to the team with chosen rights. This keeps ADR-013's separation (two tables) and ADR-011's rule that only a superadmin sets rights.
+- **Trade-off the owner should know:** an admin right covers every shop. A person with `plus` can give Plus to any shop, not only shops they brought. It earns them nothing (no payment, no share) and is audited with a reason, but it is free Plus. Limiting the right to a manager's own shops is not built.
+- **Off wins over everything:** a shop switched off has no Plus even while payments are off for everyone. Do not "fix" this; it is the point of the off switch.
+- **Checked:** SQL 32 files, 756 tests (`0032_plus_switch` 21; `0016` now expects five rights for a superadmin); unit 42 files, 279 tests (two unrelated date and money tests timed out in the full run under load and passed alone); Playwright 82 of 82 (three failed under load in the full run and passed on a rerun with two workers); lint, type-check, build.
+- **Not deployed.** Push `20261211000100` (dry run, owner's go-ahead) before a site that holds this work is built from `main`. No browser test covers the control (the support console specs need a local platform admin).
+
 ## 2026-12-05 — Password change, security review, voice off by default
 
 - **Password (owner's report: "anyone is able to change password without confirmation"):** Profile changed a password with only an open session, so a person holding an unlocked phone could lock its owner out. Now the current password is required, checked by the auth server (`require_current_password`) and by the app; other sessions are signed out afterwards. The reset link from an email is exempt on purpose. Do not remove the server setting and keep only the app check: the app check can be skipped by calling the API.
@@ -10,7 +21,6 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - **Hardening migration `20261210000100`:** see `docs/SECURITY.md`, "Review of 2026-12-05". The revoke of direct `UPDATE` on `businesses` is deliberate; `0003_rls` now expects a refusal where it used to expect "runs and changes nothing". Rollback would reopen a write path with no validation of the time zone.
 - **Retry reuses the operation id (`operationId.ts`):** the time of the entry is left out of the match because several screens stamp "now" at each tap. Trade-off: after a write that got no answer, an identical entry made on purpose within 15 minutes is treated as the retry; once any answer arrives the next one is new.
 - **Voice (owner's word: "do not turn on voice for normal users ... let it be activated under Plus"):** reading aloud is off for everyone until a person switches it on in Settings, in the Azaria Plus group. The switch needs Plus. The speakers on the Azaria Plus screen and in the tour stay, as samples of what Plus gives. The earlier on-by-default key (`listenOff`) is ignored.
-- **Not built, waiting for the owner's answer:** a way for the Azaria team or an account manager to switch Plus aids off for one shop. Account managers cannot act on a shop today (ADR-013) and Plus is never granted by the browser (ADR-010), so this needs a decision before code.
 - **Checked:** SQL 31 files, 735 tests; unit 41 files, 276 tests; Playwright 82 of 82; lint, type-check. On the local auth server: a change with no current password and with a wrong one is refused, the right one is accepted, and a reset-link session sets a new password without it.
 
 ## 2026-12-05 — Deposits paid ahead (ADR-014) and a limit on earning months (ADR-013)

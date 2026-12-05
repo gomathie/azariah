@@ -26,6 +26,8 @@ export interface BillingStatus {
   payments_on: boolean
   plus_until: string | null
   has_plus: boolean
+  /** Set when the Azaria team switched Plus on or off for this shop, whatever it paid. */
+  plus_set?: 'on' | 'off' | null
   in_grace: boolean
   trial_available: boolean
   can_pay: boolean

@@ -63,7 +63,7 @@ select tests.clear_auth();
 -- 2. A superadmin who has not opened a shop sees the directory and nothing inside any shop -----------
 select tests.authenticate(:'admin');
 select is(public.rpc_admin_whoami() ->> 'is_super', 'true', 'the superadmin is recognised');
-select is(jsonb_array_length(public.rpc_admin_whoami() -> 'rights'), 4, 'a superadmin holds every right');
+select is(jsonb_array_length(public.rpc_admin_whoami() -> 'rights'), 5, 'a superadmin holds every right');
 select is((select count(*) from public.businesses), 0::bigint, 'before opening a shop the admin sees no business rows');
 select is((select count(*) from public.transactions), 0::bigint, 'before opening a shop the admin sees no entries');
 select throws_like(format($$select public.rpc_get_dashboard_summary(%L, current_date, current_date)$$, :'biz_a'), '%AZ_FORBIDDEN%', 'before opening a shop the admin cannot read its dashboard');

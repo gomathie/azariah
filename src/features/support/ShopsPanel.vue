@@ -48,7 +48,8 @@ const entryDay = (iso: string | null) =>
 const shortDay = (iso: string) => new Intl.DateTimeFormat(dateLocale(locale.value), { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso))
 const kindKnown = ['retail', 'food', 'services', 'salon', 'other']
 const kind = (shop: DirectoryShopRow) => (kindKnown.includes(shop.business_type) ? t(`onboarding.types.${shop.business_type}`) : shop.business_type)
-const hasPlus = (shop: DirectoryShopRow) => !!shop.plus_until && new Date(shop.plus_until) > new Date()
+const hasPlus = (shop: DirectoryShopRow) =>
+  shop.plus_mode === 'on' || (shop.plus_mode !== 'off' && !!shop.plus_until && new Date(shop.plus_until) > new Date())
 const tone = (a: ShopActivity) => (a === 'active' ? 'good' : a === 'quiet' ? 'warn' : 'quiet')
 
 /** Change the address; the watcher below reloads the list. Empty values are dropped. */

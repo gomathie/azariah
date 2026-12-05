@@ -94,6 +94,19 @@ Local stack, branch `develop`, uncommitted.
 
 Cloud, night of 2026-12-05: the dry run listed only `20261210000100`; pushed at the owner's request; a read-only query found no function open to everyone, two functions callable by visitors, no direct update on `businesses`, four new cleaning triggers and two new limits. The live bundle carries the new password wording. The cloud auth settings were not changed; they are dashboard switches.
 
+## Azaria Plus switched for one shop (2026-12-05)
+
+Local stack, branch `develop`, uncommitted.
+
+| ID | Command | Result |
+|---|---|---|
+| SQL-1205P | `supabase test db` | PASS. 32 files, 756 tests. New: `0032_plus_switch` (21). |
+| UNIT-1205P | `npm run test:unit` | PASS on the new `ShopDrawer.spec.ts` (3). Full run: 277 of 279; `money.spec.ts` and `dates.spec.ts` each had one 5-second timeout under load and passed when run alone (12 of 12). |
+| E2E-1205P | `npx playwright test --workers=3` | 79 of 82 in the full run; the three failures (`accessibility` public pages, `account-manager` sign-up through a link, `add-sale` partly paid) passed on a rerun with two workers. No spec covers the new control. |
+| LINT-1205P | `npm run lint`, `npm run type-check`, `npm run build` | PASS. |
+
+Not run: the migration against the cloud database.
+
 ## Not run
 
 | ID | What is on disk | Status |

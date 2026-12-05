@@ -231,6 +231,26 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"business_plus_switches": {
+                  Row: {
+                    "business_id": string,"plus_on": boolean,"reason": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"plus_on": boolean,"reason": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "business_id"?: string,"plus_on"?: boolean,"reason"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "business_plus_switches_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: true
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"business_preferences": {
                   Row: {
                     "business_id": string,"settings": NonNullable<Json>,"updated_at": string
@@ -1052,6 +1072,9 @@ isOneToOne: true
 "normalise_referral_code":
 { Args: { "p_code": string }; Returns: string
                            },
+"plus_switch":
+{ Args: { "p_business_id": string }; Returns: boolean
+                           },
 "post_money_event":
 { Args: { "p_amount_minor": number,"p_audit_action": string,"p_business_date": string,"p_business_id": string,"p_category_id": string,"p_category_kind": Database["public"]['Enums']["category_kind"],"p_client_operation_id": string,"p_description": string,"p_kind": Database["public"]['Enums']["transaction_kind"],"p_money_account_id": string,"p_movement_sign": number,"p_note": string,"p_occurred_at": string,"p_sync_kind": string }; Returns: Json
                            },
@@ -1143,6 +1166,9 @@ isOneToOne: true
                            },
 "rpc_admin_set_business_payments":
 { Args: { "p_business_id": string,"p_mode": string }; Returns: Json
+                           },
+"rpc_admin_set_business_plus":
+{ Args: { "p_business_id": string,"p_mode": string,"p_reason"?: string }; Returns: Json
                            },
 "rpc_admin_set_business_status":
 { Args: { "p_business_id": string,"p_reason": string,"p_status": string }; Returns: Json

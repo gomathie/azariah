@@ -352,7 +352,9 @@
     "language": "Language",
     "saved": "Saved on this phone",
     "savedNone": "Everything is sent",
-    "exportHint": "A copy of everything in this shop, for you to keep"
+    "exportHint": "A copy of everything in this shop, for you to keep",
+    "plusByTeamOn": "On, from the Azaria team",
+    "plusByTeamOff": "Switched off by the Azaria team"
   },
   "businessSettings": {
     "title": "Shop details",
@@ -661,7 +663,8 @@
       "view_shops": "Open shops and look",
       "edit_shops": "Add or change anything in shops",
       "suspend_shops": "Suspend and reactivate shops",
-      "billing": "Discount codes, payments and prices"
+      "billing": "Discount codes, payments and prices",
+      "plus": "Switch Azaria Plus on or off for a shop"
     },
     "accounts": "Accounts",
     "accountSearch": "Email",
@@ -821,7 +824,18 @@
       "futureOnly": "This changes future payments only.",
       "earningMonths": "Months a shop earns",
       "earningMonthsHint": "How long a manager earns from a shop, counted from the day it became theirs. Leave empty for no limit."
-    }
+    },
+    "shopPlus": "Azaria Plus for this shop",
+    "shopPlusMode": {
+      "default": "The usual rule",
+      "on": "Switched on by the team",
+      "off": "Switched off by the team"
+    },
+    "shopPlusTurnOn": "Switch Plus on",
+    "shopPlusTurnOff": "Switch Plus off",
+    "shopPlusFollow": "Go back to the usual rule",
+    "shopPlusOnHint": "The shop gets Plus without paying. Say why.",
+    "shopPlusOffHint": "The shop loses Plus even if it paid. Say why."
   },
   "home": {
     "quickLabel": "Quick actions",
