@@ -21,6 +21,7 @@ export type AzariaErrorCode =
   | 'AZ_PLUS_REQUIRED'
   | 'AZ_EXCEEDS_LOAN'
   | 'AZ_LOAN_HAS_REPAYMENTS'
+  | 'AZ_CODE_TAKEN'
 
 export class RpcError extends Error {
   constructor(

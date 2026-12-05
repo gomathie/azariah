@@ -93,7 +93,9 @@
     "currency": "Devise",
     "timezone": "Fuseau horaire",
     "create": "Créer l'entreprise",
-    "created": "Votre entreprise est prête. Notez votre première vente !"
+    "created": "Votre entreprise est prête. Notez votre première vente !",
+    "toldBy": "Qui vous a parlé d'Azaria ? (facultatif)",
+    "toldByHint": "Son code, son nom ou son numéro de téléphone."
   },
   "business": {
     "switch": "Changer d'entreprise",
@@ -301,7 +303,14 @@
     "needsAttention": "Attention requise",
     "pending": "{count} entrées en attente",
     "syncNow": "Synchroniser maintenant",
-    "warning": "Les entrées enregistrées sur cet appareil peuvent être perdues si vous effacez les données du navigateur ou perdez le téléphone. Synchronisez dès que possible."
+    "warning": "Les entrées enregistrées sur cet appareil peuvent être perdues si vous effacez les données du navigateur ou perdez le téléphone. Synchronisez dès que possible.",
+    "remindOffline": "{count} écriture est enregistrée sur ce téléphone seulement. Elle sera envoyée au retour d’Internet. | {count} écritures sont enregistrées sur ce téléphone seulement. Elles seront envoyées au retour d’Internet.",
+    "remindSending": "Envoi de vos écritures enregistrées…",
+    "remindSend": "{count} écriture est enregistrée sur ce téléphone seulement. | {count} écritures sont enregistrées sur ce téléphone seulement.",
+    "remindSendNow": "Envoyer",
+    "remindLook": "{count} écriture n’a pas pu être envoyée. | {count} écritures n’ont pas pu être envoyées.",
+    "remindSeeWhy": "Voir pourquoi",
+    "signOutWarn": "{count} écriture est enregistrée sur ce téléphone seulement et n’a pas été envoyée. Si vous vous déconnectez, elle reste sur ce téléphone jusqu’à votre prochaine connexion ici. Se déconnecter quand même ? | {count} écritures sont enregistrées sur ce téléphone seulement et n’ont pas été envoyées. Si vous vous déconnectez, elles restent sur ce téléphone jusqu’à votre prochaine connexion ici. Se déconnecter quand même ?"
   },
   "settings": {
     "title": "Paramètres",
@@ -309,23 +318,55 @@
     "members": "Personnes et téléphones",
     "privacy": "Confidentialité et données",
     "export": "Télécharger toutes mes données",
-    "plus": "Azaria Plus"
+    "plus": "Azaria Plus",
+    "groups": {
+      "shop": "Votre boutique",
+      "plus": "Azaria Plus",
+      "phone": "Ce téléphone",
+      "you": "Vous",
+      "help": "Aide",
+      "records": "Vos données"
+    },
+    "shopDetails": "Détails de la boutique",
+    "shopDetailsHint": "Nom, téléphone, moyens de paiement",
+    "membersHint": "Qui peut utiliser cette boutique",
+    "accountsHint": "Espèces, Mobile Money et banque",
+    "plusFree": "Gratuit pour l’instant",
+    "plusUntil": "Jusqu’au {date}",
+    "plusTry": "Essai gratuit",
+    "plusOff": "Non activé",
+    "language": "Langue",
+    "saved": "Enregistré sur ce téléphone",
+    "savedNone": "Tout est envoyé",
+    "exportHint": "Une copie de tout ce que contient cette boutique, à garder"
   },
   "businessSettings": {
-    "title": "Paramètres de l'entreprise",
-    "name": "Nom de l'entreprise",
+    "title": "Détails de la boutique",
+    "name": "Nom de la boutique",
     "country": "Pays",
     "currency": "Devise",
     "timezone": "Fuseau horaire",
     "phone": "Téléphone de la boutique",
     "phoneHint": "Imprimé sur vos factures et reçus. Laissez vide pour ne rien afficher.",
     "savePhone": "Enregistrer le téléphone",
-    "phoneSaved": "Téléphone enregistré. Il apparaît maintenant sur vos factures et reçus."
+    "phoneSaved": "Téléphone enregistré. Il apparaît maintenant sur vos factures et reçus.",
+    "saveName": "Enregistrer le nom",
+    "nameSaved": "Nom enregistré. Les factures et reçus déjà faits gardent l’ancien nom.",
+    "nameInvalid": "Saisissez un nom de 1 à 120 caractères.",
+    "kind": "Type de boutique",
+    "timeOf": "Heure de {city}"
   },
   "profile": {
     "title": "Profil",
     "email": "E-mail",
-    "language": "Langue"
+    "language": "Langue",
+    "name": "Votre nom",
+    "saveName": "Enregistrer le nom",
+    "nameSaved": "Nom enregistré.",
+    "password": "Changer le mot de passe",
+    "passwordAgain": "Saisissez encore le nouveau mot de passe",
+    "passwordMismatch": "Les deux mots de passe ne sont pas identiques.",
+    "passwordSaved": "Mot de passe changé."
   },
   "members": {
     "title": "Personnes et téléphones",
@@ -437,7 +478,9 @@
     "sharedMissingHint": "La boutique l’a peut-être arrêté, ou il a été mal saisi. Demandez à la boutique de le renvoyer.",
     "sharedOffline": "Pas de connexion",
     "sharedOfflineHint": "Vérifiez votre réseau et rouvrez le lien.",
-    "sharedFooter": "Partagé avec azariabooks.com"
+    "sharedFooter": "Partagé avec azariabooks.com",
+    "linkTry": "Essayer gratuitement pendant 14 jours",
+    "linkTryHint": "Aucun paiement maintenant. Le lien est créé tout de suite."
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
@@ -461,7 +504,8 @@
     "AZ_ACCOUNT_HAS_MONEY": "Il reste de l’argent dedans. Déplacez-le d’abord vers un autre compte (Comptes d'argent, puis Déplacer de l'argent), puis désactivez-le.",
     "AZ_PLUS_REQUIRED": "Cette fonction demande Azaria Plus. Voir Azaria Plus dans Paramètres.",
     "AZ_EXCEEDS_LOAN": "C’est plus que ce qu’il reste à payer sur le prêt.",
-    "AZ_LOAN_HAS_REPAYMENTS": "Ce prêt a des remboursements. Annulez d’abord les remboursements, puis le prêt."
+    "AZ_LOAN_HAS_REPAYMENTS": "Ce prêt a des remboursements. Annulez d’abord les remboursements, puis le prêt.",
+    "AZ_CODE_TAKEN": "Un autre chargé de comptes utilise déjà ce code."
   },
   "add": {
     "everyday": "Tous les jours",
@@ -624,29 +668,135 @@
     "shopPaymentsFollow": "Revenir au réglage de tout le monde",
     "overview": "Vue d’ensemble",
     "about": {
-      "overview": "Où en est Azaria aujourd’hui.",
-      "shops": "Trouvez une boutique à aider. Chaque ouverture d’une boutique est enregistrée, et le propriétaire peut la voir.",
+      "overview": "Ce qui a changé, et ce qui demande une personne.",
+      "shops": "Trouvez une boutique, puis touchez-la pour l’ouvrir ou agir. Chaque ouverture est enregistrée, et son propriétaire peut la voir.",
       "accounts": "Toutes les personnes inscrites, avec ou sans boutique.",
       "discounts": "Des codes qui réduisent le prix d’Azaria Plus.",
       "payments": "Activez ou désactivez les paiements pour tous, et fixez les prix.",
-      "admins": "Qui fait partie de l’équipe d’assistance et ce que chacun peut faire."
+      "admins": "Qui fait partie de l’équipe d’assistance et ce que chacun peut faire.",
+      "managers": "Les personnes qui amènent des boutiques sur Azaria et gagnent une part quand ces boutiques paient."
     },
     "stats": {
+      "on": "ACTIVÉS",
+      "off": "DÉSACTIVÉS"
+    },
+    "activity": {
+      "active": "Active",
+      "quiet": "Calme",
+      "never": "Pas commencé"
+    },
+    "filters": {
+      "activity": "Activité",
+      "plan": "Plus",
+      "status": "État",
+      "show": "Afficher",
+      "plus": "Avec Plus",
+      "free": "Sans Plus",
+      "open": "Ouverte",
+      "noShop": "Pas encore de boutique",
+      "unconfirmed": "E-mail non confirmé"
+    },
+    "cols": {
+      "shop": "Boutique et propriétaire",
+      "kind": "Type",
+      "activity": "Activité",
+      "plus": "Plus jusqu’au",
+      "signedUp": "Inscription"
+    },
+    "shopCount": "{n} boutique | {n} boutiques",
+    "accountCount": "{n} compte | {n} comptes",
+    "dash": {
+      "attention": "À traiter",
+      "see": "Voir",
+      "notStarted": "{n} boutique inscrite n’a pas commencé | {n} boutiques inscrites n’ont pas commencé",
+      "noShop": "{n} compte n’a pas de boutique | {n} comptes n’ont pas de boutique",
+      "pending": "{n} paiement en attente depuis plus d’un jour | {n} paiements en attente depuis plus d’un jour",
+      "ending": "Le Plus de {n} boutique se termine cette semaine | Le Plus de {n} boutiques se termine cette semaine",
       "shops": "Boutiques",
-      "thisWeek": "+{n} cette semaine",
-      "activeShops": "Boutiques actives",
-      "activeShopsNote": "Une écriture cette semaine",
-      "suspended": "Suspendues",
       "accounts": "Comptes",
-      "noShop": "Sans boutique",
-      "noShopNote": "Inscrits, pas terminé",
-      "paid": "Boutiques qui ont payé",
+      "active": "Actives cette semaine",
+      "activeHint": "Ont enregistré quelque chose ces 7 derniers jours",
+      "activeLine": "Boutiques ayant enregistré chaque jour, 30 derniers jours",
+      "newShopsLine": "Nouvelles boutiques par jour, 30 derniers jours",
+      "newThisWeek": "{n} cette semaine",
+      "moreThanLastWeek": "{n} de plus que la semaine dernière",
+      "fewerThanLastWeek": "{n} de moins que la semaine dernière",
+      "collected": "Encaissé en 30 jours",
+      "collectedHint": "{paid} paiements · {plus} boutiques avec Plus",
       "payments": "Paiements",
       "on": "ACTIVÉS",
       "off": "DÉSACTIVÉS",
-      "paymentsOnNote": "Les boutiques doivent payer",
-      "paymentsOffNote": "Gratuit pour tous",
-      "team": "Équipe"
+      "paymentsOnHint": "Les boutiques paient Plus",
+      "paymentsOffHint": "Gratuit pour tous",
+      "newShops30": "Nouvelles boutiques, 30 derniers jours",
+      "newest": "Boutiques les plus récentes",
+      "small": "{suspended} suspendues · {quiet} calmes · {never} pas commencé · {team} dans l’équipe"
+    },
+    "managers": "Chargés de comptes",
+    "am": {
+      "one": "Chargé de comptes",
+      "toPay": "À payer",
+      "toPayHelp": "Les parts dont les jours d'attente sont passés. Payez la personne par Mobile Money ou par banque, puis notez-le ici avec le numéro de transaction.",
+      "nothingToPay": "Rien à payer aujourd'hui.",
+      "payCount": "{count} paiement | {count} paiements",
+      "belowMin": "Sous le minimum",
+      "reference": "Numéro de transaction",
+      "referenceHint": "Celui du transfert Mobile Money ou bancaire.",
+      "markPaid": "Marquer comme payé",
+      "confirmPay": "Noter que {amount} a été payé à {name} ? Cela ne peut pas être annulé.",
+      "paid": "Noté : {amount} payé à {name}.",
+      "showRows": "Afficher chaque paiement",
+      "hideRows": "Masquer les paiements",
+      "cancel": "Annuler cette part",
+      "cancelWhy": "Pourquoi cette part est-elle annulée ? (par exemple : le paiement a été remboursé)",
+      "cancelled": "La part a été annulée.",
+      "hints": "Boutiques qui ont nommé quelqu'un",
+      "hintsHelp": "Ces boutiques n'ont pas de chargé de comptes, mais le propriétaire a dit qui lui a parlé d'Azaria.",
+      "theySaid": "À la création, il a dit :",
+      "manager": "Chargé de comptes",
+      "choose": "Choisir…",
+      "noManager": "Aucun chargé de comptes",
+      "assign": "Attribuer",
+      "assigned": "{name} a maintenant un chargé de comptes.",
+      "change": "Changer",
+      "reason": "Motif (gardé dans le registre)",
+      "none": "Pas encore de chargé de comptes.",
+      "codeIs": "Code {code}",
+      "rateDefault": "{percent} % (le taux par défaut)",
+      "rateOwn": "{percent} % (taux propre)",
+      "shopCount": "{count} boutique | {count} boutiques",
+      "moneyLine": "Prêt à payer {payable} · en attente {waiting} · payé {paid}",
+      "nothingYet": "Rien de gagné pour l'instant",
+      "activeSwitch": "{name} est chargé de comptes",
+      "on": "Actif",
+      "off": "Arrêté",
+      "confirmOff": "Arrêter {name} ? Son code ne marche plus et il ne gagne plus rien de nouveau. Ce qu'il a déjà gagné reste.",
+      "turnedOn": "Le chargé de comptes est de nouveau actif.",
+      "turnedOff": "Le chargé de comptes est arrêté.",
+      "changeRate": "Changer le taux",
+      "rate": "Taux (%)",
+      "rateHint": "Laissez vide pour utiliser le taux par défaut.",
+      "rateInvalid": "Saisissez un taux entre 0 et 50, par exemple 5 ou 7,5.",
+      "add": "Ajouter un chargé de comptes",
+      "code": "Code",
+      "codeHint": "4 à 12 lettres et chiffres. Laissez vide et nous en créons un.",
+      "saved": "Enregistré.",
+      "rules": "Règles pour tous",
+      "defaultRate": "Taux par défaut (%)",
+      "defaultRateHint": "Pour un chargé de comptes ou une boutique sans taux propre.",
+      "holdDays": "Jours d'attente",
+      "holdDaysHint": "Jours après un paiement avant que sa part puisse être payée.",
+      "minPayout": "Paiement minimum",
+      "minPayoutHint": "Les montants plus petits s'accumulent.",
+      "rulesInvalid": "Vérifiez les trois valeurs : un taux entre 0 et 50, des jours d'attente entre 0 et 90, et un montant.",
+      "confirmRules": "Enregistrer ces règles ? Les paiements déjà faits gardent le taux auquel ils ont été gagnés.",
+      "rulesSaved": "Les règles sont enregistrées.",
+      "shopNone": "Cette boutique n'a pas de chargé de comptes.",
+      "shopRateFollows": "Gagne {percent} % sur cette boutique (le taux du chargé de comptes)",
+      "shopRateOwn": "Gagne {percent} % sur cette boutique (fixé pour cette boutique)",
+      "shopRate": "Taux pour cette boutique (%)",
+      "shopRateHint": "Laissez vide pour utiliser le taux du chargé de comptes.",
+      "futureOnly": "Cela ne change que les paiements à venir."
     }
   },
   "home": {
@@ -716,7 +866,41 @@
     "returnUnknown": "Nous n'avons pas trouvé ce paiement.",
     "back": "Retour à Azaria Plus",
     "freeForNow": "Azaria est gratuit pour le moment. Vous n’avez rien à payer, et tout est ouvert à votre boutique.",
-    "freeForNowLater": "Quand le paiement commencera, vous verrez d’abord les prix ici."
+    "freeForNowLater": "Quand le paiement commencera, vous verrez d’abord les prix ici.",
+    "benefitsTitle": "Ce que Plus vous apporte",
+    "benefits": {
+      "customerLinks": {
+        "title": "Un lien pour votre client",
+        "body": "Envoyez une facture ou un reçu sous forme de lien privé. Votre client l’ouvre sur n’importe quel téléphone et peut le télécharger."
+      }
+    },
+    "alwaysFree": "Toujours gratuit, avec ou sans Plus : enregistrer ventes et dépenses, voir qui vous doit, le journal, les rapports et le téléchargement de vos données.",
+    "trialNoPay": "Aucun paiement maintenant. Rien n’est prélevé à la fin.",
+    "perDay": "environ {price} par jour",
+    "saves": "économie de {price}",
+    "prompt": {
+      "notNow": "Pas maintenant",
+      "trial": {
+        "title": "Essayez Azaria Plus gratuitement pendant 14 jours",
+        "body": "Envoyez factures et reçus à vos clients sous forme de lien. Aucun paiement maintenant.",
+        "action": "Voir Plus"
+      },
+      "pay": {
+        "title": "Azaria Plus",
+        "body": "Envoyez factures et reçus à vos clients sous forme de lien.",
+        "action": "Voir Plus"
+      },
+      "ending": {
+        "title": "Votre Plus se termine bientôt",
+        "body": "Renouvelez pour continuer à envoyer des liens à vos clients.",
+        "action": "Renouveler"
+      },
+      "grace": {
+        "title": "Votre période Plus est terminée",
+        "body": "Plus reste actif encore quelques jours. Renouvelez pour le garder.",
+        "action": "Renouveler"
+      }
+    }
   },
   "payMethods": {
     "title": "Moyens de paiement",
@@ -769,5 +953,54 @@
     "splitInterest": "{amount} sont enregistrés comme dépense (Loan interest).",
     "interestTooMuch": "Les intérêts ne peuvent pas dépasser ce que vous avez payé.",
     "tooMuch": "C’est plus que les {amount} qui restent à payer. Si le surplus était des intérêts ou des frais, saisissez-le comme intérêts."
+  },
+  "join": {
+    "title": "Vous êtes invité sur Azaria",
+    "invitedBy": "{name} vous invite sur Azaria",
+    "intro": "Tenez les comptes de votre boutique sur votre téléphone : ventes, dépenses et qui vous doit. Gratuit pour commencer.",
+    "start": "Commencer gratuitement",
+    "haveAccount": "J'ai déjà un compte"
+  },
+  "partner": {
+    "title": "Chargé de comptes",
+    "yourCode": "Votre code",
+    "shareWhatsApp": "Partager sur WhatsApp",
+    "copyLink": "Copier le lien",
+    "copied": "Copié",
+    "howItWorks": "Une boutique qui s'inscrit avec votre lien, ou saisit votre code à la création, est à vous.",
+    "shareMessage": "Tenez les comptes de votre boutique sur votre téléphone avec Azaria. Gratuit pour commencer : {link}",
+    "paymentsOff": "Les boutiques ne paient pas encore Azaria Plus, donc rien n'est encore gagné. Les boutiques que vous amenez maintenant restent les vôtres.",
+    "earned": "Ce que vous gagnez",
+    "rate": "Vous gagnez {percent} % de ce que vos boutiques paient pour Azaria Plus.",
+    "payable": "Prêt à payer",
+    "waiting": "En attente",
+    "paidOut": "Payé à vous",
+    "rules": "Les gains attendent {days} jour avant de pouvoir être payés. Nous payons dès que vous atteignez {min}. | Les gains attendent {days} jours avant de pouvoir être payés. Nous payons dès que vous atteignez {min}.",
+    "shops": "Boutiques que vous avez amenées",
+    "noShops": "Pas encore de boutique. Partagez votre lien pour amener la première.",
+    "joined": "Inscrite le {date}",
+    "state": {
+      "active": "L'utilise",
+      "quiet": "Devenue calme",
+      "never": "Pas commencé"
+    },
+    "plusEnds": "Plus se termine dans {days} jour | Plus se termine dans {days} jours",
+    "plusUntil": "Plus jusqu'au {date}",
+    "noPlus": "Pas encore de Plus",
+    "earnedFromShop": "Gagné {amount} · votre part {percent} %",
+    "remind": "Écrire sur WhatsApp",
+    "shopsShown": "{shown} boutiques affichées sur {total}.",
+    "nudgeRenew": "Bonjour. Azaria Plus pour {shop} se termine dans {days} jour. Renouvelez ici : {link} | Bonjour. Azaria Plus pour {shop} se termine dans {days} jours. Renouvelez ici : {link}",
+    "nudgeStart": "Bonjour. {shop} est prête sur Azaria. Enregistrez votre première vente aujourd'hui : {link}",
+    "nudgeQuiet": "Bonjour. Cela fait un moment que {shop} n'a rien enregistré sur Azaria. Ouvrez-la ici : {link}",
+    "byMonth": "Mois par mois",
+    "monthPaid": "Payé à vous : {amount}",
+    "recent": "Chaque gain",
+    "shareOf": "{percent} % de {amount}",
+    "rowPaid": "Payé à vous le {date} · {reference}",
+    "rowCancelled": "Annulé : le paiement de la boutique a été remboursé",
+    "rowWaiting": "Peut être payé à partir du {date}",
+    "rowPayable": "Prêt à payer",
+    "more": "Afficher plus"
   }
 }

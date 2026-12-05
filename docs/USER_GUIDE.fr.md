@@ -102,7 +102,9 @@ Choisissez les dates, puis touchez **Télécharger PDF** ou **Télécharger Exce
 ## Travailler sans internet
 
 - Vous pouvez enregistrer une **vente** ou une **dépense** sans connexion. Azaria indique « Enregistré sur cet appareil ».
-- Une fois reconnecté, ouvrez le journal et touchez **Synchronisation**, ou ouvrez l'état de synchronisation depuis Paramètres.
+- Une fois reconnecté, Azaria envoie tout seul ce qui a été enregistré. Une barre en haut de l'écran indique combien d'entrées sont encore sur le téléphone ; touchez **Envoyer** si vous ne voulez pas attendre.
+- Si une entrée ne peut pas être envoyée, la barre le dit. Touchez **Voir pourquoi** pour ouvrir l'écran de synchronisation.
+- Si vous vous déconnectez alors que des entrées sont encore sur le téléphone, Azaria vous demande d'abord. Les entrées gardées sur le téléphone appartiennent à la personne connectée.
 - **Reçus sans connexion :** sous **+**, puis **Reçu**, avec **Payé maintenant**, Azaria enregistre la vente sur le téléphone et affiche un **reçu provisoire**. Il est clairement marqué, n’a pas encore de numéro, et vous pouvez le partager sur WhatsApp. Au retour du réseau, après la synchronisation, le reçu numéroté est créé pour vous ; ouvrez-le depuis le reçu provisoire.
 - Un paiement, un transfert, le PDF d'une facture et les rapports nécessitent une connexion.
 - Une entrée enregistrée seulement sur le téléphone peut être perdue si vous effacez les données du navigateur ou perdez le téléphone. Synchronisez dès que possible.
@@ -110,6 +112,39 @@ Choisissez les dates, puis touchez **Télécharger PDF** ou **Télécharger Exce
 ## Votre profil et le menu
 
 Le bouton rond en haut à droite ouvre votre menu : votre boutique, une autre boutique si vous en avez plusieurs, Profil, Paramètres, Comptes d'argent, Aide et Se déconnecter.
+
+**Profil** vous concerne : votre nom, votre e-mail, votre langue, **Changer le mot de passe** (tapez le nouveau mot de passe deux fois) et Se déconnecter.
+
+## Paramètres
+
+Les paramètres sont rangés par groupes :
+
+- **Votre boutique** : Détails de la boutique (nom, téléphone, moyens de paiement), Personnes et téléphones, Comptes d'argent.
+- **Azaria Plus** : ce que vous avez maintenant. « Gratuit pour l'instant » veut dire qu'Azaria est gratuit pour tout le monde en ce moment.
+- **Ce téléphone** : la langue, et **Enregistré sur ce téléphone**, qui montre les entrées qui attendent d'être envoyées.
+- **Vous** : votre profil, et Se déconnecter.
+- **Aide** : les guides, Aide, À propos d'Azaria et Confidentialité.
+- **Vos données** (propriétaire seulement) : Télécharger toutes mes données.
+
+## Azaria Plus
+
+Enregistrer les ventes et les dépenses, voir qui vous doit, le journal, les rapports et le téléchargement de vos données sont gratuits et le restent.
+
+Azaria Plus ajoute les **liens clients** : envoyez à un client un lien privé vers une facture ou un reçu, qu'il ouvre sur n'importe quel téléphone, sans compte. L'écran Azaria Plus montre ce que vous obtenez, vous laisse **essayer gratuitement** sans paiement, et affiche le prix. Tant qu'Azaria est gratuit pour tout le monde, vous avez déjà Plus et rien ne vous demande de payer.
+
+## Si quelqu'un vous a parlé d'Azaria
+
+Quand vous créez votre boutique, il y a une ligne facultative : **Qui vous a parlé d'Azaria ?** Tapez son code, son nom ou son numéro de téléphone. Si vous avez ouvert un lien qu'il vous a envoyé, le code y est déjà. Cela ne change rien dans votre boutique ni à ce que vous payez.
+
+## Si vous êtes chargé de comptes
+
+Un chargé de comptes amène des boutiques sur Azaria. Si l'équipe Azaria vous a donné ce rôle, le bouton rond en haut à droite contient une ligne **Chargé de comptes**. Cette page montre :
+
+- **Votre code** et votre lien. Touchez **Partager sur WhatsApp** ou **Copier le lien**. Une boutique qui s'inscrit avec votre lien, ou saisit votre code à la création, est à vous.
+- **Ce que vous gagnez** : votre part de ce que vos boutiques paient pour Azaria Plus. **En attente** est gagné mais encore dans les jours d'attente ; **Prêt à payer** peut vous être payé ; **Payé à vous** a été envoyé, avec le numéro de transaction sur chaque ligne.
+- **Boutiques que vous avez amenées**, celles qui ont besoin d'une visite d'abord : Plus qui se termine dans la semaine, puis les boutiques qui n'ont pas commencé, puis celles devenues calmes. **Écrire sur WhatsApp** ouvre un message prêt ; vous choisissez la personne.
+
+Vous ne voyez les ventes, les clients ni l'argent d'aucune boutique.
 
 ## Ce que le personnel ne peut pas faire
 

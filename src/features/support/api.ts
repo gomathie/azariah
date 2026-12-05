@@ -1,4 +1,4 @@
-import { callRpc } from '@/lib/supabase/rpc'
+import { callRpc, RpcError } from '@/lib/supabase/rpc'
 
 export type PaymentsMode = 'default' | 'on' | 'off'
 
@@ -158,18 +158,232 @@ export async function listAccounts(search: string | null, before: string | null 
   )
 }
 
-export interface AdminOverview {
-  shops_total: number
-  shops_suspended: number
-  shops_new_7d: number
-  shops_active_7d: number
-  accounts_total: number
-  accounts_new_7d: number
-  accounts_no_shop: number
-  shops_paid: number
+// --- Console refresh (migration 20261206000100) -------------------------------------------------
+
+export type ShopActivity = 'active' | 'quiet' | 'never'
+
+export interface AdminDashboard {
+  shops: { total: number; active: number; quiet: number; never: number; suspended: number; new_7d: number; new_prev_7d: number }
+  accounts: { total: number; new_7d: number; new_prev_7d: number; no_shop: number; unconfirmed: number }
+  /** Thirty days, oldest first. */
+  series: { days: string[]; new_shops: number[]; active_shops: number[] }
+  attention: {
+    not_started_count: number
+    not_started: { id: string; name: string; owner_email: string | null; created_at: string }[]
+    no_shop_count: number
+  }
+  recent_shops: { id: string; name: string; business_type: string; created_at: string; activity: ShopActivity }[]
   payments_on: boolean
   team: number
+  /** Present only for an admin with the billing right. */
+  money?: {
+    collected_30d: { currency_code: string; amount_minor: number }[]
+    paid_30d: number
+    pending_over_1d: number
+    plus_active: number
+    plus_ending_7d: number
+    ending: { id: string; name: string; plus_until: string }[]
+  }
 }
 
-/** Counts for the first screen of the admin console. Any platform admin. */
-export const getOverview = () => callRpc<AdminOverview>('rpc_admin_overview', {})
+/** What changed and what needs a person. Counts, dates and names only; never a shop's books. */
+export const getDashboard = () => callRpc<AdminDashboard>('rpc_admin_dashboard', {})
+
+export interface ShopFilters {
+  status?: 'active' | 'suspended'
+  plan?: 'plus' | 'free'
+  activity?: ShopActivity
+  kind?: string
+}
+
+export interface Page<T> {
+  /** How many match in all. Null when the database is older than the console and cannot say. */
+  total: number | null
+  rows: T[]
+}
+
+export type DirectoryShopRow = DirectoryShop & { activity?: ShopActivity }
+
+/** A database that does not have the new function yet answers with a plain error; then the old list is used. */
+const isMissingFunction = (e: unknown) => e instanceof RpcError && e.code === 'generic'
+
+export async function searchShops(
+  search: string | null,
+  filters: ShopFilters = {},
+  before: string | null = null,
+): Promise<Page<DirectoryShopRow>> {
+  try {
+    const page = await callRpc<Page<DirectoryShopRow>>('rpc_admin_search_businesses', {
+      p_search: search,
+      p_limit: 25,
+      p_before: before,
+      p_status: filters.status ?? null,
+      p_plan: filters.plan ?? null,
+      p_activity: filters.activity ?? null,
+      p_kind: filters.kind ?? null,
+    })
+    return { total: page?.total ?? null, rows: page?.rows ?? [] }
+  } catch (e) {
+    if (!isMissingFunction(e)) throw e
+    return { total: null, rows: await listShops(search, before) }
+  }
+}
+
+export type AccountFilter = 'no_shop' | 'unconfirmed'
+
+export async function searchAccounts(
+  search: string | null,
+  filter: AccountFilter | null = null,
+  before: string | null = null,
+): Promise<Page<Account>> {
+  try {
+    const page = await callRpc<Page<Account>>('rpc_admin_search_accounts', {
+      p_search: search,
+      p_limit: 25,
+      p_before: before,
+      p_filter: filter,
+    })
+    return { total: page?.total ?? null, rows: page?.rows ?? [] }
+  } catch (e) {
+    if (!isMissingFunction(e)) throw e
+    return { total: null, rows: await listAccounts(search, before) }
+  }
+}
+
+/** The activity of a shop from its last entry date, for a row that came from the older list. */
+export function activityOf(shop: Pick<DirectoryShopRow, 'activity' | 'last_entry_date'>, today: Date = new Date()): ShopActivity {
+  if (shop.activity) return shop.activity
+  if (!shop.last_entry_date) return 'never'
+  const days = (today.getTime() - new Date(`${shop.last_entry_date}T00:00:00`).getTime()) / 86_400_000
+  return days < 7 ? 'active' : 'quiet'
+}
+
+// ---------------------------------------------------------------------------
+// Account managers (ADR-013). Superadmin only; the database checks on every call.
+// ---------------------------------------------------------------------------
+export interface ManagerMoney {
+  currency_code: string
+  waiting_minor: number
+  payable_minor: number
+  paid_out_minor: number
+}
+
+export interface AccountManagerRow {
+  user_id: string
+  email: string | null
+  name: string | null
+  code: string
+  /** The manager's own rate. null follows the default. */
+  percent: number | null
+  effective_percent: number
+  active: boolean
+  note: string | null
+  created_at: string
+  shop_count: number
+  money: ManagerMoney[]
+}
+
+export interface CommissionSettings {
+  default_percent: number
+  /** Days between a payment and the day its share may be paid out. */
+  hold_days: number
+  min_payout_minor: number
+}
+
+export const listAccountManagers = () =>
+  callRpc<{ settings: CommissionSettings; rows: AccountManagerRow[] }>('rpc_admin_list_account_managers', {})
+
+/** Adds a manager or changes one. The person must already have an Azaria account. */
+export const saveAccountManager = (email: string, percent: number | null, code: string | null) =>
+  callRpc<{ user_id: string; code: string }>('rpc_admin_save_account_manager', {
+    p_email: email,
+    p_percent: percent,
+    p_code: code,
+  })
+
+export const setAccountManagerActive = (userId: string, active: boolean) =>
+  callRpc<{ active: boolean }>('rpc_admin_set_account_manager_active', { p_user_id: userId, p_active: active })
+
+export const saveCommissionSettings = (settings: CommissionSettings) =>
+  callRpc<CommissionSettings>('rpc_admin_save_commission_settings', {
+    p_default_percent: settings.default_percent,
+    p_hold_days: settings.hold_days,
+    p_min_payout_minor: settings.min_payout_minor,
+  })
+
+/** A shop with no manager whose owner named someone at set-up. */
+export interface UnassignedShop {
+  business_id: string
+  name: string
+  business_type: string
+  created_at: string
+  owner_email: string | null
+  shop_phone: string | null
+  heard_from: string
+}
+
+export const listUnassignedShops = async () =>
+  (await callRpc<UnassignedShop[]>('rpc_admin_list_unassigned_shops', { p_before: null, p_limit: 50 })) ?? []
+
+export interface ShopReferral {
+  account_manager_id: string | null
+  manager_email?: string | null
+  manager_name?: string | null
+  manager_active?: boolean | null
+  /** The shop's own rate. null follows the manager. */
+  percent?: number | null
+  effective_percent?: number | null
+  heard_from: string | null
+}
+
+export const getShopReferral = (businessId: string) =>
+  callRpc<ShopReferral>('rpc_admin_shop_referral', { p_business_id: businessId })
+
+/** Gives a shop to a manager, moves it, or (with no manager) takes it away. Future payments only. */
+export const assignShop = (businessId: string, managerId: string | null, reason: string, percent: number | null = null) =>
+  callRpc<{ business_id: string }>('rpc_admin_assign_shop', {
+    p_business_id: businessId,
+    p_account_manager_id: managerId,
+    p_reason: reason,
+    p_percent: managerId ? percent : null,
+  })
+
+export interface PayoutRow {
+  id: string
+  shop_name: string
+  base_amount_minor: number
+  percent: number
+  amount_minor: number
+  created_at: string
+}
+
+/** What one manager can be paid today, in one currency. */
+export interface PayoutGroup {
+  account_manager_id: string
+  email: string | null
+  name: string | null
+  currency_code: string
+  total_minor: number
+  count: number
+  above_minimum: boolean
+  rows: PayoutRow[]
+}
+
+export const listPayouts = () => callRpc<{ min_payout_minor: number; groups: PayoutGroup[] }>('rpc_admin_list_payouts', {})
+
+/** Records that these shares were paid to the manager, outside Azaria. */
+export const markCommissionsPaid = (ids: string[], reference: string) =>
+  callRpc<{ updated: number; total_minor: number }>('rpc_admin_mark_commissions_paid', { p_ids: ids, p_reference: reference })
+
+/** For a payment that was refunded. Only a share that has not been paid out changes. */
+export const cancelCommission = (id: string, reason: string) =>
+  callRpc<{ updated: number }>('rpc_admin_cancel_commission', { p_id: id, p_reason: reason })
+
+/** "5", "7.5" or "" as a rate. null when empty; undefined when it is not a rate between 0 and 50. */
+export function parsePercent(text: string): number | null | undefined {
+  const clean = text.trim().replace(',', '.')
+  if (clean === '') return null
+  if (!/^\d{1,2}(\.\d{1,2})?$/.test(clean)) return undefined
+  const value = Number(clean)
+  return value >= 0 && value <= 50 ? value : undefined
+}

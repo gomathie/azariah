@@ -93,7 +93,9 @@
     "currency": "Currency",
     "timezone": "Time zone",
     "create": "Create business",
-    "created": "Your business is ready. Record your first sale!"
+    "created": "Your business is ready. Record your first sale!",
+    "toldBy": "Who told you about Azaria? (optional)",
+    "toldByHint": "Their code, name or phone number."
   },
   "business": {
     "switch": "Switch business",
@@ -301,7 +303,14 @@
     "needsAttention": "Needs attention",
     "pending": "{count} entries waiting to sync",
     "syncNow": "Sync now",
-    "warning": "Entries saved on this device can be lost if you clear browser data or lose the phone. Sync as soon as you are online."
+    "warning": "Entries saved on this device can be lost if you clear browser data or lose the phone. Sync as soon as you are online.",
+    "remindOffline": "{count} entry is saved on this phone only. It will be sent when the internet is back. | {count} entries are saved on this phone only. They will be sent when the internet is back.",
+    "remindSending": "Sending your saved entries…",
+    "remindSend": "{count} entry is saved on this phone only. | {count} entries are saved on this phone only.",
+    "remindSendNow": "Send now",
+    "remindLook": "{count} entry could not be sent. | {count} entries could not be sent.",
+    "remindSeeWhy": "See why",
+    "signOutWarn": "{count} entry is saved on this phone only and has not been sent. If you sign out now it stays on this phone until you sign in here again. Sign out anyway? | {count} entries are saved on this phone only and have not been sent. If you sign out now they stay on this phone until you sign in here again. Sign out anyway?"
   },
   "settings": {
     "title": "Settings",
@@ -309,23 +318,55 @@
     "members": "People and phones",
     "privacy": "Privacy and data",
     "export": "Download all my data",
-    "plus": "Azaria Plus"
+    "plus": "Azaria Plus",
+    "groups": {
+      "shop": "Your shop",
+      "plus": "Azaria Plus",
+      "phone": "This phone",
+      "you": "You",
+      "help": "Help",
+      "records": "Your records"
+    },
+    "shopDetails": "Shop details",
+    "shopDetailsHint": "Name, phone, ways customers pay",
+    "membersHint": "Who can use this shop",
+    "accountsHint": "Cash, Mobile Money and bank",
+    "plusFree": "Free for now",
+    "plusUntil": "Until {date}",
+    "plusTry": "Try it free",
+    "plusOff": "Not on",
+    "language": "Language",
+    "saved": "Saved on this phone",
+    "savedNone": "Everything is sent",
+    "exportHint": "A copy of everything in this shop, for you to keep"
   },
   "businessSettings": {
-    "title": "Business settings",
-    "name": "Business name",
+    "title": "Shop details",
+    "name": "Shop name",
     "country": "Country",
     "currency": "Currency",
     "timezone": "Time zone",
     "phone": "Shop phone",
     "phoneHint": "Printed on your invoices and receipts. Leave empty to show none.",
     "savePhone": "Save phone",
-    "phoneSaved": "Phone saved. It now shows on your invoices and receipts."
+    "phoneSaved": "Phone saved. It now shows on your invoices and receipts.",
+    "saveName": "Save name",
+    "nameSaved": "Name saved. Invoices and receipts you already made keep the old name.",
+    "nameInvalid": "Type a name of 1 to 120 characters.",
+    "kind": "Kind of shop",
+    "timeOf": "{city} time"
   },
   "profile": {
     "title": "Profile",
     "email": "Email",
-    "language": "Language"
+    "language": "Language",
+    "name": "Your name",
+    "saveName": "Save name",
+    "nameSaved": "Name saved.",
+    "password": "Change password",
+    "passwordAgain": "Type the new password again",
+    "passwordMismatch": "The two passwords are not the same.",
+    "passwordSaved": "Password changed."
   },
   "members": {
     "title": "People and phones",
@@ -437,7 +478,9 @@
     "sharedMissingHint": "It may have been stopped by the shop, or typed wrongly. Ask the shop to send it again.",
     "sharedOffline": "No connection",
     "sharedOfflineHint": "Check your network and open the link again.",
-    "sharedFooter": "Shared with azariabooks.com"
+    "sharedFooter": "Shared with azariabooks.com",
+    "linkTry": "Try it free for 14 days",
+    "linkTryHint": "No payment now. The link is made straight away."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -461,7 +504,8 @@
     "AZ_ACCOUNT_HAS_MONEY": "There is still money in it. Move it to another account first (Money accounts, then Move money), then turn it off.",
     "AZ_PLUS_REQUIRED": "This needs Azaria Plus. See Azaria Plus in Settings.",
     "AZ_EXCEEDS_LOAN": "This is more than what is left to pay on the loan.",
-    "AZ_LOAN_HAS_REPAYMENTS": "This loan has payments. Undo the payments first, then the loan."
+    "AZ_LOAN_HAS_REPAYMENTS": "This loan has payments. Undo the payments first, then the loan.",
+    "AZ_CODE_TAKEN": "Another account manager already uses this code."
   },
   "add": {
     "everyday": "Every day",
@@ -624,29 +668,135 @@
     "shopPaymentsFollow": "Go back to the same as everyone",
     "overview": "Overview",
     "about": {
-      "overview": "How Azaria is doing today.",
-      "shops": "Find a shop to help. Each time you open a shop it is recorded, and the owner can see it.",
+      "overview": "What changed, and what needs a person.",
+      "shops": "Find a shop, then tap it to open it or act on it. Each time you open a shop it is recorded, and its owner can see that.",
       "accounts": "Everyone who has signed up, with or without a shop.",
       "discounts": "Codes that take money off Azaria Plus.",
       "payments": "Turn payments on or off for everyone, and set the prices.",
-      "admins": "Who is on the support team and what each person may do."
+      "admins": "Who is on the support team and what each person may do.",
+      "managers": "People who bring shops to Azaria and earn a share when those shops pay."
     },
     "stats": {
-      "shops": "Shops",
-      "thisWeek": "+{n} this week",
-      "activeShops": "Active shops",
-      "activeShopsNote": "Made an entry this week",
-      "suspended": "Suspended",
-      "accounts": "Accounts",
+      "on": "ON",
+      "off": "OFF"
+    },
+    "activity": {
+      "active": "Active",
+      "quiet": "Quiet",
+      "never": "Not started"
+    },
+    "filters": {
+      "activity": "Activity",
+      "plan": "Plus",
+      "status": "Status",
+      "show": "Show",
+      "plus": "Has Plus",
+      "free": "No Plus",
+      "open": "Open",
       "noShop": "No shop yet",
-      "noShopNote": "Signed up, did not finish",
-      "paid": "Shops that paid",
+      "unconfirmed": "Email not confirmed"
+    },
+    "cols": {
+      "shop": "Shop and owner",
+      "kind": "Kind",
+      "activity": "Activity",
+      "plus": "Plus until",
+      "signedUp": "Signed up"
+    },
+    "shopCount": "{n} shop | {n} shops",
+    "accountCount": "{n} account | {n} accounts",
+    "dash": {
+      "attention": "Needs attention",
+      "see": "See",
+      "notStarted": "{n} shop signed up and has not started | {n} shops signed up and have not started",
+      "noShop": "{n} account has no shop | {n} accounts have no shop",
+      "pending": "{n} payment pending for more than a day | {n} payments pending for more than a day",
+      "ending": "{n} shop’s Plus ends this week | {n} shops’ Plus ends this week",
+      "shops": "Shops",
+      "accounts": "Accounts",
+      "active": "Active this week",
+      "activeHint": "Recorded something in the last 7 days",
+      "activeLine": "Shops that recorded each day, last 30 days",
+      "newShopsLine": "New shops each day, last 30 days",
+      "newThisWeek": "{n} new this week",
+      "moreThanLastWeek": "{n} more than last week",
+      "fewerThanLastWeek": "{n} fewer than last week",
+      "collected": "Collected in 30 days",
+      "collectedHint": "{paid} payments · {plus} shops with Plus",
       "payments": "Payments",
       "on": "ON",
       "off": "OFF",
-      "paymentsOnNote": "Shops are asked to pay",
-      "paymentsOffNote": "Free for everyone",
-      "team": "Team"
+      "paymentsOnHint": "Shops pay for Plus",
+      "paymentsOffHint": "Free for everyone",
+      "newShops30": "New shops, last 30 days",
+      "newest": "Newest shops",
+      "small": "{suspended} suspended · {quiet} quiet · {never} not started · {team} on the team"
+    },
+    "managers": "Account managers",
+    "am": {
+      "one": "Account manager",
+      "toPay": "To pay",
+      "toPayHelp": "Shares that are past their waiting days. Pay the person by Mobile Money or bank, then record it here with the transaction number.",
+      "nothingToPay": "Nothing to pay today.",
+      "payCount": "{count} payment | {count} payments",
+      "belowMin": "Below the minimum",
+      "reference": "Transaction number",
+      "referenceHint": "From the Mobile Money or bank transfer.",
+      "markPaid": "Mark as paid",
+      "confirmPay": "Record that {amount} was paid to {name}? This cannot be undone.",
+      "paid": "Recorded: {amount} paid to {name}.",
+      "showRows": "Show each payment",
+      "hideRows": "Hide the payments",
+      "cancel": "Cancel this share",
+      "cancelWhy": "Why is this share cancelled? (for example: the payment was refunded)",
+      "cancelled": "The share was cancelled.",
+      "hints": "Shops that named someone",
+      "hintsHelp": "These shops have no account manager, but the owner said who told them about Azaria.",
+      "theySaid": "At set-up they said:",
+      "manager": "Account manager",
+      "choose": "Choose…",
+      "noManager": "No account manager",
+      "assign": "Assign",
+      "assigned": "{name} now has an account manager.",
+      "change": "Change",
+      "reason": "Reason (kept in the record)",
+      "none": "No account managers yet.",
+      "codeIs": "Code {code}",
+      "rateDefault": "{percent}% (the default)",
+      "rateOwn": "{percent}% (own rate)",
+      "shopCount": "{count} shop | {count} shops",
+      "moneyLine": "Ready to pay {payable} · waiting {waiting} · paid {paid}",
+      "nothingYet": "Nothing earned yet",
+      "activeSwitch": "{name} is an account manager",
+      "on": "On",
+      "off": "Off",
+      "confirmOff": "Turn off {name}? Their code stops working and they earn nothing new. What they already earned stays.",
+      "turnedOn": "The account manager is on again.",
+      "turnedOff": "The account manager is turned off.",
+      "changeRate": "Change rate",
+      "rate": "Rate (%)",
+      "rateHint": "Leave empty to use the default.",
+      "rateInvalid": "Type a rate between 0 and 50, for example 5 or 7.5.",
+      "add": "Add an account manager",
+      "code": "Code",
+      "codeHint": "4 to 12 letters and digits. Leave empty and we make one.",
+      "saved": "Saved.",
+      "rules": "Rules for everyone",
+      "defaultRate": "Default rate (%)",
+      "defaultRateHint": "For a manager or shop with no rate of its own.",
+      "holdDays": "Waiting days",
+      "holdDaysHint": "Days after a payment before its share can be paid out.",
+      "minPayout": "Minimum payout",
+      "minPayoutHint": "Smaller amounts are left to add up.",
+      "rulesInvalid": "Check the three values: a rate between 0 and 50, waiting days between 0 and 90, and an amount.",
+      "confirmRules": "Save these rules? Payments already made keep the rate they were earned at.",
+      "rulesSaved": "The rules are saved.",
+      "shopNone": "This shop has no account manager.",
+      "shopRateFollows": "Earns {percent}% from this shop (the manager's rate)",
+      "shopRateOwn": "Earns {percent}% from this shop (set for this shop)",
+      "shopRate": "Rate for this shop (%)",
+      "shopRateHint": "Leave empty to use the manager's rate.",
+      "futureOnly": "This changes future payments only."
     }
   },
   "home": {
@@ -716,7 +866,41 @@
     "returnUnknown": "We could not find this payment.",
     "back": "Back to Azaria Plus",
     "freeForNow": "Azaria is free for now. You do not need to pay, and everything is open to your shop.",
-    "freeForNowLater": "When payment starts, you will see the prices here first."
+    "freeForNowLater": "When payment starts, you will see the prices here first.",
+    "benefitsTitle": "What Plus gives you",
+    "benefits": {
+      "customerLinks": {
+        "title": "A link for your customer",
+        "body": "Send an invoice or receipt as a private link. Your customer opens it on any phone and can download it."
+      }
+    },
+    "alwaysFree": "Always free, with or without Plus: recording sales and spending, who owes you, the daybook, reports, and downloading your data.",
+    "trialNoPay": "No payment now. Nothing is taken when it ends.",
+    "perDay": "about {price} a day",
+    "saves": "saves {price}",
+    "prompt": {
+      "notNow": "Not now",
+      "trial": {
+        "title": "Try Azaria Plus free for 14 days",
+        "body": "Send invoices and receipts to customers as a link. No payment now.",
+        "action": "See Plus"
+      },
+      "pay": {
+        "title": "Azaria Plus",
+        "body": "Send invoices and receipts to customers as a link.",
+        "action": "See Plus"
+      },
+      "ending": {
+        "title": "Your Plus ends soon",
+        "body": "Renew to keep sending customer links.",
+        "action": "Renew"
+      },
+      "grace": {
+        "title": "Your Plus time has ended",
+        "body": "Plus stays on for a few more days. Renew to keep it.",
+        "action": "Renew"
+      }
+    }
   },
   "payMethods": {
     "title": "Ways you get paid",
@@ -769,5 +953,54 @@
     "splitInterest": "{amount} is saved as spending (Loan interest).",
     "interestTooMuch": "The interest cannot be more than what you paid.",
     "tooMuch": "This is more than the {amount} still to pay. If the extra was interest or charges, enter it as interest."
+  },
+  "join": {
+    "title": "You are invited to Azaria",
+    "invitedBy": "{name} invited you to Azaria",
+    "intro": "Keep your shop's books on your phone: sales, spending and who owes you. Free to start.",
+    "start": "Start free",
+    "haveAccount": "I already have an account"
+  },
+  "partner": {
+    "title": "Account manager",
+    "yourCode": "Your code",
+    "shareWhatsApp": "Share on WhatsApp",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "howItWorks": "A shop that signs up with your link, or types your code at set-up, is yours.",
+    "shareMessage": "Keep your shop's books on your phone with Azaria. Free to start: {link}",
+    "paymentsOff": "Shops do not pay for Azaria Plus yet, so nothing is earned yet. Shops you bring now are still yours.",
+    "earned": "What you earn",
+    "rate": "You earn {percent}% of what your shops pay for Azaria Plus.",
+    "payable": "Ready to pay",
+    "waiting": "Waiting",
+    "paidOut": "Paid to you",
+    "rules": "Earnings wait {days} day before they can be paid. We pay once you reach {min}. | Earnings wait {days} days before they can be paid. We pay once you reach {min}.",
+    "shops": "Shops you brought",
+    "noShops": "No shops yet. Share your link to bring the first one.",
+    "joined": "Joined {date}",
+    "state": {
+      "active": "Using it",
+      "quiet": "Gone quiet",
+      "never": "Not started"
+    },
+    "plusEnds": "Plus ends in {days} day | Plus ends in {days} days",
+    "plusUntil": "Plus until {date}",
+    "noPlus": "No Plus yet",
+    "earnedFromShop": "Earned {amount} · your share {percent}%",
+    "remind": "Message on WhatsApp",
+    "shopsShown": "Showing {shown} of {total} shops.",
+    "nudgeRenew": "Hello. Azaria Plus for {shop} ends in {days} day. Renew here: {link} | Hello. Azaria Plus for {shop} ends in {days} days. Renew here: {link}",
+    "nudgeStart": "Hello. {shop} is ready on Azaria. Record your first sale today: {link}",
+    "nudgeQuiet": "Hello. It has been a while since {shop} recorded anything on Azaria. Open it here: {link}",
+    "byMonth": "Month by month",
+    "monthPaid": "Paid to you: {amount}",
+    "recent": "Each earning",
+    "shareOf": "{percent}% of {amount}",
+    "rowPaid": "Paid to you on {date} · {reference}",
+    "rowCancelled": "Cancelled: the shop's payment was refunded",
+    "rowWaiting": "Can be paid from {date}",
+    "rowPayable": "Ready to pay",
+    "more": "Show more"
   }
 }

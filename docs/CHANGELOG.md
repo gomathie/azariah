@@ -8,10 +8,19 @@
 
 ### Added
 
+- **Nothing left on the phone.** When entries are saved on your phone with no connection, a bar at the top of every screen says how many, and Azaria sends them by itself as soon as the connection is back. You can also tap **Send now**. If you sign out while entries are still waiting, Azaria asks first.
+- **Settings in groups.** Settings is now arranged as Your shop, Azaria Plus, This phone, You, Help and Your records, each line with a short explanation.
+- **Correct your shop's name.** The owner can change the shop's name under Settings, then Shop details. Invoices and receipts already made keep the old name.
+- **Your name and password.** Profile now holds your name, your language, and **Change password**.
+- **What Azaria Plus gives you.** The Azaria Plus screen now says what you get, puts the free trial first, and shows the price per day and what a longer period saves. Where Plus would help, Azaria offers the trial on the spot; a small card on Home can be closed and stays away for 30 days. Nothing is shown while Azaria is free for everyone.
+- **Who told you about Azaria?** When you set up a shop you can type the code, name or phone number of the person who told you. It is optional.
+- **Account managers.** A person who brings shops to Azaria gets a code and a link to share, and a page that lists their shops and what they have earned. They never see a shop's sales, customers or money.
+- **A new Admin console** for the Azaria team: a dashboard that says what changed and what needs a person, shops and accounts as tables that can be filtered, one panel to act on a shop, and a section for account managers and their payouts.
 - **Loans.** Record money you borrow for the business and each payment back, under **Add**, then **Loans**. A loan is kept out of your sales, and paying it back is kept out of your spending. If part of a payment was interest or charges, enter that part and it is saved as spending under "Loan interest". The Loans screen and Home show what is still to pay. For a loan you took before using Azaria, choose "I already received this money". Owners and managers only.
 
 ### Changed
 
+- The Twi wording was rewritten in Asante Twi. It still needs a check by a native speaker.
 - When a new version of Azaria is ready, a bar at the top says so, with **Update** and **Later**. Before, the installed app could keep an old version until it was fully closed.
 - **Customer links (Azaria Plus).** Send a customer a private link to an invoice or receipt. They open it on any phone, with no account, see the document as it stands in your books, and can download the PDF. With Plus, the WhatsApp button sends the link. Stop sharing turns a link off for good.
 - Invoices and receipts now use the approved paper look: a teal ribbon, the number in a small tag, your shop's details, the amount in a dark card (with a tick only when fully paid), and the real stamp. Each one has two buttons: **Download PDF** and **WhatsApp**. The Print button is gone.

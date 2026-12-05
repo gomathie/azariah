@@ -21,6 +21,17 @@ export interface CreateBusinessInput {
   countryCode: string
   timezone: string
   currencyCode: string
+  /** What the person typed under "Who told you about Azaria?", or the code of the link they opened. */
+  referral?: { text: string; source: 'code' | 'link' } | null
+}
+
+/** Set for an account manager: someone who brings shops to Azaria and earns when they pay for Plus. */
+export interface AccountManagerInfo {
+  code: string
+  effectivePercent: number
+  paymentsOn: boolean
+  holdDays: number
+  minPayoutMinor: number
 }
 
 const STORAGE_KEY = 'azaria.business'
@@ -45,6 +56,8 @@ export const useBusinessStore = defineStore('business', () => {
   const superAdmin = ref(false)
   /** What this admin may do: view_shops, edit_shops, suspend_shops, billing. Set by a superadmin. */
   const adminRights = ref<string[]>([])
+  /** Not an admin role: an account manager sees their own code, shops and earnings, never a shop's books. */
+  const accountManager = ref<AccountManagerInfo | null>(null)
   /**
    * A shop a platform admin has open. Held in memory only, so a reload ends it. The role is
    * 'viewer' when the shop is open to look and 'owner' when it is open for changes. The screens
@@ -100,6 +113,28 @@ export const useBusinessStore = defineStore('business', () => {
         superAdmin.value = false
         adminRights.value = []
       }
+      // The same for account managers: a database without them, or a failed call, means "not one".
+      try {
+        const am = await callRpc<{
+          code?: string
+          effective_percent?: number
+          payments_on?: boolean
+          hold_days?: number
+          min_payout_minor?: number
+        } | null>('rpc_my_account_manager', {})
+        accountManager.value =
+          am && typeof am.code === 'string'
+            ? {
+                code: am.code,
+                effectivePercent: Number(am.effective_percent ?? 0),
+                paymentsOn: am.payments_on === true,
+                holdDays: Number(am.hold_days ?? 0),
+                minPayoutMinor: Number(am.min_payout_minor ?? 0),
+              }
+            : null
+      } catch {
+        accountManager.value = null
+      }
       loaded.value = true
     } finally {
       loading.value = false
@@ -128,11 +163,22 @@ export const useBusinessStore = defineStore('business', () => {
       p_country_code: input.countryCode,
       p_timezone: input.timezone,
       p_currency_code: input.currencyCode,
+      // Sent only when there is something to send, so set-up also works against a database that
+      // does not know account managers yet.
+      ...(input.referral
+        ? { p_referral_code: input.referral.text, p_referral_source: input.referral.source, p_heard_from: input.referral.text }
+        : {}),
     })
     const businessId = (result as { business_id: string }).business_id
     await load()
     select(businessId)
     return businessId
+  }
+
+  /** After the owner corrects the shop's name: show the new one everywhere without a reload. */
+  function renamed(id: string, name: string) {
+    businesses.value = businesses.value.map((b) => (b.id === id ? { ...b, name } : b))
+    if (supportBusiness.value?.id === id) supportBusiness.value = { ...supportBusiness.value, name }
   }
 
   /** Whether this admin holds a right. Only for showing or hiding buttons; the database checks again. */
@@ -160,6 +206,7 @@ export const useBusinessStore = defineStore('business', () => {
     platformAdmin.value = false
     superAdmin.value = false
     adminRights.value = []
+    accountManager.value = null
     supportBusiness.value = null
     loaded.value = false
     select(null)
@@ -173,6 +220,7 @@ export const useBusinessStore = defineStore('business', () => {
 
   return {
     businesses,
+    renamed,
     currentBusinessId,
     current,
     loaded,
@@ -180,6 +228,7 @@ export const useBusinessStore = defineStore('business', () => {
     platformAdmin,
     superAdmin,
     adminRights,
+    accountManager,
     can,
     supportBusiness,
     load,

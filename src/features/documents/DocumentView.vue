@@ -13,6 +13,7 @@ import {
   stopSharingDocument,
   type ShopDocument,
 } from '@/features/documents/api'
+import { startTrial } from '@/features/billing/api'
 import { useDocumentDisplay } from '@/features/documents/useDocumentDisplay'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBillingStore } from '@/stores/billing'
@@ -114,6 +115,26 @@ async function shareWhatsApp() {
   } catch (e) {
     win?.close()
     showError(e)
+  } finally {
+    linkBusy.value = false
+  }
+}
+
+const canTryHere = computed(() => billing.status?.trial_available === true && billing.status?.can_pay === true)
+
+/** Start the free trial (the database decides whether it may start), then make the link. */
+async function tryAndMakeLink() {
+  const id = business.current?.id
+  if (!id) return
+  error.value = null
+  linkBusy.value = true
+  try {
+    await startTrial(id)
+    await billing.load(id)
+    await ensureLink()
+  } catch (e) {
+    showError(e)
+    await billing.load(id).catch(() => undefined)
   } finally {
     linkBusy.value = false
   }
@@ -238,6 +259,19 @@ async function stopSharing() {
 
       <template v-else>
         <p class="text-sm text-slate-600">{{ t('documents.linkNeedsPlus') }}</p>
+        <!-- An owner who has not used the free trial can start it here and get the link at once. -->
+        <template v-if="canTryHere">
+          <button
+            type="button"
+            data-testid="link-try"
+            class="w-full min-h-12 rounded-xl bg-brand-700 hover:bg-brand-800 font-semibold text-white disabled:opacity-50"
+            :disabled="linkBusy"
+            @click="tryAndMakeLink"
+          >
+            {{ t('documents.linkTry') }}
+          </button>
+          <p class="text-sm text-slate-600 text-center">{{ t('documents.linkTryHint') }}</p>
+        </template>
         <RouterLink
           :to="{ name: 'plus' }"
           class="block text-center min-h-12 leading-[3rem] rounded-xl border border-brand-500 bg-white hover:bg-brand-50 font-semibold text-brand-800"

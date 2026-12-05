@@ -13,6 +13,8 @@ declare module 'vue-router' {
     guestOnly?: boolean
     /** Only the Azaria support team. The database enforces this too; the guard only keeps the screen tidy. */
     requiresPlatformAdmin?: boolean
+    /** Only an account manager. The database decides; the guard only keeps the screen tidy. */
+    requiresAccountManager?: boolean
     titleKey?: string
   }
 }
@@ -58,6 +60,19 @@ const router = createRouter({
       name: 'shared-document',
       component: () => import('@/features/documents/SharedDocumentView.vue'),
       meta: { titleKey: 'documents.sharedTitle' },
+    },
+    {
+      // An account manager's link. It remembers the code on this phone and leads to sign-up.
+      path: '/join/:code',
+      name: 'join',
+      component: () => import('@/features/referrals/JoinView.vue'),
+      meta: { titleKey: 'join.title' },
+    },
+    {
+      path: '/partner',
+      name: 'partner',
+      component: () => import('@/features/referrals/AccountManagerView.vue'),
+      meta: { requiresAuth: true, requiresAccountManager: true, titleKey: 'partner.title' },
     },
     {
       path: '/about',
@@ -297,11 +312,20 @@ router.beforeEach(async (to) => {
     await business.ensureLoaded()
     if (!business.platformAdmin) return { name: 'home' }
   }
+  if (to.meta.requiresAccountManager) {
+    const business = useBusinessStore()
+    await business.ensureLoaded()
+    if (!business.accountManager) return { name: 'home' }
+  }
   if (to.meta.requiresBusiness) {
     const business = useBusinessStore()
     await business.ensureLoaded()
-    // A support person with no shop of their own lands on the console, not on shop set-up.
-    if (!business.current) return business.platformAdmin ? { name: 'support-console' } : { name: 'onboarding' }
+    // A support person with no shop of their own lands on the console, and an account manager on
+    // their own page, not on shop set-up.
+    if (!business.current) {
+      if (business.platformAdmin) return { name: 'support-console' }
+      return business.accountManager ? { name: 'partner' } : { name: 'onboarding' }
+    }
   }
   return true
 })

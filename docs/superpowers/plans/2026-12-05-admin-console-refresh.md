@@ -157,3 +157,14 @@ Layout, top to bottom:
 ## Order
 
 Tasks 1 and 2 (database) can ship first; the old screens keep working because `listShops` accepts both shapes. Tasks 3–5 are one release. Account managers Task 7 (console tab) should be built after Task 5 so it uses the drawer and table pieces.
+
+## What was built (2026-12-05)
+
+All six tasks are built and checked. Where the build differs from the text above:
+
+- New function names instead of new signatures: `rpc_admin_search_businesses` and `rpc_admin_search_accounts` return `{ total, rows }`. A second `rpc_admin_list_businesses` with more optional values would have made the live console's three-value call ambiguous. The old functions and `rpc_admin_overview` stay until a later drop.
+- Activity: active = an entry in the last 7 days; quiet = has entries, none in the last 7 days; never = no entry. (A1 said 30 days for quiet; one threshold is simpler.)
+- `money.collected_30d` is a list per currency, not one amount.
+- Search runs when the button is pressed, not 300 ms after typing.
+- The line component is `ui/SparkLine.vue` (the linter wants two-word names). The test file is `0026_admin_dashboard.test.sql`.
+- The account manager part of the shop panel is built (superadmin only). An account manager column and filter in the table are not.

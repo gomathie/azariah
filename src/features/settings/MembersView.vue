@@ -63,7 +63,7 @@ function finish() {
 
 <template>
   <PageHeader :title="t('members.title')" :back="!firstVisit" />
-  <section class="p-4 space-y-4 max-w-lg">
+  <section class="p-4 md:p-6 space-y-4 max-w-2xl mx-auto">
     <p class="text-slate-700">{{ t('members.intro') }}</p>
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>

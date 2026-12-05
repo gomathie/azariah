@@ -379,3 +379,17 @@ Shippable stopping points:
 - **After Task 7:** the full feature.
 
 Pushing the migrations to the cloud is a separate step, done with a dry run and the owner's go-ahead.
+
+## What was built (2026-12-05)
+
+Tasks 1 to 8 are built and checked. Where the build differs from the text above, the build wins:
+
+- **One migration**, `20261208000100_account_managers.sql`, and tests `0027_account_managers.test.sql` and `0028_commissions.test.sql`.
+- **Shop set-up:** the old function was renamed to `create_business_core` (body untouched, closed to the browser) and a new nine-value `rpc_create_business_and_owner` calls it. Keeping a six-value function beside a nine-value one, as the amendment said, would have made six-value calls ambiguous.
+- **One field at set-up**, "Who told you about Azaria? (optional)", instead of a code field plus a question. The text is sent as both code and answer; the database links the shop when it is a live code and keeps it as a hint otherwise. No check on blur.
+- **`public_referral_inviter(code)`** replaces `rpc_check_referral_code`. It is open to visitors, because the join page is read before sign-up, and returns `{valid, name}` with a first name only.
+- **Settings in one function:** `rpc_admin_save_commission_settings(default_percent, hold_days, min_payout_minor)` instead of `rpc_admin_set_default_commission`.
+- **Manager's shops:** `rpc_my_referred_shops(p_limit)` returns up to 200 shops sorted by need, with `state` and `plus_days_left`, not a keyset page. `rpc_my_commissions` also returns totals per currency and the last six months.
+- **Payouts:** `rpc_admin_list_payouts()` groups what is past its hold by manager; the console pays a whole group with one transaction number. `rpc_admin_list_commissions` was not needed.
+- **Shop panel:** `rpc_admin_shop_referral(business_id)` feeds an Account manager block where a superadmin assigns, moves, unlinks and sets a shop's rate.
+- **Not built:** `earning_months`, the QR code, the PDF statement, an account manager column in the shops table. The browser test is local only and skipped in CI.

@@ -103,6 +103,18 @@ A shop member can share one invoice or receipt with a customer through a link (`
 - `/r/*` is sent with `X-Robots-Tag: noindex` and `Referrer-Policy: no-referrer`, and the page adds a `robots` noindex tag.
 - The page never shows a stand-in document: a failed or stopped link says so.
 
+## Account managers
+
+Account managers bring shops to Azaria and earn a share when those shops pay for Azaria Plus (ADR-013).
+
+- An account manager is not an admin. `rpc_admin_*` functions refuse them, and they cannot open a shop.
+- They see only: their own code and rate; for each shop they brought, its name, kind, the day it joined, whether it has been used lately, until when it has Plus, and what they earned from it; and their own earnings. No sale, customer, balance or entry, and no shop id.
+- The four tables (`account_managers`, `account_manager_settings`, `shop_referrals`, `commissions`) have no grants and no policies. Only functions touch them.
+- Only a superadmin adds a manager, sets a rate, assigns or moves a shop, records a payout or cancels a share. Each of these is in the audit trail.
+- A share is written only inside `billing_mark_paid`, which no API role can call. The browser cannot create, change or pay a share.
+- `public_referral_inviter(code)` is the one function a visitor without an account may call. For a code in use it returns the manager's first name, and only if they set a name themselves; never an email, and nothing for an unknown code.
+- A link at `/join/<code>` stores the code in the browser for 60 days. It holds no personal data.
+
 ## Isolation
 
 Every business table has `business_id` and row level security. `auto_expose_new_tables` is false, so a new table stays hidden until its grant and policy are written. Tests for the earlier tables are in `supabase/tests/0003_rls.test.sql`.

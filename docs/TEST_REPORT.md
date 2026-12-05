@@ -52,6 +52,20 @@ Date: 2026-11-16. This file records runs that actually happened. A file existing
 
 BILL-4 and BILL-5 were one-off scripts; there is no spec file for them yet.
 
+## Sync reminder, Settings, Plus prompts, Admin console, account managers (2026-12-05)
+
+All on the local stack, branch `develop`, with the work of 2026-12-05 uncommitted.
+
+| ID | Command | Result |
+|---|---|---|
+| SQL-1205 | `supabase test db` | PASS. 28 files, 659 tests. New: `0025_rename_business` (10), `0026_admin_dashboard` (30), `0027_account_managers` (85), `0028_commissions` (55). |
+| UNIT-1205 | `npm run test:unit` | PASS. 33 files, 194 tests. |
+| E2E-1205 | `npx playwright test` | PASS. 62 of 62 (phone and computer). New: `admin-console.spec.ts`, `account-manager.spec.ts`; changed: `offline`, `provisional-receipt`, `settings-and-reports`, `accessibility`. |
+| LINT-1205 | `npm run lint`, `npm run type-check`, `npm run build` | PASS. Lint: 0 errors, 3 warnings (two `test.skip` in CI for the specs that need the local database container, one older conditional in `loans.spec.ts`). |
+| CLOUD-1205 | `supabase db push --dry-run --remote` | Read only. The cloud database lacks five migrations: `20261205000100`, `20261205000200`, `20261206000100`, `20261207000100`, `20261208000100`. Nothing was pushed. |
+
+Not run: a real payment through Paystack (no key yet), so a share has only been earned in SQL tests and never from a live payment. `admin-console.spec.ts` and `account-manager.spec.ts` do not run in CI.
+
 ## Not run
 
 | ID | What is on disk | Status |

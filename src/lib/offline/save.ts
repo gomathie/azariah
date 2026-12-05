@@ -1,4 +1,5 @@
 import { useAuthStore } from '@/stores/auth'
+import { useSyncStore } from '@/stores/sync'
 import { RpcError } from '@/lib/supabase/rpc'
 import type { PendingOperation } from './db'
 import { enqueue } from './queue'
@@ -26,6 +27,8 @@ export async function saveForLater(
     attempts: 0,
     lastError: null,
   })
+  // Let the bar at the top of the app count this entry straight away.
+  void useSyncStore().refresh().catch(() => undefined)
   return { status: 'saved_on_device', clientOperationId: op.id }
 }
 

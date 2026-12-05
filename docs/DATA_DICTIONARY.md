@@ -64,6 +64,23 @@ Audit actions added: `billing.trial_started`, `billing.paid`, `billing.discount_
 
 Transaction kinds added: `loan_received`, `loan_repayment`. Audit actions added: `loan.recorded`, `loan.repaid`. Error codes added: `AZ_EXCEEDS_LOAN`, `AZ_LOAN_HAS_REPAYMENTS`.
 
+### Account managers (2026-12-05)
+
+| Table | What it holds |
+|---|---|
+| `account_manager_settings` | One row: `default_percent` (5), `hold_days` (14), `min_payout_minor` (5000). |
+| `account_managers` | `user_id`, `code` (4 to 12 capitals and digits, unique), `percent` (null follows the default), `active`, `note`, `added_by`. |
+| `shop_referrals` | One row per shop at most: `business_id`, `account_manager_id` (null when only a hint is kept), `percent` (null follows the manager), `source` (`code`, `link`, `admin`), `heard_from` (what the owner typed at set-up), `assigned_by`, `assigned_at`. |
+| `commissions` | One row per paid payment of a linked shop: `payment_id` (unique), `account_manager_id`, `business_id`, `base_amount_minor`, `percent`, `amount_minor`, `currency_code`, `status` (`owed`, `paid_out`, `cancelled`), `payable_at`, `paid_out_at`, `paid_out_by`, `payout_reference`, `cancel_reason`. |
+
+All four are closed to the API. Audit actions added: `account_manager.saved`, `.activated`, `.deactivated`, `.settings_saved`, `shop.referred`, `shop.referral_changed`, `commission.shop_rate_set`, `commission.earned`, `commission.paid_out`, `commission.cancelled`. Error code added: `AZ_CODE_TAKEN`.
+
+### Other additions of 2026-12-05
+
+- `rpc_update_business_name(p_client_operation_id, p_business_id, p_name)`: the owner corrects the shop's name. Audit action `business.renamed`. Papers already issued keep the name they were issued with.
+- `rpc_admin_dashboard()`, `rpc_admin_search_businesses(...)`, `rpc_admin_search_accounts(...)`: reads for the Admin console. Index `transactions_day_business_idx (business_date, business_id)`. The older `rpc_admin_overview`, `rpc_admin_list_businesses` and `rpc_admin_list_accounts` are still there and can be dropped once the new console is live.
+- A shop's activity, everywhere: **active** = an entry in the last 7 days; **quiet** = has entries, none in the last 7 days; **never** = no entry.
+
 ## Status
 
 - Transaction status: `posted` or `reversed`. A reversal is a new posted transaction of kind `reversal`. The original becomes `reversed`.

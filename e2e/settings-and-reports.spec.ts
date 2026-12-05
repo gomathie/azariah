@@ -72,3 +72,34 @@ test('a sale shows in the sales report, which downloads as PDF and Excel', async
   const [excel] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download Excel' }).click()])
   expect(excel.suggestedFilename()).toMatch(/\.xlsx$/)
 })
+
+test('settings are grouped, and the owner can correct the shop name and their own name', async ({ page }) => {
+  await signUpAndCreateBusiness(page, 'Sunrise Mni Mart')
+  await page.goto('/settings')
+  for (const group of ['Your shop', 'Azaria Plus', 'This phone', 'You', 'Help', 'Your records']) {
+    await expect(page.getByRole('heading', { level: 2, name: group, exact: true })).toBeVisible()
+  }
+  await expect(page.getByTestId('group-plus')).toContainText('Free for now')
+
+  await page.getByRole('link', { name: /Shop details/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Shop details' })).toBeVisible()
+  await expect(page.getByText('Ghana', { exact: true })).toBeVisible()
+  await page.getByLabel('Shop name').fill('Sunrise Mini Mart')
+  await page.getByRole('button', { name: 'Save name' }).click()
+  await expect(page.getByText('Name saved.')).toBeVisible()
+  await page.reload()
+  await expect(page.getByLabel('Shop name')).toHaveValue('Sunrise Mini Mart')
+
+  await page.goto('/settings/profile')
+  await page.getByLabel('Your name').fill('Ama Serwaa')
+  await page.getByRole('button', { name: 'Save name' }).click()
+  await expect(page.getByText('Name saved.')).toBeVisible()
+
+  await page.getByLabel('New password', { exact: true }).fill('password-456')
+  await page.getByLabel('Type the new password again').fill('password-457')
+  await page.getByRole('button', { name: 'Update password' }).click()
+  await expect(page.getByText('The two passwords are not the same.')).toBeVisible()
+  await page.getByLabel('Type the new password again').fill('password-456')
+  await page.getByRole('button', { name: 'Update password' }).click()
+  await expect(page.getByText('Password changed.')).toBeVisible()
+})

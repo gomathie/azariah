@@ -344,3 +344,44 @@ Protected decisions are listed in `AGENTS.md`; design context is in `docs/archit
 - **Watch:** do not add `loan_received` to "money received" or `loan_repayment` to spending. Do not store what is owed. A new report that sums by kind must decide on purpose where loans go.
 - **Verification:** SQL suite 24 files, 479 tests; `0024_loans.test.sql` (42), two refusals added to `0016`, hostile text added to `0017`. Unit: `loanMath.spec.ts`, `HomeView.spec.ts`. Browser: `e2e/loans.spec.ts` on phone and computer.
 - **Rollback:** remove the routes, the Add menu line and the Home card; the tables and kinds can stay unused. Dropping them needs a migration that first removes any loan entries.
+
+## 2026-12-05: nothing left on the phone (sync reminder)
+
+- **Why:** the owner asked that a person be prompted to synchronise so entries saved offline are not lost.
+- **How:** `src/lib/offline/reminder.ts` decides one state; `SyncReminder.vue` in `App.vue` shows it on every screen and starts a send when the app opens, comes back online or comes to the front. Sign-out tries to send first, then asks. See `docs/OFFLINE_SYNC.md`.
+- **Trade-off:** sending is still foreground only (ADR-006). An entry saved offline on a phone that is never opened again online is still at risk; the bar shortens that time, it cannot remove it.
+- **Verification:** `reminder.spec.ts`; `e2e/offline.spec.ts` (auto-send, the question at sign-out); `e2e/provisional-receipt.spec.ts` without a manual Sync.
+- **Rollback:** remove `<SyncReminder />` from `App.vue`.
+
+## 2026-12-05: Settings, Profile and the Azaria Plus prompts
+
+- **Why:** the owner asked for tidier Settings and Profile pages and for ways to encourage paid use.
+- **How:** plan `docs/superpowers/plans/2026-12-05-settings-and-plus.md`. Grouped Settings (`SettingsRow.vue`), Profile about the person (name, password), Shop details with a name the owner can correct (migration `20261207000100_rename_business.sql`). One function, `plusPrompt()`, decides whether any Plus prompt shows: a card on Home, the trial offered in place on a receipt, a fuller upgrade screen.
+- **Decisions taken while the owner was away:** the Home card appears once the shop has 5 entries (the plan said 20; 5 is what Home already loads, so no extra read). Nothing new was put behind Plus. No prompt while payments are off, to staff, or within 30 days of "Not now".
+- **Watch:** `PLUS_BENEFITS` in `benefits.ts` must list only what is built. Add a line in the same change that ships a Plus feature.
+- **Verification:** `plusPrompt.spec.ts`, `password.spec.ts`, `SettingsView.spec.ts`, `0025_rename_business.test.sql`, `e2e/settings-and-reports.spec.ts`.
+
+## 2026-12-05: Admin console refresh
+
+- **Why:** the owner asked for a review of the admin panel and a modern dashboard and shops view.
+- **How:** plan `docs/superpowers/plans/2026-12-05-admin-console-refresh.md`. Migration `20261206000100_admin_dashboard.sql` adds three read functions and one index. Screens rebuilt from small pieces in `src/features/support/ui/`; `ShopDrawer.vue` is the one place a shop is acted on.
+- **Live data:** the migration only adds. The new functions have new names (`rpc_admin_dashboard`, `rpc_admin_search_businesses`, `rpc_admin_search_accounts`) because a second function with the old name and more optional values would make the live console's calls ambiguous. The old three stay until a later migration drops them. The lists fall back to the old functions when the new ones are missing; the Overview shows an error until the migration is pushed, so push the database before the site.
+- **Decisions:** "quiet" means entries but none in the last 7 days (the plan said 30; one threshold is easier to explain). Search runs on the button, not while typing. Money figures only for admins with the billing right.
+- **Verification:** `0026_admin_dashboard.test.sql` (30), `console.spec.ts`, `e2e/admin-console.spec.ts` (local only: it makes a throwaway account a superadmin through the local database container, and is skipped in CI).
+
+## 2026-12-05: account managers
+
+- **Why:** the owner's requests of 2026-12-01 and 2026-12-05. See ADR-013 for the rules.
+- **How:** one migration, `20261208000100_account_managers.sql`: four closed tables, the superadmin functions, the manager's three read functions, `public_referral_inviter` for the join page, one line added to `billing_mark_paid` with the replace pattern, and shop set-up wrapped (the old function renamed to `create_business_core`, body untouched). Screens: `/join/:code`, one optional field at set-up, `/partner`, an **Account managers** section in the console and a block in the shop panel.
+- **Decisions taken while the owner was away:** one optional field at set-up ("Who told you about Azaria?") instead of a code field plus a question; the database decides whether the text is a code. Payouts are recorded per manager for everything that is past its hold, with a transaction number, not row by row. The join page shows the inviter's first name only if they set a name themselves.
+- **Not built:** a QR code (would add a dependency), a PDF statement (the page has a month-by-month list), a limit on earning months, an account manager column in the shops table.
+- **Watch:** `billing_mark_paid` is patched by text; a later migration that rewrites it must keep the `record_commission` line (test `0028` fails if it goes). `create_business_core` must stay closed to the browser (test `0027`). Never return a `business_id` from an `rpc_my_*` function.
+- **Push order:** database first, then the site. The new site sends the extra set-up values only when the person typed something, so it also works against the old database, except that a typed answer would be refused there.
+- **Verification:** `0027_account_managers.test.sql` (85), `0028_commissions.test.sql` (55), `referral.spec.ts`, `AccountManagerView.spec.ts`, `AccountManagersPanel.spec.ts`, `e2e/account-manager.spec.ts` (local only, skipped in CI).
+- **Rollback:** remove the routes, the console section and the set-up field. To stop shares being written, turn every manager off. The tables can stay unused.
+
+## 2026-12-05: Twi rewritten in Asante Twi
+
+- **Why:** the owner asked for proper Asante Twi and correct grammar.
+- **How:** `src/i18n/tw.json` and the Twi blocks of the welcome page use Asante forms (twerɛ, deɛ, berɛ, -foɔ, firi, hunu, yei, aseɛ) and one word per idea throughout.
+- **Limit:** written from dictionaries and grammars by a non-speaker. A native Asante speaker must read it before it is relied on. Terms most worth checking: "Akawnt sohwɛfoɔ" (account manager), "kyɛfa" (share, rate), "mfɛntom" (interest), "Nkyekyɛmu" (category), "Wura mu" (sign in), "sikakorabea" (bank).

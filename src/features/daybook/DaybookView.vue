@@ -67,6 +67,14 @@ async function loadMore() {
 
 watch(() => business.current?.id, () => void loadFirst(), { immediate: true })
 
+// Entries saved on this phone are also sent by the app itself (see SyncReminder); show them when they land.
+watch(
+  () => sync.syncing,
+  (now, before) => {
+    if (before && !now) void loadFirst()
+  },
+)
+
 async function syncNow() {
   const report = await sync.syncNow()
   banner.value = report.needsAttention > 0 ? t('sync.needsAttention') : t('sync.synced')

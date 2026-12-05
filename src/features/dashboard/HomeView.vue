@@ -7,6 +7,7 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import AppIcon, { type IconName } from '@/components/ui/AppIcon.vue'
 import SummaryCard from '@/features/dashboard/SummaryCard.vue'
 import EntryRow from '@/features/daybook/EntryRow.vue'
+import PlusPromptCard from '@/features/billing/PlusPromptCard.vue'
 import { getDaybook, type DaybookRow } from '@/features/daybook/api'
 import { getDashboard, type DashboardSummary } from '@/features/dashboard/api'
 import { useBusinessStore } from '@/stores/business'
@@ -113,6 +114,9 @@ watch(
           {{ item.label }}
         </RouterLink>
       </nav>
+
+      <!-- At most one quiet mention of Plus, and only for an owner whose shop is in real use. -->
+      <PlusPromptCard v-if="role === 'owner'" :entry-count="recent.length" />
 
       <div class="flex gap-2" role="group" :aria-label="t('dashboard.periodLabel')">
         <button

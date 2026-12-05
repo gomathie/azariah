@@ -93,7 +93,9 @@
     "currency": "Sika",
     "timezone": "Berɛ mpɔtam",
     "create": "Bue adwuma no",
-    "created": "Wo adwuma no ayɛ krado. Twerɛ wo adetɔn a ɛdi kan!"
+    "created": "Wo adwuma no ayɛ krado. Twerɛ wo adetɔn a ɛdi kan!",
+    "toldBy": "Hwan na ɔkaa Azaria ho asɛm kyerɛɛ wo? (ɛnyɛ ɔhyɛ)",
+    "toldByHint": "Ne koodu, ne din anaa ne fon nɔma."
   },
   "business": {
     "switch": "Sesa adwuma",
@@ -301,7 +303,14 @@
     "needsAttention": "Ɛhia sɛ wohwɛ",
     "pending": "{count} retwɛn sɛ ɛbɛkɔ",
     "syncNow": "Soma kɔ seesei",
-    "warning": "Deɛ wɔakora wɔ fon yi so bɛtumi ayera sɛ wopopa browser no mu nneɛma anaa fon no yera a. Soma kɔ ntɛm berɛ a intanɛt bɛba."
+    "warning": "Deɛ wɔakora wɔ fon yi so bɛtumi ayera sɛ wopopa browser no mu nneɛma anaa fon no yera a. Soma kɔ ntɛm berɛ a intanɛt bɛba.",
+    "remindOffline": "Asɛm {count} wɔ fon yi nko ara so. Sɛ intanɛt san ba a ɛbɛkɔ. | Nsɛm {count} wɔ fon yi nko ara so. Sɛ intanɛt san ba a ɛbɛkɔ.",
+    "remindSending": "Yɛresoma nsɛm a woakora no…",
+    "remindSend": "Asɛm {count} wɔ fon yi nko ara so. | Nsɛm {count} wɔ fon yi nko ara so.",
+    "remindSendNow": "Soma seesei",
+    "remindLook": "Asɛm {count} antumi ankɔ. | Nsɛm {count} antumi ankɔ.",
+    "remindSeeWhy": "Hwɛ deɛ nti",
+    "signOutWarn": "Asɛm {count} wɔ fon yi nko ara so a ɛnkɔɔ ɛ. Sɛ wofiri mu seesei a, ɛbɛtena fon yi so kɔsi sɛ wobɛsan awura mu wɔ ha. Wopɛ sɛ wofiri mu ara? | Nsɛm {count} wɔ fon yi nko ara so a ɛnkɔɔ ɛ. Sɛ wofiri mu seesei a, ɛbɛtena fon yi so kɔsi sɛ wobɛsan awura mu wɔ ha. Wopɛ sɛ wofiri mu ara?"
   },
   "settings": {
     "title": "Nhyehyɛeɛ",
@@ -309,23 +318,55 @@
     "members": "Nnipa ne fon",
     "privacy": "Kokoamsɛm ne nsɛm a wɔakora",
     "export": "Twe me nsɛm nyinaa",
-    "plus": "Azaria Plus"
+    "plus": "Azaria Plus",
+    "groups": {
+      "shop": "Wo sotɔɔ",
+      "plus": "Azaria Plus",
+      "phone": "Fon yi",
+      "you": "Wo",
+      "help": "Mmoa",
+      "records": "Wo nsɛm"
+    },
+    "shopDetails": "Sotɔɔ no ho nsɛm",
+    "shopDetailsHint": "Din, fon, akwan a adetɔfoɔ fa so tua",
+    "membersHint": "Wɔn a wɔtumi de sotɔɔ yi di dwuma",
+    "accountsHint": "Nsam sika, Mobile Money ne sikakorabea",
+    "plusFree": "Ɛyɛ kwa seesei",
+    "plusUntil": "Kɔsi {date}",
+    "plusTry": "Sɔ hwɛ kwa",
+    "plusOff": "Ɛnyɛ adwuma",
+    "language": "Kasa",
+    "saved": "Deɛ wɔakora wɔ fon yi so",
+    "savedNone": "Ne nyinaa akɔ",
+    "exportHint": "Sotɔɔ yi mu nsɛm nyinaa bi a wode bɛsie"
   },
   "businessSettings": {
-    "title": "Adwuma no nhyehyɛeɛ",
-    "name": "Adwuma no din",
+    "title": "Sotɔɔ no ho nsɛm",
+    "name": "Sotɔɔ no din",
     "country": "Ɔman",
     "currency": "Sika",
     "timezone": "Berɛ mpɔtam",
     "phone": "Sotɔɔ fon nɔma",
     "phoneHint": "Ɛbɛda adi wɔ wo nkrataa so. Gya hɔ saa sɛ wompɛ a.",
     "savePhone": "Kora fon nɔma",
-    "phoneSaved": "Wɔakora fon nɔma no. Ɛda adi wɔ wo nkrataa so seesei."
+    "phoneSaved": "Wɔakora fon nɔma no. Ɛda adi wɔ wo nkrataa so seesei.",
+    "saveName": "Kora din no",
+    "nameSaved": "Wɔakora din no. Invoice ne risiti a woayɛ dada no kura din dada no.",
+    "nameInvalid": "Twerɛ din a ɛyɛ ntwerɛdeɛ 1 kɔsi 120.",
+    "kind": "Sotɔɔ ko",
+    "timeOf": "{city} berɛ"
   },
   "profile": {
     "title": "Me ho nsɛm",
     "email": "Email",
-    "language": "Kasa"
+    "language": "Kasa",
+    "name": "Wo din",
+    "saveName": "Kora din no",
+    "nameSaved": "Wɔakora din no.",
+    "password": "Sesa password",
+    "passwordAgain": "Twerɛ password foforo no bio",
+    "passwordMismatch": "Password mmienu no nyɛ pɛ.",
+    "passwordSaved": "Wɔasesa password no."
   },
   "members": {
     "title": "Nnipa ne fon",
@@ -437,7 +478,9 @@
     "sharedMissingHint": "Ebia sotɔɔ no agyae, anaa wɔantwerɛ no yie. Ka kyerɛ sotɔɔ no ma wɔnsoma bio.",
     "sharedOffline": "Intanɛt nni hɔ",
     "sharedOfflineHint": "Hwɛ wo intanɛt na bue link no bio.",
-    "sharedFooter": "Wɔde azariabooks.com akyɛ"
+    "sharedFooter": "Wɔde azariabooks.com akyɛ",
+    "linkTry": "Sɔ hwɛ kwa nnafua 14",
+    "linkTryHint": "Wontua hwee seesei. Wɔyɛ link no ntɛm ara."
   },
   "errors": {
     "generic": "Biribi ankɔ yie. Yɛsrɛ wo san sɔ hwɛ.",
@@ -461,7 +504,8 @@
     "AZ_ACCOUNT_HAS_MONEY": "Sika da so wɔ mu. Fa kɔ akawnt foforo so kan (Sika akorae, afei Yi sika kɔ baabi), na afei dum.",
     "AZ_PLUS_REQUIRED": "Yei hia Azaria Plus. Hwɛ Azaria Plus wɔ Nhyehyɛeɛ mu.",
     "AZ_EXCEEDS_LOAN": "Yei boro deɛ aka sɛ wotua wɔ bosea no so.",
-    "AZ_LOAN_HAS_REPAYMENTS": "Woatua bosea yi bi. Twa sika a woatua no mu kan, ansa na woatwa bosea no mu."
+    "AZ_LOAN_HAS_REPAYMENTS": "Woatua bosea yi bi. Twa sika a woatua no mu kan, ansa na woatwa bosea no mu.",
+    "AZ_CODE_TAKEN": "Akawnt sohwɛfoɔ foforo de koodu yi di dwuma dada."
   },
   "add": {
     "everyday": "Da biara",
@@ -624,29 +668,135 @@
     "shopPaymentsFollow": "San kɔ deɛ obiara wɔ so",
     "overview": "Nsɛm tiawa",
     "about": {
-      "overview": "Sɛdeɛ Azaria rekɔ so ɛnnɛ.",
-      "shops": "Hwehwɛ sotɔɔ a wobɛboa. Berɛ biara a wobue sotɔɔ no wɔtwerɛ to hɔ, na ne wura bɛtumi ahunu.",
+      "overview": "Deɛ asesa, ne deɛ ɛhia sɛ obi hwɛ.",
+      "shops": "Hwehwɛ sotɔɔ, na mia so na bue anaa yɛ ho biribi. Berɛ biara a wobue sotɔɔ no wɔtwerɛ to hɔ, na ne wura bɛtumi ahunu.",
       "accounts": "Obiara a watwerɛ ne din, ɔwɔ sotɔɔ anaa ɔnni bi.",
       "discounts": "Koodu a ɛte Azaria Plus boɔ so.",
       "payments": "Bue anaa to akatua mu ma obiara, na hyɛ boɔ.",
-      "admins": "Wɔn a wɔwɔ mmoa kuo no mu ne deɛ obiara bɛtumi ayɛ."
+      "admins": "Wɔn a wɔwɔ mmoa kuo no mu ne deɛ obiara bɛtumi ayɛ.",
+      "managers": "Wɔn a wɔde sotɔɔ ba Azaria na wɔnya kyɛfa berɛ a saa sotɔɔ no tua ka."
     },
     "stats": {
+      "on": "ABUE",
+      "off": "ATO MU"
+    },
+    "activity": {
+      "active": "Ɛreyɛ adwuma",
+      "quiet": "Ayɛ dinn",
+      "never": "Ɛnhyɛɛ aseɛ"
+    },
+    "filters": {
+      "activity": "Adwumayɛ",
+      "plan": "Plus",
+      "status": "Tebea",
+      "show": "Kyerɛ",
+      "plus": "Ɛwɔ Plus",
+      "free": "Enni Plus",
+      "open": "Abue",
+      "noShop": "Sotɔɔ nni hɔ ɛ",
+      "unconfirmed": "Wɔnsii email so dua"
+    },
+    "cols": {
+      "shop": "Sotɔɔ ne ne wura",
+      "kind": "Sotɔɔ ko",
+      "activity": "Adwumayɛ",
+      "plus": "Plus kɔsi",
+      "signedUp": "Da a ɔtwerɛɛ ne din"
+    },
+    "shopCount": "Sotɔɔ {n} | Sotɔɔ {n}",
+    "accountCount": "Akawnt {n} | Akawnt {n}",
+    "dash": {
+      "attention": "Deɛ ɛhia sɛ wohwɛ",
+      "see": "Hwɛ",
+      "notStarted": "Sotɔɔ {n} atwerɛ ne din nanso ɛnhyɛɛ aseɛ | Sotɔɔ {n} atwerɛ wɔn din nanso wɔnhyɛɛ aseɛ",
+      "noShop": "Akawnt {n} nni sotɔɔ | Akawnt {n} nni sotɔɔ",
+      "pending": "Akatua {n} atwɛn aboro da koro | Akatua {n} atwɛn aboro da koro",
+      "ending": "Sotɔɔ {n} Plus bɛba awieeɛ nnawɔtwe yi | Sotɔɔ {n} Plus bɛba awieeɛ nnawɔtwe yi",
       "shops": "Sotɔɔ",
-      "thisWeek": "+{n} nnawɔtwe yi",
-      "activeShops": "Sotɔɔ a ɛreyɛ adwuma",
-      "activeShopsNote": "Wɔtwerɛɛ biribi nnawɔtwe yi",
-      "suspended": "Wɔagyina",
       "accounts": "Akawnt",
-      "noShop": "Sotɔɔ biara nni hɔ",
-      "noShopNote": "Wɔtwerɛɛ din, wɔanwie",
-      "paid": "Sotɔɔ a atua ka",
+      "active": "Ɛreyɛ adwuma nnawɔtwe yi",
+      "activeHint": "Wɔatwerɛ biribi nnanson a atwam yi mu",
+      "activeLine": "Sotɔɔ a wɔtwerɛɛ biribi da biara, nnafua 30 a atwam",
+      "newShopsLine": "Sotɔɔ foforo da biara, nnafua 30 a atwam",
+      "newThisWeek": "{n} foforo nnawɔtwe yi",
+      "moreThanLastWeek": "{n} aboro nnawɔtwe a atwam",
+      "fewerThanLastWeek": "{n} asi fam sen nnawɔtwe a atwam",
+      "collected": "Sika a aba nnafua 30 mu",
+      "collectedHint": "Akatua {paid} · Sotɔɔ {plus} wɔ Plus",
       "payments": "Akatua",
       "on": "ABUE",
       "off": "ATO MU",
-      "paymentsOnNote": "Sotɔɔ tua ka",
-      "paymentsOffNote": "Kwa ma obiara",
-      "team": "Kuo"
+      "paymentsOnHint": "Sotɔɔ tua Plus ho ka",
+      "paymentsOffHint": "Kwa ma obiara",
+      "newShops30": "Sotɔɔ foforo, nnafua 30 a atwam",
+      "newest": "Sotɔɔ a ɛyɛ foforo koraa",
+      "small": "{suspended} wɔagyina so · {quiet} ayɛ dinn · {never} nhyɛɛ aseɛ · {team} wɔ kuo no mu"
+    },
+    "managers": "Akawnt sohwɛfoɔ",
+    "am": {
+      "one": "Akawnt sohwɛfoɔ",
+      "toPay": "Deɛ ɛsɛ sɛ wɔtua",
+      "toPayHelp": "Kyɛfa a ne twɛn nna atwam. Fa Mobile Money anaa sikakorabea tua onipa no, na twerɛ no wɔ ha ne transaction nɔma no.",
+      "nothingToPay": "Hwee nni hɔ a ɛsɛ sɛ wɔtua nnɛ.",
+      "payCount": "Akatua {count} | Akatua {count}",
+      "belowMin": "Ɛnnuruu deɛ ɛsua koraa",
+      "reference": "Transaction nɔma",
+      "referenceHint": "Deɛ ɛfiri Mobile Money anaa sikakorabea no.",
+      "markPaid": "Hyɛ no nso sɛ wɔatua",
+      "confirmPay": "Twerɛ sɛ wɔatua {name} {amount}? Wontumi nsesa yei bio.",
+      "paid": "Wɔatwerɛ: wɔatua {name} {amount}.",
+      "showRows": "Kyerɛ akatua biara",
+      "hideRows": "Fa akatua no sie",
+      "cancel": "Twa kyɛfa yi mu",
+      "cancelWhy": "Adɛn nti na wɔretwa kyɛfa yi mu? (sɛ: wɔsan de akatua no maeɛ)",
+      "cancelled": "Wɔatwa kyɛfa no mu.",
+      "hints": "Sotɔɔ a wɔbɔɔ obi din",
+      "hintsHelp": "Sotɔɔ yi nni akawnt sohwɛfoɔ, nanso wura no kaa deɛ ɔkaa Azaria ho asɛm kyerɛɛ no.",
+      "theySaid": "Mfitiaseɛ no ɔkaa sɛ:",
+      "manager": "Akawnt sohwɛfoɔ",
+      "choose": "Paw…",
+      "noManager": "Akawnt sohwɛfoɔ biara nni hɔ",
+      "assign": "Fa ma",
+      "assigned": "{name} wɔ akawnt sohwɛfoɔ seesei.",
+      "change": "Sesa",
+      "reason": "Deɛ nti (wɔde sie)",
+      "none": "Akawnt sohwɛfoɔ biara nni hɔ.",
+      "codeIs": "Koodu {code}",
+      "rateDefault": "{percent}% (deɛ ɛwɔ hɔ ma obiara)",
+      "rateOwn": "{percent}% (ɔno ara deɛ)",
+      "shopCount": "Sotɔɔ {count} | Sotɔɔ {count}",
+      "moneyLine": "Ɛsɛ sɛ wɔtua {payable} · ɛretwɛn {waiting} · wɔatua {paid}",
+      "nothingYet": "Ɔnnyaa hwee",
+      "activeSwitch": "{name} yɛ akawnt sohwɛfoɔ",
+      "on": "ABUE",
+      "off": "ATO MU",
+      "confirmOff": "To {name} mu? Ne koodu renyɛ adwuma bio na ɔrennya hwee foforo. Deɛ wanya dada no da hɔ.",
+      "turnedOn": "Akawnt sohwɛfoɔ no abue bio.",
+      "turnedOff": "Wɔato akawnt sohwɛfoɔ no mu.",
+      "changeRate": "Sesa kyɛfa no",
+      "rate": "Kyɛfa (%)",
+      "rateHint": "Gyae hɔ kwa na fa deɛ ɛwɔ hɔ ma obiara.",
+      "rateInvalid": "Twerɛ kyɛfa firi 0 kɔsi 50, sɛ 5 anaa 7.5.",
+      "add": "Fa akawnt sohwɛfoɔ ka ho",
+      "code": "Koodu",
+      "codeHint": "Ntwerɛdeɛ ne nɔma 4 kɔsi 12. Gyae hɔ kwa na yɛbɛyɛ baako.",
+      "saved": "Wɔasie.",
+      "rules": "Mmara ma obiara",
+      "defaultRate": "Kyɛfa ma obiara (%)",
+      "defaultRateHint": "Ma sohwɛfoɔ anaa sotɔɔ a ɛnni ne deɛ.",
+      "holdDays": "Twɛn nna",
+      "holdDaysHint": "Nna a ɛtwam wɔ akatua akyi ansa na wɔatumi atua ne kyɛfa.",
+      "minPayout": "Akatua a ɛsua koraa",
+      "minPayoutHint": "Sika nketewa no boa ano.",
+      "rulesInvalid": "Hwɛ nneɛma mmiɛnsa no: kyɛfa firi 0 kɔsi 50, twɛn nna firi 0 kɔsi 90, ne sika dodoɔ.",
+      "confirmRules": "Sie mmara yi? Akatua a wɔatua dada no kura kyɛfa a wɔde nyaeɛ no mu.",
+      "rulesSaved": "Wɔasie mmara no.",
+      "shopNone": "Sotɔɔ yi nni akawnt sohwɛfoɔ.",
+      "shopRateFollows": "Ɔnya {percent}% firi sotɔɔ yi mu (sohwɛfoɔ no kyɛfa)",
+      "shopRateOwn": "Ɔnya {percent}% firi sotɔɔ yi mu (wɔahyɛ ama sotɔɔ yi)",
+      "shopRate": "Kyɛfa ma sotɔɔ yi (%)",
+      "shopRateHint": "Gyae hɔ kwa na fa sohwɛfoɔ no kyɛfa.",
+      "futureOnly": "Yei sesa akatua a ɛbɛba nko ara."
     }
   },
   "home": {
@@ -716,7 +866,41 @@
     "returnUnknown": "Yɛanhunu saa akatua yi.",
     "back": "San kɔ Azaria Plus",
     "freeForNow": "Azaria yɛ kwa seesei. Ɛho nhia sɛ wotua hwee, na biribiara abue ama wo sotɔɔ.",
-    "freeForNowLater": "Sɛ akatua firi aseɛ a, wobɛhunu boɔ no wɔ ha kan."
+    "freeForNowLater": "Sɛ akatua firi aseɛ a, wobɛhunu boɔ no wɔ ha kan.",
+    "benefitsTitle": "Deɛ Plus de ma wo",
+    "benefits": {
+      "customerLinks": {
+        "title": "Link ma wo odetɔni",
+        "body": "Soma invoice anaa risiti sɛ link a ɛyɛ kokoam. Wo odetɔni bue wɔ fon biara so na ɔtumi twe."
+      }
+    },
+    "alwaysFree": "Ɛyɛ kwa daa, sɛ wowɔ Plus oo, wonni bi oo: adetɔn ne ɛka a wotwerɛ, wɔn a wɔde wo ka, da biara nwoma, amanneɛbɔ, ne wo nsɛm a wotwe.",
+    "trialNoPay": "Wontua hwee seesei. Sɛ ɛba awieeɛ a, wɔnnye hwee.",
+    "perDay": "bɛyɛ {price} da koro",
+    "saves": "ɛte so {price}",
+    "prompt": {
+      "notNow": "Ɛnyɛ seesei",
+      "trial": {
+        "title": "Sɔ Azaria Plus hwɛ kwa nnafua 14",
+        "body": "Soma invoice ne risiti ma adetɔfoɔ sɛ link. Wontua hwee seesei.",
+        "action": "Hwɛ Plus"
+      },
+      "pay": {
+        "title": "Azaria Plus",
+        "body": "Soma invoice ne risiti ma adetɔfoɔ sɛ link.",
+        "action": "Hwɛ Plus"
+      },
+      "ending": {
+        "title": "Aka kakra na wo Plus aba awieeɛ",
+        "body": "Tua bio na kɔ so soma adetɔfoɔ link.",
+        "action": "Tua bio"
+      },
+      "grace": {
+        "title": "Wo Plus berɛ aba awieeɛ",
+        "body": "Plus bɛyɛ adwuma nna kakra bio. Tua bio na ɛnkɔ so.",
+        "action": "Tua bio"
+      }
+    }
   },
   "payMethods": {
     "title": "Akwan a wɔfa so tua wo",
@@ -769,5 +953,54 @@
     "splitInterest": "Wɔtwerɛ {amount} sɛ ɛka a woatua (Loan interest).",
     "interestTooMuch": "Mfɛntom no ntumi nsen deɛ wotuaeɛ.",
     "tooMuch": "Yei boro {amount} a aka sɛ wotua no. Sɛ deɛ ɛboro so no yɛ mfɛntom anaa ka foforo a, twerɛ no sɛ mfɛntom."
+  },
+  "join": {
+    "title": "Wɔato nsa afrɛ wo aba Azaria",
+    "invitedBy": "{name} ato nsa afrɛ wo aba Azaria",
+    "intro": "Twerɛ wo sotɔɔ nsɛm wɔ wo fon so: adetɔn, sika a wosɛe ne wɔn a wɔde wo ka. Mfitiaseɛ yɛ kwa.",
+    "start": "Hyɛ aseɛ kwa",
+    "haveAccount": "Mewɔ akawnt dada"
+  },
+  "partner": {
+    "title": "Akawnt sohwɛfoɔ",
+    "yourCode": "Wo koodu",
+    "shareWhatsApp": "Fa kɔ WhatsApp so",
+    "copyLink": "Fa link no",
+    "copied": "Woafa",
+    "howItWorks": "Sotɔɔ a ɛde wo link twerɛ ne din, anaa ɛtwerɛ wo koodu wɔ mfitiaseɛ no, yɛ wo deɛ.",
+    "shareMessage": "Fa Azaria twerɛ wo sotɔɔ nsɛm wɔ wo fon so. Mfitiaseɛ yɛ kwa: {link}",
+    "paymentsOff": "Sotɔɔ ntua Azaria Plus ho ka seesei, enti wonnyaa hwee. Sotɔɔ a wode ba seesei da so yɛ wo deɛ.",
+    "earned": "Deɛ wonya",
+    "rate": "Wonya {percent}% wɔ deɛ wo sotɔɔ tua ma Azaria Plus mu.",
+    "payable": "Ɛsɛ sɛ wɔtua",
+    "waiting": "Ɛretwɛn",
+    "paidOut": "Wɔatua wo",
+    "rules": "Deɛ wonya twɛn da {days} ansa na wɔatumi atua. Yɛtua berɛ a ɛduru {min}. | Deɛ wonya twɛn nnafua {days} ansa na wɔatumi atua. Yɛtua berɛ a ɛduru {min}.",
+    "shops": "Sotɔɔ a wode baeɛ",
+    "noShops": "Sotɔɔ biara nni hɔ. Fa wo link ma nkurɔfoɔ na fa deɛ ɛdi kan bra.",
+    "joined": "Ɛbaa {date}",
+    "state": {
+      "active": "Ɛde reyɛ adwuma",
+      "quiet": "Ayɛ dinn",
+      "never": "Ɛnhyɛɛ aseɛ"
+    },
+    "plusEnds": "Aka da {days} na Plus aba awieeɛ | Aka nnafua {days} na Plus aba awieeɛ",
+    "plusUntil": "Plus kɔsi {date}",
+    "noPlus": "Plus nni hɔ",
+    "earnedFromShop": "Woanya {amount} · wo kyɛfa {percent}%",
+    "remind": "Twerɛ wɔ WhatsApp so",
+    "shopsShown": "Sotɔɔ {shown} na ɛda hɔ wɔ {total} mu.",
+    "nudgeRenew": "Agoo. Aka da {days} na {shop} Azaria Plus aba awieeɛ. Tua bio wɔ ha: {link} | Agoo. Aka nnafua {days} na {shop} Azaria Plus aba awieeɛ. Tua bio wɔ ha: {link}",
+    "nudgeStart": "Agoo. {shop} ayɛ krado wɔ Azaria so. Twerɛ wo adetɔn a ɛdi kan nnɛ: {link}",
+    "nudgeQuiet": "Agoo. Akyɛ a {shop} ntwerɛɛ hwee wɔ Azaria so. Bue wɔ ha: {link}",
+    "byMonth": "Bosome biara",
+    "monthPaid": "Wɔatua wo: {amount}",
+    "recent": "Deɛ wonyaeɛ biara",
+    "shareOf": "{percent}% wɔ {amount} mu",
+    "rowPaid": "Wɔtuaa wo {date} · {reference}",
+    "rowCancelled": "Wɔatwa mu: wɔsan de sotɔɔ no akatua maa no",
+    "rowWaiting": "Wɔbɛtumi atua firi {date}",
+    "rowPayable": "Ɛsɛ sɛ wɔtua",
+    "more": "Kyerɛ pii"
   }
 }

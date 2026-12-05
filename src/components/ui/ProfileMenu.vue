@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { onClickOutside, onKeyStroke } from '@vueuse/core'
 import { useAuthStore } from '@/stores/auth'
 import { useBusinessStore } from '@/stores/business'
+import { useSyncStore } from '@/stores/sync'
 import InstallApp from '@/components/ui/InstallApp.vue'
 
 const { t } = useI18n()
@@ -45,6 +46,8 @@ async function switchShop(id: string) {
 
 async function signOut() {
   close()
+  const waiting = await useSyncStore().sendBeforeLeaving(navigator.onLine)
+  if (waiting > 0 && !window.confirm(t('sync.signOutWarn', { count: waiting }, waiting))) return
   await auth.signOut()
   await router.replace({ name: 'welcome' })
 }
@@ -91,6 +94,13 @@ async function signOut() {
           class="rounded-xl px-3 min-h-12 flex items-center hover:bg-slate-100 font-medium text-brand-800"
           @click="close()"
           >{{ t('support.console') }}</RouterLink
+        >
+        <RouterLink
+          v-if="business.accountManager"
+          :to="{ name: 'partner' }"
+          class="rounded-xl px-3 min-h-12 flex items-center hover:bg-slate-100 font-medium text-brand-800"
+          @click="close()"
+          >{{ t('partner.title') }}</RouterLink
         >
         <RouterLink
           v-for="link in links"

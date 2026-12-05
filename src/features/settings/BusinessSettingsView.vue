@@ -11,14 +11,16 @@ import {
   getPaymentMethods,
   setBusinessPhone,
   setPaymentMethod,
+  updateBusinessName,
   type PaymentMethod,
 } from '@/features/settings/api'
+import { isShopName } from '@/features/settings/password'
 import { isPhone } from '@/utils/safe'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const business = useBusinessStore()
 const catalog = useCatalogStore()
 
@@ -30,6 +32,66 @@ const saving = ref<PaymentMethod | null>(null)
 const error = ref<string | null>(null)
 const saved = ref<string | null>(null)
 const canChange = computed(() => business.current?.role === 'owner' || business.current?.role === 'manager')
+
+// The shop's name. Only the owner can correct it; papers already issued keep the name they had.
+const isOwner = computed(() => business.current?.role === 'owner')
+const name = ref(business.current?.name ?? '')
+const nameSaving = ref(false)
+const nameSaved = ref(false)
+const nameError = ref<string | null>(null)
+const nameChanged = computed(() => name.value.trim() !== (business.current?.name ?? ''))
+
+watch(
+  () => business.current?.id,
+  () => {
+    name.value = business.current?.name ?? ''
+    nameSaved.value = false
+    nameError.value = null
+  },
+)
+
+async function saveName() {
+  const id = business.current?.id
+  if (!id || nameSaving.value) return
+  nameError.value = null
+  nameSaved.value = false
+  if (!isShopName(name.value)) {
+    nameError.value = t('businessSettings.nameInvalid')
+    return
+  }
+  nameSaving.value = true
+  try {
+    const result = await updateBusinessName(id, name.value.trim())
+    business.renamed(id, result.name)
+    name.value = result.name
+    nameSaved.value = true
+  } catch (e) {
+    nameError.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
+  } finally {
+    nameSaving.value = false
+  }
+}
+
+// Facts set when the shop was made, shown in words a person reads, not codes.
+function displayName(type: 'region' | 'currency', code: string): string {
+  try {
+    return new Intl.DisplayNames([locale.value === 'tw' ? 'en' : locale.value], { type }).of(code) ?? code
+  } catch {
+    return code
+  }
+}
+const kindKnown = ['retail', 'food', 'services', 'salon', 'other']
+const facts = computed(() => {
+  const b = business.current
+  if (!b) return []
+  const city = (b.timezone.split('/').pop() ?? b.timezone).replace(/_/g, ' ')
+  return [
+    { label: t('businessSettings.kind'), value: kindKnown.includes(b.business_type) ? t(`onboarding.types.${b.business_type}`) : b.business_type },
+    { label: t('businessSettings.country'), value: displayName('region', b.country_code) },
+    { label: t('businessSettings.currency'), value: `${displayName('currency', b.currency_code)} (${b.currency_code})` },
+    { label: t('businessSettings.timezone'), value: t('businessSettings.timeOf', { city }) },
+  ]
+})
 
 // The shop's phone, printed on invoices and receipts.
 const phone = ref('')
@@ -116,13 +178,21 @@ async function toggle(method: PaymentMethod, next: boolean) {
 
 <template>
   <PageHeader :title="t('businessSettings.title')" back />
-  <section v-if="business.current" class="p-4 space-y-6 max-w-lg">
-    <div class="space-y-3">
-      <p><span class="text-slate-600">{{ t('businessSettings.name') }}</span><br />{{ business.current.name }}</p>
-      <p><span class="text-slate-600">{{ t('businessSettings.country') }}</span><br />{{ business.current.country_code }}</p>
-      <p><span class="text-slate-600">{{ t('businessSettings.currency') }}</span><br />{{ business.current.currency_code }}</p>
-      <p><span class="text-slate-600">{{ t('businessSettings.timezone') }}</span><br />{{ business.current.timezone }}</p>
-    </div>
+  <section v-if="business.current" class="p-4 md:p-6 space-y-6 max-w-2xl mx-auto">
+    <form v-if="isOwner" class="space-y-3" novalidate @submit.prevent="saveName">
+      <AppInput v-model="name" :label="t('businessSettings.name')" autocomplete="organization" :maxlength="120" />
+      <AppAlert v-if="nameSaved" kind="success">{{ t('businessSettings.nameSaved') }}</AppAlert>
+      <AppAlert v-if="nameError" kind="error">{{ nameError }}</AppAlert>
+      <AppButton type="submit" :loading="nameSaving" :disabled="!nameChanged">{{ t('businessSettings.saveName') }}</AppButton>
+    </form>
+    <p v-else><span class="text-slate-600">{{ t('businessSettings.name') }}</span><br />{{ business.current.name }}</p>
+
+    <dl class="divide-y divide-slate-200 bg-white rounded-xl border border-slate-200">
+      <div v-for="fact in facts" :key="fact.label" class="px-4 py-3 flex items-center justify-between gap-3">
+        <dt class="text-slate-600">{{ fact.label }}</dt>
+        <dd class="font-medium text-slate-900 text-right">{{ fact.value }}</dd>
+      </div>
+    </dl>
 
     <form v-if="phoneLoaded" class="space-y-3" @submit.prevent="savePhone">
       <AppInput

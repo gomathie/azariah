@@ -51,7 +51,7 @@ onMounted(() => void check())
 
 <template>
   <PageHeader :title="t('plus.returnTitle')" />
-  <section class="p-4 space-y-4 max-w-lg" aria-live="polite">
+  <section class="p-4 md:p-6 space-y-4 max-w-2xl mx-auto" aria-live="polite">
     <p v-if="state === 'checking'" class="text-slate-700">{{ t('plus.checking') }}</p>
     <AppAlert v-else-if="state === 'paid'" kind="success">
       {{ until ? t('plus.returnPaid', { date: day(until) }) : t('plus.paidNow') }}

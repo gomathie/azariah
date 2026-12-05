@@ -142,3 +142,12 @@ Rules, first match wins: payments off or cannot pay → `none`; `in_grace` → `
 ## Order
 
 Part A (Tasks 1–3) ships alone and changes nothing about money. Part B needs payments on to be visible, so it can ship dark at any time.
+
+## What was built (2026-12-05)
+
+All six tasks are built and checked. Where the build differs from the text above:
+
+- The Home card appears after 5 entries, not 20: Home already loads 5, so no extra read is needed.
+- `rpc_update_business_name` takes a `p_client_operation_id` first, like every other write.
+- Tests: `0025_rename_business.test.sql` (not `0016`), `plusPrompt.spec.ts`, `password.spec.ts`, `SettingsView.spec.ts`.
+- Language is changed in Profile; Settings shows the current one and links there.

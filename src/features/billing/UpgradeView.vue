@@ -5,6 +5,8 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
+import PlusBenefits from '@/features/billing/PlusBenefits.vue'
+import { perDayMinor, savingMinor } from '@/features/billing/pricing'
 import {
   checkDiscountCode,
   confirmPayment,
@@ -162,7 +164,7 @@ watch(() => business.current?.id, () => void load(), { immediate: true })
 
 <template>
   <PageHeader :title="t('plus.title')" back />
-  <section class="p-4 space-y-4 max-w-lg">
+  <section class="p-4 md:p-6 space-y-4 max-w-2xl mx-auto">
     <p class="text-slate-700">{{ t('plus.intro') }}</p>
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
@@ -176,30 +178,37 @@ watch(() => business.current?.id, () => void load(), { immediate: true })
     <template v-else-if="status">
       <AppAlert :kind="status.in_grace ? 'warning' : status.has_plus ? 'success' : 'info'">{{ statusLine }}</AppAlert>
 
+      <PlusBenefits />
+
       <AppAlert v-if="!status.can_pay" kind="info">{{ t('plus.ownerOnly') }}</AppAlert>
 
       <template v-else>
-        <AppButton
-          v-if="status.trial_available"
-          type="button"
-          variant="secondary"
-          block
-          :loading="busy === 'trial'"
-          @click="trial"
-        >
-          {{ t('plus.trial') }}
-        </AppButton>
+        <!-- The free trial is the strongest offer, so it is the main button until it has been used. -->
+        <div v-if="status.trial_available" class="space-y-1">
+          <AppButton type="button" size="lg" block :loading="busy === 'trial'" data-testid="plus-trial" @click="trial">
+            {{ t('plus.trial') }}
+          </AppButton>
+          <p class="text-sm text-slate-600 text-center">{{ t('plus.trialNoPay') }}</p>
+        </div>
 
         <fieldset class="space-y-2">
           <legend class="text-base font-semibold text-slate-900 mb-2">{{ t('plus.choose') }}</legend>
           <label
             v-for="p in products"
             :key="p.code"
-            class="flex items-center gap-3 rounded-xl border bg-white px-4 min-h-14 cursor-pointer"
+            class="flex items-center gap-3 rounded-xl border bg-white px-4 py-2 min-h-14 cursor-pointer"
             :class="chosen === p.code ? 'border-brand-600 ring-2 ring-brand-200' : 'border-slate-200'"
           >
             <input v-model="chosen" type="radio" name="plus-period" :value="p.code" class="size-5 accent-brand-700" />
-            <span class="flex-1 font-medium text-slate-900">{{ t('plus.months', { n: p.months }, p.months) }}</span>
+            <span class="flex-1">
+              <span class="block font-medium text-slate-900">{{ t('plus.months', { n: p.months }, p.months) }}</span>
+              <span class="block text-sm text-slate-600">
+                {{ t('plus.perDay', { price: money(perDayMinor(p), p.currency_code) }) }}
+                <template v-if="savingMinor(p, products) > 0n">
+                  · <span class="font-medium text-emerald-800">{{ t('plus.saves', { price: money(savingMinor(p, products), p.currency_code) }) }}</span>
+                </template>
+              </span>
+            </span>
             <span class="text-right">
               <span class="block font-semibold text-slate-900">{{
                 money(discountedMinor(p.amount_minor, percent), p.currency_code)
@@ -234,6 +243,7 @@ watch(() => business.current?.id, () => void load(), { immediate: true })
         <AppButton
           v-if="product && due !== null"
           type="button"
+          :variant="status.trial_available ? 'secondary' : 'primary'"
           size="lg"
           block
           :loading="busy === 'pay'"

@@ -1,0 +1,103 @@
+import { execFileSync } from 'node:child_process'
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+import { signUpAndCreateBusiness } from './helpers'
+
+// The admin console, with a throwaway platform admin made in the LOCAL database only.
+// There is no screen that makes someone an admin (ADR-011: only a superadmin or whoever holds the
+// database can), so the test asks the local database container directly. It refuses to run
+// against anything but the local stack.
+
+const DB_CONTAINER = 'supabase_db_azaria'
+
+function makeLocalSuperAdmin(email: string) {
+  if (!email.endsWith('@example.test')) throw new Error('only throwaway test accounts become admins')
+  execFileSync('docker', [
+    'exec',
+    DB_CONTAINER,
+    'psql',
+    '-U',
+    'postgres',
+    '-v',
+    'ON_ERROR_STOP=1',
+    '-c',
+    `insert into public.platform_admins (user_id, note, is_super) select id, 'e2e', true from auth.users where email = '${email}' on conflict (user_id) do update set is_super = true`,
+  ])
+}
+
+async function openConsole(page: Page) {
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Console Shop')
+  makeLocalSuperAdmin(email)
+  await page.goto('/add/sale')
+  await page.getByLabel('Sale amount').fill('25')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Sale recorded')).toBeVisible()
+  // The admin flag is read when the app starts.
+  await page.goto('/support')
+  await expect(page.getByRole('heading', { level: 1, name: 'Admin console' })).toBeVisible()
+  return { email }
+}
+
+test.skip(!!process.env.CI, 'needs the local database container')
+
+test('the dashboard shows figures and links into filtered lists', async ({ page }) => {
+  await openConsole(page)
+  await expect(page.getByText('Active this week')).toBeVisible()
+  await expect(page.getByText('New shops, last 30 days')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Newest shops' })).toBeVisible()
+  await expect(page.getByTestId('tile-money')).toBeVisible()
+
+  const serious = (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations.filter(
+    (v) => v.impact === 'serious' || v.impact === 'critical',
+  )
+  expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([])
+
+  await page.getByRole('link', { name: /Active this week/ }).click()
+  await expect(page).toHaveURL(/section=shops/)
+  await expect(page).toHaveURL(/activity=active/)
+  await expect(page.getByRole('button', { name: 'Active', exact: true })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('shops can be searched and filtered, and a shop is acted on from its panel', async ({ page }) => {
+  await openConsole(page)
+  await page.goto('/support?section=shops')
+  await page.getByLabel('Shop name or owner email').fill('Zqe Console Shop')
+  await page.getByRole('button', { name: 'Search' }).click()
+  await expect(page.getByTestId('shop-count')).toContainText(/\d+ shops?/)
+
+  await page.getByRole('button', { name: 'Not started', exact: true }).click()
+  await expect(page).toHaveURL(/activity=never/)
+  await page.getByRole('button', { name: 'Not started', exact: true }).click()
+  await expect(page).not.toHaveURL(/activity=/)
+
+  await page.getByRole('button', { name: /Zqe Console Shop/ }).first().click()
+  const panel = page.getByRole('dialog')
+  await expect(panel.getByRole('heading', { name: 'Zqe Console Shop' })).toBeVisible()
+  // Checked on the panel itself: the page behind it is dimmed and cannot be reached while it is open.
+  const serious = (
+    await new AxeBuilder({ page }).include('[role="dialog"]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+  ).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+  expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([])
+
+  // Suspend, then bring back, from the panel.
+  await panel.getByRole('button', { name: 'Suspend shop' }).click()
+  await panel.getByLabel(/Reason/).fill('browser test')
+  await panel.getByRole('button', { name: 'Suspend shop' }).click()
+  await expect(panel.getByText('Suspended').first()).toBeVisible()
+  await panel.getByRole('button', { name: 'Reactivate shop' }).click()
+  await panel.getByLabel(/Reason/).fill('browser test over')
+  await panel.getByRole('button', { name: 'Reactivate shop' }).click()
+  await expect(panel.getByRole('button', { name: 'Suspend shop' })).toBeVisible()
+
+  // Escape closes the panel and Back does not reopen a closed one by surprise.
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+})
+
+test('accounts can be narrowed to those with no shop', async ({ page }) => {
+  await openConsole(page)
+  await page.goto('/support?section=accounts')
+  await page.getByRole('button', { name: 'No shop yet' }).click()
+  await expect(page).toHaveURL(/filter=no_shop/)
+  await expect(page.getByText(/\d+ accounts?/)).toBeVisible()
+})

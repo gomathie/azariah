@@ -27,8 +27,8 @@ test('a receipt made offline is provisional, then becomes a numbered receipt aft
   await expect(page.getByText(/not in your books yet/i)).toBeVisible()
 
   // Back online: the sale syncs and the numbered receipt is issued.
+  // Back online the app sends the sale by itself.
   await page.context().setOffline(false)
-  await page.getByRole('button', { name: 'Sync' }).click()
   await expect(page.getByText('numbered receipt is ready')).toBeVisible()
   await page.getByRole('button', { name: 'Open the numbered receipt' }).click()
   await expect(page).toHaveURL(/\/documents\/(?!provisional)/)

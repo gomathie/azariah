@@ -123,3 +123,30 @@ export async function setBusinessPhone(businessId: string, phone: string) {
     p_phone: phone,
   })
 }
+
+/** Owner only. Papers already issued keep the name they were issued with. */
+export async function updateBusinessName(businessId: string, name: string) {
+  return callRpc<{ name: string }>('rpc_update_business_name', {
+    p_client_operation_id: crypto.randomUUID(),
+    p_business_id: businessId,
+    p_name: name,
+  })
+}
+
+/** The signed-in person's own name. Row security lets a person read and change only their own row. */
+export async function getMyName(userId: string): Promise<string> {
+  const { data, error } = await getSupabase().from('profiles').select('display_name').eq('id', userId).single()
+  if (error) throw error
+  return (data as { display_name: string | null }).display_name ?? ''
+}
+
+export async function setMyName(userId: string, name: string): Promise<string> {
+  const { data, error } = await getSupabase()
+    .from('profiles')
+    .update({ display_name: name })
+    .eq('id', userId)
+    .select('display_name')
+    .single()
+  if (error) throw error
+  return (data as { display_name: string | null }).display_name ?? ''
+}

@@ -8,7 +8,7 @@ Everything you can do in Azaria day to day. Read it in the app under Profile, Gu
 - **Sign in** on any phone or computer with the same email and password.
 - **Forgot your password?** Tap "Forgot password?" on the sign-in screen. A link is sent to your email.
 - **Confirm your email.** After you sign in, Azaria asks you to confirm your email. Tap "Send me the code", open the email, and type the code. You can tap "Later" and keep working; Azaria asks again after three days.
-- **Change language** in Profile. Azaria is in English and French.
+- **Change language** in Profile or Settings. Azaria is in English, French and Twi.
 - **Put Azaria on your home screen**: open the round button at the top right, then tap "Add to home screen". It then opens like an app.
 
 ## Home
@@ -102,7 +102,9 @@ Choose the dates, then tap **Download PDF** or **Download Excel** to keep or sha
 ## Working without internet
 
 - You can save a **sale** or an **expense** with no connection. Azaria says "Saved on this device".
-- When you are back online, open the daybook and tap **Sync**, or open Sync status from Settings.
+- When you are back online, Azaria sends what was saved by itself. A bar at the top of the screen says how many entries are still on the phone; tap **Send now** if you do not want to wait.
+- If an entry cannot be sent, the bar says so. Tap **See why** to open the Sync screen.
+- If you sign out while entries are still on the phone, Azaria asks first. Entries kept on the phone belong to the person who is signed in.
 - **Receipts with no connection:** under **+**, then **Receipt**, with **Paid now**, Azaria saves the sale on the phone and shows a **provisional receipt**. It is clearly marked, has no number yet, and you can share it on WhatsApp. When the phone is back online and syncs, the numbered receipt is made for you; open it from the provisional receipt.
 - A payment, a transfer, an invoice PDF and reports need a connection.
 - An entry saved only on the phone can be lost if you clear the browser's data or lose the phone. Sync as soon as you can.
@@ -110,6 +112,39 @@ Choose the dates, then tap **Download PDF** or **Download Excel** to keep or sha
 ## Your profile and menu
 
 The round button at the top right opens your menu: your shop, another shop if you belong to more than one, Profile, Settings, Money accounts, Help and Sign out.
+
+**Profile** is about you: your name, your email, your language, **Change password** (type the new password twice) and Sign out.
+
+## Settings
+
+Settings is arranged in groups:
+
+- **Your shop**: Shop details (name, phone, ways customers pay), People and phones, Money accounts.
+- **Azaria Plus**: what you have now. "Free for now" means Azaria is free for everyone at the moment.
+- **This phone**: the language, and **Saved on this phone**, which shows entries still waiting to be sent.
+- **You**: your profile, and Sign out.
+- **Help**: the guides, Help, About Azaria and Privacy.
+- **Your records** (owner only): Download all my data.
+
+## Azaria Plus
+
+Recording sales and spending, seeing who owes you, the daybook, reports and downloading your data are free and stay free.
+
+Azaria Plus adds **customer links**: send a customer a private link to an invoice or receipt, which they open on any phone with no account. The Azaria Plus screen shows what you get, lets you **try it free** with no payment, and shows the price. While Azaria is free for everyone, you already have Plus and nothing asks you to pay.
+
+## If someone told you about Azaria
+
+When you set up your shop there is one optional line: **Who told you about Azaria?** Type their code, their name or their phone number. If you opened a link they sent you, the code is already there. It changes nothing in your shop and nothing you pay.
+
+## If you are an account manager
+
+An account manager brings shops to Azaria. If the Azaria team has made you one, the round button at the top right has a line **Account manager**. That page shows:
+
+- **Your code** and your link. Tap **Share on WhatsApp** or **Copy link**. A shop that signs up with your link, or types your code at set-up, is yours.
+- **What you earn**: your share of what your shops pay for Azaria Plus. **Waiting** is earned but still inside the waiting days; **Ready to pay** can be paid to you; **Paid to you** has been sent, with the transaction number on each line.
+- **Shops you brought**, with those that need a visit first: Plus ending within a week, then shops that have not started, then shops gone quiet. **Message on WhatsApp** opens a ready message; you choose the person.
+
+You do not see any shop's sales, customers or money.
 
 ## What you cannot do as staff
 

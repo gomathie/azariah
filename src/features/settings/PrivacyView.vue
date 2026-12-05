@@ -47,7 +47,7 @@ watch(() => business.current?.id, () => void refresh(), { immediate: true })
 
 <template>
   <PageHeader :title="t('privacy.title')" back />
-  <section class="p-4 max-w-lg space-y-6">
+  <section class="p-4 md:p-6 max-w-2xl mx-auto space-y-6">
     <p class="text-slate-700 leading-relaxed">{{ t('privacy.body') }}</p>
 
     <div v-if="canSee" class="space-y-3">

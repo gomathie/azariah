@@ -32,7 +32,7 @@ async function syncNow() {
 
 <template>
   <PageHeader :title="t('sync.title')" back />
-  <section class="p-4 space-y-4 max-w-lg">
+  <section class="p-4 md:p-6 space-y-4 max-w-2xl mx-auto">
     <AppAlert kind="warning">{{ t('sync.warning') }}</AppAlert>
     <AppAlert v-if="banner" kind="success">{{ banner }}</AppAlert>
     <p>{{ t('sync.pending', { count: rows.length }) }}</p>

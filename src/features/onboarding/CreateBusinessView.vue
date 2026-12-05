@@ -10,6 +10,7 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import { useBusinessStore, type CreateBusinessInput } from '@/stores/business'
 import { useAuthStore } from '@/stores/auth'
 import { RpcError } from '@/lib/supabase/rpc'
+import { forgetCode, referralToSend, rememberedCode } from '@/features/referrals/referral'
 
 const { t } = useI18n()
 const business = useBusinessStore()
@@ -24,6 +25,12 @@ const businessType = ref<CreateBusinessInput['businessType']>('retail')
 const HOME = { countryCode: 'GH', currencyCode: 'GHS', timezone: 'Africa/Accra' } as const
 const error = ref<string | null>(null)
 const loading = ref(false)
+
+// "Who told you about Azaria?" is optional. A person who opened an account manager's link finds
+// the code already there; what they type themselves always wins over it.
+const remembered = rememberedCode()
+const toldBy = ref(remembered ?? '')
+const toldByEdited = ref(false)
 
 const typeOptions = computed(() =>
   (['retail', 'food', 'services', 'salon', 'other'] as const).map((v) => ({ value: v, label: t(`onboarding.types.${v}`) })),
@@ -41,7 +48,9 @@ async function submit() {
       name: name.value.trim(),
       businessType: businessType.value,
       ...HOME,
+      referral: referralToSend(toldBy.value, remembered, toldByEdited.value),
     })
+    forgetCode()
     // Straight to the books. Adding people to the shop can wait; it is under Settings.
     await router.replace({ name: 'home' })
   } catch (e) {
@@ -70,6 +79,14 @@ async function signOut() {
         required
       />
       <AppSelect v-model="businessType" :label="t('onboarding.businessType')" :options="typeOptions" />
+      <AppInput
+        v-model="toldBy"
+        :label="t('onboarding.toldBy')"
+        :hint="t('onboarding.toldByHint')"
+        autocomplete="off"
+        :maxlength="120"
+        @input="toldByEdited = true"
+      />
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
       <AppButton type="submit" block size="lg" :loading="loading">{{ t('onboarding.create') }}</AppButton>
     </form>

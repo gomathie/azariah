@@ -1,30 +1,53 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
-import AppButton from '@/components/ui/AppButton.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
+import SettingsRow from '@/components/ui/SettingsRow.vue'
+import { canReadAdminGuide } from '@/features/guide/access'
 import { exportBusiness } from '@/features/settings/api'
+import { LOCALE_NAMES, type Locale } from '@/i18n'
 import { RpcError } from '@/lib/supabase/rpc'
+import { useAuthStore } from '@/stores/auth'
+import { useBillingStore } from '@/stores/billing'
 import { useBusinessStore } from '@/stores/business'
-import { ref } from 'vue'
+import { useSyncStore } from '@/stores/sync'
+import { dateLocale } from '@/utils/dates'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const router = useRouter()
+const auth = useAuthStore()
 const business = useBusinessStore()
+const billing = useBillingStore()
+const sync = useSyncStore()
 const error = ref<string | null>(null)
 const loading = ref(false)
 
-const links = [
-  { name: 'business-settings', label: 'settings.business' },
-  { name: 'members', label: 'settings.members' },
-  { name: 'accounts', label: 'nav.accounts' },
-  { name: 'plus', label: 'settings.plus' },
-  { name: 'sync', label: 'nav.sync' },
-  { name: 'profile', label: 'nav.profile' },
-  { name: 'privacy', label: 'settings.privacy' },
-  { name: 'help', label: 'nav.help' },
-  { name: 'about', label: 'about.title' },
-] as const
+const isOwner = computed(() => business.current?.role === 'owner')
+const showAdminGuide = computed(() => canReadAdminGuide(business.current?.role, business.platformAdmin))
+
+/** What the Plus row says on the right. Empty until the database has answered. */
+const plusState = computed(() => {
+  const s = billing.businessId === business.current?.id ? billing.status : null
+  if (!s) return ''
+  if (!s.payments_on) return t('settings.plusFree')
+  if (s.has_plus && s.plus_until) {
+    const date = new Intl.DateTimeFormat(dateLocale(locale.value), { day: 'numeric', month: 'long' }).format(new Date(s.plus_until))
+    return t('settings.plusUntil', { date })
+  }
+  return s.trial_available && s.can_pay ? t('settings.plusTry') : t('settings.plusOff')
+})
+
+const waiting = computed(() => (sync.pending > 0 ? t('sync.pending', { count: sync.pending }) : t('settings.savedNone')))
+
+onMounted(async () => {
+  const id = business.current?.id
+  if (!id) return
+  // Both are extras on this page: if either fails the rows still work, with no value on the right.
+  void sync.refresh().catch(() => undefined)
+  void billing.load(id).catch(() => undefined)
+})
 
 async function download() {
   const id = business.current?.id
@@ -46,23 +69,71 @@ async function download() {
     loading.value = false
   }
 }
+
+async function signOut() {
+  const left = await sync.sendBeforeLeaving(navigator.onLine)
+  if (left > 0 && !window.confirm(t('sync.signOutWarn', { count: left }, left))) return
+  await auth.signOut()
+  await router.replace({ name: 'welcome' })
+}
+
+const group = 'divide-y divide-slate-200 bg-white rounded-xl border border-slate-200 overflow-hidden'
+const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
 </script>
 
 <template>
   <PageHeader :title="t('settings.title')" />
-  <section class="p-4 md:p-6 space-y-3 max-w-4xl mx-auto">
+  <div class="p-4 md:p-6 space-y-6 max-w-2xl mx-auto">
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-    <nav class="flex flex-col gap-2">
-      <RouterLink
-        v-for="link in links"
-        :key="link.name"
-        :to="{ name: link.name }"
-        class="rounded-xl border border-slate-200 bg-white px-4 min-h-14 flex items-center font-medium"
-        >{{ t(link.label) }}</RouterLink
-      >
-    </nav>
-    <AppButton v-if="business.current?.role === 'owner'" type="button" block :loading="loading" @click="download">
-      {{ t('settings.export') }}
-    </AppButton>
-  </section>
+
+    <section data-testid="group-shop">
+      <h2 :class="heading">{{ t('settings.groups.shop') }}</h2>
+      <div :class="group">
+        <SettingsRow icon="home" :title="t('settings.shopDetails')" :hint="t('settings.shopDetailsHint')" :to="{ name: 'business-settings' }" />
+        <SettingsRow icon="people" :title="t('settings.members')" :hint="t('settings.membersHint')" :to="{ name: 'members' }" />
+        <SettingsRow icon="payment" :title="t('nav.accounts')" :hint="t('settings.accountsHint')" :to="{ name: 'accounts' }" />
+      </div>
+    </section>
+
+    <section data-testid="group-plus">
+      <h2 :class="heading">{{ t('settings.groups.plus') }}</h2>
+      <div :class="group">
+        <SettingsRow icon="flag" :title="t('settings.plus')" :value="plusState" :to="{ name: 'plus' }" />
+      </div>
+    </section>
+
+    <section data-testid="group-phone">
+      <h2 :class="heading">{{ t('settings.groups.phone') }}</h2>
+      <div :class="group">
+        <SettingsRow icon="book" :title="t('settings.language')" :value="LOCALE_NAMES[locale as Locale]" :to="{ name: 'profile' }" />
+        <SettingsRow icon="transfer" :title="t('settings.saved')" :hint="waiting" :to="{ name: 'sync' }" />
+      </div>
+    </section>
+
+    <section data-testid="group-you">
+      <h2 :class="heading">{{ t('settings.groups.you') }}</h2>
+      <div :class="group">
+        <SettingsRow icon="owner" :title="t('nav.profile')" :hint="auth.user?.email ?? ''" :to="{ name: 'profile' }" />
+        <SettingsRow icon="logout" tone="danger" :title="t('nav.signOut')" @press="signOut" />
+      </div>
+    </section>
+
+    <section data-testid="group-help">
+      <h2 :class="heading">{{ t('settings.groups.help') }}</h2>
+      <div :class="group">
+        <SettingsRow icon="book" :title="t('guide.user')" :hint="t('guide.userHint')" :to="{ name: 'guide', params: { which: 'user' } }" />
+        <SettingsRow v-if="showAdminGuide" icon="book" :title="t('guide.admin')" :hint="t('guide.adminHint')" :to="{ name: 'guide', params: { which: 'admin' } }" />
+        <SettingsRow icon="flag" :title="t('nav.help')" :to="{ name: 'help' }" />
+        <SettingsRow icon="paper" :title="t('about.title')" :hint="t('about.hint')" :to="{ name: 'about' }" />
+        <SettingsRow icon="shield" :title="t('settings.privacy')" :to="{ name: 'privacy' }" />
+      </div>
+    </section>
+
+    <section v-if="isOwner" data-testid="group-records">
+      <h2 :class="heading">{{ t('settings.groups.records') }}</h2>
+      <div :class="group">
+        <SettingsRow icon="paper" :title="t('settings.export')" :hint="t('settings.exportHint')" :busy="loading" @press="download" />
+      </div>
+    </section>
+  </div>
 </template>

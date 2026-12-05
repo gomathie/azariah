@@ -20,7 +20,7 @@ A viewer can only read.
 ## Set up the shop
 
 - When you create the shop you choose its name, type, country, currency and time zone. Azaria creates a Cash account and a Mobile Money account and a starter list of categories.
-- **Business settings** in Settings shows the name, country, currency and time zone. They cannot be changed in the app yet; ask support if one is wrong.
+- **Shop details** in Settings shows the name, kind of shop, country, currency and time zone. The owner can correct the **name**; invoices and receipts already made keep the old one. The country, currency and time zone cannot be changed in the app; ask support if one is wrong.
 - The time zone decides which day an entry belongs to. A sale just before midnight counts for that day in your time zone.
 - The currency is fixed when the shop is created.
 
@@ -60,7 +60,7 @@ Settings, **Money accounts** lists each account and its balance. Tap one for its
 ## Keep your data safe
 
 - **Download all my data** in Settings gives the owner a full copy of the shop's records as a file. Do it regularly and keep it somewhere safe.
-- Ask everyone to tap **Sync** before the end of the day so nothing stays only on a phone.
+- Entries saved without a connection are sent by themselves when the phone is back online. A bar at the top of the screen shows any that are still waiting; ask everyone to check it is gone before the end of the day.
 - Each person signs in with their own email. Do not share one password.
 
 ## Privacy and support access
@@ -75,14 +75,15 @@ Settings, **Money accounts** lists each account and its balance. Tap one for its
 This part is for platform support staff.
 
 - Open the round button at the top right and choose **Admin console**.
-- **Overview** shows the counts: shops, active shops, accounts, people who signed up without making a shop, and whether payments are on.
-- **Shops**: search by shop name or owner email. You see the shop's status, people and last entry date.
+- **Overview** opens first. **Needs attention** lists what a person should follow up: shops that signed up and have not started, accounts with no shop, and, if you may see payments, payments stuck for more than a day and shops whose Plus ends this week. Each line opens the list already filtered. Below are the headline figures against the week before, a 30-day line, and the newest shops.
+- One meaning of activity everywhere: **Active** is an entry in the last 7 days, **Quiet** has entries but none in the last 7 days, **Not started** has no entry at all.
+- **Shops**: search by shop name or owner email, and filter by activity, Plus and status. Tap a shop to open its panel; everything you can do to a shop is there, and nothing in the list changes a shop by a stray tap.
 - **Open to look** shows the shop as the owner sees it, with a banner. You cannot record or change anything.
 - **Open to make changes** lets you do what the owner can do. What you add or change is saved under your own name. You see this button only if you have the right.
 - A shop stays open for two hours, or until you tap **Leave** or reload the page.
 - **Suspend shop** closes a shop to its members. **Reactivate shop** opens it again. Both need a reason.
 - **Payments for this shop** is an on/off switch. On means this shop must pay; off means it is free. A shop you have not touched follows the general switch and says "Same as everyone". One tap sets the shop apart; **Go back to the same as everyone** removes that.
-- **Accounts** lists everyone who signed up, newest first, with their shops. Search by email.
+- **Accounts** lists everyone who signed up, newest first, with their shops. Search by email, or filter to **No shop yet** and **Email not confirmed**, the two groups worth following up.
 - **Team** is for the superadmin. Add a person by the email of their Azaria account and tick what they may do: open shops and look, add or change anything in shops, suspend shops, or manage discount codes, payments and prices. A change works at once. A superadmin can do everything and cannot change their own entry.
 - Every search, opening and change is recorded, and the owner can see when their shop was opened.
 - Choose **Discount codes** in the Admin console to give someone money off Azaria Plus. Type a code of 6 to 24 letters or numbers, the percent off, and how long it works: 30 days, 90 days, 1 year or for ever. You can also limit how many payments may use it.
@@ -90,3 +91,19 @@ This part is for platform support staff.
 - A 100% code turns Plus on with nothing to pay. Give such a code only to the person it is meant for, and limit it to one payment.
 - **Switch off** stops a code at once. Time a shop already got with the code stays.
 - The shop list shows until when each shop has Plus. You cannot turn Plus on for a shop yourself; give the owner a code.
+
+## Account managers (for the superadmin)
+
+An account manager brings shops to Azaria and earns a share of what those shops pay for Azaria Plus. They are not admins: they cannot open a shop or see its books.
+
+Open **Account managers** in the Admin console.
+
+- **Add an account manager** by the email of their Azaria account. Leave the rate empty to use the default (5%), or type their own. Leave the code empty and Azaria makes one, or type one of 4 to 12 letters and digits.
+- The manager shares their link (`azariabooks.com/join/CODE`) or their code. A shop that signs up through it is theirs.
+- **Shops that named someone** lists shops with no manager whose owner typed a name or number under "Who told you about Azaria?". Choose the manager, type a reason and tap **Assign**.
+- To assign, move or remove any other shop's manager, or to set **a rate for one shop**, open the shop in **Shops**; the panel has an **Account manager** part. A change applies to future payments only.
+- **To pay** lists what each manager can be paid today. A share waits 14 days after the shop's payment, so a refund in that time costs nobody. Pay the person by Mobile Money or bank, type the **transaction number**, and tap **Mark as paid**. "Below the minimum" marks small amounts you may prefer to let add up.
+- If a shop's payment was refunded, open **Show each payment** and tap **Cancel this share**. A share already paid out cannot be cancelled.
+- The switch beside a manager turns them off: their code stops linking shops and they earn nothing new. What they already earned stays.
+- **Rules for everyone**: the default rate, the waiting days and the minimum payout. A change never touches shares already earned.
+- While payments are off for everyone, shops are linked but nothing is earned. The manager's page says so.

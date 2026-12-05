@@ -23,7 +23,35 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "attachments": {
+            "account_manager_settings": {
+                  Row: {
+                    "default_percent": number,"hold_days": number,"id": boolean,"min_payout_minor": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "default_percent"?: number,"hold_days"?: number,"id"?: boolean,"min_payout_minor"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "default_percent"?: number,"hold_days"?: number,"id"?: boolean,"min_payout_minor"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"account_managers": {
+                  Row: {
+                    "active": boolean,"added_by": string | null,"code": string,"created_at": string,"note": string | null,"percent": number | null,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"added_by"?: string | null,"code": string,"created_at"?: string,"note"?: string | null,"percent"?: number | null,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "active"?: boolean,"added_by"?: string | null,"code"?: string,"created_at"?: string,"note"?: string | null,"percent"?: number | null,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"attachments": {
                   Row: {
                     "business_id": string,"created_at": string,"created_by": string,"id": string,"mime_type": string,"size_bytes": number,"storage_path": string,"transaction_id": string | null
                   }
@@ -254,6 +282,38 @@ isOneToOne: true
       columns: ["business_id"]
 isOneToOne: false
       referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"commissions": {
+                  Row: {
+                    "account_manager_id": string,"amount_minor": number,"base_amount_minor": number,"business_id": string,"cancel_reason": string | null,"created_at": string,"currency_code": string,"id": string,"paid_out_at": string | null,"paid_out_by": string | null,"payable_at": string,"payment_id": string,"payout_reference": string | null,"percent": number,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "account_manager_id": string,"amount_minor": number,"base_amount_minor": number,"business_id": string,"cancel_reason"?: string | null,"created_at"?: string,"currency_code": string,"id"?: string,"paid_out_at"?: string | null,"paid_out_by"?: string | null,"payable_at": string,"payment_id": string,"payout_reference"?: string | null,"percent": number,"status"?: string
+                  }
+                  Update: {
+                    "account_manager_id"?: string,"amount_minor"?: number,"base_amount_minor"?: number,"business_id"?: string,"cancel_reason"?: string | null,"created_at"?: string,"currency_code"?: string,"id"?: string,"paid_out_at"?: string | null,"paid_out_by"?: string | null,"payable_at"?: string,"payment_id"?: string,"payout_reference"?: string | null,"percent"?: number,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "commissions_account_manager_id_fkey"
+      columns: ["account_manager_id"]
+isOneToOne: false
+      referencedRelation: "account_managers"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "commissions_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "commissions_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: true
+      referencedRelation: "billing_payments"
       referencedColumns: ["id"]
     }
                   ]
@@ -611,6 +671,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"shop_referrals": {
+                  Row: {
+                    "account_manager_id": string | null,"assigned_at": string,"assigned_by": string | null,"business_id": string,"heard_from": string | null,"percent": number | null,"source": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "account_manager_id"?: string | null,"assigned_at"?: string,"assigned_by"?: string | null,"business_id": string,"heard_from"?: string | null,"percent"?: number | null,"source": string
+                  }
+                  Update: {
+                    "account_manager_id"?: string | null,"assigned_at"?: string,"assigned_by"?: string | null,"business_id"?: string,"heard_from"?: string | null,"percent"?: number | null,"source"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "shop_referrals_account_manager_id_fkey"
+      columns: ["account_manager_id"]
+isOneToOne: false
+      referencedRelation: "account_managers"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "shop_referrals_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: true
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"support_grants": {
                   Row: {
                     "business_id": string,"created_at": string,"expires_at": string,"granted_by": string,"id": string,"reason": string | null,"revoked_at": string | null,"revoked_by": string | null
@@ -775,7 +861,13 @@ isOneToOne: true
                 }
           }
           Functions: {
-            "assert_member":
+            "admin_shop_activity":
+{ Args: { "p_last_entry": string }; Returns: string
+                           },
+"assert_account_manager":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"assert_member":
 { Args: { "p_business_id": string,"p_roles"?: (Database["public"]['Enums']["business_role"])[] }; Returns: undefined
                            },
 "assert_platform_admin":
@@ -831,6 +923,12 @@ isOneToOne: true
 "clean_text":
 { Args: { "p_text": string }; Returns: string
                            },
+"commission_percent_ok":
+{ Args: { "p_percent": number }; Returns: boolean
+                           },
+"create_business_core":
+{ Args: { "p_business_type": string,"p_client_operation_id": string,"p_country_code": string,"p_currency_code": string,"p_name": string,"p_timezone": string }; Returns: Json
+                           },
 "currency_minor_unit":
 { Args: { "p_currency_code": string }; Returns: number
                            },
@@ -849,14 +947,23 @@ isOneToOne: true
 "has_support_edit":
 { Args: { "p_business_id": string }; Returns: boolean
                            },
+"is_account_manager":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "is_member":
 { Args: { "p_business_id": string,"p_roles"?: (Database["public"]['Enums']["business_role"])[] }; Returns: boolean
                            },
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"new_referral_code":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "new_share_token":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"normalise_referral_code":
+{ Args: { "p_code": string }; Returns: string
                            },
 "post_money_event":
 { Args: { "p_amount_minor": number,"p_audit_action": string,"p_business_date": string,"p_business_id": string,"p_category_id": string,"p_category_kind": Database["public"]['Enums']["category_kind"],"p_client_operation_id": string,"p_description": string,"p_kind": Database["public"]['Enums']["transaction_kind"],"p_money_account_id": string,"p_movement_sign": number,"p_note": string,"p_occurred_at": string,"p_sync_kind": string }; Returns: Json
@@ -864,17 +971,35 @@ isOneToOne: true
 "public_get_shared_document":
 { Args: { "p_token": string }; Returns: Json
                            },
+"public_referral_inviter":
+{ Args: { "p_code": string }; Returns: Json
+                           },
+"record_commission":
+{ Args: { "p_payment_id": string }; Returns: undefined
+                           },
 "rpc_add_shop_person":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_device_name": string,"p_name": string,"p_role": string }; Returns: Json
                            },
+"rpc_admin_assign_shop":
+{ Args: { "p_account_manager_id": string,"p_business_id": string,"p_percent"?: number,"p_reason": string }; Returns: Json
+                           },
 "rpc_admin_billing_settings":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"rpc_admin_cancel_commission":
+{ Args: { "p_id": string,"p_reason": string }; Returns: Json
                            },
 "rpc_admin_close_business":
 { Args: { "p_business_id": string }; Returns: Json
                            },
 "rpc_admin_create_discount_code":
 { Args: { "p_code": string,"p_max_uses"?: number,"p_note"?: string,"p_percent_off": number,"p_valid_days"?: number }; Returns: Json
+                           },
+"rpc_admin_dashboard":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"rpc_admin_list_account_managers":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "rpc_admin_list_accounts":
 { Args: { "p_before"?: string,"p_limit"?: number,"p_search"?: string }; Returns: Json
@@ -888,6 +1013,15 @@ isOneToOne: true
 "rpc_admin_list_discount_codes":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"rpc_admin_list_payouts":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"rpc_admin_list_unassigned_shops":
+{ Args: { "p_before"?: string,"p_limit"?: number }; Returns: Json
+                           },
+"rpc_admin_mark_commissions_paid":
+{ Args: { "p_ids": (string)[],"p_reference": string }; Returns: Json
+                           },
 "rpc_admin_open_business":
 { Args: { "p_business_id": string,"p_edit"?: boolean }; Returns: Json
                            },
@@ -897,8 +1031,23 @@ isOneToOne: true
 "rpc_admin_remove_admin":
 { Args: { "p_user_id": string }; Returns: Json
                            },
+"rpc_admin_save_account_manager":
+{ Args: { "p_code"?: string,"p_email": string,"p_note"?: string,"p_percent"?: number }; Returns: Json
+                           },
 "rpc_admin_save_admin":
 { Args: { "p_email": string,"p_is_super"?: boolean,"p_note"?: string,"p_rights": (string)[] }; Returns: Json
+                           },
+"rpc_admin_save_commission_settings":
+{ Args: { "p_default_percent": number,"p_hold_days": number,"p_min_payout_minor": number }; Returns: Json
+                           },
+"rpc_admin_search_accounts":
+{ Args: { "p_before"?: string,"p_filter"?: string,"p_limit"?: number,"p_search"?: string }; Returns: Json
+                           },
+"rpc_admin_search_businesses":
+{ Args: { "p_activity"?: string,"p_before"?: string,"p_kind"?: string,"p_limit"?: number,"p_plan"?: string,"p_search"?: string,"p_status"?: string }; Returns: Json
+                           },
+"rpc_admin_set_account_manager_active":
+{ Args: { "p_active": boolean,"p_user_id": string }; Returns: Json
                            },
 "rpc_admin_set_business_payments":
 { Args: { "p_business_id": string,"p_mode": string }; Returns: Json
@@ -911,6 +1060,12 @@ isOneToOne: true
                            },
 "rpc_admin_set_payments_on":
 { Args: { "p_on": boolean }; Returns: Json
+                           },
+"rpc_admin_set_shop_commission":
+{ Args: { "p_business_id": string,"p_percent": number }; Returns: Json
+                           },
+"rpc_admin_shop_referral":
+{ Args: { "p_business_id": string }; Returns: Json
                            },
 "rpc_admin_update_billing_product":
 { Args: { "p_active": boolean,"p_amount_minor": number,"p_code": string }; Returns: Json
@@ -931,7 +1086,7 @@ isOneToOne: true
 { Args: { "p_business_id": string,"p_code": string }; Returns: Json
                            },
 "rpc_create_business_and_owner":
-{ Args: { "p_business_type": string,"p_client_operation_id": string,"p_country_code": string,"p_currency_code": string,"p_name": string,"p_timezone": string }; Returns: Json
+{ Args: { "p_business_type": string,"p_client_operation_id": string,"p_country_code": string,"p_currency_code": string,"p_heard_from"?: string,"p_name": string,"p_referral_code"?: string,"p_referral_source"?: string,"p_timezone": string }; Returns: Json
                            },
 "rpc_create_sale":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_received_minor": number }; Returns: Json
@@ -971,6 +1126,15 @@ isOneToOne: true
                            },
 "rpc_list_support_access":
 { Args: { "p_business_id": string }; Returns: Json
+                           },
+"rpc_my_account_manager":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"rpc_my_commissions":
+{ Args: { "p_before"?: string,"p_limit"?: number }; Returns: Json
+                           },
+"rpc_my_referred_shops":
+{ Args: { "p_limit"?: number }; Returns: Json
                            },
 "rpc_record_collection":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_contact_id": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
@@ -1034,6 +1198,9 @@ isOneToOne: true
                            },
 "rpc_transfer_between_accounts":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_from_account_id": string,"p_note"?: string,"p_occurred_at": string,"p_to_account_id": string }; Returns: Json
+                           },
+"rpc_update_business_name":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_name": string }; Returns: Json
                            },
 "sync_record":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_kind": string,"p_result": Json }; Returns: Json
