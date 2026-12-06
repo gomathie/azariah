@@ -126,7 +126,19 @@
     "savedOffline": "Vente enregistrée sur cet appareil. Elle sera synchronisée en ligne.",
     "more": "Plus d'options",
     "paidHow": "Comment le client a-t-il payé ?",
-    "partPaid": "Seule une partie a été payée"
+    "partPaid": "Seule une partie a été payée",
+    "items": {
+      "title": "Qu’avez-vous vendu ?",
+      "hint": "Facultatif. Azaria les retire de votre stock.",
+      "choose": "Choisir",
+      "close": "Fermer",
+      "find": "Chercher un article",
+      "left": "Il en reste {n}",
+      "noneLeft": "Il n’en reste plus",
+      "less": "Un de moins : {name}",
+      "more": "Un de plus : {name}",
+      "noMatch": "Aucun article de ce nom."
+    }
   },
   "expense": {
     "add": "Ajouter une dépense",
@@ -1288,7 +1300,7 @@
       },
       "remove": "Retirer cet article",
       "removeYes": "Oui, le retirer",
-      "note": "Le stock est tenu ici avec ces boutons. Ajouter une vente ne le change pas."
+      "note": "Une vente qui dit ce qui a été vendu le retire d’ici. Annuler cette vente le remet."
     },
     "statement": {
       "intro": "Un relevé de votre activité tiré de votre livre Azaria. Créez un lien et envoyez-le à une banque ou à un prêteur.",

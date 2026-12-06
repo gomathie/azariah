@@ -200,6 +200,58 @@ test('stock: add an item, sell some, and see it run low', async ({ page }) => {
   await expect(page.getByTestId('stock-quantity')).toHaveText('2')
 })
 
+test('stock: a sale that says what was sold takes it off the shelf, and undoing it puts it back', async ({ page }) => {
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Stock Sale Shop')
+  // Without the tool, the sale form has no items.
+  await page.goto('/add/sale')
+  await expect(page.getByLabel('Sale amount')).toBeVisible()
+  await expect(page.getByTestId('sale-items')).toHaveCount(0)
+
+  switchOnLocally(email, ['stock'])
+  await page.goto('/tools/stock')
+  await page.getByTestId('stock-add').click()
+  await page.getByLabel('Name of the item').fill('Rice 5 kg')
+  await page.getByLabel('How many do you have now?').fill('3')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByTestId('stock-quantity')).toHaveText('3')
+
+  await page.goto('/add/sale')
+  await page.getByLabel('Sale amount').fill('90')
+  await page.getByTestId('sale-items-open').click()
+  await expect(page.getByTestId('sale-item')).toContainText('3 left')
+  const more = page.getByRole('button', { name: 'One more Rice 5 kg' })
+  await more.click()
+  await more.click()
+  await expect(page.getByTestId('sale-items-summary')).toHaveText('2 × Rice 5 kg')
+  // No more can be taken than the shelf holds.
+  await more.click()
+  await expect(more).toBeDisabled()
+  await page.getByRole('button', { name: 'One less Rice 5 kg' }).click()
+  await noSeriousProblems(page)
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page).toHaveURL(/daybook/)
+  // The items said what was sold.
+  await expect(page.getByText('2 × Rice 5 kg').first()).toBeVisible()
+
+  await page.goto('/tools/stock')
+  await expect(page.getByTestId('stock-quantity')).toHaveText('1')
+  await expect(page.getByTestId('stock-row')).toContainText('2 sold in the last 30 days')
+
+  // A second sale takes the last one; undoing it from the saved note puts that one back.
+  await page.goto('/add/sale')
+  await page.getByLabel('Sale amount').fill('45')
+  await page.getByTestId('sale-items-open').click()
+  await expect(page.getByTestId('sale-item')).toContainText('1 left')
+  await page.getByRole('button', { name: 'One more Rice 5 kg' }).click()
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByRole('status')).toContainText('Sale recorded')
+  await page.getByTestId('undo').click()
+  await expect(page.getByRole('status')).toContainText('Removed')
+  await page.goto('/tools/stock')
+  await expect(page.getByTestId('stock-quantity')).toHaveText('1')
+  await expect(page.getByTestId('stock-row')).toContainText('2 sold in the last 30 days')
+})
+
 test('record for a lender: a link shows the kept figures until it is stopped', async ({ page, browser }) => {
   const { email } = await signUpAndCreateBusiness(page, 'Zqe Lender Shop')
   switchOnLocally(email, ['loan_record'])

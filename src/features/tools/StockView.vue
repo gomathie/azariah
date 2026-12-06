@@ -10,8 +10,8 @@ import { useToolData } from '@/features/tools/useToolData'
 
 /**
  * What is on the shelf. Items that are running low come first. Three things can happen to an item: more
- * arrived, some were sold, or someone counted. A sale entry does not move stock here (the sale form has no
- * items), so stock is kept with these buttons.
+ * arrived, some were sold, or someone counted. A sale that names its items (SaleItems.vue) takes them off here
+ * by itself, and undoing that sale puts them back.
  */
 const { t, locale } = useI18n()
 const { data, error, loading, load, run, manages, role } = useToolData(stockList)

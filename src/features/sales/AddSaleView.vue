@@ -13,6 +13,7 @@ import ListenButton from '@/components/ui/ListenButton.vue'
 import NumberPad from '@/components/ui/NumberPad.vue'
 import PictureChoices from '@/components/ui/PictureChoices.vue'
 import type { IconName } from '@/components/ui/AppIcon.vue'
+import SaleItems, { type SoldItem } from '@/features/sales/SaleItems.vue'
 import SavedSheet from '@/features/sales/SavedSheet.vue'
 import { canUndo, type UndoTarget } from '@/features/sales/undo'
 import { useEasyMode } from '@/features/easy/easyMode'
@@ -48,6 +49,8 @@ const contactId = ref<string | null>(null)
 const categoryId = ref('')
 const description = ref('')
 const note = ref('')
+/** Stock items this sale takes off the shelf (shown only to a shop with the Stock tool). */
+const soldItems = ref<SoldItem[]>([])
 const when = ref(nowLocalInput())
 const showMore = ref(false)
 const error = ref<string | null>(null)
@@ -106,6 +109,7 @@ function startAgain() {
   typing.value = 'amount'
   partPaid.value = false
   contactId.value = null
+  soldItems.value = []
   payWith.value = catalog.accounts[0]?.id ?? ''
   when.value = nowLocalInput()
   error.value = null
@@ -181,8 +185,10 @@ async function submit() {
       moneyAccountId: receivedMinor.value > 0n ? accountId.value : null,
       contactId: contactId.value,
       categoryId: categoryId.value || null,
-      description: description.value.trim() || null,
+      // With nothing typed, the items say what was sold: "2 × Rice 5 kg, 1 × Sugar".
+      description: description.value.trim() || soldItems.value.map((i) => `${i.quantity} × ${i.name}`).join(', ').slice(0, 240) || null,
       note: note.value.trim() || null,
+      items: soldItems.value.map((i) => ({ id: i.id, quantity: i.quantity })),
     })
     const offline = isSavedOnDevice(result)
     const target: UndoTarget = isSavedOnDevice(result)
@@ -266,6 +272,7 @@ function nowLocalInput(): string {
       {{ t('sale.onCredit') }}: {{ formatMoney(credit, currency, locale) }}
     </p>
     <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
+    <SaleItems v-model="soldItems" :business-id="business.current?.id" />
     <div
       class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
     >
@@ -306,6 +313,7 @@ function nowLocalInput(): string {
       {{ t('sale.onCredit') }}: {{ formatMoney(credit, currency, locale) }}
     </p>
     <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
+    <SaleItems v-model="soldItems" :business-id="business.current?.id" />
     <button
       type="button"
       class="text-sm text-brand-800 underline min-h-10"

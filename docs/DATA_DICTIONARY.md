@@ -97,7 +97,7 @@ All ten tables have `business_id`, RLS on and no grants; only their functions re
 | `business_branding` | `logo` (small PNG or JPEG as text), `colour` (`#rrggbb`), `hide_footer`. |
 | `day_closes` | One count of the money: account, `expected_minor`, `counted_minor`, note, who and when. |
 | `stock_items` | One item on the shelf: `name` (unique per shop among items not removed), `quantity`, `low_at`. |
-| `stock_movements` | One change to an item: `kind` (`in`, `sold`, `count`), `quantity`, who and when. |
+| `stock_movements` | One change to an item: `kind` (`in`, `sold`, `count`, `undone`), `quantity`, who and when. `transaction_id` is set when a sale took the stock (`sold`) or when undoing that sale put it back (`undone`, pointing at the reversal). Written for a sale only by `rpc_create_sale_with_items`, which calls `rpc_create_sale` unchanged and then moves the stock. |
 | `business_statement_shares` | A lender's link: `token`, `months`, `snapshot` (the figures kept that day), `revoked_at`. |
 | `tax_settings` | `rate_percent` the owner typed (0 to 50). |
 

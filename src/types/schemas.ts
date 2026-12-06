@@ -24,6 +24,11 @@ export const SaleInput = z
     categoryId: z.uuid().nullable(),
     description,
     note,
+    /** Stock items this sale takes off the shelf (the Stock tool). Left out when there are none. */
+    items: z
+      .array(z.object({ id: z.uuid(), quantity: z.number().positive().max(1_000_000) }))
+      .max(50)
+      .optional(),
   })
   .refine((value) => value.receivedMinor <= value.amountMinor, { path: ['receivedMinor'] })
   .refine((value) => value.receivedMinor === value.amountMinor || value.contactId !== null, {

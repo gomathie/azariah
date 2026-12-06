@@ -13,6 +13,8 @@
 
 ### Added
 
+- **Stock moves with a sale** (for shops with the Stock tool). On the sale form, open **What was sold?** and tap **+** beside each item. Saving the sale takes them off your stock; undoing the sale puts them back. Optional: a sale without it works as before.
+
 - **For the Azaria team: early features.** Eight new Plus tools are built and hidden. An admin switches each one on for one shop at a time from the shop's panel. The tools: Get your money back (reminders by WhatsApp with a private "what you owe" link), Your name on your receipts (logo and colour), Your shop's day (closing count and day summary), Your week in words, Stock, Record for a lender, All your shops, and Tax helper.
 - **For the Azaria team:** an account manager who is given admin rights sees only the shops tagged to them.
 - **For the Azaria team:** Azaria Plus can be switched on or off for one shop, with a reason, by an admin who has been given that right. An account manager can be given admin rights too.

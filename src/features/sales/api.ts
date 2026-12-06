@@ -37,16 +37,21 @@ export async function createSale(input: SaleInput): Promise<SaleOutcome> {
     if (error instanceof RangeError) throw new RpcError('AZ_INVALID_AMOUNT', error.message, error)
     throw error
   }
+  // A sale that names stock items goes through the function that also takes them off the shelf. A sale
+  // without items is sent exactly as before.
+  const items = parsed.items ?? []
+  const rpc = items.length > 0 ? 'rpc_create_sale_with_items' : 'rpc_create_sale'
+  if (items.length > 0) params.p_items = items
   const keep = () =>
     saveForLater({
       id: parsed.clientOperationId,
       businessId: parsed.businessId,
       kind: 'sale',
-      payload: { rpc: 'rpc_create_sale', params },
+      payload: { rpc, params },
     })
   if (browserIsOffline()) return keep()
   try {
-    return await callRpc<SaleResult>('rpc_create_sale', params)
+    return await callRpc<SaleResult>(rpc, params)
   } catch (error) {
     if (error instanceof RpcError && error.code === 'network') return keep()
     throw error

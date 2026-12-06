@@ -136,6 +136,10 @@ Spec §16, the full Ama's Provision Shop demonstration, is not recorded as passe
 
 PASS on 2026-12-05. Unit 39 files, 260 tests. Playwright 78 of 78; six passed on a second run with two workers (shop set-up timed out under full load). New: `e2e/easy-mode.spec.ts`, `e2e/sign-in-errors.spec.ts`. Not run: a real Android phone with a real voice. Commands: `npm run test:unit`, `npx playwright test` after easy mode, listen, Undo, tour, QR code and statement.
 
+## 2026-12-06: stock moves with a sale
+
+PASS on 2026-12-06, local stack. SQL 35 files, 867 tests (`0035_stock_with_sale` 19: tool off, sale takes stock, stops at zero, replay, removed and foreign items passed over, bad list refused, undo). Unit 45 files, 292 tests (`sales/__tests__/items.spec.ts`). Lint, type-check and build. Playwright 102 of 102; four sign-up timeouts under full load passed on a rerun with two workers. New browser test: a sale that says what was sold takes it off the shelf, and undoing it puts it back (phone and computer size). Not tested: a sale with items saved offline and sent later, on a real phone.
+
 ## 2026-12-05: early features (ADR-015)
 
 PASS on 2026-12-05, local stack. SQL 34 files, 848 tests (`0034_early_features` 68). Unit 44 files, 289 tests. Lint, type-check and build. `e2e/plus-tools.spec.ts`: 9 tests on phone and computer sizes (hidden until switched on, each tool end to end, both public pages without sign-in, the admin switch, no screen wider than a phone, automated accessibility checks). Not run: a real phone, a real WhatsApp send, the cloud database (the three migrations are local only).

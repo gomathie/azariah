@@ -149,10 +149,10 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
   - Reminders are sent by the person from their own WhatsApp. Azaria sends no message itself, so there is no sender to pay for and no message a shop did not mean to send.
   - A logo is kept as a small picture inside the database row (PNG or JPEG, shrunk on the phone). No file storage is used.
   - Staff count the money without being shown what the book expects; the owner and manager see both figures.
-  - Stock is kept with its own buttons and a sale does not move it. Tying stock to the sale form would lengthen the form every shop uses.
+  - Stock is kept with its own buttons. (Amended 2026-12-06, owner's word "make stock move with a sale": a sale may also name the items sold, in an optional, closed section of the sale form that only a shop with the Stock tool sees. The items leave the shelf in the same step as the sale is saved, and undoing the sale puts them back. A sale is never refused because of stock: if the book holds fewer than were sold, the shelf stops at zero, and the owner corrects it with Count. Items carry no price; the amount of the sale is still typed.)
   - A lender's link shows the figures as they were on the day it was made, kept in the row. The shop cannot change them, and a new link stops the old one.
   - Figures of several shops are shown side by side and never added together: shops may differ in currency and the sum would mean little.
   - The tax helper holds no tax rate. The owner types the rate they were given; the screen says it is an estimate and that Azaria files nothing.
 - **Never "Sales − Spending = Profit".** The week in words and the lender's statement give each figure in its own sentence or column and work out no difference.
 - Ruled out: one switch for all eight (the owner wants to choose per shop); a per-feature price; a self-service "try this" button for shops; automatic WhatsApp or SMS sending; a built-in tax rate.
-- Not built: stock that moves with a sale, a PDF of the lender's statement, staff-level limits on spending, Twi checked by a speaker.
+- Not built: prices on stock items, a PDF of the lender's statement, staff-level limits on spending, Twi checked by a speaker.

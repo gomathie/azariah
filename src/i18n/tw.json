@@ -126,7 +126,19 @@
     "savedOffline": "Wɔakora adetɔn no wɔ fon yi so. Ɛbɛkɔ berɛ a intanɛt bɛba.",
     "more": "Nneɛma foforo",
     "paidHow": "Ɔkwan bɛn so na wɔtuaeɛ?",
-    "partPaid": "Wɔtuaa ne fa bi pɛ seesei"
+    "partPaid": "Wɔtuaa ne fa bi pɛ seesei",
+    "items": {
+      "title": "Dɛn na wotɔnee?",
+      "hint": "Ɛnyɛ dɛ ɛsɛ. Azaria yi firi wo nneɛma a aka mu.",
+      "choose": "Yi",
+      "close": "To mu",
+      "find": "Hwehwɛ adeɛ",
+      "left": "Aka {n}",
+      "noneLeft": "Ebi nka",
+      "less": "Te baako: {name}",
+      "more": "Fa baako ka ho: {name}",
+      "noMatch": "Adeɛ biara nni hɔ a ɛwɔ saa din no."
+    }
   },
   "expense": {
     "add": "Twerɛ ɛka a woatua",
@@ -1288,7 +1300,7 @@
       },
       "remove": "Yi adeɛ yi firi hɔ",
       "removeYes": "Aane, yi firi hɔ",
-      "note": "Wɔde mfidie yi na ɛhwɛ nneɛma a ɛwɔ hɔ so. Adetɔn a wode ka ho nsesa no."
+      "note": "Adetɔn a ɛkyerɛ deɛ wɔtɔneeɛ no yi firi ha. Sɛ wotwa adetɔn no mu a, ɛsan ba."
     },
     "statement": {
       "intro": "Wo adwuma ho krataa a ɛfiri wo Azaria nwoma mu. Yɛ link na fa mena sikakorabea anaa bosea mafoɔ.",

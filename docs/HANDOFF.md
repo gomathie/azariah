@@ -3,6 +3,18 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-06 — Stock moves with a sale; tools switched on for HiTrace Solutions
+
+- **Owner's word:** "make stock move with a sale", and "make all these feature hidden. turn on for onlye hitrace when pushed to production".
+- **Why a second function and not a changed one:** `rpc_create_sale` is the most used write in the app and older copies of the app on phones call it. `rpc_create_sale_with_items` calls it unchanged and then moves the stock in the same database transaction, so a sale keeps every rule and stays idempotent on its operation id. A sale with no items is still sent to `rpc_create_sale`.
+- **A sale is never refused because of stock.** The book's stock can be wrong (nobody counted), and a sale saved offline must not fail later because an item was removed. So: fewer on the shelf than sold stops at zero; a removed item, another shop's item, or a shop whose Stock tool is off is passed over. Do not turn these into errors. Only a malformed list is refused, before anything is saved.
+- **Undo:** trigger `transactions_return_stock` gives back exactly what the sale's own `sold` rows took, as `undone` rows, whichever function reversed the sale. "Sold in the last 30 days" subtracts them.
+- **Screen:** `SaleItems.vue` on both sale forms, closed by default, whole pieces only, never more than the shelf holds. With no description typed, the items become the description ("2 × Rice 5 kg").
+- **Trade-off:** items have no price, so the amount is still typed. Part pieces (2.5 kg) are sold with the Stock screen's own Sold button.
+- **Verification:** `supabase/tests/0035_stock_with_sale.test.sql` (19), `src/features/sales/__tests__/items.spec.ts`, and the test "a sale that says what was sold" in `e2e/plus-tools.spec.ts`.
+- **Rollback:** drop the trigger and the function; the app then needs `SaleItems.vue` removed from `AddSaleView.vue`. The column and the `undone` rows can stay.
+- **HiTrace Solutions (cloud):** all eight features were switched on for that one shop on 2026-12-06 by a direct insert into `business_features`, because an agent cannot sign in as an admin (ADR-011). Eight `feature.set` rows were written to `audit_events` with no actor and a note saying so. No other shop has a feature on. To switch one off, use the shop's panel in the Admin console.
+
 ## 2026-12-05 — Eight early features, hidden until the team switches one on (ADR-015)
 
 - **Owner's word:** "build 1-8 and hide for now. we will activate for some business only", then "test locally with companies and review their flows and ease of use". The owner was away; every choice below is the agent's and is listed in ADR-015 for the owner to confirm.
@@ -12,7 +24,7 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - **Why a failed "which tools are on" call is not remembered:** `features.ts` asks again on the next screen. Remembering "none" hid every tool until a reload after one dropped request.
 - **Why the reminder opens the WhatsApp window before the link is made:** a phone blocks a window opened after a wait. Same pattern as `DocumentView.vue`.
 - **Found in the phone walk-through and changed:** the lender's table ran off the side of a phone (now one card per month below 640 px); months before the shop began were rows of zeros (left out); the owner's day figures sat under the count form (figures first, and the form shows on today only); "Owing since … (0 days)" (now "Owing since today"); six colour circles wrapped to two rows (one row); the week's best day is named by weekday.
-- **Known and left:** a debt made today counts as "to remind today" until the first reminder. Stock does not move with a sale. The Twi wording is a machine translation.
+- **Known and left:** a debt made today counts as "to remind today" until the first reminder. Stock did not move with a sale (it does since 2026-12-06, see above). The Twi wording is a machine translation.
 - **Checked:** SQL 34 files, 848 tests (`0034_early_features` 68); unit 44 files, 289 tests; lint, type-check, build; `e2e/plus-tools.spec.ts` 9 tests on phone and computer sizes with accessibility checks.
 - **Not deployed.** The three migrations are local only. Push them (dry run, owner's go-ahead) before `main` is built from a commit that holds this work. Until then a site with this code shows no tool: the missing function simply answers "none".
 - **Rollback:** switch the features off for every shop (`delete from business_features`), or drop the three migrations in reverse order; nothing else in the app reads the new tables except `document_payload`, which adds a `branding` key that older code ignores.

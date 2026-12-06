@@ -967,14 +967,14 @@ isOneToOne: false
                   ]
                 },"stock_movements": {
                   Row: {
-                    "business_id": string,"created_at": string,"created_by": string | null,"id": string,"item_id": string,"kind": string,"quantity": number
+                    "business_id": string,"created_at": string,"created_by": string | null,"id": string,"item_id": string,"kind": string,"quantity": number,"transaction_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id": string,"kind": string,"quantity": number
+                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id": string,"kind": string,"quantity": number,"transaction_id"?: string | null
                   }
                   Update: {
-                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id"?: string,"kind"?: string,"quantity"?: number
+                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id"?: string,"kind"?: string,"quantity"?: number,"transaction_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -988,6 +988,12 @@ isOneToOne: false
       columns: ["item_id"]
 isOneToOne: false
       referencedRelation: "stock_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_movements_transaction_id_fkey"
+      columns: ["transaction_id"]
+isOneToOne: false
+      referencedRelation: "transactions"
       referencedColumns: ["id"]
     }
                   ]
@@ -1497,6 +1503,9 @@ isOneToOne: true
                            },
 "rpc_create_sale":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_received_minor": number }; Returns: Json
+                           },
+"rpc_create_sale_with_items":
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_items"?: Json,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_received_minor": number }; Returns: Json
                            },
 "rpc_day_summary":
 { Args: { "p_business_id": string,"p_date"?: string }; Returns: Json

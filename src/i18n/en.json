@@ -126,7 +126,19 @@
     "savedOffline": "Sale saved on this device. It will sync when you are online.",
     "more": "More options",
     "paidHow": "How did they pay?",
-    "partPaid": "Only part was paid now"
+    "partPaid": "Only part was paid now",
+    "items": {
+      "title": "What was sold?",
+      "hint": "Optional. Azaria takes these off your stock.",
+      "choose": "Choose",
+      "close": "Close",
+      "find": "Find an item",
+      "left": "{n} left",
+      "noneLeft": "None left",
+      "less": "One less {name}",
+      "more": "One more {name}",
+      "noMatch": "No item with that name."
+    }
   },
   "expense": {
     "add": "Add expense",
@@ -1288,7 +1300,7 @@
       },
       "remove": "Remove this item",
       "removeYes": "Yes, remove it",
-      "note": "Stock is kept here with these buttons. Adding a sale does not change it."
+      "note": "A sale that says what was sold takes it off here. Undoing that sale puts it back."
     },
     "statement": {
       "intro": "A statement of your business from your Azaria book. Make a link and send it to a bank or lender.",
