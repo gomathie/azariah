@@ -1,7 +1,13 @@
 import { computed, ref, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ShopDocument } from '@/features/documents/api'
-import { buildDocumentPdf, downloadPdf, paymentState, pdfMoney, shopInitials } from '@/features/documents/pdf'
+import {
+  buildDocumentPdf,
+  downloadPdf,
+  paymentState,
+  pdfMoney,
+  shopInitials,
+} from '@/features/documents/pdf'
 import { minorUnitFor } from '@/utils/locales'
 import { formatMoney } from '@/utils/money'
 
@@ -20,7 +26,9 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
   const downloading = ref(false)
 
   const title = computed(() =>
-    paper.value ? t(paper.value.kind === 'invoice' ? 'documents.invoice' : 'documents.receipt') : t('documents.title'),
+    paper.value
+      ? t(paper.value.kind === 'invoice' ? 'documents.invoice' : 'documents.receipt')
+      : t('documents.title'),
   )
   const state = computed(() => (paper.value ? paymentState(paper.value) : null))
   const stamp = computed(() => (state.value ? t(STAMP_KEY[state.value]) : ''))
@@ -46,7 +54,38 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
     const date = new Date(`${iso}T12:00:00`)
     return Number.isNaN(date.getTime())
       ? iso
-      : new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short', year: 'numeric' }).format(date)
+      : new Intl.DateTimeFormat(locale.value, {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        }).format(date)
+  }
+
+  /** The document as PDF bytes, the same file whether it is downloaded or sent. */
+  function pdfBytes(doc: DisplayDocument): Promise<Uint8Array> {
+    return buildDocumentPdf(
+      { ...doc, document_id: '', transaction_id: '' },
+      {
+        title: title.value,
+        customer: doc.kind === 'invoice' ? t('documents.billTo') : t('documents.customer'),
+        saleAmount: t('documents.saleAmount'),
+        moneyReceived: t('documents.moneyReceived'),
+        customerOwes: t('documents.customerOwes'),
+        cancelled: t('documents.cancelled'),
+        total: fileMoney(doc.total_minor),
+        received: doc.kind === 'invoice' ? fileMoney(doc.received_minor) : null,
+        outstanding: doc.outstanding_minor > 0 ? fileMoney(doc.outstanding_minor) : null,
+        stamp: stamp.value,
+        date: t('documents.date'),
+        dateValue: niceDate(doc.business_date),
+        number: t('documents.number'),
+        details: t('documents.details'),
+        amount: t('documents.amount'),
+        paidInto: t('documents.paidInto'),
+        thanks: t('documents.thanks'),
+        madeWith: t('documents.madeWith'),
+      },
+    )
   }
 
   /** Builds and saves the PDF. Throws when it cannot; the caller shows the error. */
@@ -55,33 +94,18 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
     if (!doc) return
     downloading.value = true
     try {
-      const bytes = await buildDocumentPdf(
-        { ...doc, document_id: '', transaction_id: '' },
-        {
-          title: title.value,
-          customer: doc.kind === 'invoice' ? t('documents.billTo') : t('documents.customer'),
-          saleAmount: t('documents.saleAmount'),
-          moneyReceived: t('documents.moneyReceived'),
-          customerOwes: t('documents.customerOwes'),
-          cancelled: t('documents.cancelled'),
-          total: fileMoney(doc.total_minor),
-          received: doc.kind === 'invoice' ? fileMoney(doc.received_minor) : null,
-          outstanding: doc.outstanding_minor > 0 ? fileMoney(doc.outstanding_minor) : null,
-          stamp: stamp.value,
-          date: t('documents.date'),
-          dateValue: niceDate(doc.business_date),
-          number: t('documents.number'),
-          details: t('documents.details'),
-          amount: t('documents.amount'),
-          paidInto: t('documents.paidInto'),
-          thanks: t('documents.thanks'),
-          madeWith: t('documents.madeWith'),
-        },
-      )
-      downloadPdf(bytes, `${doc.display_number}.pdf`)
+      downloadPdf(await pdfBytes(doc), `${doc.display_number}.pdf`)
     } finally {
       downloading.value = false
     }
+  }
+
+  /** The PDF as a file a phone can hand to WhatsApp. Null when there is no document. */
+  async function pdfFile(): Promise<File | null> {
+    const doc = paper.value
+    if (!doc) return null
+    const bytes = await pdfBytes(doc)
+    return new File([bytes.slice()], `${doc.display_number}.pdf`, { type: 'application/pdf' })
   }
 
   /** The document written out as a WhatsApp message, for shops without a share link. */
@@ -97,8 +121,12 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
       ...(doc.contact_name ? [`• ${t('documents.customer')}: ${doc.contact_name}`] : []),
       ...(doc.description ? [`• ${t('documents.details')}: ${doc.description}`] : []),
       `• ${doc.kind === 'invoice' ? t('documents.saleAmount') : t('documents.moneyReceived')}: ${money(doc.total_minor)}`,
-      ...(doc.kind === 'invoice' ? [`• ${t('documents.moneyReceived')}: ${money(doc.received_minor)}`] : []),
-      ...(doc.outstanding_minor > 0 ? [`• ${t('documents.customerOwes')}: ${money(doc.outstanding_minor)}`] : []),
+      ...(doc.kind === 'invoice'
+        ? [`• ${t('documents.moneyReceived')}: ${money(doc.received_minor)}`]
+        : []),
+      ...(doc.outstanding_minor > 0
+        ? [`• ${t('documents.customerOwes')}: ${money(doc.outstanding_minor)}`]
+        : []),
       ...(doc.paid_into ? [`• ${t('documents.paidInto')}: ${doc.paid_into}`] : []),
       `• ${stamp.value}`,
       '',
@@ -106,5 +134,17 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
     ]
   }
 
-  return { title, state, stamp, stampClass, initials, money, niceDate, downloading, download, summaryLines }
+  return {
+    title,
+    state,
+    stamp,
+    stampClass,
+    initials,
+    money,
+    niceDate,
+    downloading,
+    download,
+    pdfFile,
+    summaryLines,
+  }
 }

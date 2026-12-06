@@ -33,15 +33,20 @@ const note = ref('')
 const saving = ref(false)
 const result = ref<{ difference_minor: number } | null>(null)
 
-onMounted(async () => {
+/** Settles when the shop's accounts have arrived, or could not be fetched. */
+let accountsReady: Promise<void> = Promise.resolve()
+
+onMounted(() => {
   const id = business.current?.id
   if (!id) return
-  try {
-    accounts.value = await listAccountBalances(id)
-    accountId.value = (accounts.value.find((a) => a.type === 'cash') ?? accounts.value[0])?.id ?? ''
-  } catch {
-    accounts.value = []
-  }
+  accountsReady = (async () => {
+    try {
+      accounts.value = await listAccountBalances(id)
+      accountId.value = (accounts.value.find((a) => a.type === 'cash') ?? accounts.value[0])?.id ?? ''
+    } catch {
+      accounts.value = []
+    }
+  })()
 })
 
 const accountOptions = computed(() => accounts.value.map((a) => ({ value: a.id, label: a.name })))
@@ -55,9 +60,16 @@ async function go(days: number) {
 }
 
 async function saveCount() {
-  if (counted.value === null || !accountId.value) return
+  if (counted.value === null || saving.value) return
+  // Save tapped before the accounts arrived used to do nothing. It waits for them now.
   saving.value = true
   result.value = null
+  if (!accountId.value) await accountsReady
+  if (!accountId.value) {
+    saving.value = false
+    error.value = navigator.onLine ? t('errors.generic') : t('errors.network')
+    return
+  }
   const amount = counted.value
   let answer: { difference_minor: number } | null = null
   const ok = await run(async (id) => {

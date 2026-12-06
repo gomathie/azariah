@@ -64,6 +64,7 @@ watch(
 )
 
 async function submit() {
+  if (loading.value) return
   error.value = null
   notice.value = null
   const current = business.current
@@ -80,11 +81,14 @@ async function submit() {
     return
   }
   if (receivedMinor.value > 0n && !accountId.value) {
+    // Busy while waiting, so a second tap cannot save the sale twice.
+    loading.value = true
     try {
       await catalog.load(current.id)
     } catch {
       // Keep going when the accounts are already on screen.
     }
+    loading.value = false
     if (!accountId.value && catalog.accounts[0]) accountId.value = catalog.accounts[0].id
   }
   if (receivedMinor.value > 0n && !accountId.value) {

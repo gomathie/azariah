@@ -146,6 +146,7 @@ watch(
 )
 
 async function submit() {
+  if (loading.value) return
   error.value = null
   const current = business.current
   if (!current || amount.value === null || receivedMinor.value === null) {
@@ -162,11 +163,14 @@ async function submit() {
   }
   if (receivedMinor.value > 0n && !accountId.value) {
     if (current.id) {
+      // Busy while waiting, so a second tap cannot save the sale twice.
+      loading.value = true
       try {
         await catalog.load(current.id)
       } catch {
         // A failed refresh must not block a sale when the accounts are already loaded.
       }
+      loading.value = false
     }
     if (!accountId.value && catalog.accounts[0]) payWith.value = catalog.accounts[0].id
   }

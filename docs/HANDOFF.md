@@ -3,6 +3,18 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-06 — WhatsApp sends the PDF; the remaining forms checked
+
+- **Owner's word:** "the receipts and invoices send to whatsapp should be pdf. its going as link and failing", and "check the invoice, receipt and record payment forms too and all others".
+- **What was failing (evidence, not a full diagnosis):** the cloud log for 2026-12-06 09:47 shows a customer link made successfully and the customer page never opened after it. So the database worked and the hand-over to WhatsApp did not. The old code opened an empty window and then pointed it at `wa.me`; that step was not reproduced on a real phone.
+- **How:** a web page cannot attach a file to a `wa.me` link. The only way to give WhatsApp a file is the phone's share sheet (`navigator.share` with `files`). `DocumentView.vue` now builds the PDF as soon as the document opens (`pdfFile` in `useDocumentDisplay.ts`; some phones allow sharing only straight from the tap) and the WhatsApp button hands that file to the share sheet. The person picks WhatsApp in the list, then the customer. A line under the buttons says so (`documents.sendHint`).
+- **Fallback, unchanged:** a browser that cannot share files (most computers) still sends the customer link with Plus, or the document as text without. Closing the share sheet says nothing; any other failure falls back the same way.
+- **Trade-off:** the button cannot open WhatsApp directly with the file; the share sheet is one extra tap. The customer link is no longer what WhatsApp sends on a phone; it can still be made and copied.
+- **Forms checked:** sale, invoice, receipt and Record payment already waited for the accounts, but showed no busy state while waiting, so a second tap saved the entry twice (proved by a test against the old sale and receipt forms). Each is now busy while it waits and ignores a second tap. `DayView.vue`: Save count did nothing before its accounts arrived; it waits now. `CustomersView.vue`: the same-name check ran against an empty list if Save came before the list; it waits now. The other forms (profile, shop details, staff, stock, tax, branding, collect, upgrade, set-up, sign-in, Admin console) depend on nothing that arrives late.
+- **Verification:** `e2e/share-link.spec.ts` "on a phone that can share files, WhatsApp is handed the PDF itself, not a link" (a stand-in share sheet keeps the file: name, type, `%PDF-`, no link, WhatsApp's site never opened; receipt and invoice). `e2e/add-sale.spec.ts` "Save tapped twice before the accounts have arrived saves one sale and one receipt, not two".
+- **Not verified:** a real phone and a real WhatsApp send. Record payment, invoice, day count and the customer form have no slow-load test of their own.
+- **Rollback:** remove the `sharesFiles` block in `shareWhatsApp`; the link and text paths are untouched.
+
 ## 2026-12-06 — Owner money, moving money and expense forms wait for the accounts
 
 - **Owner's word:** "check the owner money, transfer and expense forms too".

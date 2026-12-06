@@ -47,6 +47,10 @@ test('a customer link shows one real document without sign-in, until sharing sto
 })
 
 test('without the link functions, the panel hides and WhatsApp sends the document as text', async ({ page }) => {
+  // A browser that cannot hand a file to another app, as on most computers.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true })
+  })
   // As on a database that does not have share links yet.
   await page.route('**/rest/v1/rpc/rpc_get_document_share', (route) =>
     route.fulfill({ status: 404, contentType: 'application/json', body: '{"message":"function not found"}' }),
@@ -73,3 +77,60 @@ test('without the link functions, the panel hides and WhatsApp sends the documen
   expect(sent).not.toContain('/r/')
   await whatsapp.close()
 })
+
+test('on a phone that can share files, WhatsApp is handed the PDF itself, not a link', async ({ page }) => {
+  // Stand in for the phone's share sheet and keep what it was given.
+  await page.addInitScript(() => {
+    const kept: { name: string; type: string; size: number; head: string; text: string; url: string }[] = []
+    ;(window as unknown as { sharedFiles: typeof kept }).sharedFiles = kept
+    Object.defineProperty(navigator, 'canShare', {
+      configurable: true,
+      value: (data: ShareData) => !!data.files && data.files.every((f) => f.type === 'application/pdf'),
+    })
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: async (data: ShareData) => {
+        for (const file of data.files ?? []) {
+          const head = new TextDecoder().decode((await file.arrayBuffer()).slice(0, 5))
+          kept.push({ name: file.name, type: file.type, size: file.size, head, text: data.text ?? '', url: data.url ?? '' })
+        }
+      },
+    })
+  })
+  // WhatsApp's site must not be opened at all.
+  let openedWhatsApp = false
+  await page.context().route(/https:\/\/(wa\.me|api\.whatsapp\.com)\//, (route) => {
+    openedWhatsApp = true
+    return route.fulfill({ status: 200, contentType: 'text/html', body: '<p>WhatsApp</p>' })
+  })
+
+  await signUpAndCreateBusiness(page, 'Sunrise Mini Mart')
+  for (const [path, label, button, number, customer] of [
+    ['/add/receipt', 'Amount received', 'Make receipt', /RCT-\d+/, 'Ama Owusu'],
+    ['/add/invoice', 'Sale amount', 'Make invoice', /INV-\d+/, 'Kojo Mensah'],
+  ] as const) {
+    await page.goto(path)
+    await page.getByLabel(label).fill('120')
+    await page.getByLabel('Name').fill(customer)
+    await page.getByRole('button', { name: 'Add customer' }).click()
+    await expect(page.getByRole('option', { name: customer, selected: true })).toBeAttached()
+    await page.getByRole('button', { name: button }).click()
+    await expect(page.getByText(number).first()).toBeVisible()
+    await expect(page.getByTestId('document-send-hint')).toBeVisible()
+
+    await page.evaluate(() => ((window as unknown as { sharedFiles: unknown[] }).sharedFiles.length = 0))
+    await page.getByRole('button', { name: 'Share on WhatsApp' }).click()
+    await expect.poll(() => page.evaluate(() => (window as unknown as { sharedFiles: unknown[] }).sharedFiles.length)).toBe(1)
+    const [file] = await page.evaluate(
+      () => (window as unknown as { sharedFiles: { name: string; type: string; size: number; head: string; text: string; url: string }[] }).sharedFiles,
+    )
+    expect(file!.name).toMatch(/^(RCT|INV)-\d+\.pdf$/)
+    expect(file!.type).toBe('application/pdf')
+    expect(file!.head).toBe('%PDF-')
+    expect(file!.size).toBeGreaterThan(1000)
+    expect(file!.text).toContain('Sunrise Mini Mart')
+    expect(file!.text + file!.url).not.toContain('/r/')
+  }
+  expect(openedWhatsApp).toBe(false)
+})
+

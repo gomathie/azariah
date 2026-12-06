@@ -78,6 +78,7 @@ watch(
 )
 
 async function submitNow() {
+  if (loading.value) return
   error.value = null
   notice.value = null
   const current = business.current
@@ -86,11 +87,14 @@ async function submitNow() {
     return
   }
   if (!accountId.value) {
+    // Busy while waiting, so a second tap cannot save the sale twice.
+    loading.value = true
     try {
       await catalog.load(current.id)
     } catch {
       // Keep going when the accounts are already on screen.
     }
+    loading.value = false
     if (!accountId.value && catalog.accounts[0]) accountId.value = catalog.accounts[0].id
   }
   if (!accountId.value) {
@@ -157,7 +161,7 @@ async function submitNow() {
 
 async function fromEntry(row: DaybookRow) {
   const current = business.current
-  if (!current) return
+  if (!current || loading.value) return
   error.value = null
   loading.value = true
   try {

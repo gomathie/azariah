@@ -77,13 +77,19 @@ async function showOver(step: 1 | 2) {
 }
 
 async function submit() {
+  if (loading.value) return
   error.value = null
   const current = business.current
   if (!current || amount.value === null) {
     error.value = t('errors.invalid_amount')
     return
   }
-  if (debtReady.value) await debtReady.value
+  if (debtReady.value) {
+    // Busy while waiting for the accounts and the debt, so a second tap cannot save the payment twice.
+    loading.value = true
+    await debtReady.value
+    loading.value = false
+  }
   if (!accountId.value && catalog.accounts[0]) accountId.value = catalog.accounts[0].id
   if (!accountId.value) {
     error.value = t('errors.required')
@@ -103,7 +109,7 @@ async function submit() {
  */
 async function save(amountMinor: bigint, keepExtra = false) {
   const current = business.current
-  if (!current) return
+  if (!current || loading.value) return
   overStep.value = 0
   loading.value = true
   const entry = {

@@ -87,8 +87,8 @@ Le journal liste tout, du plus récent au plus ancien, regroupé par jour.
 
 - **Facture** : touchez **Ajouter**, puis **Facture**. Elle enregistre la vente et crée une facture au nom du client, à télécharger en PDF. Ce n'est pas une deuxième vente.
 - **Reçu** : touchez **Ajouter**, puis **Reçu**. Utilisez-le pour une vente payée maintenant, ou choisissez une vente ou un paiement déjà dans le journal. Téléchargez-le en PDF.
-- **L’envoyer** : sur une facture ou un reçu, **Télécharger le PDF** l’enregistre et **WhatsApp** l’envoie.
-- **Lien client** (Azaria Plus) : crée un lien privé que votre client ouvre sur n’importe quel téléphone pour voir le document et le télécharger, sans compte. Avec Plus, **WhatsApp** envoie ce lien. Touchez **Arrêter le partage** pour le désactiver définitivement ; partager à nouveau crée un nouveau lien. Seules les personnes ayant le lien voient le document, et seulement celui-là.
+- **L’envoyer** : sur une facture ou un reçu, **Télécharger le PDF** l’enregistre et **WhatsApp** l’envoie. Sur un téléphone, WhatsApp envoie le PDF lui-même : votre téléphone affiche sa liste d’applications, vous choisissez WhatsApp, puis le client. Sur un ordinateur, qui ne peut pas donner un fichier à WhatsApp, il envoie le lien client ou le document écrit en message.
+- **Lien client** (Azaria Plus) : crée un lien privé que votre client ouvre sur n’importe quel téléphone pour voir le document et le télécharger, sans compte. Avec Plus, sur un ordinateur, **WhatsApp** envoie ce lien ; sur un téléphone il envoie le PDF, et vous pouvez toujours copier le lien. Touchez **Arrêter le partage** pour le désactiver définitivement ; partager à nouveau crée un nouveau lien. Seules les personnes ayant le lien voient le document, et seulement celui-là.
 
 ## Rapports
 

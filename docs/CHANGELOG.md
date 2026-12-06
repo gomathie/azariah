@@ -64,6 +64,9 @@
 
 ### Fixed
 
+- **WhatsApp sends the PDF.** On a phone, the WhatsApp button on an invoice or receipt now sends the PDF itself: choose WhatsApp in your phone's list, then the customer. Before, it sent a link, and for some people nothing was sent. On a computer it still sends the link or the message.
+- **One tap, one entry.** On a slow connection, tapping Save twice on a sale, invoice, receipt or payment could save it twice. The button now shows it is busy and a second tap does nothing.
+- The closing count and the customer form no longer miss a tap made before the screen has finished loading.
 - **Saving on a slow connection.** If you tapped Save on a loan, a pay-back, owner money, moving money or an expense before your accounts had loaded, Azaria showed an error although nothing on the screen was wrong. Save now waits a moment for your accounts and then saves.
 - **For the Azaria team:** in the Admin console, a slow connection could put an old list back after a newer search or filter, so a shop just suspended could show as open again, or a deleted account could reappear. The lists now show only the newest answer.
 - **Clearer messages when something fails.** If signing in, creating an account or changing a password fails, Azaria now says why in plain words, for example "The email or password is not right" or "No connection". It no longer shows technical text.

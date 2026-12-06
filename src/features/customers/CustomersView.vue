@@ -37,13 +37,18 @@ const canWrite = computed(() => business.current?.role !== 'viewer')
 const payMode = computed(() => route.query.pay === '1')
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
 
+/** Settles when the customer list has arrived, or could not be fetched. */
+let contactsReady: Promise<unknown> = Promise.resolve()
+
 watch(
   () => business.current?.id,
   async (id) => {
     if (!id) return
     error.value = null
     try {
-      await catalog.load(id)
+      const loaded = catalog.load(id)
+      contactsReady = loaded.catch(() => undefined)
+      await loaded
       const { data, error: queryError } = await getSupabase()
         .from('v_customer_balances')
         .select('contact_id, outstanding_minor')
@@ -75,6 +80,7 @@ function closeForm() {
 }
 
 async function save() {
+  if (saving.value) return
   formError.value = null
   saved.value = null
   const cleanName = cleanLine(name.value, 120)
@@ -87,6 +93,10 @@ async function save() {
     formError.value = t('customers.phoneInvalid')
     return
   }
+  // The check for a customer with the same name needs the list. Save tapped before it arrived waits for it.
+  saving.value = true
+  await contactsReady
+  saving.value = false
   const clash = catalog.contacts.some(
     (c) => c.id !== editing.value && c.name.toLowerCase() === cleanName.toLowerCase(),
   )

@@ -46,3 +46,27 @@ test('on a phone, + opens a panel near the thumb and Back closes it', async ({ p
   await panel.getByRole('link', { name: /Money out/ }).click()
   await expect(page.getByRole('button', { name: 'Save' })).toBeInViewport()
 })
+
+test('Save tapped twice before the accounts have arrived saves one sale and one receipt, not two', async ({ page }) => {
+  await signUpAndCreateBusiness(page)
+  // A slow phone: the shop's accounts take two seconds to arrive.
+  await page.route('**/rest/v1/money_accounts*', async (route) => {
+    await new Promise((done) => setTimeout(done, 2000))
+    await route.continue()
+  })
+
+  await page.goto('/add/sale')
+  await page.getByLabel('Sale amount').fill('25')
+  await page.getByRole('button', { name: 'Save' }).dblclick()
+  await expect(page.getByRole('status')).toContainText('Sale recorded')
+
+  await page.goto('/add/receipt')
+  await page.getByLabel('Amount received').fill('40')
+  await page.getByRole('button', { name: 'Make receipt' }).dblclick()
+  await expect(page).toHaveURL(/\/documents\//, { timeout: 30_000 })
+
+  // 25 and 40 once each. A second copy of either would show here.
+  await page.goto('/accounts')
+  await expect(page.getByRole('link', { name: /Cash\s*GH₵65\.00/ })).toBeVisible()
+})
+

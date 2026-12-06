@@ -504,6 +504,8 @@
     "linkNeedsPlus": "With Azaria Plus, send customers a private link to this document instead of a long message.",
     "seePlus": "See Azaria Plus",
     "linkMessage": "{kind} {number} from {shop}:",
+    "fileMessage": "{kind} {number} from {shop}",
+    "sendHint": "WhatsApp sends the PDF. Choose WhatsApp in the list, then the customer.",
     "sharedTitle": "Shared document",
     "sharedLoading": "Opening…",
     "sharedMissing": "This link does not work",

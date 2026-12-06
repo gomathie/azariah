@@ -504,6 +504,8 @@
     "linkNeedsPlus": "Sɛ wowɔ Azaria Plus a, wobɛtumi de krataa yi link a ɛyɛ kokoam ama adetɔfoɔ sen sɛ wobɛtwerɛ nkra tenten.",
     "seePlus": "Hwɛ Azaria Plus",
     "linkMessage": "{kind} {number} firi {shop}:",
+    "fileMessage": "{kind} {number} firi {shop}",
+    "sendHint": "WhatsApp de PDF no kɔ. Paw WhatsApp wɔ din no mu, na paw adetɔfo no.",
     "sharedTitle": "Krataa a wɔakyɛ",
     "sharedLoading": "Ɛrebue…",
     "sharedMissing": "Link yi nyɛ adwuma",
