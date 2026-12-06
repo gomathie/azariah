@@ -70,4 +70,12 @@ describe('SupportConsoleView', () => {
     expect(wrapper.find('[data-panel="accounts"]').exists()).toBe(false)
     expect(wrapper.find('[data-panel="shops"]').exists()).toBe(true)
   })
+
+  it('keeps mobile tabs swipeable without a visible scrollbar', async () => {
+    const wrapper = await open(false)
+    const mobileNav = wrapper.find('nav.md\\:hidden')
+    expect(mobileNav.exists()).toBe(true)
+    expect(mobileNav.classes()).toContain('overflow-x-auto')
+    expect(mobileNav.classes()).toContain('no-scrollbar')
+  })
 })

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { RouterLink, useRoute, type RouteLocationRaw } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import BrandMark from '@/components/BrandMark.vue'
@@ -54,6 +54,17 @@ const link = (next: Section): RouteLocationRaw => ({
   name: 'support-console',
   query: next === sections.value[0] ? {} : { section: next },
 })
+
+const mobileNav = ref<HTMLElement | null>(null)
+watch(
+  section,
+  async () => {
+    await nextTick()
+    const active = mobileNav.value?.querySelector<HTMLElement>('[aria-current="page"]')
+    active?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest', inline: 'nearest' })
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
@@ -96,7 +107,8 @@ const link = (next: Section): RouteLocationRaw => ({
 
       <!-- Phone: the same navigation as a row that scrolls sideways inside itself -->
       <nav
-        class="no-print md:hidden sticky top-[61px] z-10 bg-white border-b border-slate-200 overflow-x-auto"
+        ref="mobileNav"
+        class="no-print no-scrollbar md:hidden sticky top-[61px] z-10 bg-white border-b border-slate-200 overflow-x-auto scroll-px-4"
         :aria-label="t('support.console')"
       >
         <div class="flex gap-2 px-4 py-2 w-max">
