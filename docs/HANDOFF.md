@@ -553,3 +553,7 @@ Protected decisions are listed in `AGENTS.md`; design context is in `docs/archit
 - **Why:** the owner asked for proper Asante Twi and correct grammar.
 - **How:** `src/i18n/tw.json` and the Twi blocks of the welcome page use Asante forms (twerɛ, deɛ, berɛ, -foɔ, firi, hunu, yei, aseɛ) and one word per idea throughout.
 - **Limit:** written from dictionaries and grammars by a non-speaker. A native Asante speaker must read it before it is relied on. Terms most worth checking: "Akawnt sohwɛfoɔ" (account manager), "kyɛfa" (share, rate), "mfɛntom" (interest), "Nkyekyɛmu" (category), "Wura mu" (sign in), "sikakorabea" (bank).
+
+## 2026-12-06: merged `fix/mobile-admin-tabs-scrollbar`
+
+One commit from the other contributor: on a phone the Admin console's tab row hides its scrollbar (`.no-scrollbar` in `src/assets/main.css`), still swipes sideways, and slides so the open tab is in view. Reviewed before the merge: layout only, no database change, no change to what an admin can see or do. Released to `main` at the owner's request.
