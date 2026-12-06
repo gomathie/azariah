@@ -6,6 +6,8 @@ export function uniqueEmail(prefix = 'e2e') {
 
 export const PASSWORD = 'password-123'
 
+const SLOW = 30_000
+
 /** Sign up a fresh user and create a business; ends on the Home screen. */
 export async function signUpAndCreateBusiness(page: Page, businessName = "Ama's Provision Shop") {
   const email = uniqueEmail()
@@ -14,13 +16,15 @@ export async function signUpAndCreateBusiness(page: Page, businessName = "Ama's 
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD)
   await page.getByRole('button', { name: 'Create account' }).click()
 
-  await expect(page).toHaveURL(/\/onboarding/)
+  // Making an account and a shop are the slowest steps when many tests run side by side: each waits up to
+  // 30 seconds instead of the usual 10.
+  await expect(page).toHaveURL(/\/onboarding/, { timeout: SLOW })
   await page.getByLabel('Business name').fill(businessName)
   await page.getByRole('button', { name: 'Create business' }).click()
 
   // Set-up asks only for the name and the kind of shop, then goes straight to Home.
-  await expect(page).toHaveURL(/\/$/)
-  await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible()
+  await expect(page).toHaveURL(/\/$/, { timeout: SLOW })
+  await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible({ timeout: SLOW })
   // A new account is reminded to confirm its email. Put it off so it does not cover the screen.
   const reminder = page.getByRole('dialog')
   await reminder.waitFor({ timeout: 8000 }).catch(() => {})

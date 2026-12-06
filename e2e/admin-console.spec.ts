@@ -1,7 +1,12 @@
 import { execFileSync } from 'node:child_process'
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
+import { expect as baseExpect, test, type Page } from '@playwright/test'
 import { signUpAndCreateBusiness } from './helpers'
+
+// These tests sign up, save a sale and then act in the console. In a full run on a busy computer a step can take
+// longer than the usual 10 seconds, so each check waits up to 30 seconds and each test may take three minutes.
+const expect = baseExpect.configure({ timeout: 30_000 })
+test.describe.configure({ timeout: 180_000 })
 
 // The admin console, with a throwaway platform admin made in the LOCAL database only.
 // There is no screen that makes someone an admin (ADR-011: only a superadmin or whoever holds the
@@ -26,7 +31,10 @@ function makeLocalSuperAdmin(email: string) {
 }
 
 async function openConsole(page: Page) {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Console Shop')
+  // Each run has its own shop name. With one shared name, two runs side by side opened the same shop from the
+  // search and undid each other's suspension.
+  const shop = `Zqe Console ${Date.now().toString(36)}${Math.floor(Math.random() * 1e6)}`
+  const { email } = await signUpAndCreateBusiness(page, shop)
   makeLocalSuperAdmin(email)
   await page.goto('/add/sale')
   await page.getByLabel('Sale amount').fill('25')
@@ -35,7 +43,7 @@ async function openConsole(page: Page) {
   // The admin flag is read when the app starts.
   await page.goto('/support')
   await expect(page.getByRole('heading', { level: 1, name: 'Admin console' })).toBeVisible()
-  return { email }
+  return { email, shop }
 }
 
 test.skip(!!process.env.CI, 'needs the local database container')
@@ -59,20 +67,20 @@ test('the dashboard shows figures and links into filtered lists', async ({ page 
 })
 
 test('shops can be searched and filtered, and a shop is acted on from its panel', async ({ page }) => {
-  await openConsole(page)
+  const { shop } = await openConsole(page)
   await page.goto('/support?section=shops')
-  await page.getByLabel('Shop name or owner email').fill('Zqe Console Shop')
+  await page.getByLabel('Shop name or owner email').fill(shop)
   await page.getByRole('button', { name: 'Search' }).click()
-  await expect(page.getByTestId('shop-count')).toContainText(/\d+ shops?/)
+  await expect(page.getByTestId('shop-count')).toHaveText('1 shop')
 
   await page.getByRole('button', { name: 'Not started', exact: true }).click()
   await expect(page).toHaveURL(/activity=never/)
   await page.getByRole('button', { name: 'Not started', exact: true }).click()
   await expect(page).not.toHaveURL(/activity=/)
 
-  await page.getByRole('button', { name: /Zqe Console Shop/ }).first().click()
+  await page.getByRole('button', { name: new RegExp(shop) }).first().click()
   const panel = page.getByRole('dialog')
-  await expect(panel.getByRole('heading', { name: 'Zqe Console Shop' })).toBeVisible()
+  await expect(panel.getByRole('heading', { name: shop })).toBeVisible()
   // Checked on the panel itself: the page behind it is dimmed and cannot be reached while it is open.
   const serious = (
     await new AxeBuilder({ page }).include('[role="dialog"]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()

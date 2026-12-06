@@ -147,3 +147,7 @@ PASS on 2026-12-06, local stack. SQL 35 files, 867 tests (`0035_stock_with_sale`
 ## 2026-12-05: early features (ADR-015)
 
 PASS on 2026-12-05, local stack. SQL 34 files, 848 tests (`0034_early_features` 68). Unit 44 files, 289 tests. Lint, type-check and build. `e2e/plus-tools.spec.ts`: 9 tests on phone and computer sizes (hidden until switched on, each tool end to end, both public pages without sign-in, the admin switch, no screen wider than a phone, automated accessibility checks). Not run: a real phone, a real WhatsApp send, the cloud database (the three migrations are local only).
+
+## 2026-12-06: two flaky browser tests
+
+PASS on 2026-12-06, local stack. Playwright full run 106 of 106 on the first pass, with no rerun. The loans test and the admin console shops test, five times each at ten workers: the earlier failures (save before the accounts arrived, two runs sharing one shop, an old list overwriting a new one) did not come back; what still failed at that load was sign-up itself, with the local sign-in service overloaded. Unit 46 files, 296 tests. Lint and type-check. Seen once and not explained: two account deletions hit the database's 8-second limit while eighteen tests ran side by side; eight deletions side by side passed. No unit test covers the newest-answer guard in `ShopsPanel.vue` and `AccountsPanel.vue`.

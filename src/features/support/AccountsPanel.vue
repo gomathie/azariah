@@ -53,20 +53,26 @@ function setQuery(change: Record<string, string | null>) {
   void router.push({ name: 'support-console', query })
 }
 
+// Only the newest request may fill the list (see ShopsPanel): a slow answer to an earlier search must not put
+// old rows back, such as an account that was just deleted.
+let newest = 0
+
 async function load(reset: boolean) {
+  const mine = ++newest
   loading.value = true
   error.value = null
   try {
     const before = reset ? null : (accounts.value.at(-1)?.created_at ?? null)
     const search = typeof route.query.q === 'string' && route.query.q.trim() ? route.query.q.trim() : null
     const page = await searchAccounts(search, filter.value, before)
+    if (mine !== newest) return
     accounts.value = reset ? page.rows : [...accounts.value, ...page.rows]
     total.value = page.total
     hasMore.value = page.rows.length === PAGE
   } catch (e) {
-    error.value = message(e)
+    if (mine === newest) error.value = message(e)
   } finally {
-    loading.value = false
+    if (mine === newest) loading.value = false
   }
 }
 

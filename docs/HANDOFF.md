@@ -3,6 +3,17 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-06 — Two flaky browser tests: three real causes, and longer waits
+
+- **Owner's word:** "fix the two flaky tests with longer waits". Longer waits alone did not cure them (still failing with 30-second waits), so the causes were found by running both tests many times side by side.
+- **Admin console, shops test, cause 1 (the test):** every run named its shop "Zqe Console Shop" and opened the first match, so the phone-size and computer-size runs opened the same shop and undid each other's suspension. `openConsole` now gives each run its own shop name and returns it.
+- **Admin console, shops test, cause 2 (the app):** `ShopsPanel.vue` let a slow answer to an earlier search or filter land after a newer one and put old rows back. The database said suspended while the panel said Active. `load()` now ignores every answer but the newest request's (`newest` counter). `AccountsPanel.vue` had the same pattern and has the same guard. Do not remove the counters.
+- **Loans test (the test):** it tapped Save before the shop's accounts had arrived, and the form answered "This field is required". The test now waits until an account is chosen. The form itself is unchanged: a person on a slow phone who taps Save that early gets the same message with no field marked. Left for the owner to decide.
+- **Longer waits:** `e2e/helpers.ts` waits up to 30 seconds for sign-up and for the new shop (the usual 10 was the "sign-up stuck on set-up" timeout seen in earlier full runs; the button was still busy, nothing had failed). `loans.spec.ts` and `admin-console.spec.ts` wait up to 30 seconds per check and three minutes per test.
+- **Seen once, not explained, not fixed:** with eighteen tests side by side, deleting an account twice hit the database's 8-second limit while checking `documents.created_by`. Eight deletions side by side on their own passed.
+- **Verification:** both tests five times each at ten workers; full Playwright run 106 of 106 on the first pass.
+- **Rollback:** revert the two spec files and `helpers.ts`; keep the two `newest` guards.
+
 ## 2026-12-06 — About has its own screen
 
 - **Owner's word:** "redesign the about page too", then "push when done. make the decisions and checkd for the inprovemetns".

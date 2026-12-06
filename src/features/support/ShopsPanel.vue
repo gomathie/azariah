@@ -60,7 +60,12 @@ function setQuery(change: Record<string, string | null>, replace = false) {
   void router[replace ? 'replace' : 'push']({ name: 'support-console', query })
 }
 
+// Only the newest request may fill the list. A slow answer to an earlier search or filter used to land after a
+// newer one and put old rows back, so a shop just suspended could show as open again.
+let newest = 0
+
 async function load(reset: boolean) {
+  const mine = ++newest
   loading.value = true
   error.value = null
   try {
@@ -71,13 +76,14 @@ async function load(reset: boolean) {
     const before = reset ? null : (shops.value.at(-1)?.created_at ?? null)
     const search = typeof route.query.q === 'string' && route.query.q.trim() ? route.query.q.trim() : null
     const page = await searchShops(search, filters, before)
+    if (mine !== newest) return
     shops.value = reset ? page.rows : [...shops.value, ...page.rows]
     total.value = page.total
     hasMore.value = page.rows.length === PAGE
   } catch (e) {
-    error.value = message(e)
+    if (mine === newest) error.value = message(e)
   } finally {
-    loading.value = false
+    if (mine === newest) loading.value = false
   }
 }
 

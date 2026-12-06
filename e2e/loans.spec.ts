@@ -1,5 +1,10 @@
-import { expect, test } from '@playwright/test'
+import { expect as baseExpect, test } from '@playwright/test'
 import { openAdd, signUpAndCreateBusiness } from './helpers'
+
+// These tests make many saves in a row. In a full run on a busy computer a save can take longer than the usual
+// 10 seconds, so each check waits up to 30 seconds and each test may take three minutes.
+const expect = baseExpect.configure({ timeout: 30_000 })
+test.describe.configure({ timeout: 180_000 })
 
 // A loan is money in that is not a sale; paying it back is money out that is not spending.
 // Only the interest counts as spending (ADR-012).
@@ -19,6 +24,8 @@ test('a loan is recorded, part is paid back with interest, and Home shows what i
   await expect(page.getByRole('heading', { level: 1, name: 'I took a loan' })).toBeVisible()
   await page.getByLabel('Who lent you the money?').fill('Kofi Boateng')
   await page.getByLabel('How much did you borrow?').fill('1000')
+  // The form refuses to save until the shop's accounts have arrived and one is chosen.
+  await expect(page.getByLabel('Where did the money go?')).not.toHaveValue('')
   await page.getByRole('button', { name: 'Save' }).click()
 
   await expect(page.getByText('Loan recorded')).toBeVisible()

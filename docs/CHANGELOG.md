@@ -64,6 +64,7 @@
 
 ### Fixed
 
+- **For the Azaria team:** in the Admin console, a slow connection could put an old list back after a newer search or filter, so a shop just suspended could show as open again, or a deleted account could reappear. The lists now show only the newest answer.
 - **Clearer messages when something fails.** If signing in, creating an account or changing a password fails, Azaria now says why in plain words, for example "The email or password is not right" or "No connection". It no longer shows technical text.
 - Easier to read: the account rows on Home and some small grey text on the welcome page now have stronger contrast, and the language picker is announced by screen readers.
 - Home, the daybook, reports and account statements now count "today", "this week" and "this month" by your shop's own clock. Before, a phone set to another time zone could leave late-evening sales out of today or out of the month.
