@@ -67,7 +67,7 @@ async function submit() {
   // A person on a slow phone can tap Save before the shop's accounts have arrived. Save waits for them instead
   // of answering "This field is required" with no field marked.
   loading.value = true
-  await accountsReady
+  if (!accountId.value) await accountsReady
   if (!accountId.value && catalog.accounts[0]) accountId.value = catalog.accounts[0].id
   if (!accountId.value) {
     loading.value = false

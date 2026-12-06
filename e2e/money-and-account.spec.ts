@@ -38,3 +38,34 @@ test('sign out from the account menu ends the session', async ({ page }) => {
   await page.goto('/daybook')
   await expect(page).toHaveURL(/\/welcome/)
 })
+
+test('Save tapped before the accounts have arrived waits for them: owner money, moving money, expense', async ({ page }) => {
+  await signUpAndCreateBusiness(page)
+  // A slow phone: the shop's accounts take two seconds to arrive.
+  await page.route('**/rest/v1/money_accounts*', async (route) => {
+    await new Promise((done) => setTimeout(done, 2000))
+    await route.continue()
+  })
+
+  await page.goto('/accounts/owner-money')
+  await page.getByLabel('Amount').fill('500')
+  await expect(page.getByLabel('Which account?')).toHaveValue('')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Owner money recorded')).toBeVisible()
+
+  await page.goto('/accounts/transfer')
+  await page.getByLabel('Amount').fill('200')
+  await expect(page.getByLabel('From')).toHaveValue('')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page).not.toHaveURL(/\/accounts\/transfer/)
+
+  await page.goto('/add/expense')
+  await page.getByLabel('Amount paid').fill('50')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Expense recorded')).toBeVisible()
+
+  // Each was saved once, from and to the first accounts: 500 in, 200 moved, 50 spent.
+  await page.goto('/accounts')
+  await expect(page.getByRole('link', { name: /Cash\s*GH₵250\.00/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Mobile Money\s*GH₵200\.00/ })).toBeVisible()
+})

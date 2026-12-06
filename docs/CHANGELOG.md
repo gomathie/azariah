@@ -64,7 +64,7 @@
 
 ### Fixed
 
-- **Loans on a slow connection.** If you tapped Save on a loan or a pay-back before your accounts had loaded, Azaria said "This field is required" without showing which. Save now waits a moment for your accounts and then saves.
+- **Saving on a slow connection.** If you tapped Save on a loan, a pay-back, owner money, moving money or an expense before your accounts had loaded, Azaria showed an error although nothing on the screen was wrong. Save now waits a moment for your accounts and then saves.
 - **For the Azaria team:** in the Admin console, a slow connection could put an old list back after a newer search or filter, so a shop just suspended could show as open again, or a deleted account could reappear. The lists now show only the newest answer.
 - **Clearer messages when something fails.** If signing in, creating an account or changing a password fails, Azaria now says why in plain words, for example "The email or password is not right" or "No connection". It no longer shows technical text.
 - Easier to read: the account rows on Home and some small grey text on the welcome page now have stronger contrast, and the language picker is announced by screen readers.

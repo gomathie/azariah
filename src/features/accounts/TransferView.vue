@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
@@ -24,10 +24,13 @@ const loading = ref(false)
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
 
+/** Settles when the shop's accounts have arrived, or could not be fetched. */
+let accountsReady: Promise<void> = Promise.resolve()
+
 watch(
   () => business.current?.id,
   (id) => {
-    if (id) void catalog.load(id)
+    if (id) accountsReady = catalog.load(id).catch(() => undefined)
   },
   { immediate: true },
 )
@@ -44,15 +47,28 @@ watch(
 async function submit() {
   error.value = null
   const current = business.current
+  if (loading.value) return
   if (!current || amount.value === null || amount.value <= 0n) {
     error.value = t('errors.invalid_amount')
     return
   }
+  // A person on a slow phone can tap Save before the shop's accounts have arrived. Save waits for them instead
+  // of answering with an error that marks no field.
+  loading.value = true
+  if (!fromId.value || !toId.value) {
+    await accountsReady
+    await nextTick()
+  }
+  if (catalog.accounts.length === 0) {
+    loading.value = false
+    error.value = navigator.onLine ? t('errors.generic') : t('errors.network')
+    return
+  }
   if (!fromId.value || !toId.value || fromId.value === toId.value) {
+    loading.value = false
     error.value = t('errors.AZ_SAME_ACCOUNT')
     return
   }
-  loading.value = true
   try {
     await transferBetweenAccounts({
       businessId: current.id,

@@ -155,3 +155,7 @@ PASS on 2026-12-06, local stack. Playwright full run 106 of 106 on the first pas
 ## 2026-12-06: loan forms wait for the accounts
 
 PASS on 2026-12-06, local stack. `e2e/loans.spec.ts` 12 of 12 (three tests, phone and computer size, twice each), with a new test that holds the accounts back two seconds and taps Save at once on both loan forms; it fails against the old forms. Lint and type-check. Not run: the full browser suite, the unit tests (no unit-tested file changed), a real slow phone.
+
+## 2026-12-06: owner money, moving money and expense forms wait for the accounts
+
+PASS on 2026-12-06, local stack. Playwright full run 110 of 110 on the first pass, with a new test in `e2e/money-and-account.spec.ts` that holds the accounts back two seconds and taps Save at once on all three forms; it fails against the old forms. Unit 46 files, 296 tests. Lint, type-check and build. Not tested: the case where the accounts cannot be fetched at all, and a real slow phone.

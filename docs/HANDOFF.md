@@ -3,12 +3,21 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-06 — Owner money, moving money and expense forms wait for the accounts
+
+- **Owner's word:** "check the owner money, transfer and expense forms too".
+- **Found:** all three had the loan form's fault. Save tapped before the shop's accounts arrived gave "This field is required" (owner money, expense) or "Choose two different accounts" (moving money) with nothing wrong on the screen. The sale form already waited.
+- **How:** `OwnerMoneyView.vue`, `TransferView.vue` and `AddExpenseView.vue` keep `accountsReady` like the loan forms. Save waits only when an account (or, for an expense, a category) is still missing, so a form that is ready is never held up by a slow refresh; the two loan forms were changed to wait on the same condition. If the accounts could not be fetched, the message is "No connection" or "Something went wrong". Each form now ignores a second tap while it is saving.
+- **Verification:** `e2e/money-and-account.spec.ts`, "Save tapped before the accounts have arrived waits for them: owner money, moving money, expense" (accounts held back two seconds; balances read afterwards show each was saved once). It fails against the old forms.
+- **Not checked:** the invoice and receipt forms and Record payment (they already `await catalog.load`), and a real slow phone.
+- **Rollback:** revert the three views; the test then fails.
+
 ## 2026-12-06 — The loan forms wait for the accounts
 
 - **Owner's word:** "fix the loan form to wait for the accounts".
 - **Why:** on a slow phone a person could tap Save before the shop's accounts had arrived and got "This field is required" with no field marked.
 - **How:** `LoanFormView.vue` and `LoanRepayView.vue` (the same pattern) keep the promise of `catalog.load` as `accountsReady`. Save shows its busy state, waits for it, takes the first account if none is chosen yet, and only then saves. If the accounts could not be fetched it says "No connection" or "Something went wrong" instead of "required".
-- **Not changed:** owner money, transfer and expense forms load the catalog the same way and were not checked for this.
+- **Not changed here:** the owner money, transfer and expense forms had the same fault; fixed later the same day (entry above).
 - **Verification:** `e2e/loans.spec.ts`, "Save tapped before the accounts have arrived waits for them, on both loan forms" (accounts held back two seconds). It fails against the old forms. The earlier wait in the first loans test was removed, as the form no longer needs it.
 - **Rollback:** revert the two views; the test then fails.
 

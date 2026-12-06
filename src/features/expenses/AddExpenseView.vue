@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
@@ -40,10 +40,13 @@ const kindOptions = computed(() => [
   { value: 'stock', label: t('expense.stock'), hint: t('expense.stockHint') },
 ])
 
+/** Settles when the shop's accounts have arrived, or could not be fetched. */
+let accountsReady: Promise<void> = Promise.resolve()
+
 watch(
   () => business.current?.id,
   (id) => {
-    if (id) void catalog.load(id)
+    if (id) accountsReady = catalog.load(id).catch(() => undefined)
   },
   { immediate: true },
 )
@@ -65,15 +68,23 @@ watch(
 async function submit() {
   error.value = null
   const current = business.current
+  if (loading.value) return
   if (!current || amount.value === null) {
     error.value = t('errors.invalid_amount')
     return
   }
+  // A person on a slow phone can tap Save before the shop's accounts have arrived. Save waits for them instead
+  // of answering with an error that marks no field.
+  loading.value = true
   if (!accountId.value || !categoryId.value) {
-    error.value = t('errors.required')
+    await accountsReady
+    await nextTick()
+  }
+  if (!accountId.value || !categoryId.value) {
+    loading.value = false
+    error.value = catalog.accounts.length > 0 ? t('errors.required') : navigator.onLine ? t('errors.generic') : t('errors.network')
     return
   }
-  loading.value = true
   try {
     const result = await createExpense(
       {
