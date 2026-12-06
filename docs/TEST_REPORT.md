@@ -136,6 +136,10 @@ Spec §16, the full Ama's Provision Shop demonstration, is not recorded as passe
 
 PASS on 2026-12-05. Unit 39 files, 260 tests. Playwright 78 of 78; six passed on a second run with two workers (shop set-up timed out under full load). New: `e2e/easy-mode.spec.ts`, `e2e/sign-in-errors.spec.ts`. Not run: a real Android phone with a real voice. Commands: `npm run test:unit`, `npx playwright test` after easy mode, listen, Undo, tour, QR code and statement.
 
+## 2026-12-06: a superadmin deletes an account
+
+PASS on 2026-12-06, local stack. SQL 36 files, 884 tests (`0036_admin_delete_account` 17: who may, what is asked, what is refused, what is deleted, audit). `e2e/admin-console.spec.ts` 8 of 8 at phone and computer size, with the new test. Not tested: a deletion on the cloud database.
+
 ## 2026-12-06: stock moves with a sale
 
 PASS on 2026-12-06, local stack. SQL 35 files, 867 tests (`0035_stock_with_sale` 19: tool off, sale takes stock, stops at zero, replay, removed and foreign items passed over, bad list refused, undo). Unit 45 files, 292 tests (`sales/__tests__/items.spec.ts`). Lint, type-check and build. Playwright 102 of 102; four sign-up timeouts under full load passed on a rerun with two workers. New browser test: a sale that says what was sold takes it off the shelf, and undoing it puts it back (phone and computer size). Not tested: a sale with items saved offline and sent later, on a real phone.

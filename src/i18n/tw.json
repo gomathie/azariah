@@ -544,7 +544,9 @@
     "AZ_DEPOSIT_USED": "Sika a watua ato hɔ na ɛtuaa yei. Twa “Wɔde sika a watua ato hɔ atua” no mu kan.",
     "AZ_FEATURE_OFF": "Wɔnsɔɔ adwinnadeɛ yi mmaa wo sotɔɔ.",
     "AZ_NAME_TAKEN": "Wowɔ adeɛ bi a ɛwɔ din yi dada.",
-    "AZ_NOT_ENOUGH_STOCK": "Deɛ aka no nnɔɔso saa. Kan adeɛ no kan."
+    "AZ_NOT_ENOUGH_STOCK": "Deɛ aka no nnɔɔso saa. Kan adeɛ no kan.",
+    "AZ_ACCOUNT_ON_TEAM": "Akawnt yi wɔ Azaria kuo no mu. Yi no fi kuo no mu kan.",
+    "AZ_ACCOUNT_HAS_RECORDS": "Wɔntumi nyi akawnt yi mfi hɔ: ɛwɔ sotɔɔ, ɛwɔ nsɛm wɔ sotɔɔ bi nwoma mu, anaa ɛyɛ akawnt sohwɛfo. Gyina sotɔɔ no mmom."
   },
   "add": {
     "everyday": "Da biara",
@@ -856,6 +858,15 @@
     "features": {
       "title": "Nneɛma foforɔ ma sotɔɔ yi",
       "hint": "Sotɔɔ no hunu adwinnadeɛ bi berɛ a wɔasɔ wɔ ha nko ara. Wɔkyerɛw nsakraeɛ biara."
+    },
+    "deleteAccount": {
+      "action": "Yi akawnt no fi hɔ",
+      "warning": "Yei yi akawnt no fi hɔ koraa. Onipa no rentumi nhyɛn mu bio. Akawnt a ɛwɔ sotɔɔ, anaa ɛwɔ nsɛm wɔ sotɔɔ bi nwoma mu no, wɔntumi nyi mfi hɔ.",
+      "typeEmail": "Kyerɛw {email} fa si so dua",
+      "reason": "Adɛn nti na woreyi afi hɔ?",
+      "confirm": "Yi akawnt yi fi hɔ",
+      "fillBoth": "Kyerɛw email no pɛpɛɛpɛ na ka nea enti.",
+      "done": "Wɔayi {email} afi hɔ."
     }
   },
   "home": {

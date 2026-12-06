@@ -96,6 +96,7 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
 - Why: the owner will employ a support team to serve shops and wants them able to fix a shop's records directly, with himself deciding who may do what.
 - Cost accepted: one stolen admin password with `edit_shops` exposes and can alter every shop. Two-step sign-in for admins should come before the team grows.
 - Rule for later work: a new admin function names the right it needs with `assert_platform_admin('<right>')`, or `assert_super_admin()`. A new table that holds rights is closed to the API. `supabase/tests/0016_support_access.test.sql` pins who can do what.
+- **Amended 2026-12-06 by the owner: a superadmin can delete an account** ("we should be able to delete accounts as superadmins"). Superadmin only, with the email typed again and a reason, audited. It never deletes a shop's books and never leaves a shop without an owner: an account that owns a shop, has anything in a shop's books, is an account manager or is on the team is refused. Deleting a shop together with its books is not built and needs its own decision.
 
 ## ADR-012 Loans are money owed, not sales or spending
 

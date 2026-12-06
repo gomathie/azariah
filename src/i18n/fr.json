@@ -544,7 +544,9 @@
     "AZ_DEPOSIT_USED": "Un acompte a payé ceci. Annulez d’abord l’entrée « Payé avec l’acompte ».",
     "AZ_FEATURE_OFF": "Cet outil n’est pas activé pour votre boutique.",
     "AZ_NAME_TAKEN": "Vous avez déjà un article avec ce nom.",
-    "AZ_NOT_ENOUGH_STOCK": "Il ne vous en reste pas autant. Comptez d’abord l’article."
+    "AZ_NOT_ENOUGH_STOCK": "Il ne vous en reste pas autant. Comptez d’abord l’article.",
+    "AZ_ACCOUNT_ON_TEAM": "Ce compte fait partie de l’équipe Azaria. Retirez-le d’abord de l’équipe.",
+    "AZ_ACCOUNT_HAS_RECORDS": "Ce compte ne peut pas être supprimé : il possède une boutique, a des écritures dans le cahier d’une boutique, ou est gestionnaire de comptes. Suspendez plutôt la boutique."
   },
   "add": {
     "everyday": "Tous les jours",
@@ -856,6 +858,15 @@
     "features": {
       "title": "Nouveautés pour cette boutique",
       "hint": "La boutique voit un outil seulement quand il est activé ici. Chaque changement est enregistré."
+    },
+    "deleteAccount": {
+      "action": "Supprimer le compte",
+      "warning": "Le compte est supprimé pour de bon. La personne ne peut plus se connecter. Un compte qui possède une boutique, ou qui a des écritures dans le cahier d’une boutique, ne peut pas être supprimé.",
+      "typeEmail": "Tapez {email} pour confirmer",
+      "reason": "Pourquoi le supprimez-vous ?",
+      "confirm": "Supprimer ce compte",
+      "fillBoth": "Tapez l’e-mail exactement et donnez une raison.",
+      "done": "{email} a été supprimé."
     }
   },
   "home": {

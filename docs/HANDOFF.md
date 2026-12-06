@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-06 — A superadmin can delete an account (ADR-011 amended)
+
+- **Owner's word:** "we should be able to delete accounts as superadmins".
+- **Why it refuses accounts with a shop or with entries:** the books are financial records and many tables point at the person who made each entry. Deleting those accounts would mean deleting a shop's books or leaving a shop without an owner. The agent chose the safe half (accounts with no shop, and staff who never entered anything) and left "delete a shop and its books" for the owner to decide. Do not loosen the foreign keys to make more accounts deletable without that decision.
+- **How:** migration `20261214000200_admin_delete_account.sql`, `DeleteAccount.vue` in `AccountsPanel.vue`, shown only to a superadmin and never on a team account. The email typed again and the reason are checked in the database too.
+- **Verification:** `supabase/tests/0036_admin_delete_account.test.sql` (17) and "a superadmin deletes an account" in `e2e/admin-console.spec.ts`.
+- **Rollback:** drop the function; the button then shows the general error.
+
 ## 2026-12-06 — Stock moves with a sale; tools switched on for HiTrace Solutions
 
 - **Owner's word:** "make stock move with a sale", and "make all these feature hidden. turn on for onlye hitrace when pushed to production".

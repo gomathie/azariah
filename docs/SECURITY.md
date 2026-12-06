@@ -71,6 +71,16 @@ What limits it:
 
 What this costs: a stolen admin password with `edit_shops` can read and change every shop's records. Keep the team small, give `edit_shops` to few people, use a strong unique password for each admin, and remove people who leave. Two-step sign-in for admins is not built yet.
 
+## Deleting an account
+
+Since 2026-12-06 a superadmin can delete an account from the Admin console (`rpc_admin_delete_account`).
+
+- Superadmin only (`assert_super_admin`); no right can be handed out for it.
+- The admin types the account's email again and gives a reason. The database checks both.
+- Refused: your own account, an account on the team, the owner of any shop, and any account that something in a shop's books points at (a shop it created, an entry, an invoice, a loan, a deposit, a payment) or that is an account manager. The function tries the deletion and turns the database's own foreign-key refusal into `AZ_ACCOUNT_HAS_RECORDS`, so a table added later is covered without a change here.
+- No shop data is deleted by this function. Only the account, its profile, its sign-in sessions and its place as staff in a shop go.
+- Audited as `account.deleted` with the email and the reason. The email stays in the audit trail on purpose: the record must say who was removed.
+
 ## Payments and discount codes
 
 See ADR-010.

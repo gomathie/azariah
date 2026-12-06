@@ -544,7 +544,9 @@
     "AZ_DEPOSIT_USED": "A deposit paid for this. Undo the “Paid from deposit” entry first.",
     "AZ_FEATURE_OFF": "This tool is not switched on for your shop.",
     "AZ_NAME_TAKEN": "You already have an item with this name.",
-    "AZ_NOT_ENOUGH_STOCK": "You do not have that many left. Count the item first."
+    "AZ_NOT_ENOUGH_STOCK": "You do not have that many left. Count the item first.",
+    "AZ_ACCOUNT_ON_TEAM": "This account is on the Azaria team. Take it off the team first.",
+    "AZ_ACCOUNT_HAS_RECORDS": "This account cannot be deleted: it owns a shop, has entries in a shop’s book, or is an account manager. Suspend the shop instead."
   },
   "add": {
     "everyday": "Every day",
@@ -856,6 +858,15 @@
     "features": {
       "title": "Early features for this shop",
       "hint": "The shop sees a tool only while its switch is on. Each change is recorded."
+    },
+    "deleteAccount": {
+      "action": "Delete account",
+      "warning": "This removes the account for good. The person can no longer sign in. An account that owns a shop, or has entries in a shop’s book, cannot be deleted.",
+      "typeEmail": "Type {email} to confirm",
+      "reason": "Why are you deleting it?",
+      "confirm": "Delete this account",
+      "fillBoth": "Type the email exactly and give a reason.",
+      "done": "{email} was deleted."
     }
   },
   "home": {

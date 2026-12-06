@@ -113,6 +113,16 @@ Eight tools are built but hidden. A shop sees a tool only when you switch it on 
 - Every change is recorded with your name.
 - An account manager with admin rights can switch tools only for the shops tagged to them.
 
+## Delete an account (for the superadmin)
+
+1. Open **Admin console**, then **Accounts**. Search for the email, or tap **No shop yet**.
+2. Tap **Delete account** under the email.
+3. Type the email again and say why. Tap **Delete this account**.
+
+The account is gone for good and the person can no longer sign in. The deletion is recorded with your name, the email and your reason.
+
+Azaria refuses to delete an account that owns a shop, that has entries in a shop's book, or that is an account manager, so no shop loses its books or its owner. Suspend the shop instead. An account on the Azaria team is taken off the team first. Staff who never entered anything can be deleted; they leave the shop with it.
+
 ## Account managers (for the superadmin)
 
 An account manager brings shops to Azaria and earns a share of what those shops pay for Azaria Plus. They are not admins: they cannot open a shop or see its books.

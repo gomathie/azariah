@@ -101,3 +101,53 @@ test('accounts can be narrowed to those with no shop', async ({ page }) => {
   await expect(page).toHaveURL(/filter=no_shop/)
   await expect(page.getByText(/\d+ accounts?/)).toBeVisible()
 })
+
+/** A throwaway account with no shop, made in the LOCAL database only. */
+function makeLocalAccount(email: string) {
+  if (!email.endsWith('@example.test')) throw new Error('only throwaway test accounts')
+  execFileSync('docker', [
+    'exec',
+    DB_CONTAINER,
+    'psql',
+    '-U',
+    'postgres',
+    '-v',
+    'ON_ERROR_STOP=1',
+    '-c',
+    `insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
+     values (gen_random_uuid(), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '${email}', crypt('password123', gen_salt('bf')), now(), '{"provider":"email","providers":["email"]}', '{}', now(), now())`,
+  ])
+}
+
+test('a superadmin deletes an account with no shop, after typing its email and a reason', async ({ page }) => {
+  const { email: admin } = await openConsole(page)
+  const email = `zqe-delete-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.test`
+  makeLocalAccount(email)
+  await page.goto('/support?section=accounts')
+  await page.getByLabel('Email').first().fill(email)
+  await page.getByRole('button', { name: 'Search' }).click()
+  await expect(page.getByText('1 account', { exact: true })).toBeVisible()
+
+  await page.getByTestId('account-delete').filter({ visible: true }).click()
+  const form = page.getByTestId('account-delete-form').filter({ visible: true })
+  const confirm = form.getByRole('button', { name: 'Delete this account' })
+  // Nothing can be deleted until the email is typed exactly.
+  await expect(confirm).toBeDisabled()
+  await form.getByLabel(/to confirm/).fill('someone-else@example.test')
+  await expect(confirm).toBeDisabled()
+  await form.getByLabel(/to confirm/).fill(email)
+  await form.getByLabel('Why are you deleting it?').fill('browser test account')
+  const serious = (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations.filter(
+    (v) => v.impact === 'serious' || v.impact === 'critical',
+  )
+  expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([])
+  await confirm.click()
+  await expect(page.getByTestId('account-deleted')).toContainText(`${email} was deleted.`)
+  await expect(page.getByText('0 accounts', { exact: true })).toBeVisible()
+
+  // The admin's own account, a team account, offers no delete.
+  await page.getByLabel('Email').first().fill(admin)
+  await page.getByRole('button', { name: 'Search' }).click()
+  await expect(page.getByText('1 account', { exact: true })).toBeVisible()
+  await expect(page.getByTestId('account-delete')).toHaveCount(0)
+})

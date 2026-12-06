@@ -243,6 +243,10 @@ export async function searchShops(
 
 export type AccountFilter = 'no_shop' | 'unconfirmed'
 
+/** Superadmin only. The email is typed again by the admin; the database checks it and the reason. */
+export const deleteAccount = (userId: string, email: string, reason: string) =>
+  callRpc<{ id: string; deleted: boolean }>('rpc_admin_delete_account', { p_user_id: userId, p_email: email, p_reason: reason })
+
 export async function searchAccounts(
   search: string | null,
   filter: AccountFilter | null = null,

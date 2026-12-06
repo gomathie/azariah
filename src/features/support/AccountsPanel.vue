@@ -7,9 +7,11 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import { searchAccounts, type Account, type AccountFilter } from '@/features/support/api'
+import DeleteAccount from '@/features/support/DeleteAccount.vue'
 import FilterChips from '@/features/support/ui/FilterChips.vue'
 import StatusPill from '@/features/support/ui/StatusPill.vue'
 import { RpcError } from '@/lib/supabase/rpc'
+import { useBusinessStore } from '@/stores/business'
 import { dateLocale } from '@/utils/dates'
 
 const { t, locale } = useI18n()
@@ -25,6 +27,17 @@ const total = ref<number | null>(null)
 const hasMore = ref(false)
 const loading = ref(false)
 const error = ref<string | null>(null)
+const business = useBusinessStore()
+const done = ref<string | null>(null)
+/** Only a superadmin deletes, and never a team account (it is taken off the team first). */
+const mayDelete = (account: Account) => business.superAdmin && !account.is_admin
+
+function removed(id: string) {
+  const gone = accounts.value.find((a) => a.id === id)
+  accounts.value = accounts.value.filter((a) => a.id !== id)
+  if (total.value !== null) total.value = Math.max(0, total.value - 1)
+  done.value = t('support.deleteAccount.done', { email: gone?.email ?? '' })
+}
 
 const message = (e: unknown) =>
   e instanceof RpcError ? t(e.i18nKey) : navigator.onLine ? t('errors.generic') : t('errors.network')
@@ -86,6 +99,7 @@ onMounted(() => void load(true))
       @update:model-value="setQuery({ filter: $event })"
     />
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
+    <AppAlert v-if="done" kind="success" data-testid="account-deleted">{{ done }}</AppAlert>
     <p v-if="total !== null" class="text-sm text-slate-600" role="status">{{ t('support.accountCount', { n: total }, total) }}</p>
     <p v-if="!loading && !error && accounts.length === 0" class="text-slate-600">{{ t('support.accountNone') }}</p>
 
@@ -107,6 +121,7 @@ onMounted(() => void load(true))
                 <StatusPill v-if="account.is_admin" tone="good">{{ t('support.accountTeam') }}</StatusPill>
                 <StatusPill v-if="!account.confirmed" tone="warn">{{ t('support.accountUnconfirmed') }}</StatusPill>
               </span>
+              <DeleteAccount v-if="mayDelete(account)" :account="account" @deleted="removed" />
             </th>
             <td class="px-4 py-3 text-slate-900">
               <span v-if="account.shops.length === 0" class="text-slate-600">{{ t('support.accountNoShop') }}</span>
@@ -139,6 +154,7 @@ onMounted(() => void load(true))
             <span v-if="shop.status !== 'active'" class="font-medium text-red-800"> · {{ t('support.statusSuspended') }}</span>
           </li>
         </ul>
+        <DeleteAccount v-if="mayDelete(account)" :account="account" @deleted="removed" />
       </li>
     </ul>
 

@@ -113,6 +113,16 @@ Huit outils sont construits mais cachés. Une boutique ne voit un outil que si v
 - Chaque changement est enregistré avec votre nom.
 - Un chargé de comptes qui a des droits d'admin ne peut activer des outils que pour les boutiques qui lui sont rattachées.
 
+## Supprimer un compte (pour le superadministrateur)
+
+1. Ouvrez la **Console d'administration**, puis **Comptes**. Cherchez l'e-mail, ou touchez **Pas encore de boutique**.
+2. Touchez **Supprimer le compte** sous l'e-mail.
+3. Tapez l'e-mail à nouveau et dites pourquoi. Touchez **Supprimer ce compte**.
+
+Le compte est supprimé pour de bon et la personne ne peut plus se connecter. La suppression est enregistrée avec votre nom, l'e-mail et votre raison.
+
+Azaria refuse de supprimer un compte qui possède une boutique, qui a des écritures dans le cahier d'une boutique, ou qui est chargé de comptes : aucune boutique ne perd ainsi son cahier ni son propriétaire. Suspendez plutôt la boutique. Un compte de l'équipe Azaria est d'abord retiré de l'équipe. Un employé qui n'a jamais rien saisi peut être supprimé ; il quitte alors la boutique.
+
 ## Chargés de comptes (pour le superadministrateur)
 
 Un chargé de comptes amène des boutiques sur Azaria et gagne une part de ce que ces boutiques paient pour Azaria Plus. Ce n'est pas un administrateur : il ne peut pas ouvrir une boutique ni voir ses comptes.
