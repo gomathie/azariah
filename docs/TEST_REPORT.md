@@ -163,3 +163,7 @@ PASS on 2026-12-06, local stack. Playwright full run 110 of 110 on the first pas
 ## 2026-12-06: WhatsApp sends the PDF; remaining forms
 
 PASS on 2026-12-06, local stack. Playwright full run 114 of 114 on the first pass. New: `e2e/share-link.spec.ts`, WhatsApp is handed a real PDF for a receipt and an invoice on a browser that can share files (the share sheet is a stand-in); `e2e/add-sale.spec.ts`, two quick taps with the accounts held back save one sale and one receipt (it fails against the old forms, which saved two). Unit 46 files, 296 tests. Lint, type-check and build. Not tested: a real phone, a real WhatsApp send, iPhone Safari, and slow-load cases for Record payment, invoice, day count and the customer form.
+
+## 2026-12-06: install pop-up, slow-connection tests, admin lists
+
+PASS on 2026-12-06, local stack. Playwright full run 128 of 128 on the first pass. New: `e2e/install-prompt.spec.ts` (offered on Home, one tap installs, Later holds after a reload, shown only on Home, no line in the profile menu, overflow and accessibility checks) and `e2e/slow-connection.spec.ts` (payment, invoice, closing count, customer form; all four fail against the old forms). `e2e/admin-console.spec.ts` 24 of 24 over three repeats after the second list fix. Unit 46 files, 296 tests. Lint, type-check and build. Not tested: the pop-up on a real Android phone or iPhone (the browser's install offer is simulated), and the iPhone wording path.

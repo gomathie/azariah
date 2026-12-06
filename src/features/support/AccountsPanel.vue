@@ -37,6 +37,8 @@ function removed(id: string) {
   accounts.value = accounts.value.filter((a) => a.id !== id)
   if (total.value !== null) total.value = Math.max(0, total.value - 1)
   done.value = t('support.deleteAccount.done', { email: gone?.email ?? '' })
+  // A list still on its way was asked for before the deletion and would bring the account back. Ask again.
+  if (loading.value) void load(true)
 }
 
 const message = (e: unknown) =>

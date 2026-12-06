@@ -13,6 +13,7 @@
 
 ### Changed
 
+- **Installing Azaria is easier.** If Azaria is not on your home screen yet, a small box on Home offers it: tap **Add to home screen**. On an iPhone it tells you where to tap. **Later** puts it away for a week. It is no longer a line in the account menu.
 - **About Azaria has its own page.** The story, the five questions as numbered cards, what we believe, who Azaria is for and what it is not, each laid out to be read on a phone. A visitor can create an account from it. One sentence was corrected: the Azaria support team can open a shop to help, and each time is recorded for the owner to see.
 - **Home looks tidier.** The money you have sits on one card with each account beside it. Today, This week and This month are one control. Each figure has a small picture: green for money coming in, amber for money going out. The + button is larger, the open tab is marked, and the account menu has pictures beside each line. Nothing moved to a different screen and no figure changed.
 
@@ -64,6 +65,7 @@
 
 ### Fixed
 
+- **For the Azaria team:** a shop suspended, or an account deleted, while the list was still loading no longer shows as unchanged when the list arrives.
 - **WhatsApp sends the PDF.** On a phone, the WhatsApp button on an invoice or receipt now sends the PDF itself: choose WhatsApp in your phone's list, then the customer. Before, it sent a link, and for some people nothing was sent. On a computer it still sends the link or the message.
 - **One tap, one entry.** On a slow connection, tapping Save twice on a sale, invoice, receipt or payment could save it twice. The button now shows it is busy and a second tap does nothing.
 - The closing count and the customer form no longer miss a tap made before the screen has finished loading.

@@ -3,6 +3,17 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-06 — Install is a pop-up on Home; slow-connection tests; admin lists reload after a change
+
+- **Owner's word:** "instead of install from the profile change it to a pop up if not already installed to make it easier", and "add slow connection tests for payment, invoice, day count and customer forms".
+- **Install pop-up:** `src/components/ui/InstallPrompt.vue`, mounted in `AppShell.vue`. It shows on Home only, to someone not running the installed app, above the bottom bar, and blocks nothing (it is not a modal, on purpose: a second modal would fight the email reminder and sit over Save on forms). Where the browser offers an install, **Add to home screen** installs in one tap. On an iPhone, and on a phone browser that offers nothing, it says where to tap. On a computer that offers nothing it does not show. **Later**, or saying no to the phone's own question, puts it away for 7 days on that phone (`installSnoozed`, `snoozeInstall` in `src/lib/pwa/install.ts`). The line in the profile menu and `InstallApp.vue` are removed, as asked; during the 7 days there is no other way in the app to reach it.
+- **Agent's choices, not the owner's:** Home only, 7 days, not a modal, and the sentence "It opens with one tap, like an app, and keeps working when there is no connection."
+- **Slow-connection tests:** `e2e/slow-connection.spec.ts`, four tests (payment, invoice, closing count, customer form), each with its data held back two seconds. All four fail against the forms as they were at `d1ddad7`.
+- **Admin lists, a second gap:** a change made while the list was still loading (a shop suspended, an account deleted) was overwritten when that list arrived, because it had been asked for before the change. `replaceShop` in `ShopsPanel.vue` and `removed` in `AccountsPanel.vue` now ask for the list again when one is on its way. Found because the local database was slow in a full run and the admin console shops test failed at both sizes.
+- **Verification:** `e2e/install-prompt.spec.ts` (three tests; the browser's install offer is sent by the test, since it cannot be made to appear), `e2e/slow-connection.spec.ts`, `e2e/admin-console.spec.ts` 24 of 24 over three repeats.
+- **Not verified:** the pop-up on a real Android phone and a real iPhone.
+- **Rollback:** remove `<InstallPrompt>` from `AppShell.vue` and restore `InstallApp.vue` in `ProfileMenu.vue`.
+
 ## 2026-12-06 — WhatsApp sends the PDF; the remaining forms checked
 
 - **Owner's word:** "the receipts and invoices send to whatsapp should be pdf. its going as link and failing", and "check the invoice, receipt and record payment forms too and all others".

@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import BrandMark from '@/components/BrandMark.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import EmailConfirmReminder from '@/features/auth/EmailConfirmReminder.vue'
+import InstallPrompt from '@/components/ui/InstallPrompt.vue'
 import AddSheet from '@/features/daybook/AddSheet.vue'
 import { useBusinessStore } from '@/stores/business'
 
@@ -79,6 +80,9 @@ const tabs = [
 
     <!-- Not while an admin has someone's shop open: the reminder is about the admin's own account. -->
     <EmailConfirmReminder v-if="!business.supportBusiness" />
+
+    <!-- Offers to put Azaria on the home screen, on Home, to someone who has not installed it. -->
+    <InstallPrompt v-if="!business.supportBusiness" />
 
     <!-- On a phone, + opens a panel from the bottom instead of a page at the top of the screen. -->
     <AddSheet ref="addSheet" />

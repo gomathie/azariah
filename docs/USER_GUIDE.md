@@ -9,7 +9,7 @@ Everything you can do in Azaria day to day. Read it in the app under Profile, Gu
 - **Forgot your password?** Tap "Forgot password?" on the sign-in screen. A link is sent to your email.
 - **Confirm your email.** After you sign in, Azaria asks you to confirm your email. Tap "Send me the code", open the email, and type the code. You can tap "Later" and keep working; Azaria asks again after three days.
 - **Change language** in Profile or Settings. Azaria is in English, French and Twi.
-- **Put Azaria on your home screen**: open the round button at the top right, then tap "Add to home screen". It then opens like an app.
+- **Put Azaria on your home screen**: on Home, a small box offers it if Azaria is not installed yet. Tap **Add to home screen** and it then opens like an app. On an iPhone the box tells you where to tap instead. **Later** puts the box away for a week.
 
 ## Home
 

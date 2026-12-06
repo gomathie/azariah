@@ -7,7 +7,6 @@ import { useAuthStore } from '@/stores/auth'
 import { useBusinessStore } from '@/stores/business'
 import { useSyncStore } from '@/stores/sync'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import InstallApp from '@/components/ui/InstallApp.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -116,7 +115,6 @@ async function signOut() {
           {{ t(link.label) }}
         </RouterLink>
       </nav>
-      <InstallApp />
       <div class="border-t border-slate-200 pt-1">
         <button type="button" class="w-full text-left rounded-xl px-3 min-h-12 flex items-center gap-3 text-red-700 font-medium hover:bg-red-50" @click="signOut">
           <span class="size-9 shrink-0 rounded-xl bg-red-50 flex items-center justify-center" aria-hidden="true">

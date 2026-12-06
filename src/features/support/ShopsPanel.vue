@@ -89,6 +89,8 @@ async function load(reset: boolean) {
 
 function replaceShop(next: DirectoryShopRow) {
   shops.value = shops.value.map((shop) => (shop.id === next.id ? next : shop))
+  // A list still on its way was asked for before this change and would put the old row back. Ask again.
+  if (loading.value) void load(true)
 }
 
 // Everything but the open drawer decides what the list holds.

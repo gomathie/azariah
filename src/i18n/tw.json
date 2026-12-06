@@ -18,11 +18,13 @@
     "updateLater": "Akyire yi"
   },
   "install": {
-    "title": "Fa to fon so",
+    "popupTitle": "Fa Azaria to wo fon anim",
+    "popupHint": "Wobɛmia baako pɛ na abue te sɛ app, na ɛyɛ adwuma bere a intanɛt nni hɔ mpo.",
+    "later": "Akyire yi",
+    "gotIt": "Mate",
     "action": "Fa to fon no anim",
-    "hint": "Fa Azaria to wo fon anim na ɛmmue sɛ app.",
     "ios": "iPhone so: mia Share, afei Add to Home Screen.",
-    "browser": "Chrome mu: mia browser menu no, afei Install app anaa Add to Home screen."
+    "browser": "Bue wo browser menu no, afei mia Install app anaa Add to Home screen."
   },
   "nav": {
     "home": "Fie",
