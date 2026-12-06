@@ -13,6 +13,7 @@
 
 ### Changed
 
+- **About Azaria has its own page.** The story, the five questions as numbered cards, what we believe, who Azaria is for and what it is not, each laid out to be read on a phone. A visitor can create an account from it. One sentence was corrected: the Azaria support team can open a shop to help, and each time is recorded for the owner to see.
 - **Home looks tidier.** The money you have sits on one card with each account beside it. Today, This week and This month are one control. Each figure has a small picture: green for money coming in, amber for money going out. The + button is larger, the open tab is marked, and the account menu has pictures beside each line. Nothing moved to a different screen and no figure changed.
 
 ### Added

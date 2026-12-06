@@ -22,7 +22,7 @@ The name Azariah means "the Lord has helped".
 
 That story is in our logo: the letter **A** with a flame standing inside it. The flame is there, and the A still stands.
 
-Running a small business can feel like that furnace. Prices rise, customers pay late, and some months are hard. Azaria is named for coming through the fire with what you built still standing. Clear records are part of how a business does that: they show you where you are, so pressure does not turn into loss. And the Lord will help everyone to acheive success.
+Running a small business can feel like that furnace. Prices rise, customers pay late, and some months are hard. Azaria is named for coming through the fire with what you built still standing. Clear records are part of how a business does that: they show you where you are, so pressure does not turn into loss. And the Lord will help everyone to achieve success.
 
 Azaria is for every entrepreneur, whatever their faith or background.
 
@@ -42,7 +42,7 @@ Everything in Azaria exists to answer one of these.
 - **Correct before attractive.** Your figures must be right. Azaria never shows a "profit" number it cannot stand behind.
 - **Made for the phone you have.** It works on affordable phones, on small screens and on a weak connection.
 - **Works without internet, and says so honestly.** You can keep recording when the network is down, and Azaria tells you what is saved only on your phone and what is safely stored.
-- **Your records are yours.** Only people you add can see your shop. Nobody else sees your business, and the support team can look only if you allow it.
+- **Your records are yours.** Only people you add can see your shop. The Azaria support team can open a shop to help, and every time they do it is recorded for the owner to see.
 - **For everyone.** Azaria welcomes every entrepreneur. Any learning content is optional.
 
 ## Record today, grow tomorrow

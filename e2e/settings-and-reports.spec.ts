@@ -116,3 +116,20 @@ test('settings are grouped, and the owner can correct the shop name and their ow
   await page.getByRole('button', { name: 'Update password' }).click()
   await expect(page.getByText('Password changed.')).toBeVisible()
 })
+
+test('a visitor reads About, with its parts laid out, and can start from there', async ({ page }) => {
+  await page.goto('/about')
+  await expect(page.getByRole('heading', { name: 'About Azaria', level: 1 })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Five questions, every day' })).toBeVisible()
+  await expect(page.locator('[data-kind="questions"] ol > li')).toHaveCount(5)
+  await expect(page.getByText('It is not a bank', { exact: false })).toBeVisible()
+  // Nothing runs off the side of the screen.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  const { default: AxeBuilder } = await import('@axe-core/playwright')
+  const serious = (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations.filter(
+    (v) => v.impact === 'serious' || v.impact === 'critical',
+  )
+  expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([])
+  await page.getByTestId('about-signup').click()
+  await expect(page).toHaveURL(/signup|sign-up|register/)
+})

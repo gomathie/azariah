@@ -95,7 +95,7 @@ const router = createRouter({
     {
       path: '/about',
       name: 'about',
-      component: () => import('@/features/guide/GuideView.vue'),
+      component: () => import('@/features/guide/AboutView.vue'),
       meta: { titleKey: 'about.title' },
     },
     {

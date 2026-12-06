@@ -12,7 +12,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useBusinessStore } from '@/stores/business'
 
 /**
- * Reader for the Markdown files in docs/: the user guide, the admin guide and the About page.
+ * Reader for the Markdown files in docs/: the user guide and the admin guide. (About has its own screen, AboutView.vue.)
  * They are the only copy: the app reads the same files people read on GitHub.
  *
  * Getting around:
@@ -26,8 +26,6 @@ const SOURCES: Record<string, () => Promise<{ default: string }>> = {
   'user.fr': () => import('../../../docs/USER_GUIDE.fr.md?raw'),
   'admin.en': () => import('../../../docs/ADMIN_GUIDE.md?raw'),
   'admin.fr': () => import('../../../docs/ADMIN_GUIDE.fr.md?raw'),
-  'about.en': () => import('../../../docs/ABOUT.md?raw'),
-  'about.fr': () => import('../../../docs/ABOUT.fr.md?raw'),
 }
 
 const { t, locale } = useI18n()

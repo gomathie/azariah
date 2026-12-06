@@ -3,6 +3,15 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-06 — About has its own screen
+
+- **Owner's word:** "redesign the about page too", then "push when done. make the decisions and checkd for the inprovemetns".
+- **How:** `src/features/guide/AboutView.vue` replaces the guide reader for `/about`. The words still come only from `docs/ABOUT.md` and `docs/ABOUT.fr.md`. Each of the file's eight parts gets a look by its place in the file; a part added later, or shaped differently, is drawn plainly. `about.spec.ts` fails if any word of either file is missing from the screen, so do not hard-code copy into the view.
+- **Dropped on purpose:** the search box, the jump list and the open/close accordion. The page is short and reads top to bottom.
+- **Copy corrected (a claim that was no longer true):** ABOUT said "the support team can look only if you allow it". Since ADR-011 (2026-11-23) the team can open any shop and each opening is audited and shown to the owner; both language files now say that. Also "acheive" to "achieve".
+- **Verification:** `src/features/guide/__tests__/about.spec.ts`, and "a visitor reads About" in `e2e/settings-and-reports.spec.ts` (overflow and accessibility checks, phone and computer size).
+- **Rollback:** point the `about` route back at `GuideView.vue` and restore its two `about.*` sources.
+
 ## 2026-12-06 — Home, the + button and the account menu, tidied
 
 - **Owner's word:** "about button, dashbaord. review and take inspritation from dribble too to to optimize them neatly". The agent read this as the Home dashboard, the + (Add) button with the bottom bar, and the account menu where About sits. The owner has not confirmed that reading.

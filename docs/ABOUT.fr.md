@@ -42,7 +42,7 @@ Tout ce qui existe dans Azaria sert à répondre à l'une d'elles.
 - **L'exactitude avant l'apparence.** Vos chiffres doivent être justes. Azaria n'affiche jamais un « bénéfice » qu'il ne peut pas garantir.
 - **Fait pour le téléphone que vous avez.** Il fonctionne sur des téléphones abordables, sur de petits écrans et avec une connexion faible.
 - **Fonctionne sans internet, et le dit honnêtement.** Vous continuez à enregistrer quand le réseau tombe, et Azaria vous indique ce qui est seulement sur votre téléphone et ce qui est bien sauvegardé.
-- **Vos enregistrements vous appartiennent.** Seules les personnes que vous ajoutez voient votre boutique. Personne d'autre ne voit votre entreprise, et l'équipe d'assistance ne peut consulter que si vous l'autorisez.
+- **Vos enregistrements vous appartiennent.** Seules les personnes que vous ajoutez voient votre boutique. L'équipe d'assistance Azaria peut ouvrir une boutique pour aider, et chaque ouverture est enregistrée et visible par le propriétaire.
 - **Pour tout le monde.** Azaria accueille tous les entrepreneurs. Tout contenu de formation est facultatif.
 
 ## Notez aujourd'hui, grandissez demain
