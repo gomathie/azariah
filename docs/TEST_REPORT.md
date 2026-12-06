@@ -151,3 +151,7 @@ PASS on 2026-12-05, local stack. SQL 34 files, 848 tests (`0034_early_features` 
 ## 2026-12-06: two flaky browser tests
 
 PASS on 2026-12-06, local stack. Playwright full run 106 of 106 on the first pass, with no rerun. The loans test and the admin console shops test, five times each at ten workers: the earlier failures (save before the accounts arrived, two runs sharing one shop, an old list overwriting a new one) did not come back; what still failed at that load was sign-up itself, with the local sign-in service overloaded. Unit 46 files, 296 tests. Lint and type-check. Seen once and not explained: two account deletions hit the database's 8-second limit while eighteen tests ran side by side; eight deletions side by side passed. No unit test covers the newest-answer guard in `ShopsPanel.vue` and `AccountsPanel.vue`.
+
+## 2026-12-06: loan forms wait for the accounts
+
+PASS on 2026-12-06, local stack. `e2e/loans.spec.ts` 12 of 12 (three tests, phone and computer size, twice each), with a new test that holds the accounts back two seconds and taps Save at once on both loan forms; it fails against the old forms. Lint and type-check. Not run: the full browser suite, the unit tests (no unit-tested file changed), a real slow phone.

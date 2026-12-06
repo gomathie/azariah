@@ -3,12 +3,21 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-06 — The loan forms wait for the accounts
+
+- **Owner's word:** "fix the loan form to wait for the accounts".
+- **Why:** on a slow phone a person could tap Save before the shop's accounts had arrived and got "This field is required" with no field marked.
+- **How:** `LoanFormView.vue` and `LoanRepayView.vue` (the same pattern) keep the promise of `catalog.load` as `accountsReady`. Save shows its busy state, waits for it, takes the first account if none is chosen yet, and only then saves. If the accounts could not be fetched it says "No connection" or "Something went wrong" instead of "required".
+- **Not changed:** owner money, transfer and expense forms load the catalog the same way and were not checked for this.
+- **Verification:** `e2e/loans.spec.ts`, "Save tapped before the accounts have arrived waits for them, on both loan forms" (accounts held back two seconds). It fails against the old forms. The earlier wait in the first loans test was removed, as the form no longer needs it.
+- **Rollback:** revert the two views; the test then fails.
+
 ## 2026-12-06 — Two flaky browser tests: three real causes, and longer waits
 
 - **Owner's word:** "fix the two flaky tests with longer waits". Longer waits alone did not cure them (still failing with 30-second waits), so the causes were found by running both tests many times side by side.
 - **Admin console, shops test, cause 1 (the test):** every run named its shop "Zqe Console Shop" and opened the first match, so the phone-size and computer-size runs opened the same shop and undid each other's suspension. `openConsole` now gives each run its own shop name and returns it.
 - **Admin console, shops test, cause 2 (the app):** `ShopsPanel.vue` let a slow answer to an earlier search or filter land after a newer one and put old rows back. The database said suspended while the panel said Active. `load()` now ignores every answer but the newest request's (`newest` counter). `AccountsPanel.vue` had the same pattern and has the same guard. Do not remove the counters.
-- **Loans test (the test):** it tapped Save before the shop's accounts had arrived, and the form answered "This field is required". The test now waits until an account is chosen. The form itself is unchanged: a person on a slow phone who taps Save that early gets the same message with no field marked. Left for the owner to decide.
+- **Loans test (the test):** it tapped Save before the shop's accounts had arrived, and the form answered "This field is required". The test waited until an account was chosen; later the same day the form itself was fixed (entry above) and that wait was removed.
 - **Longer waits:** `e2e/helpers.ts` waits up to 30 seconds for sign-up and for the new shop (the usual 10 was the "sign-up stuck on set-up" timeout seen in earlier full runs; the button was still busy, nothing had failed). `loans.spec.ts` and `admin-console.spec.ts` wait up to 30 seconds per check and three minutes per test.
 - **Seen once, not explained, not fixed:** with eighteen tests side by side, deleting an account twice hit the database's 8-second limit while checking `documents.created_by`. Eight deletions side by side on their own passed.
 - **Verification:** both tests five times each at ten workers; full Playwright run 106 of 106 on the first pass.

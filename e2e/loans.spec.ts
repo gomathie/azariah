@@ -24,8 +24,6 @@ test('a loan is recorded, part is paid back with interest, and Home shows what i
   await expect(page.getByRole('heading', { level: 1, name: 'I took a loan' })).toBeVisible()
   await page.getByLabel('Who lent you the money?').fill('Kofi Boateng')
   await page.getByLabel('How much did you borrow?').fill('1000')
-  // The form refuses to save until the shop's accounts have arrived and one is chosen.
-  await expect(page.getByLabel('Where did the money go?')).not.toHaveValue('')
   await page.getByRole('button', { name: 'Save' }).click()
 
   await expect(page.getByText('Loan recorded')).toBeVisible()
@@ -71,4 +69,28 @@ test('paying back more than is owed is stopped before it is sent', async ({ page
   await expect(page.getByText(/This is more than the .*200\.00 still to pay/)).toBeVisible()
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page).toHaveURL(/\/repay$/)
+})
+
+test('Save tapped before the accounts have arrived waits for them, on both loan forms', async ({ page }) => {
+  await signUpAndCreateBusiness(page)
+  // A slow phone: the shop's accounts take two seconds to arrive.
+  await page.route('**/rest/v1/money_accounts*', async (route) => {
+    await new Promise((done) => setTimeout(done, 2000))
+    await route.continue()
+  })
+
+  await page.goto('/loans/new')
+  await page.getByLabel('Who lent you the money?').fill('Early Saver')
+  await page.getByLabel('How much did you borrow?').fill('400')
+  await expect(page.getByLabel('Where did the money go?')).toHaveValue('')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Loan recorded')).toBeVisible()
+  await expect(page.getByText('This field is required.')).toHaveCount(0)
+
+  await page.getByRole('link', { name: /Early Saver/ }).click()
+  await page.getByRole('link', { name: 'Pay back' }).click()
+  await page.getByLabel('How much did you pay?').fill('100')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Payment recorded')).toBeVisible()
+  await expect(page.getByTestId('loan-outstanding')).toContainText('300.00')
 })

@@ -44,11 +44,14 @@ const splitError = computed(() =>
       : null,
 )
 
+/** Settles when the shop's accounts have arrived, or could not be fetched. */
+let accountsReady: Promise<void> = Promise.resolve()
+
 watch(
   [() => business.current?.id, loanId],
   async ([id]) => {
     if (!id || !loanId.value) return
-    void catalog.load(id)
+    accountsReady = catalog.load(id).catch(() => undefined)
     try {
       loan.value = await getLoan(id, loanId.value)
     } catch (e) {
@@ -77,11 +80,16 @@ async function submit() {
     error.value = splitError.value
     return
   }
+  // A person on a slow phone can tap Save before the shop's accounts have arrived. Save waits for them instead
+  // of answering "This field is required" with no field marked.
+  loading.value = true
+  await accountsReady
+  if (!accountId.value && catalog.accounts[0]) accountId.value = catalog.accounts[0].id
   if (!accountId.value) {
-    error.value = t('errors.required')
+    loading.value = false
+    error.value = navigator.onLine ? t('errors.generic') : t('errors.network')
     return
   }
-  loading.value = true
   try {
     await recordLoanRepayment({
       businessId: current.id,
