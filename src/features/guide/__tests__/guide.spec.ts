@@ -95,7 +95,7 @@ describe('the guide files', () => {
       'Reports',
       'Download Excel',
       'without internet',
-      'Add to home screen',
+      'Install app',
     ]) {
       expect(text).toContain(topic)
     }
