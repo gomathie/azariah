@@ -45,3 +45,12 @@ body {
     display: none !important;
   }
 }
+
+/* Hide native scrollbar tracks on touch-swipeable horizontal rows while keeping swipe scrolling active. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
