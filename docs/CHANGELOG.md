@@ -11,6 +11,10 @@
 - If the connection drops while you save and you tap Save again, the entry is saved once, not twice.
 - A review of the database closed several ways round the app's own checks. Nothing changes on your screens.
 
+### Changed
+
+- **Home looks tidier.** The money you have sits on one card with each account beside it. Today, This week and This month are one control. Each figure has a small picture: green for money coming in, amber for money going out. The + button is larger, the open tab is marked, and the account menu has pictures beside each line. Nothing moved to a different screen and no figure changed.
+
 ### Added
 
 - **For the Azaria team: delete an account.** A superadmin can delete an account from **Accounts** in the Admin console, after typing its email again and giving a reason. An account that owns a shop or has entries in a shop's book cannot be deleted.

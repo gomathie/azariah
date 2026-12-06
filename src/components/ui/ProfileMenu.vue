@@ -6,6 +6,7 @@ import { onClickOutside, onKeyStroke } from '@vueuse/core'
 import { useAuthStore } from '@/stores/auth'
 import { useBusinessStore } from '@/stores/business'
 import { useSyncStore } from '@/stores/sync'
+import AppIcon from '@/components/ui/AppIcon.vue'
 import InstallApp from '@/components/ui/InstallApp.vue'
 
 const { t } = useI18n()
@@ -21,11 +22,11 @@ const initial = computed(() => email.value.trim().charAt(0).toUpperCase() || '?'
 const otherShops = computed(() => business.businesses.filter((b) => b.id !== business.current?.id))
 
 const links = [
-  { name: 'profile', label: 'nav.profile' },
-  { name: 'settings', label: 'nav.settings' },
-  { name: 'accounts', label: 'nav.accounts' },
-  { name: 'help', label: 'nav.help' },
-  { name: 'about', label: 'about.title' },
+  { name: 'profile', label: 'nav.profile', icon: 'owner' },
+  { name: 'settings', label: 'nav.settings', icon: 'settings' },
+  { name: 'accounts', label: 'nav.accounts', icon: 'cash' },
+  { name: 'help', label: 'nav.help', icon: 'book' },
+  { name: 'about', label: 'about.title', icon: 'paper' },
 ] as const
 
 function close(returnFocus = false) {
@@ -106,14 +107,21 @@ async function signOut() {
           v-for="link in links"
           :key="link.name"
           :to="{ name: link.name }"
-          class="rounded-xl px-3 min-h-12 flex items-center hover:bg-slate-100"
+          class="rounded-xl px-3 min-h-12 flex items-center gap-3 hover:bg-slate-100"
           @click="close()"
-          >{{ t(link.label) }}</RouterLink
         >
+          <span class="size-9 shrink-0 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center" aria-hidden="true">
+            <AppIcon :name="link.icon" class="size-5" />
+          </span>
+          {{ t(link.label) }}
+        </RouterLink>
       </nav>
       <InstallApp />
       <div class="border-t border-slate-200 pt-1">
-        <button type="button" class="w-full text-left rounded-xl px-3 min-h-12 text-red-700 font-medium hover:bg-red-50" @click="signOut">
+        <button type="button" class="w-full text-left rounded-xl px-3 min-h-12 flex items-center gap-3 text-red-700 font-medium hover:bg-red-50" @click="signOut">
+          <span class="size-9 shrink-0 rounded-xl bg-red-50 flex items-center justify-center" aria-hidden="true">
+            <AppIcon name="logout" class="size-5" />
+          </span>
           {{ t('nav.signOut') }}
         </button>
       </div>

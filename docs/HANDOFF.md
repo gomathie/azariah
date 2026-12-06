@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-06 — Home, the + button and the account menu, tidied
+
+- **Owner's word:** "about button, dashbaord. review and take inspritation from dribble too to to optimize them neatly". The agent read this as the Home dashboard, the + (Add) button with the bottom bar, and the account menu where About sits. The owner has not confirmed that reading.
+- **What changed:** `HomeView.vue` (shop name and date line, gradient money card with accounts side by side, quick actions in one card, the three periods as one segmented control, figures in three columns on a computer), `SummaryCard.vue` (optional `icon`, `tone`, `opens`), `AppShell.vue` (larger + button, a pill behind the open tab), `ProfileMenu.vue` (a picture beside each line). Layout and colour only: no figure, wording, route or database change.
+- **Kept on purpose:** every figure stays its own card and no difference is worked out, so "Sales − Spending = Profit" is still never shown. Amber, not red, marks money going out: spending is not an error.
+- **Inspiration:** common patterns of finance dashboards (one hero balance, segmented period control, tinted icon tiles, a raised centre button). Dribbble's pages could not be opened from the agent's tools, so no particular shot was copied.
+- **Rollback:** revert the four files.
+
 ## 2026-12-06 — A superadmin can delete an account (ADR-011 amended)
 
 - **Owner's word:** "we should be able to delete accounts as superadmins".

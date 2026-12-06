@@ -85,7 +85,7 @@ const tabs = [
 
     <!-- Mobile bottom navigation: Home · Daybook · Add · Customers · Reports -->
     <nav
-      class="no-print md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 grid grid-cols-5 pb-[env(safe-area-inset-bottom)]"
+      class="no-print md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-[0_-6px_20px_rgba(15,23,42,0.06)] grid grid-cols-5 pb-[env(safe-area-inset-bottom)]"
       :class="addSheet?.isOpen ? 'z-50' : ''"
       :aria-label="t('nav.more')"
     >
@@ -99,10 +99,12 @@ const tabs = [
           aria-haspopup="dialog"
           @click="addSheet?.toggle()"
         >
-          <span class="mb-1 flex items-center justify-center bg-brand-700 text-white rounded-full size-11 -mt-6 shadow-md ring-4 ring-white">
+          <span
+            class="mb-1 flex items-center justify-center bg-gradient-to-br from-brand-600 to-brand-800 text-white rounded-full size-14 -mt-8 shadow-lg shadow-brand-900/30 ring-4 ring-white motion-safe:transition-transform active:scale-95"
+          >
             <AppIcon
               name="plus"
-              class="size-6 motion-safe:transition-transform"
+              class="size-7 motion-safe:transition-transform"
               :class="addSheet?.isOpen ? 'rotate-45' : ''"
             />
           </span>
@@ -112,9 +114,10 @@ const tabs = [
           v-else
           :to="{ name: tab.name }"
           class="flex flex-col items-center justify-center min-h-16 text-xs text-slate-600"
-          active-class="text-brand-800 font-semibold"
+          active-class="is-active text-brand-800 font-semibold"
         >
-          <span class="mb-1 flex items-center justify-center">
+          <!-- The open tab sits on a soft pill, so it is found without reading the words. -->
+          <span class="mb-0.5 flex items-center justify-center rounded-full px-4 py-1 [.is-active_&]:bg-brand-100">
             <AppIcon :name="tab.icon" class="size-6" />
           </span>
           {{ t(tab.labelKey) }}
