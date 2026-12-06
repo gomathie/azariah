@@ -18,11 +18,13 @@
     "updateLater": "Plus tard"
   },
   "install": {
-    "popupTitle": "Mettez Azaria sur votre écran d'accueil",
+    "popupTitle": "Installez l'application Azaria (recommandé)",
     "popupHint": "Elle s'ouvre en un geste, comme une application, et continue de marcher sans connexion.",
+    "settingsTitle": "Installer l'application",
+    "settingsHint": "Recommandé. Elle s'ouvre en un geste et continue de marcher sans connexion.",
     "later": "Plus tard",
     "gotIt": "Compris",
-    "action": "Ajouter à l'écran d'accueil",
+    "action": "Installer l'application",
     "ios": "Sur iPhone : touchez Partager, puis Sur l'écran d'accueil.",
     "browser": "Ouvrez le menu du navigateur, puis touchez Installer l'application ou Ajouter à l'écran d'accueil."
   },

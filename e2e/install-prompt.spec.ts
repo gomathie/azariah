@@ -24,7 +24,7 @@ test('someone who has not installed Azaria is offered it on Home, and one tap in
   await offerInstall(page, 'accepted')
   const popup = page.getByTestId('install-prompt')
   await expect(popup).toBeVisible()
-  await expect(popup.getByRole('heading', { name: 'Put Azaria on your home screen' })).toBeVisible()
+  await expect(popup.getByRole('heading', { name: 'Install the Azaria app (recommended)' })).toBeVisible()
   // It covers nothing: Home behind it still works, and nothing is wider than the screen.
   await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
@@ -33,13 +33,13 @@ test('someone who has not installed Azaria is offered it on Home, and one tap in
   )
   expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([])
 
-  await popup.getByRole('button', { name: 'Add to home screen' }).click()
+  await popup.getByRole('button', { name: 'Install app' }).click()
   await expect.poll(() => page.evaluate(() => (window as unknown as { installAsked?: number }).installAsked)).toBe(1)
   await expect(popup).toHaveCount(0)
 
   // The profile menu no longer carries an install line.
   await page.getByRole('button', { name: 'Account menu' }).click()
-  await expect(page.getByText('Add to home screen')).toHaveCount(0)
+  await expect(page.getByText('Install app')).toHaveCount(0)
 })
 
 test('Later puts the offer away, also after a reload, and it shows only on Home', async ({ page }) => {
@@ -67,8 +67,36 @@ test('saying no to the phone’s own question also puts the offer away', async (
   await signUpAndCreateBusiness(page)
   await offerInstall(page, 'dismissed')
   const popup = page.getByTestId('install-prompt')
-  await popup.getByRole('button', { name: 'Add to home screen' }).click()
+  await popup.getByRole('button', { name: 'Install app' }).click()
   await expect(popup).toHaveCount(0)
   await offerInstall(page, 'accepted')
   await expect(popup).toHaveCount(0)
+})
+
+test('Later lasts one day, and Settings still offers Install app in the meantime', async ({ page }) => {
+  await signUpAndCreateBusiness(page)
+  await offerInstall(page, 'accepted')
+  const popup = page.getByTestId('install-prompt')
+  await popup.getByRole('button', { name: 'Later' }).click()
+  await expect(popup).toHaveCount(0)
+  const until = Number(await page.evaluate(() => localStorage.getItem('azaria.install.later')))
+  const day = 24 * 60 * 60 * 1000
+  expect(until - Date.now()).toBeGreaterThan(day - 60_000)
+  expect(until - Date.now()).toBeLessThanOrEqual(day)
+
+  await page.goto('/settings')
+  await offerInstall(page, 'accepted')
+  const row = page.getByTestId('settings-install')
+  await expect(row).toContainText('Install app')
+  await expect(row).toContainText('Recommended')
+  await row.click()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { installAsked?: number }).installAsked)).toBe(1)
+  // Once installed, the line goes.
+  await expect(row).toHaveCount(0)
+
+  // A day later the pop-up is back on Home.
+  await page.evaluate(() => localStorage.setItem('azaria.install.later', String(Date.now() - 1)))
+  await page.goto('/')
+  await offerInstall(page, 'accepted')
+  await expect(popup).toBeVisible()
 })

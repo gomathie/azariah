@@ -24,6 +24,10 @@ test('public pages have no serious accessibility problems', async ({ page }) => 
 })
 
 test('everyday screens have no serious accessibility problems', async ({ page }) => {
+  // Ten screens, each loaded and scanned in turn. Timed on 2026-12-07: no screen is slow (each loads in 1 to 2.5
+  // seconds and is scanned in 1.5 to 4.5), but together with signing up they come to 45 to 60 seconds, the
+  // usual limit. Three minutes, like the other long tests.
+  test.setTimeout(180_000)
   await signUpAndCreateBusiness(page)
   // Each screen is checked once its own page heading is showing.
   const screens: [string, string][] = [

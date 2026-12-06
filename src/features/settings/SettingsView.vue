@@ -17,6 +17,7 @@ import { useBillingStore } from '@/stores/billing'
 import { useBusinessStore } from '@/stores/business'
 import { useSyncStore } from '@/stores/sync'
 import { dateLocale } from '@/utils/dates'
+import { installMode, promptInstall } from '@/lib/pwa/install'
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -45,6 +46,18 @@ const plusState = computed(() => {
   }
   return s.trial_available && s.can_pay ? t('settings.plusTry') : t('settings.plusOff')
 })
+
+/** How this phone can install Azaria; null when it is installed already or cannot be. */
+const install = computed(() => installMode())
+const installing = ref(false)
+async function installNow() {
+  installing.value = true
+  try {
+    await promptInstall()
+  } finally {
+    installing.value = false
+  }
+}
 
 const waiting = computed(() => (sync.pending > 0 ? t('sync.pending', { count: sync.pending }) : t('settings.savedNone')))
 
@@ -128,6 +141,20 @@ const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
       <div :class="group">
         <SettingsRow icon="book" :title="t('settings.language')" :value="LOCALE_NAMES[locale as Locale]" :to="{ name: 'profile' }" />
         <SettingsRow icon="transfer" :title="t('settings.saved')" :hint="waiting" :to="{ name: 'sync' }" />
+        <!-- Install: one tap where the browser offers it, otherwise the steps to follow. Gone once installed. -->
+        <SettingsRow
+          v-if="install === 'offer'"
+          icon="phone"
+          :title="t('install.settingsTitle')"
+          :hint="t('install.settingsHint')"
+          :busy="installing"
+          data-testid="settings-install"
+          @press="installNow"
+        />
+        <div v-else-if="install" class="px-4 py-3 min-h-14" data-testid="settings-install">
+          <span class="block font-medium text-slate-900">{{ t('install.settingsTitle') }}</span>
+          <span class="block text-sm text-slate-600">{{ install === 'ios' ? t('install.ios') : t('install.browser') }}</span>
+        </div>
         <!-- Easy mode is an aid of Azaria Plus, chosen by each person on their own phone. -->
         <div class="px-4 py-3 flex items-center justify-between gap-3" data-testid="easy-row">
           <span class="min-w-0">

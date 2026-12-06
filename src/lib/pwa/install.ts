@@ -32,10 +32,24 @@ if (typeof window !== 'undefined') {
   })
 }
 
-const LATER_KEY = 'azaria.install.later'
-const LATER_MS = 7 * 24 * 60 * 60 * 1000
+/** A phone or tablet whose browser never offers an install by itself (Firefox, for one). */
+export function phoneWithoutOffer(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
+  return !('onbeforeinstallprompt' in window) && window.matchMedia('(pointer: coarse)').matches
+}
 
-/** True while "Later" on the install pop-up still holds (a week on this phone). */
+/** How Azaria can be installed here: one tap, steps for an iPhone, steps from the browser menu, or not at all. */
+export function installMode(): 'offer' | 'ios' | 'browser' | null {
+  if (appInstalled.value) return null
+  if (installPrompt.value) return 'offer'
+  if (isIosBrowser()) return 'ios'
+  return phoneWithoutOffer() ? 'browser' : null
+}
+
+const LATER_KEY = 'azaria.install.later'
+const LATER_MS = 24 * 60 * 60 * 1000
+
+/** True while "Later" on the install pop-up still holds (one day on this phone). */
 export function installSnoozed(now = Date.now()): boolean {
   try {
     const until = Number(localStorage.getItem(LATER_KEY))

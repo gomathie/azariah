@@ -2,7 +2,8 @@
 /**
  * A small pop-up on Home that offers to put Azaria on the home screen, for someone who has not
  * installed it. It covers nothing a person needs: it sits above the bottom bar, the page behind
- * stays usable, and "Later" puts it away for a week.
+ * stays usable, and "Later" puts it away for a day. Settings keeps an "Install app" line for anyone who
+ * changes their mind sooner.
  *
  * - Where the browser offers an install (Chrome, Edge, Samsung Internet), one tap installs.
  * - On an iPhone, and on a phone browser that offers nothing, it says where to tap instead.
@@ -12,25 +13,14 @@ import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/ui/AppButton.vue'
-import { appInstalled, installPrompt, installSnoozed, isIosBrowser, promptInstall, snoozeInstall } from '@/lib/pwa/install'
+import { installMode, installSnoozed, promptInstall, snoozeInstall } from '@/lib/pwa/install'
 
 const { t } = useI18n()
 const route = useRoute()
 const putAway = ref(installSnoozed())
 const busy = ref(false)
 
-/** A phone or tablet whose browser never offers an install by itself (Firefox, for one). */
-function phoneWithoutOffer(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
-  return !('onbeforeinstallprompt' in window) && window.matchMedia('(pointer: coarse)').matches
-}
-
-const mode = computed<'offer' | 'ios' | 'browser' | null>(() => {
-  if (appInstalled.value || putAway.value || route.name !== 'home') return null
-  if (installPrompt.value) return 'offer'
-  if (isIosBrowser()) return 'ios'
-  return phoneWithoutOffer() ? 'browser' : null
-})
+const mode = computed(() => (putAway.value || route.name !== 'home' ? null : installMode()))
 
 function later() {
   snoozeInstall()
