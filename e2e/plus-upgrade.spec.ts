@@ -56,7 +56,7 @@ test('upgrade screen shows benefits, trial, periods, and Check on a pending paym
   await expect(page.getByText('What Plus gives you')).toBeVisible()
   await expect(page.getByText('Azaria reads to you')).toBeVisible()
   await expect(page.getByTestId('plus-trial')).toBeVisible()
-  await expect(page.getByText('1 month')).toBeVisible()
+  await expect(page.getByRole('radio', { name: /1 month/ })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Check my payment' })).toBeVisible()
 })
 
