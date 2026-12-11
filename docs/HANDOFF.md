@@ -569,8 +569,9 @@ One commit from the other contributor: on a phone the Admin console's tab row hi
 - **Why:** owner chose both attach-a-photo and scan-into-draft, gated as ADR-015 early feature (not a normal Plus perk).
 - **How:** migration `20261216000100_paper_attachments.sql` (local until pushed); private bucket `papers`; RPCs with `assert_feature`; client shrink + `tesseract.js` OCR + heuristics; `/tools/paper` review-before-save; attach on sale/expense; daybook thumbnails. Docs: ADR-015, SECURITY, DATA_DICTIONARY, CHANGELOG, USER_GUIDE, plan `2026-12-11-plus-paper-scan.md`.
 - **Decisions:** no silent posting; OCR on the phone only; Storage not base64 (unlike branding logos); connection required for attach/scan in v1; reverse keeps the Storage object.
-- **Push:** dry run then owner's go-ahead before a site that holds this work is built from `main`. Without the migration the tool stays hidden (`AZ_FEATURE_OFF` / empty features).
+- **Push:** deployed 2026-12-11 at the owner's request: dry run listed only `20261216000100`; pushed to cloud; second dry run up to date; `rpc_create_attachment` present. Site on `main` with this commit.
 - **Verification:** `0038_paper_attachments.test.sql`, unit paper parse + feature list, `e2e/plus-tools` paper cases.
+- **Still hidden:** switch `paper` on per shop in Admin (e.g. HiTrace) before anyone sees Scan a paper.
 
 ## 2026-12-07: shop list speed, install wording, a slow test
 
