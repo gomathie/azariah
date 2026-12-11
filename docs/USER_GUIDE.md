@@ -154,6 +154,7 @@ The Azaria team is trying some extra tools with a few shops. If one is switched 
 - **Record for a lender.** A statement of 3, 6 or 12 months of your business. **Make a link** and send it to a bank or lender. The link shows the figures as they were on that day and nobody can change them. **Stop the link** whenever you like.
 - **All your shops.** If you own more than one shop, see each one's sales today, sales in the last 7 days, money available and what customers owe, and open a shop with one tap.
 - **Tax helper.** Your sales month by month. Type the rate your tax office or accountant gave you to see an estimate. It is only an estimate: Azaria does not know which tax applies to you and sends nothing to the tax office.
+- **Scan a paper.** Take a photo of a receipt or note. Azaria reads what it can on your phone and shows a draft. You check every figure, then save a sale or spending. You can also attach a photo when you add a sale or spending. Needs a connection. Handwriting often returns little — type the amounts yourself.
 
 ## Undo, and the short tour
 

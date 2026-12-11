@@ -8,6 +8,8 @@ import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import { getTransaction, reverseTransaction, type DaybookRow } from '@/features/daybook/api'
 import { issueDocument } from '@/features/documents/api'
+import { listAttachments, signedPaperUrl, type PaperAttachment } from '@/features/tools/paperApi'
+import { useFeatures } from '@/features/tools/features'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { formatMoney } from '@/utils/money'
@@ -16,16 +18,35 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const business = useBusinessStore()
+const features = useFeatures()
 const row = ref<DaybookRow | null>(null)
 const reason = ref('')
 const error = ref<string | null>(null)
 const loading = ref(false)
 const paperLoading = ref(false)
+const papers = ref<{ meta: PaperAttachment; url: string }[]>([])
 const canReverse = computed(
   () =>
     row.value?.status === 'posted' &&
     (business.current?.role === 'owner' || business.current?.role === 'manager'),
 )
+
+async function loadPapers(businessId: string, transactionId: string) {
+  papers.value = []
+  await features.ensure()
+  if (!features.has('paper')) return
+  try {
+    const list = await listAttachments(businessId, transactionId)
+    const withUrls: { meta: PaperAttachment; url: string }[] = []
+    for (const meta of list) {
+      const url = await signedPaperUrl(meta.storage_path)
+      if (url) withUrls.push({ meta, url })
+    }
+    papers.value = withUrls
+  } catch {
+    // A missing photo must not block the entry screen.
+  }
+}
 
 watch(
   [() => business.current?.id, () => route.params.transactionId],
@@ -34,6 +55,7 @@ watch(
     error.value = null
     try {
       row.value = await getTransaction(id, transactionId)
+      await loadPapers(id, transactionId)
     } catch {
       error.value = t('errors.generic')
     }
@@ -87,6 +109,23 @@ async function reverse() {
       </p>
       <p>{{ row.business_date }}</p>
       <p v-if="row.description">{{ row.description }}</p>
+      <div v-if="papers.length" class="space-y-2" data-testid="paper-thumbs">
+        <p class="text-sm font-medium text-slate-700">{{ t('tools.paper.attached') }}</p>
+        <a
+          v-for="item in papers"
+          :key="item.meta.attachment_id"
+          :href="item.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block"
+        >
+          <img
+            :src="item.url"
+            alt=""
+            class="w-full max-h-56 object-contain rounded-xl border border-slate-200 bg-white"
+          />
+        </a>
+      </div>
       <AppAlert v-if="row.status === 'reversed'" kind="warning">{{ t('daybook.reversed') }}</AppAlert>
       <div v-if="row.status === 'posted' && (row.kind === 'sale' || row.kind === 'collection')" class="space-y-2">
         <AppButton

@@ -279,6 +279,12 @@ const router = createRouter({
           meta: { titleKey: 'tools.names.tax', feature: 'tax' },
         },
         {
+          path: 'tools/paper',
+          name: 'tool-paper',
+          component: () => import('@/features/tools/ScanPaperView.vue'),
+          meta: { titleKey: 'tools.names.paper', feature: 'paper' },
+        },
+        {
           path: 'loans',
           name: 'loans',
           component: () => import('@/features/loans/LoansView.vue'),

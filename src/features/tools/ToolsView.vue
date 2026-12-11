@@ -22,6 +22,7 @@ const ROUTES: Record<EarlyFeature, string> = {
   loan_record: 'tool-statement',
   branches: 'tool-shops',
   tax: 'tool-tax',
+  paper: 'tool-paper',
 }
 /** Who may open each tool. The database checks again. */
 const ROLES: Record<EarlyFeature, readonly string[]> = {
@@ -33,6 +34,7 @@ const ROLES: Record<EarlyFeature, readonly string[]> = {
   loan_record: ['owner'],
   branches: ['owner', 'manager'],
   tax: ['owner', 'manager'],
+  paper: ['owner', 'manager', 'staff'],
 }
 
 const tools = computed(() =>

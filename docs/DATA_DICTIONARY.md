@@ -19,7 +19,7 @@ Amounts are minor units (`bigint`). GHS uses 2, so 100.00 is stored as 10000. A 
 | `customer_deposits` | Money a customer paid ahead (ADR-014): `business_id`, `contact_id`, `amount_minor`, `currency_code`, `transaction_id` (the `deposit_received` entry, unique), `created_by`. Members read; only `rpc_record_deposit` writes. |
 | `deposit_uses` | Each time part of a deposit paid a debt: `deposit_id`, `transaction_id` (the `deposit_used` entry), `amount_minor`. Written only by the database. |
 | `credit_allocations` | How a payment, or a reversal, was applied to a receivable |
-| `attachments` | Reserved for a future file. No upload screen yet |
+| `attachments` | Private paper photos for early feature `paper` (ADR-015): `business_id`, optional `transaction_id`, `storage_path` under bucket `papers` (`{business_id}/{id}.jpg|png`), `mime_type`, `size_bytes`, `created_by`. Members SELECT; writes only via `rpc_create_attachment` / `rpc_link_attachment`. |
 | `audit_events` | Who did what, including reversals and exports |
 | `sync_operations` | The client operation id and the stored result, so a retry does not post twice |
 | `shop_people` | A person, the phone they use, and their role: `staff` or `manager` (shown as Admin). Staff is the default. Signing in still uses `business_memberships` |
@@ -101,7 +101,7 @@ All ten tables have `business_id`, RLS on and no grants; only their functions re
 | `business_statement_shares` | A lender's link: `token`, `months`, `snapshot` (the figures kept that day), `revoked_at`. |
 | `tax_settings` | `rate_percent` the owner typed (0 to 50). |
 
-Functions: `rpc_my_features`; `rpc_admin_business_features`, `rpc_admin_set_business_feature`; `rpc_collect_list`, `rpc_save_collect_settings`, `rpc_log_reminder`, `rpc_share_customer_statement`, `rpc_stop_customer_statement`, `rpc_get_customer_statement_share`, `public_get_customer_statement`; `rpc_get_branding`, `rpc_save_branding`; `rpc_close_day`, `rpc_day_summary`; `rpc_week_summary`; `rpc_stock_list`, `rpc_save_stock_item`, `rpc_stock_move`, `rpc_remove_stock_item`; `rpc_business_statement`, `rpc_share_business_statement`, `rpc_stop_business_statement`, `public_get_business_statement`; `rpc_my_shops_summary`; `rpc_tax_summary`, `rpc_save_tax_rate`. Errors: `AZ_FEATURE_OFF`, `AZ_NAME_TAKEN`, `AZ_NOT_ENOUGH_STOCK`. `document_payload` now also returns `branding`.
+Functions: `rpc_my_features`; `rpc_admin_business_features`, `rpc_admin_set_business_feature`; `rpc_collect_list`, `rpc_save_collect_settings`, `rpc_log_reminder`, `rpc_share_customer_statement`, `rpc_stop_customer_statement`, `rpc_get_customer_statement_share`, `public_get_customer_statement`; `rpc_get_branding`, `rpc_save_branding`; `rpc_close_day`, `rpc_day_summary`; `rpc_week_summary`; `rpc_stock_list`, `rpc_save_stock_item`, `rpc_stock_move`, `rpc_remove_stock_item`; `rpc_business_statement`, `rpc_share_business_statement`, `rpc_stop_business_statement`, `public_get_business_statement`; `rpc_my_shops_summary`; `rpc_tax_summary`, `rpc_save_tax_rate`; `rpc_create_attachment`, `rpc_link_attachment`, `rpc_list_attachments` (early feature `paper`; private Storage bucket `papers`). Errors: `AZ_FEATURE_OFF`, `AZ_NAME_TAKEN`, `AZ_NOT_ENOUGH_STOCK`. `document_payload` now also returns `branding`. Early features include `paper` (Scan a paper).
 
 ## Status
 

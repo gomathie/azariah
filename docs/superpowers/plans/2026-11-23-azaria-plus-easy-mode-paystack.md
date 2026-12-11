@@ -262,3 +262,4 @@ Built and checked locally. No database change. Where the build differs from sect
 - **Offline.** `src/features/easy/plus.ts` keeps the last answer about Plus on the phone: until the paid date plus seven days, or thirty days when there is no end date.
 - **Tests.** Unit: `amountWords`, `numberPad`, `easy`, `undo`. Browser: `e2e/easy-mode.spec.ts` (five tests, with axe on the simple Home, the easy sale and the tour).
 - **Not done.** The check on a real Android phone in each language, online and offline (the browser tests use a stand-in voice). Twi recordings. The field test (phase 6).
+- **2026-12-11 follow-up.** Easy spending (number pad + pictures on the expense form when easy mode is on). Renewal Home prompt `endingSoon` in the last two days (plan §4). Playwright `e2e/plus-upgrade.spec.ts` covers the upgrade screen with a mocked `rpc_billing_status` (task 2.5). Still open: real Paystack test payment (2.3), Twi clips (3.4), field test (6).

@@ -955,7 +955,7 @@
       },
       "easy": {
         "title": "Mode facile",
-        "body": "Un accueil simple avec de grands boutons, et une vente notée avec un pavé de chiffres et des images."
+        "body": "Un accueil simple avec de grands boutons, et une vente ou une dépense notée avec un pavé de chiffres et des images."
       }
     },
     "alwaysFree": "Toujours gratuit, avec ou sans Plus : enregistrer ventes et dépenses, voir qui vous doit, le journal, les rapports et le téléchargement de vos données.",
@@ -978,6 +978,11 @@
         "title": "Votre Plus se termine bientôt",
         "body": "Renouvelez pour continuer à envoyer des liens à vos clients.",
         "action": "Renouveler"
+      },
+      "endingSoon": {
+        "title": "Votre Plus se termine dans un jour ou deux",
+        "body": "Renouvelez maintenant pour garder les liens clients et le mode facile.",
+        "action": "Renouveler maintenant"
       },
       "grace": {
         "title": "Votre période Plus est terminée",
@@ -1119,7 +1124,7 @@
   },
   "easy": {
     "title": "Mode facile",
-    "hint": "Un accueil simple, et une vente avec un pavé de chiffres et des images.",
+    "hint": "Un accueil simple, et une vente ou une dépense avec un pavé de chiffres et des images.",
     "needsPlus": "Fait partie d’Azaria Plus.",
     "pad": "Pavé de chiffres",
     "padBack": "Effacer",
@@ -1188,7 +1193,8 @@
       "stock": "Stock",
       "loan_record": "Relevé pour un prêteur",
       "branches": "Toutes vos boutiques",
-      "tax": "Aide pour l’impôt"
+      "tax": "Aide pour l’impôt",
+      "paper": "Scanner un papier"
     },
     "about": {
       "collect": "Voyez qui relancer aujourd’hui et envoyez le rappel en un geste.",
@@ -1198,7 +1204,30 @@
       "stock": "Ce qu’il y a en rayon et ce qui va manquer.",
       "loan_record": "Un relevé de votre activité à montrer à une banque ou à un prêteur.",
       "branches": "Toutes vos boutiques, côte à côte.",
-      "tax": "Vos ventes mois par mois, avec une estimation à votre taux."
+      "tax": "Vos ventes mois par mois, avec une estimation à votre taux.",
+      "paper": "Joignez une photo à une vente ou une dépense, ou scannez un papier en brouillon que vous vérifiez avant d’enregistrer."
+    },
+    "paper": {
+      "intro": "Prenez une photo d’un reçu ou d’une note manuscrite. Azaria lit ce qu’elle peut sur ce téléphone. Vous vérifiez chaque chiffre, puis vous enregistrez.",
+      "honest": "Azaria lit ce qu’elle peut. Vérifiez chaque chiffre avant d’enregistrer. L’écriture à la main donne souvent peu — c’est normal : tapez les montants vous-même.",
+      "takePhoto": "Prendre ou choisir une photo",
+      "kind": "De quoi s’agit-il ?",
+      "kindSale": "Vente",
+      "kindExpense": "Dépense",
+      "amount": "Montant",
+      "what": "Pour quoi ?",
+      "save": "Enregistrer dans les livres",
+      "another": "Utiliser une autre photo",
+      "readSome": "Azaria a rempli ce qu’elle a pu. Vérifiez chaque chiffre avant d’enregistrer.",
+      "readNothing": "Azaria n’a pas pu lire de chiffres sur cette photo. Tapez-les vous-même, puis enregistrez.",
+      "needConnection": "Une photo a besoin d’une connexion. Activez les données ou le Wi‑Fi, puis réessayez.",
+      "badImage": "Utilisez une photo JPEG ou PNG qui n’est pas trop grande.",
+      "attachPhoto": "Joindre une photo",
+      "changePhoto": "Changer la photo",
+      "removePhoto": "Retirer la photo",
+      "attachHint": "Facultatif. Besoin d’une connexion. Enregistré avec l’entrée après Enregistrer.",
+      "attachFailed": "L’entrée est enregistrée, mais la photo n’a pas pu être jointe. Réessayez plus tard depuis le journal.",
+      "attached": "Photo jointe"
     },
     "collect": {
       "message": "Bonjour {name}. Vous devez {amount} à {shop}. Merci de payer dès que possible.",

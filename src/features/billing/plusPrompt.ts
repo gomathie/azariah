@@ -5,7 +5,7 @@
  */
 import type { BillingStatus } from './api'
 
-export type PlusPrompt = 'none' | 'trial' | 'pay' | 'ending' | 'grace'
+export type PlusPrompt = 'none' | 'trial' | 'pay' | 'ending' | 'endingSoon' | 'grace'
 
 /** A shop is "really in use" once the Home list of latest entries is full. */
 export const MIN_ENTRIES = 5
@@ -14,6 +14,8 @@ const QUIET_DAYS = 30
 /** A Plus that is about to stop matters more than a "Not now", so it comes back sooner. */
 const QUIET_DAYS_ENDING = 3
 const ENDING_DAYS = 7
+/** Stronger reminder in the last two days (Plus plan §4: seven and two days before). */
+const ENDING_SOON_DAYS = 2
 
 export function plusPrompt(input: {
   status: Pick<BillingStatus, 'payments_on' | 'can_pay' | 'has_plus' | 'in_grace' | 'trial_available' | 'plus_until'> | null
@@ -29,7 +31,8 @@ export function plusPrompt(input: {
   if (status.has_plus) {
     const left = status.plus_until ? new Date(status.plus_until).getTime() - now : Infinity
     if (left > ENDING_DAYS * DAY) return 'none'
-    return quietFor(QUIET_DAYS_ENDING) ? 'none' : 'ending'
+    if (quietFor(QUIET_DAYS_ENDING)) return 'none'
+    return left <= ENDING_SOON_DAYS * DAY ? 'endingSoon' : 'ending'
   }
   if (quietFor(QUIET_DAYS)) return 'none'
   if (entryCount < MIN_ENTRIES) return 'none'

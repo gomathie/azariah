@@ -96,6 +96,21 @@ test('a sale with the number pad is saved, said aloud, and can be undone, withou
   await expect(page.getByTestId('simple-home')).toBeVisible()
 })
 
+test('spending with the number pad is saved without a keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 })
+  await signUpAndCreateBusiness(page)
+  await turnOnEasyMode(page)
+
+  await page.getByRole('link', { name: /I spent money/ }).click()
+  const form = page.getByTestId('easy-expense')
+  await expect(form).toBeVisible()
+  for (const key of ['3', '5']) await form.getByRole('button', { name: key, exact: true }).click()
+  await expect(page.getByTestId('easy-expense-amount')).toContainText('35')
+  expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('INPUT')
+  await form.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Expense recorded')).toBeVisible()
+})
+
 test('a partly paid sale in easy mode records what the customer still owes', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
   await signUpAndCreateBusiness(page)

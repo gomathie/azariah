@@ -104,7 +104,7 @@ An admin with the right **Switch Azaria Plus on or off for a shop** sees **Azari
 
 ## Early features for one shop
 
-Eight tools are built but hidden. A shop sees a tool only when you switch it on for that shop.
+Nine tools are built but hidden. A shop sees a tool only when you switch it on for that shop. The ninth is **Scan a paper** (attach a photo or scan into a draft the shop confirms before saving).
 
 - Open **Admin console**, **Shops**, find the shop and tap it. An admin with the right **Switch Azaria Plus on or off for a shop** sees **Early features for this shop**, with one switch per tool. A tap saves; a second tap switches it off again.
 - The shop also needs Azaria Plus. While Azaria is free for everyone, every shop has it.

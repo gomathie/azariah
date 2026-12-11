@@ -955,7 +955,7 @@
       },
       "easy": {
         "title": "Kwan a ɛnyɛ den",
-        "body": "Fie krataa a ɛnyɛ den a ɛwɔ mia akɛseɛ, ne adetɔn a wode nɔma ne mfonini twerɛ."
+        "body": "Fie krataa a ɛnyɛ den a ɛwɔ mia akɛseɛ, ne adetɔn anaa sika a wode dii dwuma a wode nɔma ne mfonini twerɛ."
       }
     },
     "alwaysFree": "Ɛyɛ kwa daa, sɛ wowɔ Plus oo, wonni bi oo: adetɔn ne ɛka a wotwerɛ, wɔn a wɔde wo ka, da biara nwoma, amanneɛbɔ, ne wo nsɛm a wotwe.",
@@ -978,6 +978,11 @@
         "title": "Aka kakra na wo Plus aba awieeɛ",
         "body": "Tua bio na kɔ so soma adetɔfoɔ link.",
         "action": "Tua bio"
+      },
+      "endingSoon": {
+        "title": "Wo Plus bɛba awieeɛ ɛnnɛ anaa ɔkyena",
+        "body": "Tua bio seesei na adetɔfoɔ link ne mode a ɛnyɛ den nkɔ so.",
+        "action": "Tua bio seesei"
       },
       "grace": {
         "title": "Wo Plus berɛ aba awieeɛ",
@@ -1119,7 +1124,7 @@
   },
   "easy": {
     "title": "Kwan a ɛnyɛ den",
-    "hint": "Fie krataa a ɛnyɛ den, ne adetɔn a wode nɔma ne mfonini twerɛ.",
+    "hint": "Fie krataa a ɛnyɛ den, ne adetɔn anaa sika a wode dii dwuma a wode nɔma ne mfonini twerɛ.",
     "needsPlus": "Ɛka Azaria Plus ho.",
     "pad": "Nɔma mia",
     "padBack": "Pepa",
@@ -1188,7 +1193,8 @@
       "stock": "Nneɛma a ɛwɔ hɔ",
       "loan_record": "Krataa ma bosea mafoɔ",
       "branches": "Wo sotɔɔ nyinaa",
-      "tax": "Toɔ mmoa"
+      "tax": "Toɔ mmoa",
+      "paper": "Skan krataa"
     },
     "about": {
       "collect": "Hwɛ wɔn a ɛsɛ sɛ wokae wɔn nnɛ na fa nkaeɛ no mena prɛko.",
@@ -1198,7 +1204,30 @@
       "stock": "Deɛ ɛwɔ hɔ ne deɛ ɛresa.",
       "loan_record": "Wo adwuma ho krataa a wode bɛkyerɛ sikakorabea anaa bosea mafoɔ.",
       "branches": "Wo sotɔɔ nyinaa, baako ne baako nkyɛn.",
-      "tax": "Wo adetɔn bosome biara, ne akontaabuo wɔ wo dodoɔ so."
+      "tax": "Wo adetɔn bosome biara, ne akontaabuo wɔ wo dodoɔ so.",
+      "paper": "Fa mfonini ka adetɔn anaa sika a wode dii dwuma ho, anaa skan krataa ma ɛyɛ draft a wohwɛ ansa na woakora."
+    },
+    "paper": {
+      "intro": "Twa mfonini a ɛyɛ risiiti anaa nkyerɛw a wɔde nsa atwerɛ. Azaria kenkan deɛ ɛtumi wɔ fon yi so. Wohwɛ nɔma biara, na woakora.",
+      "honest": "Azaria kenkan deɛ ɛtumi. Hwɛ nɔma biara ansa na woakora. Nsa nkyerɛw taa nnya kakra — ɛyɛ: twerɛ nɔma no woankasa.",
+      "takePhoto": "Twa anaa yi mfonini",
+      "kind": "Deɛn nie?",
+      "kindSale": "Adetɔn",
+      "kindExpense": "Sika a wode dii dwuma",
+      "amount": "Sika dodoɔ",
+      "what": "Ɛyɛɛ deɛn?",
+      "save": "Kora wɔ nwoma no mu",
+      "another": "Fa mfonini foforɔ",
+      "readSome": "Azaria ahyɛ deɛ ɛtumi. Hwɛ nɔma biara ansa na woakora.",
+      "readNothing": "Azaria antumi ankenkan nɔma wɔ mfonini yi so. Twerɛ woankasa, na kora.",
+      "needConnection": "Mfonini hia nkitahodie. Sɔ data anaa Wi‑Fi, na san sɔ hwɛ.",
+      "badImage": "Fa JPEG anaa PNG mfonini a ɛnyɛ kɛseɛ dodo.",
+      "attachPhoto": "Fa mfonini ka ho",
+      "changePhoto": "Sesaw mfonini",
+      "removePhoto": "Yi mfonini",
+      "attachHint": "Ɛho nhia. Hia nkitahodie. Ɛkora ne nkyerɛwee no wɔ Save akyi.",
+      "attachFailed": "Wɔakora nkyerɛwee no, nanso mfonini no antumi anka ho. San sɔ akyiri fi da nwoma no so.",
+      "attached": "Mfonini a ɛka ho"
     },
     "collect": {
       "message": "Maakye {name}. Wode {shop} ka {amount}. Mesrɛ wo tua berɛ a wobɛtumi. Medaase.",

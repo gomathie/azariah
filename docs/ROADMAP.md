@@ -14,7 +14,7 @@ Updated 2026-11-16. "Written" means the code is in the repo. "Verified" means th
 
 ## P1, not started
 
-Supplier debts, inventory quantities, cost and estimated profit, receipt photos, French review beyond the current strings, mentor summaries.
+Supplier debts, inventory quantities, cost and estimated profit, French review beyond the current strings, mentor summaries. Receipt photos and paper scan ship as early feature `paper` (team switch + Plus); not a general Plus perk yet.
 
 ## P2, not started
 

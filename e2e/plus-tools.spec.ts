@@ -8,7 +8,17 @@ import { signUpAndCreateBusiness } from './helpers'
 // the admin console test makes its admin. It refuses anything but a throwaway test account.
 
 const DB_CONTAINER = 'supabase_db_azaria'
-const ALL = ['collect', 'branding', 'oversight', 'weekly_summary', 'stock', 'loan_record', 'branches', 'tax']
+const ALL = [
+  'collect',
+  'branding',
+  'oversight',
+  'weekly_summary',
+  'stock',
+  'loan_record',
+  'branches',
+  'tax',
+  'paper',
+]
 
 function psql(sql: string) {
   execFileSync('docker', ['exec', DB_CONTAINER, 'psql', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1', '-c', sql])
@@ -303,6 +313,47 @@ test('all your shops, and the tax helper', async ({ page }) => {
   await noSeriousProblems(page)
 })
 
+test('scan a paper: attach on spending and confirm a draft before save', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium')
+  test.setTimeout(180_000)
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Paper Shop')
+
+  await page.goto('/add/expense')
+  await expect(page.getByTestId('paper-attach')).toHaveCount(0)
+  await page.goto('/tools/paper')
+  await expect(page).toHaveURL(/\/$/)
+
+  switchOnLocally(email, ['paper'])
+  await page.goto('/')
+  await page.getByTestId('home-tools').click()
+  await expect(page.getByTestId('tool-paper')).toBeVisible()
+
+  await page.goto('/add/expense')
+  await expect(page.getByTestId('paper-attach')).toBeVisible()
+  await page.getByTestId('paper-attach-file').setInputFiles({
+    name: 'slip.png',
+    mimeType: 'image/png',
+    buffer: TINY_PNG,
+  })
+  await expect(page.getByTestId('paper-attach').locator('img')).toBeVisible()
+  await page.getByLabel('Amount paid').fill('12.50')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByText('Expense recorded')).toBeVisible()
+
+  await page.goto('/tools/paper')
+  await expect(page.getByRole('heading', { name: 'Scan a paper' })).toBeVisible()
+  await page.getByTestId('paper-file').setInputFiles({
+    name: 'note.png',
+    mimeType: 'image/png',
+    buffer: TINY_PNG,
+  })
+  // Tiny solid PNG has no text; the draft still opens so the person can type.
+  await expect(page.getByTestId('paper-save')).toBeVisible({ timeout: 120_000 })
+  await page.getByLabel('Amount', { exact: true }).fill('7.00')
+  await page.getByTestId('paper-save').click()
+  await expect(page).toHaveURL(/\/daybook\//, { timeout: 30_000 })
+})
+
 test('the team switches a tool on for one shop from the admin console', async ({ page }) => {
   const { email } = await signUpAndCreateBusiness(page, 'Zqe Switch Shop')
   makeLocalSuperAdmin(email)
@@ -331,7 +382,18 @@ test('every tool on a phone-size and a computer-size screen', async ({ page }, t
   await page.goto('/')
   await expect(page.getByTestId('home-tools')).toBeVisible()
   await page.screenshot({ path: testInfo.outputPath('home.png'), fullPage: true })
-  for (const path of ['tools', 'tools/collect', 'tools/branding', 'tools/day', 'tools/week', 'tools/stock', 'tools/statement', 'tools/shops', 'tools/tax']) {
+  for (const path of [
+    'tools',
+    'tools/collect',
+    'tools/branding',
+    'tools/day',
+    'tools/week',
+    'tools/stock',
+    'tools/statement',
+    'tools/shops',
+    'tools/tax',
+    'tools/paper',
+  ]) {
     await page.goto(`/${path}`)
     await expect(page).toHaveURL(new RegExp(`/${path}$`))
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()

@@ -20,16 +20,22 @@ import { useEasyMode } from '@/features/easy/easyMode'
 import { moneyForSpeech } from '@/utils/moneySpeech'
 import CustomerPicker from '@/features/customers/CustomerPicker.vue'
 import { createSale } from '@/features/sales/api'
-import { isSavedOnDevice } from '@/lib/offline/save'
+import { isSavedOnDevice, browserIsOffline } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
 import { formatMoney, parseMoney } from '@/utils/money'
+import PaperAttach from '@/features/tools/PaperAttach.vue'
+import { useFeatures } from '@/features/tools/features'
+import { savePaperPhoto } from '@/features/tools/paperApi'
+import type { ShrunkPaper } from '@/features/tools/paperImage'
 
 const { t, locale } = useI18n()
 const router = useRouter()
 const business = useBusinessStore()
 const catalog = useCatalogStore()
+const features = useFeatures()
+const paper = ref<ShrunkPaper | null>(null)
 
 const amount = ref<bigint | null>(null)
 const received = ref<bigint | null>(null)
@@ -132,7 +138,10 @@ const saleCategories = computed(() => catalog.categories.filter((c) => c.kind ==
 watch(
   () => business.current?.id,
   (id) => {
-    if (id) void catalog.load(id)
+    if (id) {
+      void catalog.load(id)
+      void features.ensure()
+    }
   },
   { immediate: true },
 )
@@ -180,6 +189,10 @@ async function submit() {
   }
   loading.value = true
   try {
+    if (paper.value && browserIsOffline()) {
+      error.value = t('tools.paper.needConnection')
+      return
+    }
     const result = await createSale({
       clientOperationId: crypto.randomUUID(),
       businessId: current.id,
@@ -195,6 +208,13 @@ async function submit() {
       items: soldItems.value.map((i) => ({ id: i.id, quantity: i.quantity })),
     })
     const offline = isSavedOnDevice(result)
+    if (paper.value && !offline) {
+      try {
+        await savePaperPhoto(current.id, paper.value.blob, paper.value.mimeType, result.transaction_id)
+      } catch {
+        notice.value = t('tools.paper.attachFailed')
+      }
+    }
     const target: UndoTarget = isSavedOnDevice(result)
       ? { clientOperationId: result.clientOperationId }
       : { transactionId: result.transaction_id }
@@ -337,6 +357,7 @@ function nowLocalInput(): string {
       />
       <AppInput v-model="note" :label="t('sale.note')" />
     </template>
+    <PaperAttach v-if="features.has('paper')" v-model="paper" />
     <!-- Save stays in reach of the thumb, just above the bottom bar, however long the form gets. -->
     <div
       class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"

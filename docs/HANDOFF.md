@@ -558,6 +558,20 @@ Protected decisions are listed in `AGENTS.md`; design context is in `docs/archit
 
 One commit from the other contributor: on a phone the Admin console's tab row hides its scrollbar (`.no-scrollbar` in `src/assets/main.css`), still swipes sideways, and slides so the open tab is in view. Reviewed before the merge: layout only, no database change, no change to what an admin can see or do. Released to `main` at the owner's request.
 
+## 2026-12-11: Plus plan code gaps (easy spending, 2-day renewal)
+
+- **Why:** finish Plus plan pieces that need only code before the owner's field/Paystack test.
+- **How:** easy-mode layout on `AddExpenseView` (same `createExpense`); `endingSoon` in `plusPrompt` when ≤2 days left; Playwright `e2e/plus-upgrade.spec.ts` (mocked billing status) and easy expense in `easy-mode.spec.ts`.
+- **Not done here:** live Paystack, Twi voice clips, field test, graduating early tools into `PLUS_BENEFITS`.
+
+## 2026-12-11: Scan a paper (early feature `paper`)
+
+- **Why:** owner chose both attach-a-photo and scan-into-draft, gated as ADR-015 early feature (not a normal Plus perk).
+- **How:** migration `20261216000100_paper_attachments.sql` (local until pushed); private bucket `papers`; RPCs with `assert_feature`; client shrink + `tesseract.js` OCR + heuristics; `/tools/paper` review-before-save; attach on sale/expense; daybook thumbnails. Docs: ADR-015, SECURITY, DATA_DICTIONARY, CHANGELOG, USER_GUIDE, plan `2026-12-11-plus-paper-scan.md`.
+- **Decisions:** no silent posting; OCR on the phone only; Storage not base64 (unlike branding logos); connection required for attach/scan in v1; reverse keeps the Storage object.
+- **Push:** dry run then owner's go-ahead before a site that holds this work is built from `main`. Without the migration the tool stays hidden (`AZ_FEATURE_OFF` / empty features).
+- **Verification:** `0038_paper_attachments.test.sql`, unit paper parse + feature list, `e2e/plus-tools` paper cases.
+
 ## 2026-12-07: shop list speed, install wording, a slow test
 
 - **Shop list (owner's go-ahead: "Fix and release").** The full browser run failed 14 tests. Four failed every time: the Admin console's shop list showed "Something went wrong". Cause: `rpc_admin_list_businesses` and `rpc_admin_search_businesses` called `admin_sees_shop(b.id)` for every shop before picking 25 (added in `20261212000100`), about 3 ms a shop; with 2,575 shops on the local database the list took 11 to 13 seconds against the 8-second limit. Migration `20261215000100_admin_shop_list_speed.sql` replaces that call, by text in place as the earlier migration did, with the same rule asked once (`(select public.admin_own_shops_only())`) and the tag looked up by key. Same rule, same grants. Measured locally afterwards: 0.08 to 0.9 seconds. Test `0037_admin_shop_list_speed.test.sql`. The cloud would have reached the limit at roughly 2,000 shops.

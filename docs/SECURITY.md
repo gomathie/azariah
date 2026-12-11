@@ -126,6 +126,7 @@ See ADR-010.
 - **Logo and colour.** A logo is accepted only as a PNG or JPEG data URL of at most 120,000 characters, and a colour only as `#` and six lowercase hex digits; the database checks both and the app checks them again before use (`safeLogo`, `safeColour`). SVG, web addresses and anything else are refused, so a logo cannot carry script or call another site.
 - `/c/*` and `/s/*` are sent with `X-Robots-Tag: noindex` and `Referrer-Policy: no-referrer`, and the pages add a `robots` noindex tag.
 - Reminders are opened in the person's own WhatsApp. Azaria sends nothing and holds no messaging key.
+- **Scan a paper (`paper`).** Photos are stored in the private Storage bucket `papers` (not public). Path first segment is the shop id; Storage RLS allows members to read, and writer roles only when `has_feature(..., 'paper')`. The helper `papers_business_id` is executable by authenticated so those policies can run. Allowed MIME types are JPEG and PNG only; the bucket caps size at 5 MB and the client shrinks before upload. Attachment rows are inserted and linked only through RPCs (`assert_feature` then membership); authenticated has no INSERT/UPDATE on `attachments`. Signed URLs for viewing are short-lived and created only for members. OCR runs in the browser; the image is not sent to a third-party vision API. Audit records `attachment.created` and `attachment.linked` with mime, size and ids — not raw OCR text. Undoing a sale or expense does not delete the file.
 
 ## Customer share links
 

@@ -955,7 +955,7 @@
       },
       "easy": {
         "title": "Easy mode",
-        "body": "A simple Home with large buttons, and a sale recorded with a number pad and pictures."
+        "body": "A simple Home with large buttons, and a sale or spending recorded with a number pad and pictures."
       }
     },
     "alwaysFree": "Always free, with or without Plus: recording sales and spending, who owes you, the daybook, reports, and downloading your data.",
@@ -978,6 +978,11 @@
         "title": "Your Plus ends soon",
         "body": "Renew to keep sending customer links.",
         "action": "Renew"
+      },
+      "endingSoon": {
+        "title": "Your Plus ends in a day or two",
+        "body": "Renew now so customer links and easy mode keep working.",
+        "action": "Renew now"
       },
       "grace": {
         "title": "Your Plus time has ended",
@@ -1119,7 +1124,7 @@
   },
   "easy": {
     "title": "Easy mode",
-    "hint": "A simple Home, and a sale with a number pad and pictures.",
+    "hint": "A simple Home, and a sale or spending with a number pad and pictures.",
     "needsPlus": "Part of Azaria Plus.",
     "pad": "Number pad",
     "padBack": "Rub out",
@@ -1188,7 +1193,8 @@
       "stock": "Stock",
       "loan_record": "Record for a lender",
       "branches": "All your shops",
-      "tax": "Tax helper"
+      "tax": "Tax helper",
+      "paper": "Scan a paper"
     },
     "about": {
       "collect": "See who to remind today and send the reminder in one tap.",
@@ -1198,7 +1204,30 @@
       "stock": "What is on the shelf and what is running low.",
       "loan_record": "A statement of your business to show a bank or lender.",
       "branches": "Every shop you own, side by side.",
-      "tax": "Your sales month by month, with an estimate at your rate."
+      "tax": "Your sales month by month, with an estimate at your rate.",
+      "paper": "Attach a photo to a sale or expense, or scan a paper into a draft you check before saving."
+    },
+    "paper": {
+      "intro": "Take a photo of a receipt or handwritten note. Azaria reads what it can on this phone. You check every figure, then save.",
+      "honest": "Azaria reads what it can. Check every figure before you save. Handwriting often returns little — that is fine: type the amounts yourself.",
+      "takePhoto": "Take or choose a photo",
+      "kind": "What is this?",
+      "kindSale": "Sale",
+      "kindExpense": "Spending",
+      "amount": "Amount",
+      "what": "What was it for?",
+      "save": "Save to the books",
+      "another": "Use a different photo",
+      "readSome": "Azaria filled what it could. Check every figure before you save.",
+      "readNothing": "Azaria could not read figures from this photo. Type them yourself, then save.",
+      "needConnection": "A photo needs a connection. Turn on data or Wi‑Fi, then try again.",
+      "badImage": "Use a JPEG or PNG photo that is not too large.",
+      "attachPhoto": "Attach a photo",
+      "changePhoto": "Change photo",
+      "removePhoto": "Remove photo",
+      "attachHint": "Optional. Needs a connection. Saved with the entry after you tap Save.",
+      "attachFailed": "The entry was saved, but the photo could not be attached. Try again from the daybook later.",
+      "attached": "Attached photo"
     },
     "collect": {
       "message": "Hello {name}. You owe {shop} {amount}. Please pay when you can. Thank you.",

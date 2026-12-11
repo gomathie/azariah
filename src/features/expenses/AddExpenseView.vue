@@ -8,16 +8,29 @@ import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import ChoiceButtons from '@/components/ui/ChoiceButtons.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
+import ListenButton from '@/components/ui/ListenButton.vue'
+import NumberPad from '@/components/ui/NumberPad.vue'
+import PictureChoices from '@/components/ui/PictureChoices.vue'
+import type { IconName } from '@/components/ui/AppIcon.vue'
 import { createExpense } from '@/features/expenses/api'
-import { isSavedOnDevice } from '@/lib/offline/save'
+import { useEasyMode } from '@/features/easy/easyMode'
+import { browserIsOffline, isSavedOnDevice } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
+import PaperAttach from '@/features/tools/PaperAttach.vue'
+import { useFeatures } from '@/features/tools/features'
+import { savePaperPhoto } from '@/features/tools/paperApi'
+import type { ShrunkPaper } from '@/features/tools/paperImage'
+import { parseMoney } from '@/utils/money'
+import { moneyForSpeech } from '@/utils/moneySpeech'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const router = useRouter()
 const business = useBusinessStore()
 const catalog = useCatalogStore()
+const features = useFeatures()
+const easy = useEasyMode()
 
 const kind = ref<'operating' | 'stock'>('operating')
 const amount = ref<bigint | null>(null)
@@ -30,6 +43,18 @@ const showMore = ref(false)
 const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const loading = ref(false)
+const paper = ref<ShrunkPaper | null>(null)
+
+/** Easy mode: number pad and pictures. Same save path as the full form. */
+const simple = ref(easy.active.value)
+const amountText = ref('')
+const padText = computed({
+  get: () => amountText.value,
+  set: (text: string) => {
+    amountText.value = text
+    amount.value = parseMoney(text, minorUnit.value)
+  },
+})
 
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
@@ -39,6 +64,18 @@ const kindOptions = computed(() => [
   { value: 'operating', label: t('expense.operating'), hint: t('expense.operatingHint') },
   { value: 'stock', label: t('expense.stock'), hint: t('expense.stockHint') },
 ])
+const kindPictureOptions = computed<{ value: string; label: string; icon: IconName }[]>(() => [
+  { value: 'operating', label: t('expense.operating'), icon: 'expense' },
+  { value: 'stock', label: t('expense.stock'), icon: 'stock' },
+])
+const accountIcon = (type: string): IconName =>
+  type === 'cash' ? 'cash' : type === 'mobile_money' ? 'phone' : 'payment'
+const accountOptions = computed(() =>
+  catalog.accounts.map((a) => ({ value: a.id, label: a.name, icon: accountIcon(a.type) })),
+)
+const shownText = (text: string) => (text === '' ? '0' : text)
+const speakable = (minor: bigint | null) =>
+  minor === null ? '' : moneyForSpeech(minor, currency.value, minorUnit.value, locale.value)
 
 /** Settles when the shop's accounts have arrived, or could not be fetched. */
 let accountsReady: Promise<void> = Promise.resolve()
@@ -46,7 +83,10 @@ let accountsReady: Promise<void> = Promise.resolve()
 watch(
   () => business.current?.id,
   (id) => {
-    if (id) accountsReady = catalog.load(id).catch(() => undefined)
+    if (id) {
+      accountsReady = catalog.load(id).catch(() => undefined)
+      void features.ensure()
+    }
   },
   { immediate: true },
 )
@@ -82,10 +122,16 @@ async function submit() {
   }
   if (!accountId.value || !categoryId.value) {
     loading.value = false
-    error.value = catalog.accounts.length > 0 ? t('errors.required') : navigator.onLine ? t('errors.generic') : t('errors.network')
+    error.value =
+      catalog.accounts.length > 0 ? t('errors.required') : navigator.onLine ? t('errors.generic') : t('errors.network')
     return
   }
   try {
+    if (paper.value && browserIsOffline()) {
+      error.value = t('tools.paper.needConnection')
+      loading.value = false
+      return
+    }
     const result = await createExpense(
       {
         clientOperationId: crypto.randomUUID(),
@@ -100,6 +146,14 @@ async function submit() {
       kind.value,
     )
     const offline = isSavedOnDevice(result)
+    if (paper.value && !offline) {
+      try {
+        await savePaperPhoto(current.id, paper.value.blob, paper.value.mimeType, result.transaction_id)
+      } catch {
+        // The spend is already saved; the photo is optional and must not undo it.
+        notice.value = t('tools.paper.attachFailed')
+      }
+    }
     if (offline) notice.value = t('sync.savedOnDevice')
     try {
       await router.push({ name: 'daybook', query: { saved: offline ? 'offline' : 'expense' } })
@@ -122,7 +176,48 @@ function nowLocalInput(): string {
 
 <template>
   <PageHeader :title="t('expense.add')" back />
-  <form class="p-4 space-y-5 max-w-lg" @submit.prevent="submit">
+
+  <!-- Easy mode: number pad and pictures. No keyboard is needed for a spend paid from one account. -->
+  <form v-if="simple" class="p-4 space-y-5 max-w-lg mx-auto" data-testid="easy-expense" @submit.prevent="submit">
+    <div class="relative">
+      <button
+        type="button"
+        class="w-full rounded-2xl border-2 border-brand-700 bg-white px-3 py-3 text-left"
+        data-testid="easy-expense-amount"
+      >
+        <span class="block pr-10 text-sm font-medium text-slate-700">{{ t('expense.amount') }}</span>
+        <span class="block text-4xl font-semibold tabular-nums break-all text-slate-900">{{ shownText(amountText) }}</span>
+        <span class="block text-sm text-slate-600">{{ currency }}</span>
+      </button>
+      <ListenButton class="absolute top-1 right-1" :text="`${t('expense.amount')}. ${speakable(amount)}`" />
+    </div>
+    <NumberPad v-model="padText" :minor-unit="minorUnit" />
+    <PictureChoices
+      :model-value="kind"
+      :legend="t('expense.kind')"
+      name="easy-spend-kind"
+      :options="kindPictureOptions"
+      @update:model-value="kind = $event as 'operating' | 'stock'"
+    />
+    <PictureChoices
+      v-if="accountOptions.length > 1"
+      v-model="accountId"
+      :legend="t('expense.account')"
+      name="easy-paid-from"
+      :options="accountOptions"
+    />
+    <div
+      class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
+    >
+      <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
+      <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+      <button type="button" class="w-full text-sm text-brand-800 underline min-h-11" @click="simple = false">
+        {{ t('easy.fullForm') }}
+      </button>
+    </div>
+  </form>
+
+  <form v-else class="p-4 space-y-5 max-w-lg" @submit.prevent="submit">
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
     <MoneyInput v-model="amount" :label="t('expense.amount')" :currency="currency" :minor-unit="minorUnit" />
     <ChoiceButtons
@@ -158,12 +253,21 @@ function nowLocalInput(): string {
       <AppInput v-model="when" :label="t('expense.when')" type="datetime-local" />
       <AppInput v-model="note" :label="t('sale.note')" />
     </template>
+    <PaperAttach v-if="features.has('paper')" v-model="paper" />
     <!-- Save stays in reach of the thumb, just above the bottom bar, however long the form gets. -->
     <div
       class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
     >
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
       <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+      <button
+        v-if="easy.active.value"
+        type="button"
+        class="w-full text-sm text-brand-800 underline min-h-11"
+        @click="simple = true"
+      >
+        {{ t('easy.simpleForm') }}
+      </button>
     </div>
   </form>
 </template>

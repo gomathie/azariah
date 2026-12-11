@@ -48,9 +48,11 @@ describe('plusPrompt', () => {
     expect(ask({ has_plus: true, plus_until: null })).toBe('none')
   })
 
-  it('warns in the last week, whatever the entry count', () => {
+  it('warns in the last week, and more strongly in the last two days', () => {
     expect(ask({ has_plus: true, plus_until: inDays(7) }, 0)).toBe('ending')
-    expect(ask({ has_plus: true, plus_until: inDays(2) }, 0)).toBe('ending')
+    expect(ask({ has_plus: true, plus_until: inDays(3) }, 0)).toBe('ending')
+    expect(ask({ has_plus: true, plus_until: inDays(2) }, 0)).toBe('endingSoon')
+    expect(ask({ has_plus: true, plus_until: inDays(1) }, 0)).toBe('endingSoon')
   })
 
   it('warns during grace', () => {
@@ -61,6 +63,7 @@ describe('plusPrompt', () => {
     expect(ask({ in_grace: true }, 0, now - 2 * DAY)).toBe('none')
     expect(ask({ in_grace: true }, 0, now - 4 * DAY)).toBe('grace')
     expect(ask({ has_plus: true, plus_until: inDays(3) }, 0, now - 4 * DAY)).toBe('ending')
+    expect(ask({ has_plus: true, plus_until: inDays(1) }, 0, now - 4 * DAY)).toBe('endingSoon')
   })
 })
 

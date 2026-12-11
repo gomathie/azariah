@@ -14,6 +14,7 @@ export const EARLY_FEATURES = [
   'loan_record',
   'branches',
   'tax',
+  'paper',
 ] as const
 export type EarlyFeature = (typeof EARLY_FEATURES)[number]
 

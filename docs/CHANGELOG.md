@@ -19,11 +19,14 @@
 
 ### Added
 
+- **Easy spending.** With easy mode on, spending uses the same number pad and pictures as a sale: what kind, which account, then Save.
+- **A stronger Plus reminder** in the last day or two before Plus ends (Home card), on top of the week-before reminder.
+- **Scan a paper** (early feature for chosen shops). Attach a photo to a sale or spending, or scan a receipt into a draft you check before saving. Azaria reads what it can on your phone; nothing is posted until you confirm. Needs a connection.
 - **For the Azaria team: delete an account.** A superadmin can delete an account from **Accounts** in the Admin console, after typing its email again and giving a reason. An account that owns a shop or has entries in a shop's book cannot be deleted.
 
 - **Stock moves with a sale** (for shops with the Stock tool). On the sale form, open **What was sold?** and tap **+** beside each item. Saving the sale takes them off your stock; undoing the sale puts them back. Optional: a sale without it works as before.
 
-- **For the Azaria team: early features.** Eight new Plus tools are built and hidden. An admin switches each one on for one shop at a time from the shop's panel. The tools: Get your money back (reminders by WhatsApp with a private "what you owe" link), Your name on your receipts (logo and colour), Your shop's day (closing count and day summary), Your week in words, Stock, Record for a lender, All your shops, and Tax helper.
+- **For the Azaria team: early features.** Nine Plus tools are built and hidden. An admin switches each one on for one shop at a time from the shop's panel. The tools: Get your money back (reminders by WhatsApp with a private "what you owe" link), Your name on your receipts (logo and colour), Your shop's day (closing count and day summary), Your week in words, Stock, Record for a lender, All your shops, Tax helper, and Scan a paper.
 - **For the Azaria team:** an account manager who is given admin rights sees only the shops tagged to them.
 - **For the Azaria team:** Azaria Plus can be switched on or off for one shop, with a reason, by an admin who has been given that right. An account manager can be given admin rights too.
 - **Deposits.** When a customer pays ahead, or pays more than they owe, you can keep the extra as a deposit. Azaria uses it to pay for what they buy next, and shows **Paid ahead** on the customer and **Customers paid ahead** on Home.
