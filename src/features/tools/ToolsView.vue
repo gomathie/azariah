@@ -23,6 +23,7 @@ const ROUTES: Record<EarlyFeature, string> = {
   branches: 'tool-shops',
   tax: 'tool-tax',
   paper: 'tool-paper',
+  pharmacy: 'tool-pharmacy',
 }
 /** Who may open each tool. The database checks again. */
 const ROLES: Record<EarlyFeature, readonly string[]> = {
@@ -35,10 +36,11 @@ const ROLES: Record<EarlyFeature, readonly string[]> = {
   branches: ['owner', 'manager'],
   tax: ['owner', 'manager'],
   paper: ['owner', 'manager', 'staff'],
+  pharmacy: ['owner', 'manager', 'staff', 'viewer'],
 }
 
 const tools = computed(() =>
-  EARLY_FEATURES.filter((f) => features.has(f) && ROLES[f].includes(business.current?.role ?? 'viewer')).map((f) => ({
+  EARLY_FEATURES.filter((f) => f !== 'branding' && features.has(f) && ROLES[f].includes(business.current?.role ?? 'viewer')).map((f) => ({
     feature: f,
     route: ROUTES[f],
   })),

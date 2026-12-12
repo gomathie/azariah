@@ -13,11 +13,12 @@ vi.mock('@/lib/supabase/rpc', async (original) => ({
 
 const panel = (name: string) => ({ template: `<div data-panel="${name}" />` })
 
-const open = async (ownShopsOnly: boolean, address = '/support') => {
+const open = async (ownShopsOnly: boolean, address = '/support', superAdmin = false) => {
   const pinia = createPinia()
   setActivePinia(pinia)
   const business = useBusinessStore()
   business.platformAdmin = true
+  business.superAdmin = superAdmin
   business.adminRights = ['view_shops', 'plus']
   business.ownShopsOnly = ownShopsOnly
   const router = createRouter({
@@ -38,6 +39,7 @@ const open = async (ownShopsOnly: boolean, address = '/support') => {
         DashboardPanel: panel('overview'),
         ShopsPanel: panel('shops'),
         AccountsPanel: panel('accounts'),
+        IntegrationsPanel: panel('integrations'),
       },
     },
   })
@@ -77,5 +79,15 @@ describe('SupportConsoleView', () => {
     expect(mobileNav.exists()).toBe(true)
     expect(mobileNav.classes()).toContain('overflow-x-auto')
     expect(mobileNav.classes()).toContain('no-scrollbar')
+  })
+
+  it('shows the integrations section to superadmins only', async () => {
+    const staff = await open(false, '/support?section=integrations', false)
+    expect(staff.find('aside').text()).not.toContain('Integrations')
+    expect(staff.find('[data-panel="integrations"]').exists()).toBe(false)
+
+    const superAdmin = await open(false, '/support?section=integrations', true)
+    expect(superAdmin.find('aside').text()).toContain('Integrations')
+    expect(superAdmin.find('[data-panel="integrations"]').exists()).toBe(true)
   })
 })

@@ -95,6 +95,7 @@
       "food": "Food / catering",
       "services": "Services / artisan",
       "salon": "Salon / barber / beauty",
+      "pharmacy": "Pharmacy / chemist",
       "other": "Other"
     },
     "country": "Country",
@@ -684,6 +685,19 @@
     "adminRemoved": "Removed from the team.",
     "adminYou": "You",
     "adminSelf": "You are a superadmin. Another superadmin must change or remove your entry.",
+    "integrations": "Integrations",
+    "googleVisionTitle": "Google Cloud Vision",
+    "googleVisionAbout": "Reads handwritten notes and faint receipts in Scan a paper when on-phone OCR misses an amount.",
+    "integrationKeyStored": "Saved key ending {hint}.",
+    "integrationKeyLabel": "Google Cloud Vision API key",
+    "integrationKeyKeep": "Leave blank to keep saved key, or paste a new key",
+    "integrationKeyHint": "Stored securely in the database for server-side reading only.",
+    "integrationKeyRequired": "Enter an API key before turning this integration on.",
+    "integrationSaved": "Integration saved.",
+    "integrationEnabled": "Google Cloud Vision turned on.",
+    "integrationDisabled": "Google Cloud Vision turned off.",
+    "integrationCleared": "Saved API key removed and integration turned off.",
+    "integrationClear": "Remove key",
     "rights": {
       "view_shops": "Open shops and look",
       "edit_shops": "Add or change anything in shops",
@@ -724,7 +738,8 @@
       "discounts": "Codes that take money off Azaria Plus.",
       "payments": "Turn payments on or off for everyone, and set the prices.",
       "admins": "Who is on the support team and what each person may do.",
-      "managers": "People who bring shops to Azaria and earn a share when those shops pay."
+      "managers": "People who bring shops to Azaria and earn a share when those shops pay.",
+      "integrations": "Connect external services such as Google Cloud Vision."
     },
     "stats": {
       "on": "ON",
@@ -1212,7 +1227,8 @@
       "loan_record": "Record for a lender",
       "branches": "All your shops",
       "tax": "Tax helper",
-      "paper": "Scan a paper"
+      "paper": "Scan a paper",
+      "pharmacy": "Pharmacy & expiry"
     },
     "about": {
       "collect": "See who to remind today and send the reminder in one tap.",
@@ -1223,7 +1239,42 @@
       "loan_record": "A statement of your business to show a bank or lender.",
       "branches": "Every shop you own, side by side.",
       "tax": "Your sales month by month, with an estimate at your rate.",
-      "paper": "Attach a photo to a sale or expense, or scan a paper into a draft you check before saving."
+      "paper": "Attach a photo to a sale or expense, or scan a paper into a draft you check before saving.",
+      "pharmacy": "Track batches, expiry dates, pack sizes, and prescription references."
+    },
+    "pharmacy": {
+      "expired": "Expired",
+      "soon30": "In 30 days",
+      "soon90": "In 90 days",
+      "addItem": "Add medicine",
+      "receiveBatch": "Receive batch",
+      "itemName": "Medicine or item name",
+      "itemNamePlaceholder": "e.g. Panadol 500mg",
+      "genericName": "Generic name (optional)",
+      "genericPlaceholder": "e.g. Paracetamol",
+      "unitLabel": "Selling unit",
+      "unitPlaceholder": "e.g. Card, Bottle",
+      "packSize": "Units per pack",
+      "packHint": "How many selling units are inside one wholesale box.",
+      "selectItem": "Which medicine?",
+      "batchNo": "Batch number",
+      "expiryDate": "Expiry date",
+      "packs": "Boxes / packs",
+      "extraUnits": "Extra units",
+      "receivePreview": "Adds {total} {unit} ({packSize} per pack).",
+      "itemSaved": "Medicine saved.",
+      "batchSaved": "Batch added to shelf.",
+      "writtenOff": "Expired batch written off.",
+      "batchesTitle": "Active batches (earliest expiry first)",
+      "noBatches": "No batches on the shelf yet. Add a medicine, then receive your first batch.",
+      "noExpiry": "No expiry date",
+      "writeOff": "Write off expired",
+      "confirmWriteOff": "Confirm write off",
+      "paperTip": "Bought from a wholesaler? Keep the waybill photo with",
+      "stockHint": "Track batches, expiry dates, and pack sizes in",
+      "nextExpiry": "Exp {date}",
+      "rxRef": "Prescription ref (optional)",
+      "rxRefPlaceholder": "e.g. RX-104"
     },
     "paper": {
       "intro": "Take a photo of a receipt or handwritten note. Azaria reads printed slips on this phone, and handwriting when that reading is on. You check every figure, then save.",
@@ -1294,7 +1345,8 @@
         "c5": "Black"
       },
       "hideFooter": "Hide “Made with Azaria”",
-      "hideFooterHint": "Take the Azaria line off the bottom of your invoices and receipts."
+      "hideFooterHint": "Take the Azaria line off the bottom of your invoices and receipts.",
+      "hideFooterPlus": "Azaria Plus removes the Azaria line from the bottom of invoices and receipts."
     },
     "day": {
       "countTitle": "Count the money",

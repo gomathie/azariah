@@ -121,7 +121,7 @@ const rate = (percent: number) => String(Number(percent))
 const day = (iso: string) => new Intl.DateTimeFormat(dateLocale(locale.value), { dateStyle: 'medium' }).format(new Date(iso))
 const monthName = (month: string) =>
   new Intl.DateTimeFormat(dateLocale(locale.value), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`))
-const kindKnown = ['retail', 'food', 'services', 'salon', 'other']
+const kindKnown = ['retail', 'food', 'services', 'salon', 'pharmacy', 'other']
 const kind = (type: string) => (kindKnown.includes(type) ? t(`onboarding.types.${type}`) : type)
 
 /** With nothing earned yet there is no currency to show; Ghana cedis is where Azaria sells today. */

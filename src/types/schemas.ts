@@ -29,6 +29,8 @@ export const SaleInput = z
       .array(z.object({ id: z.uuid(), quantity: z.number().positive().max(1_000_000) }))
       .max(50)
       .optional(),
+    /** Optional dispensary reference tag when the Pharmacy feature is on. */
+    prescriptionRef: z.string().max(60).nullable().optional(),
   })
   .refine((value) => value.receivedMinor <= value.amountMinor, { path: ['receivedMinor'] })
   .refine((value) => value.receivedMinor === value.amountMinor || value.contactId !== null, {

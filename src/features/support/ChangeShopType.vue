@@ -12,7 +12,7 @@ import AppSelect from '@/components/ui/AppSelect.vue'
 import { setShopType, type DirectoryShopRow } from '@/features/support/api'
 import { errorKey } from '@/utils/errorMessage'
 
-const KINDS = ['retail', 'food', 'services', 'salon', 'other'] as const
+const KINDS = ['retail', 'food', 'services', 'salon', 'pharmacy', 'other'] as const
 
 const props = defineProps<{ shop: DirectoryShopRow }>()
 const emit = defineEmits<{ changed: [shop: DirectoryShopRow] }>()

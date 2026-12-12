@@ -240,7 +240,7 @@ const router = createRouter({
           path: 'tools/branding',
           name: 'tool-branding',
           component: () => import('@/features/tools/BrandingView.vue'),
-          meta: { titleKey: 'tools.names.branding', feature: 'branding' },
+          meta: { titleKey: 'tools.names.branding' },
         },
         {
           path: 'tools/day',
@@ -283,6 +283,12 @@ const router = createRouter({
           name: 'tool-paper',
           component: () => import('@/features/tools/ScanPaperView.vue'),
           meta: { titleKey: 'tools.names.paper', feature: 'paper' },
+        },
+        {
+          path: 'tools/pharmacy',
+          name: 'tool-pharmacy',
+          component: () => import('@/features/tools/PharmacyView.vue'),
+          meta: { titleKey: 'tools.names.pharmacy', feature: 'pharmacy' },
         },
         {
           path: 'loans',

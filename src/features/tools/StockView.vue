@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import { moveStock, removeStockItem, saveStockItem, stockList, type StockItem } from '@/features/tools/api'
-import { useToolData } from '@/features/tools/useToolData'
+import { useFeatures } from '@/features/tools/features'
+import { dayName, useToolData } from '@/features/tools/useToolData'
 
 /**
  * What is on the shelf. Items that are running low come first. Three things can happen to an item: more
@@ -14,6 +16,8 @@ import { useToolData } from '@/features/tools/useToolData'
  * by itself, and undoing that sale puts them back.
  */
 const { t, locale } = useI18n()
+const features = useFeatures()
+onMounted(() => void features.ensure())
 const { data, error, loading, load, run, manages, role } = useToolData(stockList)
 const canMove = () => role.value !== 'viewer'
 
@@ -94,6 +98,11 @@ async function remove(item: StockItem) {
     <template v-if="data">
       <AppAlert v-if="data.low_count > 0" kind="warning" data-testid="stock-low">{{ t('tools.stock.lowCount', { n: data.low_count }, data.low_count) }}</AppAlert>
 
+      <div v-if="features.has('pharmacy')" class="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 flex items-center justify-between gap-3">
+        <span class="text-sm text-brand-900">{{ t('tools.pharmacy.stockHint') }}</span>
+        <RouterLink :to="{ name: 'tool-pharmacy' }" class="text-sm font-semibold text-brand-800 underline shrink-0">{{ t('tools.names.pharmacy') }}</RouterLink>
+      </div>
+
       <AppButton v-if="manages && !adding" block data-testid="stock-add" @click="adding = true">{{ t('tools.stock.add') }}</AppButton>
       <form v-if="adding" class="rounded-xl border border-slate-200 bg-white p-4 space-y-3" @submit.prevent="addItem">
         <AppInput v-model="name" :label="t('tools.stock.name')" :maxlength="80" required :placeholder="t('tools.stock.namePlaceholder')" />
@@ -114,13 +123,17 @@ async function remove(item: StockItem) {
         <li v-for="item in data.items" :key="item.id" class="rounded-xl border bg-white p-4 space-y-3" :class="item.low ? 'border-amber-300' : 'border-slate-200'" data-testid="stock-row">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
-              <p class="font-semibold text-slate-900 break-words">{{ item.name }}</p>
+              <p class="font-semibold text-slate-900 break-words">
+                {{ item.name }}
+                <span v-if="item.generic_name" class="text-sm font-normal text-slate-600">· {{ item.generic_name }}</span>
+              </p>
               <p v-if="item.low" class="text-sm font-medium text-amber-900">{{ t('tools.stock.low') }}</p>
+              <p v-if="item.next_expiry" class="text-xs text-slate-600">{{ t('tools.pharmacy.nextExpiry', { date: dayName(item.next_expiry, locale) }) }}</p>
               <p v-if="item.sold_30d > 0" class="text-sm text-slate-600">{{ t('tools.stock.sold30', { n: number(item.sold_30d) }) }}</p>
             </div>
             <p class="shrink-0 text-right">
               <span class="block text-2xl font-semibold tabular-nums text-slate-900" data-testid="stock-quantity">{{ number(item.quantity) }}</span>
-              <span class="block text-xs text-slate-600">{{ t('tools.stock.left') }}</span>
+              <span class="block text-xs text-slate-600">{{ item.unit_label && item.unit_label !== 'unit' ? item.unit_label : t('tools.stock.left') }}</span>
             </p>
           </div>
 

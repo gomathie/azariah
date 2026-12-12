@@ -133,9 +133,9 @@ test('get your money back: the list, where to pay, and the page the customer ope
 })
 
 test('your name on your receipts: a logo and a colour appear on a receipt', async ({ page }) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Brand Shop')
-  switchOnLocally(email, ['branding'])
-  await page.goto('/tools/branding')
+  await signUpAndCreateBusiness(page, 'Zqe Brand Shop')
+  await page.goto('/settings/business')
+  await page.getByTestId('shop-branding').getByRole('link').click()
   await page.getByTestId('branding-file').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: TINY_PNG })
   await expect(page.getByTestId('branding-preview').locator('img')).toBeVisible()
   // The owner taps the colour circle itself.
