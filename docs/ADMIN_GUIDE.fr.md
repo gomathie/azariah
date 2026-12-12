@@ -20,7 +20,7 @@ Un observateur peut seulement consulter.
 ## Configurer la boutique
 
 - À la création de la boutique vous choisissez son nom, son type, son pays, sa devise et son fuseau horaire. Azaria crée un compte Espèces, un compte Mobile Money et une première liste de catégories.
-- **Paramètres de l'entreprise**, dans Paramètres, affiche le nom, le pays, la devise et le fuseau horaire. Ils ne peuvent pas encore être modifiés dans l'application ; demandez à l'assistance si l'un d'eux est faux.
+- **Détails de la boutique**, dans Paramètres, affiche le nom, le type de boutique, le pays, la devise et le fuseau horaire. Le propriétaire peut corriger le **nom** ; les factures et reçus déjà faits gardent l'ancien. L'assistance peut corriger le **type de boutique** dans la console d'administration. Le pays, la devise et le fuseau horaire ne peuvent pas être modifiés dans l'application ; demandez à l'assistance si l'un d'eux est faux.
 - Le fuseau horaire décide à quel jour appartient une entrée. Une vente juste avant minuit compte pour ce jour-là dans votre fuseau.
 - La devise est fixée à la création de la boutique.
 
@@ -82,6 +82,7 @@ Cette partie s'adresse au personnel d'assistance de la plateforme.
 - **Ouvrir pour modifier** vous permet de faire ce que le propriétaire peut faire. Ce que vous ajoutez ou modifiez est enregistré sous votre nom. Vous voyez ce bouton seulement si vous en avez le droit.
 - Une boutique reste ouverte deux heures, ou jusqu'à ce que vous touchiez **Quitter** ou rechargiez la page.
 - **Suspendre la boutique** ferme une boutique à ses membres. **Réactiver la boutique** la rouvre. Les deux demandent un motif.
+- Un admin qui a le droit **Ajouter ou modifier tout dans les boutiques** peut toucher **Changer le type de boutique**, choisir le bon type, dire pourquoi et toucher **Enregistrer le type**. Les listes et les écritures déjà enregistrées restent telles quelles.
 - **Paiements pour cette boutique** est un interrupteur. Activé, cette boutique doit payer ; désactivé, elle est gratuite. Une boutique que vous n’avez pas touchée suit le réglage général et affiche « Comme tout le monde ». Un appui met la boutique à part ; **Revenir au réglage de tout le monde** annule ce choix.
 - **Comptes** liste toutes les personnes inscrites, les plus récentes d'abord, avec leurs boutiques. Cherchez par e-mail, ou filtrez sur **Pas encore de boutique** et **E-mail non confirmé**, les deux groupes à suivre.
 - **Équipe** est réservée au superadministrateur. Ajoutez une personne par l'e-mail de son compte Azaria et cochez ce qu'elle peut faire : ouvrir les boutiques et consulter, ajouter ou modifier tout dans les boutiques, suspendre des boutiques, ou gérer les codes de réduction, les paiements et les prix. Un changement s'applique tout de suite. Un superadministrateur peut tout faire et ne peut pas modifier sa propre entrée.

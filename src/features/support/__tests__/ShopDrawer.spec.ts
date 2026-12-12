@@ -62,6 +62,34 @@ describe('Azaria Plus for one shop, in the shop panel', () => {
     expect(wrapper.emitted('changed')?.[0]?.[0]).toMatchObject({ plus_mode: 'on' })
   })
 
+  it('needs_edit_shops: only an admin who may change a shop sees the kind control', async () => {
+    expect((await open(['view_shops', 'plus'])).find('[data-testid="shop-kind-change"]').exists()).toBe(false)
+    expect((await open(['view_shops', 'edit_shops'])).find('[data-testid="shop-kind-change"]').exists()).toBe(true)
+  })
+
+  it('kind_reason_needed: nothing is sent until a different kind and a reason are given, then one id is kept', async () => {
+    const wrapper = await open(['view_shops', 'edit_shops'])
+    await wrapper.find('[data-testid="shop-kind-change"]').trigger('click')
+    const form = wrapper.find('[data-testid="shop-kind-form"]')
+    await form.trigger('submit')
+    await flushPromises()
+    expect(calls.list.some((c) => c.name === 'rpc_admin_set_business_type')).toBe(false)
+    await form.find('select').setValue('salon')
+    await form.find('input').setValue('Wrong kind at set-up')
+    await form.trigger('submit')
+    await form.trigger('submit')
+    await flushPromises()
+    const sent = calls.list.filter((c) => c.name === 'rpc_admin_set_business_type')
+    expect(sent).toHaveLength(1)
+    expect(sent[0]?.params).toMatchObject({
+      p_business_id: 'shop-1',
+      p_business_type: 'salon',
+      p_reason: 'Wrong kind at set-up',
+    })
+    expect(typeof sent[0]?.params.p_client_operation_id).toBe('string')
+    expect(wrapper.emitted('changed')?.[0]?.[0]).toMatchObject({ business_type: 'salon' })
+  })
+
   it('a shop switched off can go back to the usual rule with one tap and no reason', async () => {
     const wrapper = await open(['view_shops', 'plus'], { plus_mode: 'off' })
     const box = wrapper.find('[data-testid="shop-plus"]')

@@ -97,9 +97,38 @@ test('shops can be searched and filtered, and a shop is acted on from its panel'
   await panel.getByRole('button', { name: 'Reactivate shop' }).click()
   await expect(panel.getByRole('button', { name: 'Suspend shop' })).toBeVisible()
 
+  // Kind of shop: a different kind and a reason, then the list shows the new kind.
+  await panel.getByTestId('shop-kind-change').click()
+  await panel.getByLabel('Kind of shop').selectOption('salon')
+  await panel.getByLabel('Reason').fill('Wrong kind at set-up')
+  await panel.getByRole('button', { name: 'Save kind' }).click()
+  await expect(panel.getByText('Salon / barber / beauty')).toBeVisible()
+
   // Escape closes the panel and Back does not reopen a closed one by surprise.
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: new RegExp(shop) }).first()).toContainText('Salon / barber / beauty')
+})
+
+test('a superadmin deletes a shop after typing its name and a reason, and a second tap does not run again', async ({ page }) => {
+  const { shop } = await openConsole(page)
+  await page.goto('/support?section=shops')
+  await page.getByLabel('Shop name or owner email').fill(shop)
+  await page.getByRole('button', { name: 'Search' }).click()
+  await expect(page.getByTestId('shop-count')).toHaveText('1 shop')
+  await page.getByRole('button', { name: new RegExp(shop) }).first().click()
+  const panel = page.getByRole('dialog')
+  await panel.getByTestId('shop-delete').click()
+  const form = page.getByTestId('shop-delete-form')
+  const confirm = form.getByRole('button', { name: 'Delete this shop' })
+  await expect(confirm).toBeDisabled()
+  await form.getByLabel(/to confirm/).fill('Someone else')
+  await expect(confirm).toBeDisabled()
+  await form.getByLabel(/to confirm/).fill(shop)
+  await form.getByLabel('Why are you deleting it?').fill('browser test shop')
+  await confirm.click()
+  await expect(page.getByTestId('shop-deleted')).toContainText(`${shop} was deleted.`)
+  await expect(page.getByTestId('shop-count')).toHaveText('0 shops')
 })
 
 test('accounts can be narrowed to those with no shop', async ({ page }) => {

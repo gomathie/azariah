@@ -20,7 +20,7 @@ A viewer can only read.
 ## Set up the shop
 
 - When you create the shop you choose its name, type, country, currency and time zone. Azaria creates a Cash account and a Mobile Money account and a starter list of categories.
-- **Shop details** in Settings shows the name, kind of shop, country, currency and time zone. The owner can correct the **name**; invoices and receipts already made keep the old one. The country, currency and time zone cannot be changed in the app; ask support if one is wrong.
+- **Shop details** in Settings shows the name, kind of shop, country, currency and time zone. The owner can correct the **name**; invoices and receipts already made keep the old one. Support can correct the **kind of shop** in the Admin console. The country, currency and time zone cannot be changed in the app; ask support if one is wrong.
 - The time zone decides which day an entry belongs to. A sale just before midnight counts for that day in your time zone.
 - The currency is fixed when the shop is created.
 
@@ -82,6 +82,7 @@ This part is for platform support staff.
 - **Open to make changes** lets you do what the owner can do. What you add or change is saved under your own name. You see this button only if you have the right.
 - A shop stays open for two hours, or until you tap **Leave** or reload the page.
 - **Suspend shop** closes a shop to its members. **Reactivate shop** opens it again. Both need a reason.
+- An admin with the right **Add or change anything in shops** can tap **Change kind of shop**, choose the right kind, say why, and tap **Save kind**. The lists and entries already saved stay as they are.
 - **Payments for this shop** is an on/off switch. On means this shop must pay; off means it is free. A shop you have not touched follows the general switch and says "Same as everyone". One tap sets the shop apart; **Go back to the same as everyone** removes that.
 - **Accounts** lists everyone who signed up, newest first, with their shops. Search by email, or filter to **No shop yet** and **Email not confirmed**, the two groups worth following up.
 - **Team** is for the superadmin. Add a person by the email of their Azaria account and tick what they may do: open shops and look, add or change anything in shops, suspend shops, or manage discount codes, payments and prices. A change works at once. A superadmin can do everything and cannot change their own entry.

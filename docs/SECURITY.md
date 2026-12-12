@@ -80,6 +80,28 @@ Since 2026-12-06 a superadmin can delete an account from the Admin console (`rpc
 - Refused: your own account, an account on the team, the owner of any shop, and any account that something in a shop's books points at (a shop it created, an entry, an invoice, a loan, a deposit, a payment) or that is an account manager. The function tries the deletion and turns the database's own foreign-key refusal into `AZ_ACCOUNT_HAS_RECORDS`, so a table added later is covered without a change here.
 - No shop data is deleted by this function. Only the account, its profile, its sign-in sessions and its place as staff in a shop go.
 - Audited as `account.deleted` with the email and the reason. The email stays in the audit trail on purpose: the record must say who was removed.
+- Since 2026-12-12 the screen sends `p_client_operation_id`. A repeat of the same id returns the first answer, so a second tap or a retry does not try to delete the account again.
+
+## Deleting a shop
+
+Since 2026-12-12 a superadmin can delete a shop from the Admin console (`rpc_admin_delete_shop`).
+
+- Superadmin only (`assert_super_admin`); no right can be handed out for it.
+- The admin types the shop name again and gives a reason. The database checks both.
+- The shop row is deleted. Tables that belong to the shop cascade. `commissions` is deleted first because it does not cascade. Paper photos in the private bucket `papers` are deleted too.
+- People who belonged to the shop keep their accounts.
+- Audited as `shop.deleted` with the name and the reason. The audit row has no shop id, so it stays after the shop is gone.
+- The screen sends `p_client_operation_id`. The stored result has no shop id, so a repeat still finds it after the shop is gone.
+
+## Changing a shop's kind
+
+Since 2026-12-12 an admin with the right `edit_shops` can change a shop's kind (`rpc_admin_set_business_type`), for a shop they may see.
+
+- The owner cannot do this from the shop's own screens.
+- Allowed kinds: `retail`, `food`, `services`, `salon`, `other`. A reason is required.
+- Only `businesses.business_type` changes. Categories and entries already saved stay.
+- Audited as `shop.type_changed` with the old kind, the new kind and the reason.
+- The screen sends `p_client_operation_id`. A repeat of the same id returns the first answer.
 
 ## Payments and discount codes
 
