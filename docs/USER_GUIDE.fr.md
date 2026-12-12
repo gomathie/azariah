@@ -154,7 +154,7 @@ L'équipe Azaria essaie quelques outils en plus avec un petit nombre de boutique
 - **Relevé pour un prêteur.** Un relevé de 3, 6 ou 12 mois de votre activité. **Créer un lien** et envoyez-le à une banque ou à un prêteur. Le lien montre les chiffres tels qu'ils étaient ce jour-là et personne ne peut les changer. **Arrêter le lien** quand vous voulez.
 - **Toutes vos boutiques.** Si vous avez plusieurs boutiques, voyez pour chacune les ventes du jour, les ventes des 7 derniers jours, l'argent disponible et ce que les clients doivent, et ouvrez une boutique d'un seul geste.
 - **Aide pour l’impôt.** Vos ventes mois par mois. Écrivez le taux donné par votre bureau des impôts ou votre comptable pour voir une estimation. Ce n'est qu'une estimation : Azaria ne sait pas quel impôt s'applique à vous et n'envoie rien au fisc.
-- **Scanner un papier.** Prenez une photo d’un reçu ou d’une note. Azaria lit ce qu’elle peut sur votre téléphone et montre un brouillon. Vous vérifiez chaque chiffre, puis vous enregistrez une vente ou une dépense. Vous pouvez aussi joindre une photo quand vous ajoutez une vente ou une dépense. Il faut une connexion. L’écriture à la main donne souvent peu — tapez les montants vous-même.
+- **Scanner un papier.** Prenez une photo d’un reçu ou d’une note. Azaria lit les reçus imprimés sur votre téléphone. S’il ne trouve pas de montant, elle peut essayer un lecteur plus fort pour l’écriture à la main, quand l’équipe Azaria l’a activé. Vous vérifiez toujours chaque chiffre, puis vous enregistrez une vente ou une dépense. Vous pouvez aussi joindre une photo quand vous ajoutez une vente ou une dépense. Il faut une connexion. S’il manque un chiffre, tapez-le vous-même.
 
 ## Annuler, et la petite visite
 

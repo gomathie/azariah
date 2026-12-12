@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
- * Scan a paper (early feature `paper`): take or choose a photo, read what Azaria can on this phone,
- * show a draft, and only post a sale or expense when the person confirms. Never silent posting.
+ * Scan a paper (early feature `paper`): take or choose a photo, read it on this phone, and if no
+ * amount is found ask the cloud reader (handwriting). Show a draft. Post only when the person
+ * confirms. Never silent posting.
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
@@ -23,8 +24,8 @@ import { useCatalogStore } from '@/stores/catalog'
 import { useFeatures } from '@/features/tools/features'
 import { shrinkPaper, type ShrunkPaper } from '@/features/tools/paperImage'
 import { draftFromPaper } from '@/features/tools/paperOcr'
-import { savePaperPhoto, linkAttachment } from '@/features/tools/paperApi'
-import type { PaperDraftKind } from '@/features/tools/paperParse'
+import { savePaperPhoto, linkAttachment, readPaperInCloud } from '@/features/tools/paperApi'
+import { guessFromOcr, type PaperDraftGuess, type PaperDraftKind } from '@/features/tools/paperParse'
 import { errorKey } from '@/utils/errorMessage'
 
 const { t } = useI18n()
@@ -45,6 +46,7 @@ const when = ref(nowLocalInput())
 const notice = ref<string | null>(null)
 const error = ref<string | null>(null)
 const loading = ref(false)
+const readText = ref('')
 const fileInput = ref<HTMLInputElement | null>(null)
 
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
@@ -76,6 +78,19 @@ function openPicker() {
   fileInput.value?.click()
 }
 
+function applyGuess(guess: PaperDraftGuess, fromCloud: boolean) {
+  kind.value = guess.kind
+  amount.value = guess.amountMinor
+  description.value = guess.description ?? ''
+  if (guess.confidence === 'none') {
+    notice.value = t('tools.paper.readNothing')
+  } else if (fromCloud) {
+    notice.value = t('tools.paper.readCloud')
+  } else {
+    notice.value = t('tools.paper.readSome')
+  }
+}
+
 async function onFile(event: Event) {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
@@ -83,6 +98,7 @@ async function onFile(event: Event) {
   if (!file) return
   error.value = null
   notice.value = null
+  readText.value = ''
   if (browserIsOffline()) {
     error.value = t('tools.paper.needConnection')
     return
@@ -108,23 +124,40 @@ async function onFile(event: Event) {
     loading.value = false
     return
   }
-  // OCR can hang on a cold model download; after a short wait the person types from the photo.
+  // Printed slips: on-phone OCR. Handwriting or a miss: cloud reader, if the owner has set the key.
+  let guess: PaperDraftGuess = { kind: 'expense', amountMinor: null, description: null, confidence: 'none' }
+  let fromCloud = false
   try {
-    const { guess } = await Promise.race([
+    const draft = await Promise.race([
       draftFromPaper(next.objectUrl, minorUnit.value),
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('ocr-timeout')), 20_000)),
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('ocr-timeout')), 60_000)),
     ])
-    kind.value = guess.kind
-    amount.value = guess.amountMinor
-    description.value = guess.description ?? ''
-    notice.value =
-      guess.confidence === 'none' ? t('tools.paper.readNothing') : t('tools.paper.readSome')
+    guess = draft.guess
+    readText.value = draft.text.slice(0, 800)
   } catch {
-    kind.value = 'expense'
-    amount.value = null
-    description.value = ''
-    notice.value = t('tools.paper.readNothing')
+    guess = { kind: 'expense', amountMinor: null, description: null, confidence: 'none' }
   }
+  if (guess.amountMinor === null && !browserIsOffline()) {
+    try {
+      const cloud = await Promise.race([
+        readPaperInCloud(current.id, next.blob, next.mimeType),
+        new Promise<string>((_, reject) => setTimeout(() => reject(new Error('cloud-timeout')), 25_000)),
+      ])
+      if (cloud) {
+        const cloudGuess = guessFromOcr(cloud, minorUnit.value)
+        if (cloudGuess.amountMinor !== null || cloudGuess.confidence !== 'none') {
+          guess = cloudGuess
+          readText.value = cloud.slice(0, 800)
+          fromCloud = cloudGuess.amountMinor !== null
+        } else if (cloud.length > readText.value.length) {
+          readText.value = cloud.slice(0, 800)
+        }
+      }
+    } catch {
+      /* The person still types the figures. Cloud failure must not block Save. */
+    }
+  }
+  applyGuess(guess, fromCloud)
   if (!accountId.value && catalog.accounts[0]) accountId.value = catalog.accounts[0].id
   if (categories.value[0]) categoryId.value = categories.value[0].id
   step.value = 'review'
@@ -227,6 +260,7 @@ async function save() {
       <AppButton type="button" block size="lg" :loading="loading" data-testid="paper-pick" @click="openPicker">
         {{ t('tools.paper.takePhoto') }}
       </AppButton>
+      <p v-if="step === 'reading'" class="text-sm text-slate-600">{{ t('tools.paper.reading') }}</p>
       <p class="text-sm text-slate-600">{{ t('tools.paper.honest') }}</p>
     </template>
 
@@ -237,6 +271,10 @@ async function save() {
         alt=""
         class="w-full max-h-56 object-contain rounded-xl border border-slate-200 bg-white"
       />
+      <p v-if="readText" class="text-sm text-slate-600 whitespace-pre-wrap" data-testid="paper-read-text">
+        {{ t('tools.paper.whatWeRead') }}
+        {{ readText }}
+      </p>
       <ChoiceButtons
         :model-value="kind"
         name="paper-kind"
