@@ -86,6 +86,9 @@
   },
   "onboarding": {
     "title": "Set up your business",
+    "limit": "Your account has one shop. To add another shop or a branch, your shop needs Azaria Plus, or the Azaria team can switch it on for you.",
+    "limitPlus": "See Azaria Plus",
+    "limitBack": "Back to my shop",
     "intro": "Just the basics. You can change these later.",
     "businessName": "Business name",
     "businessNamePlaceholder": "e.g. Sunrise Mini Mart",
@@ -549,6 +552,7 @@
     "AZ_PAY_DEBT_FIRST": "This customer still owes. Record a payment for what they owe first.",
     "AZ_NOTHING_TO_USE": "There is no deposit to use, or nothing is owed.",
     "AZ_DEPOSIT_USED": "A deposit paid for this. Undo the “Paid from deposit” entry first.",
+    "AZ_SHOP_LIMIT": "Your account already has a shop. Another shop or a branch needs Azaria Plus, or the Azaria team can switch it on for you.",
     "AZ_FEATURE_OFF": "This tool is not switched on for your shop.",
     "AZ_OCR_CLOUD_OFF": "Handwriting reading is not switched on yet. Type the figures yourself.",
     "AZ_OCR_UNAVAILABLE": "Azaria could not read this photo just now. Type the figures yourself.",

@@ -69,6 +69,10 @@ select tests.clear_auth();
 -- 2. Only a superadmin -----------------------------------------------------------------------------------
 select tests.authenticate(:'owner');
 select (public.rpc_create_business_and_owner(gen_random_uuid(), 'Zqm Plain Shop', 'retail', 'GH', 'Africa/Accra', 'GHS') ->> 'business_id') as biz_plain \gset
+-- One shop per account (20261218000500): the team lets this owner keep several shops.
+select tests.clear_auth();
+insert into public.business_features (business_id, feature) values (:'biz_plain', 'branches');
+select tests.authenticate(:'owner');
 select tests.authenticate(:'admin_all');
 select throws_like($$select public.rpc_admin_save_account_manager('zqm-plain@example.test')$$, '%AZ_FORBIDDEN%', 'only_superadmin: an admin with every right cannot add a manager');
 select throws_like(format($$select public.rpc_admin_set_account_manager_active(%L, false)$$, :'am1'), '%AZ_FORBIDDEN%', 'only_superadmin: nor turn one off');

@@ -57,6 +57,11 @@ select is(
 );
 select is((select count(*) from public.businesses where created_by = :'uid'), 1::bigint, 'replay did not create a second business');
 
+-- One shop per account (20261218000500): the shops below are made by the same person, so the team allows more.
+select tests.clear_auth();
+insert into public.business_features (business_id, feature) values (:'bid', 'branches');
+select tests.authenticate(:'uid');
+
 -- validation -------------------------------------------------------------------
 select throws_like(
   $$select public.rpc_create_business_and_owner('22222222-2222-2222-2222-222222222222', '', 'retail', 'GH', 'Africa/Accra', 'GHS')$$,

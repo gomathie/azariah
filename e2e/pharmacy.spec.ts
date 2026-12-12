@@ -43,6 +43,10 @@ test('selecting pharmacy at setup seeds pharmacy categories immediately', async 
   await page.getByLabel('What do you do?').selectOption('pharmacy')
   await page.getByRole('button', { name: 'Create business' }).click()
   await expect(page).toHaveURL(/\/$/, { timeout: 30_000 })
+  // A new account is reminded to confirm its email; put it off so it does not cover the form (as in helpers.ts).
+  const reminder = page.getByRole('dialog')
+  await reminder.waitFor({ timeout: 8000 }).catch(() => {})
+  if (await reminder.isVisible()) await reminder.getByRole('button', { name: 'Later', exact: true }).click()
 
   await page.goto('/add/sale')
   await page.getByRole('button', { name: 'More options' }).click()
@@ -76,7 +80,7 @@ test('pharmacy batches, expiry radar, pack conversion and prescription ref stay 
 
   await page.goto('/add/sale')
   await expect(page.getByTestId('sale-rx-ref')).toBeVisible()
-  await page.getByTestId('sale-rx-ref').fill('RX-901')
+  await page.getByTestId('sale-rx-ref').locator('input').fill('RX-901')
   await page.getByLabel('Sale amount').fill('25')
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByText('Sale recorded')).toBeVisible()

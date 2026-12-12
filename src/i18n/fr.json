@@ -86,6 +86,9 @@
   },
   "onboarding": {
     "title": "Configurez votre entreprise",
+    "limit": "Votre compte a une boutique. Pour ajouter une autre boutique ou une succursale, il faut Azaria Plus, ou l’équipe Azaria peut l’activer pour vous.",
+    "limitPlus": "Voir Azaria Plus",
+    "limitBack": "Retour à ma boutique",
     "intro": "Juste l'essentiel. Vous pourrez modifier plus tard.",
     "businessName": "Nom de l'entreprise",
     "businessNamePlaceholder": "ex. Sunrise Mini Mart",
@@ -549,6 +552,7 @@
     "AZ_PAY_DEBT_FIRST": "Ce client doit encore de l’argent. Enregistrez d’abord un paiement pour ce qu’il doit.",
     "AZ_NOTHING_TO_USE": "Il n’y a pas d’acompte à utiliser, ou rien n’est dû.",
     "AZ_DEPOSIT_USED": "Un acompte a payé ceci. Annulez d’abord l’entrée « Payé avec l’acompte ».",
+    "AZ_SHOP_LIMIT": "Votre compte a déjà une boutique. Une autre boutique ou une succursale demande Azaria Plus, ou l’équipe Azaria peut l’activer pour vous.",
     "AZ_FEATURE_OFF": "Cet outil n’est pas activé pour votre boutique.",
     "AZ_OCR_CLOUD_OFF": "La lecture de l’écriture à la main n’est pas encore activée. Tapez les chiffres vous-même.",
     "AZ_OCR_UNAVAILABLE": "Azaria n’a pas pu lire cette photo pour le moment. Tapez les chiffres vous-même.",

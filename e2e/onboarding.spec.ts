@@ -36,3 +36,14 @@ test.describe('onboarding', () => {
     await expect(page.getByRole('alert')).toContainText('required')
   })
 })
+
+test('an account with one shop is told how to add another instead of being offered the form', async ({ page }) => {
+  await signUpAndCreateBusiness(page)
+  await page.goto('/onboarding')
+  const limit = page.getByTestId('shop-limit')
+  await expect(limit).toBeVisible()
+  await expect(limit).toContainText('Azaria Plus')
+  await expect(page.getByLabel('Business name')).toHaveCount(0)
+  await limit.getByRole('link', { name: 'Back to my shop' }).click()
+  await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible()
+})

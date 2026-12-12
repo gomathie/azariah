@@ -86,6 +86,9 @@
   },
   "onboarding": {
     "title": "Hyehyɛ wo adwuma",
+    "limit": "Wo akawnt wɔ sotɔɔ baako. Sɛ wopɛ sɛ wode sotɔɔ foforɔ anaa ne nkorabata ka ho a, wo sotɔɔ hia Azaria Plus, anaa Azaria kuo no betumi asɔ ama wo.",
+    "limitPlus": "Hwɛ Azaria Plus",
+    "limitBack": "San kɔ me sotɔɔ",
     "intro": "Deɛ ɛho hia nko ara. Wobɛtumi asesa akyire yi.",
     "businessName": "Adwuma no din",
     "businessNamePlaceholder": "sɛ: Sunrise Mini Mart",
@@ -549,6 +552,7 @@
     "AZ_PAY_DEBT_FIRST": "Odetɔni yi da so de ka. Twerɛ akatua ma ka a ɔde no kan.",
     "AZ_NOTHING_TO_USE": "Sika biara nni hɔ a watua ato hɔ, anaasɛ ɔmfa ka biara.",
     "AZ_DEPOSIT_USED": "Sika a watua ato hɔ na ɛtuaa yei. Twa “Wɔde sika a watua ato hɔ atua” no mu kan.",
+    "AZ_SHOP_LIMIT": "Wo akawnt wɔ sotɔɔ dada. Sotɔɔ foforɔ anaa ne nkorabata hia Azaria Plus, anaa Azaria kuo no betumi asɔ ama wo.",
     "AZ_FEATURE_OFF": "Wɔnsɔɔ adwinnadeɛ yi mmaa wo sotɔɔ.",
     "AZ_OCR_CLOUD_OFF": "Wɔnsɔɔ nsa nkyerɛw kenkan. Twerɛ nɔma no woankasa.",
     "AZ_OCR_UNAVAILABLE": "Azaria antumi ankenkan mfonini yi seesei. Twerɛ nɔma no woankasa.",
