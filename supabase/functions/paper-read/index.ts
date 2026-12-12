@@ -1,10 +1,25 @@
 // Reads a paper photo with Google Cloud Vision when the phone could not. Never posts money.
 // The caller must be signed in, a member of the shop, and the shop must have the `paper` feature.
-import { corsHeaders, json, userClient } from '../_shared/runtime.ts'
+import { corsHeaders, json, serviceClient, userClient } from '../_shared/runtime.ts'
 import { readImageWithVision } from '../_shared/vision.ts'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const MAX_BASE64 = 7_000_000
+
+async function resolveVisionKey(): Promise<string> {
+  const envKey = Deno.env.get('GOOGLE_VISION_API_KEY')?.trim() ?? ''
+  try {
+    const { data, error } = await serviceClient().rpc('integration_secret', { p_provider: 'google_vision' })
+    if (!error && data && typeof data === 'object') {
+      const row = data as { enabled?: boolean; api_key?: string | null }
+      if (row.enabled) return row.api_key?.trim() || envKey
+      if (row.api_key) return ''
+    }
+  } catch {
+    /* ignore missing service configuration or pre-migration DB and fall back to env secret */
+  }
+  return envKey
+}
 
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders() })
@@ -39,7 +54,7 @@ Deno.serve(async (request) => {
   }
   if (!Array.isArray(features) || !features.includes('paper')) return json({ error: 'AZ_FEATURE_OFF' }, 403)
 
-  const key = Deno.env.get('GOOGLE_VISION_API_KEY')
+  const key = await resolveVisionKey()
   if (!key) return json({ error: 'AZ_OCR_CLOUD_OFF' }, 503)
 
   try {

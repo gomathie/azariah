@@ -10,17 +10,18 @@ import AccountsPanel from '@/features/support/AccountsPanel.vue'
 import AdminsPanel from '@/features/support/AdminsPanel.vue'
 import DiscountCodesPanel from '@/features/support/DiscountCodesPanel.vue'
 import DashboardPanel from '@/features/support/DashboardPanel.vue'
+import IntegrationsPanel from '@/features/support/IntegrationsPanel.vue'
 import PaymentsPanel from '@/features/support/PaymentsPanel.vue'
 import ShopsPanel from '@/features/support/ShopsPanel.vue'
 import { useBusinessStore } from '@/stores/business'
 
 /**
  * The admin console: an overview, then one section each for shops, accounts, discount codes,
- * payments, account managers and the team. Sections follow the admin's rights; the database refuses anything a
+ * payments, account managers, the team and integrations. Sections follow the admin's rights; the database refuses anything a
  * hidden section would have done. An admin who is also an account manager gets the shops tagged to them and
  * nothing that covers the whole platform.
  */
-type Section = 'overview' | 'shops' | 'accounts' | 'discounts' | 'payments' | 'managers' | 'admins'
+type Section = 'overview' | 'shops' | 'accounts' | 'discounts' | 'payments' | 'managers' | 'admins' | 'integrations'
 const ICONS = {
   overview: 'home',
   shops: 'book',
@@ -29,6 +30,7 @@ const ICONS = {
   payments: 'payment',
   managers: 'people',
   admins: 'owner',
+  integrations: 'settings',
 } as const satisfies Record<Section, string>
 
 const { t } = useI18n()
@@ -40,7 +42,7 @@ const sections = computed<Section[]>(() => [
   'shops',
   ...(business.ownShopsOnly ? ([] as const) : (['accounts'] as const)),
   ...(business.can('billing') ? (['discounts', 'payments'] as const) : []),
-  ...(business.superAdmin ? (['managers', 'admins'] as const) : []),
+  ...(business.superAdmin ? (['managers', 'admins', 'integrations'] as const) : []),
 ])
 
 /** The open section lives in the address, so Back and reload keep the admin where they were. */
@@ -141,6 +143,7 @@ watch(
         <PaymentsPanel v-else-if="section === 'payments'" />
         <AccountManagersPanel v-else-if="section === 'managers'" />
         <AdminsPanel v-else-if="section === 'admins'" />
+        <IntegrationsPanel v-else-if="section === 'integrations'" />
 
         <p class="md:hidden text-sm pt-2">
           <RouterLink :to="{ name: 'guide', params: { which: 'admin' } }" class="underline font-semibold text-brand-800">{{
