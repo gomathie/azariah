@@ -137,7 +137,10 @@ async function onFile(event: Event) {
   } catch {
     guess = { kind: 'expense', amountMinor: null, description: null, confidence: 'none' }
   }
-  if (guess.amountMinor === null && !browserIsOffline()) {
+  // Handwriting can invent a stray digit. Ask the cloud reader unless the phone
+  // already found one clear amount with sale or spending words.
+  const phoneIsSure = guess.amountMinor !== null && guess.confidence === 'some'
+  if (!phoneIsSure && !browserIsOffline()) {
     try {
       const cloud = await Promise.race([
         readPaperInCloud(current.id, next.blob, next.mimeType),
@@ -145,11 +148,12 @@ async function onFile(event: Event) {
       ])
       if (cloud) {
         const cloudGuess = guessFromOcr(cloud, minorUnit.value)
-        if (cloudGuess.amountMinor !== null || cloudGuess.confidence !== 'none') {
+        if (cloudGuess.amountMinor !== null) {
           guess = cloudGuess
           readText.value = cloud.slice(0, 800)
-          fromCloud = cloudGuess.amountMinor !== null
-        } else if (cloud.length > readText.value.length) {
+          fromCloud = true
+        } else if (guess.amountMinor === null && (cloudGuess.confidence !== 'none' || cloud.length > readText.value.length)) {
+          if (cloudGuess.confidence !== 'none') guess = cloudGuess
           readText.value = cloud.slice(0, 800)
         }
       }

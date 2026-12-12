@@ -21,7 +21,7 @@
 
 - **Easy spending.** With easy mode on, spending uses the same number pad and pictures as a sale: what kind, which account, then Save.
 - **A stronger Plus reminder** in the last day or two before Plus ends (Home card), on top of the week-before reminder.
-- **Scan a paper** (early feature for chosen shops). Attach a photo to a sale or spending, or scan a receipt into a draft you check before saving. Azaria reads printed slips on your phone. If it finds no amount, it may try a stronger reader for handwriting. Nothing is posted until you confirm. Needs a connection. If a figure is missing, type it yourself.
+- **Scan a paper** (early feature for chosen shops). Attach a photo to a sale or spending, or scan a receipt into a draft you check before saving. Azaria reads printed slips on your phone. If that reading is unsure, it may try a stronger reader for handwriting. Nothing is posted until you confirm. Needs a connection. If a figure is missing, type it yourself.
 - **For the Azaria team: delete an account.** A superadmin can delete an account from **Accounts** in the Admin console, after typing its email again and giving a reason. An account that owns a shop or has entries in a shop's book cannot be deleted.
 
 - **Stock moves with a sale** (for shops with the Stock tool). On the sale form, open **What was sold?** and tap **+** beside each item. Saving the sale takes them off your stock; undoing the sale puts them back. Optional: a sale without it works as before.
