@@ -123,6 +123,11 @@ Every shop with Azaria Plus has every Plus tool, shown on its Home with nothing 
 
 The shop and its books are gone for good. The people keep their accounts. The deletion is recorded with your name, the shop name and your reason. After this, an account that owned only that shop can be deleted if nothing else in another shop's books names it.
 
+## Delete several shops, and copies (for the superadmin)
+
+- **Several at once:** in **Shops**, tap **Select** beside the number of shops. A tap on a shop now ticks it. Tap **Delete N shops** at the bottom, type the number of shops you chose and a reason. Each shop is deleted and recorded as if you had deleted it alone. At most 50 at a time. A second tap does nothing.
+- **Copies:** when one person made two or more shops with the same name (capitals and spaces ignored), a notice at the top of **Shops** says so. Tap **Review** to see each set with its entries. The shop with the most entries is marked **Keep**; the copies with no entries are ticked already. Untick any you want to keep, then delete. Every admin sees the notice; only a superadmin can delete. An admin limited to their own shops does not see it.
+
 ## Delete an account (for the superadmin)
 
 1. Open **Admin console**, then **Accounts**. Search for the email, or tap **No shop yet**.

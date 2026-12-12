@@ -57,6 +57,8 @@ function clear() {
       capture="environment"
       class="sr-only"
       data-testid="paper-attach-file"
+      :aria-label="t('tools.paper.attachPhoto')"
+      tabindex="-1"
       @change="onFile"
     />
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>

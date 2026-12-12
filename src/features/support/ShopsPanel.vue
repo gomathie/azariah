@@ -11,6 +11,8 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import ShopDrawer from '@/features/support/ShopDrawer.vue'
+import BulkDeleteShops from '@/features/support/BulkDeleteShops.vue'
+import DuplicateShops from '@/features/support/DuplicateShops.vue'
 import { activityOf, getBillingSettings, searchShops, type DirectoryShopRow, type ShopActivity, type ShopFilters } from '@/features/support/api'
 import FilterChips from '@/features/support/ui/FilterChips.vue'
 import StatusPill from '@/features/support/ui/StatusPill.vue'
@@ -41,6 +43,20 @@ const error = ref<string | null>(null)
 const done = ref<string | null>(null)
 const generalOn = ref(false)
 const opened = computed(() => shops.value.find((shop) => shop.id === openId.value) ?? null)
+// Choosing several shops to delete (superadmin only). A tap on a row then ticks it instead of opening it.
+const selecting = ref(false)
+const picked = ref<string[]>([])
+const confirming = ref(false)
+const isPicked = (id: string) => picked.value.includes(id)
+function rowTap(id: string) {
+  if (!selecting.value) return setQuery({ shop: id })
+  picked.value = isPicked(id) ? picked.value.filter((x) => x !== id) : [...picked.value, id]
+}
+function stopSelecting() {
+  selecting.value = false
+  picked.value = []
+  confirming.value = false
+}
 
 const message = (e: unknown) =>
   e instanceof RpcError ? t(e.i18nKey) : navigator.onLine ? t('errors.generic') : t('errors.network')
@@ -100,6 +116,14 @@ function shopDeleted(id: string) {
   if (total.value !== null) total.value = Math.max(0, total.value - 1)
   done.value = t('support.deleteShop.done', { name: gone?.name ?? '' })
   setQuery({ shop: null })
+  if (loading.value) void load(true)
+}
+
+function shopsDeleted(ids: string[]) {
+  shops.value = shops.value.filter((shop) => !ids.includes(shop.id))
+  if (total.value !== null) total.value = Math.max(0, total.value - ids.length)
+  done.value = t('support.bulk.done', { n: ids.length }, ids.length)
+  stopSelecting()
   if (loading.value) void load(true)
 }
 
@@ -163,11 +187,23 @@ onMounted(() => {
       />
     </div>
 
+    <DuplicateShops @deleted="shopsDeleted" />
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <AppAlert v-if="done" kind="success" data-testid="shop-deleted">{{ done }}</AppAlert>
-    <p v-if="total !== null" class="text-sm text-slate-600" role="status" data-testid="shop-count">
-      {{ t('support.shopCount', { n: total }, total) }}
-    </p>
+    <div class="flex items-center justify-between gap-3">
+      <p v-if="total !== null" class="text-sm text-slate-600" role="status" data-testid="shop-count">
+        {{ t('support.shopCount', { n: total }, total) }}
+      </p>
+      <button
+        v-if="business.superAdmin && shops.length"
+        type="button"
+        class="text-sm font-medium text-brand-800 underline min-h-11"
+        data-testid="shops-select"
+        @click="selecting ? stopSelecting() : (selecting = true)"
+      >
+        {{ selecting ? t('app.cancel') : t('support.bulk.select') }}
+      </button>
+    </div>
     <p v-if="!loading && !error && shops.length === 0" class="text-slate-600">{{ t('support.none') }}</p>
 
     <!-- Computer: a table. Each name is a button that opens the shop's panel. -->
@@ -185,9 +221,12 @@ onMounted(() => {
         <tbody class="divide-y divide-slate-200">
           <tr v-for="shop in shops" :key="shop.id" class="hover:bg-slate-50">
             <th scope="row" class="px-4 py-2 text-left font-normal max-w-xs">
-              <button type="button" class="text-left min-h-11 w-full" @click="setQuery({ shop: shop.id })">
+              <button type="button" class="text-left min-h-11 w-full flex items-center gap-3" :aria-pressed="selecting ? isPicked(shop.id) : undefined" @click="rowTap(shop.id)">
+                <span v-if="selecting" aria-hidden="true" class="size-5 shrink-0 rounded border-2 flex items-center justify-center text-xs font-bold" :class="isPicked(shop.id) ? 'bg-red-700 border-red-700 text-white' : 'border-slate-400 bg-white'">{{ isPicked(shop.id) ? '✓' : '' }}</span>
+                <span class="min-w-0">
                 <span class="block font-semibold text-brand-800 underline truncate">{{ shop.name }}</span>
                 <span class="block text-slate-600 truncate">{{ shop.owner_email ?? '—' }}</span>
+                </span>
               </button>
             </th>
             <td class="px-4 py-2 text-slate-900">{{ kind(shop) }}</td>
@@ -206,8 +245,15 @@ onMounted(() => {
     <!-- Phone: the same facts in two lines. -->
     <ul v-if="shops.length" class="md:hidden divide-y divide-slate-200 bg-white rounded-xl border border-slate-200">
       <li v-for="shop in shops" :key="shop.id">
-        <button type="button" class="w-full text-left px-4 py-3 min-h-14 flex items-center justify-between gap-3" @click="setQuery({ shop: shop.id })">
-          <span class="min-w-0">
+        <button
+          type="button"
+          class="w-full text-left px-4 py-3 min-h-14 flex items-center justify-between gap-3"
+          :aria-pressed="selecting ? isPicked(shop.id) : undefined"
+          :data-testid="`shop-row-${shop.id}`"
+          @click="rowTap(shop.id)"
+        >
+          <span v-if="selecting" aria-hidden="true" class="size-5 shrink-0 rounded border-2 flex items-center justify-center text-xs font-bold" :class="isPicked(shop.id) ? 'bg-red-700 border-red-700 text-white' : 'border-slate-400 bg-white'">{{ isPicked(shop.id) ? '✓' : '' }}</span>
+          <span class="min-w-0 flex-1">
             <span class="block font-semibold text-slate-900 truncate">{{ shop.name }}</span>
             <span class="block text-sm text-slate-600 truncate">{{ kind(shop) }} · {{ entryDay(shop.last_entry_date) }}</span>
           </span>
@@ -223,6 +269,15 @@ onMounted(() => {
     <AppButton v-if="hasMore" type="button" variant="secondary" block :loading="loading" @click="load(false)">
       {{ t('support.more') }}
     </AppButton>
+
+    <!-- Chosen shops: one bar at the bottom, then the confirm form. -->
+    <div v-if="selecting && picked.length" class="sticky bottom-20 md:bottom-4 z-10 rounded-xl border border-slate-200 bg-white p-3 shadow-lg space-y-3" data-testid="bulk-bar">
+      <div v-if="!confirming" class="flex items-center justify-between gap-3">
+        <span class="text-sm font-medium text-slate-900">{{ t('support.bulk.chosen', { n: picked.length }, picked.length) }}</span>
+        <AppButton type="button" variant="danger" data-testid="bulk-delete" @click="confirming = true">{{ t('support.bulk.deleteChosen', { n: picked.length }, picked.length) }}</AppButton>
+      </div>
+      <BulkDeleteShops v-else :ids="picked" @deleted="shopsDeleted" @cancel="confirming = false" />
+    </div>
 
     <ShopDrawer v-if="opened" :shop="opened" :general-on="generalOn" @close="setQuery({ shop: null })" @changed="replaceShop" @deleted="shopDeleted" />
   </section>

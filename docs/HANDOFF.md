@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-13 — Admin: delete several shops, and duplicate shops
+
+- **Owner's word:** "allow admin to select multiple stores to delete. and trigger duplicate shops for admins to see".
+- **How:** migration `20261219000200_admin_bulk_delete_and_duplicates.sql`: `rpc_admin_delete_shops(ids, count, reason, op)` (superadmin, at most 50, typed count must equal the number of distinct ids) calls `rpc_admin_delete_shop` per shop with an operation id derived from the batch id (`md5(op:id)`), so a repeat returns the first answer and every shop keeps its own audit row; `rpc_admin_duplicate_shops()` groups shops by `created_by` and the name lower-cased with spaces collapsed, 100 groups at most, with entry counts. Console: **Select** on the shop list (`ShopsPanel.vue`, `BulkDeleteShops.vue`) and a notice with **Review** (`DuplicateShops.vue`); the copy with the most entries (then the oldest) is marked Keep and never ticked; empty copies are ticked.
+- **Why the count, not the names:** typing 20 names is not a check anyone would do well; the count plus the visible ticked list is.
+- **Bug found and fixed:** `rpc_admin_delete_shop` compared the typed name (trimmed, cleaned) with the stored name as it was, so a shop saved with a trailing space could never be deleted; it now cleans both. `DeleteShop.vue` trims both too.
+- **Trade-off:** a batch is all or nothing: if one shop fails, none is deleted and the admin sees the error.
+
 ## 2026-12-13 — Plus tools work as soon as a shop has Plus
 
 - **Owner's word:** "when a shop has plus there is no need to click to go to plus feature. it should automatically reflect and useful." Asked how far: "Everything on for Plus" (chosen knowing that while payments are off every shop has Plus).

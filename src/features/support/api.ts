@@ -261,6 +261,32 @@ export const deleteShop = (businessId: string, name: string, reason: string, cli
     p_client_operation_id: clientOperationId,
   })
 
+/** Superadmin only. Several shops at once: the admin types how many they chose. One operation id for the batch. */
+export const deleteShops = (businessIds: string[], count: number, reason: string, clientOperationId: string) =>
+  callRpc<{ deleted: number; missing: number }>('rpc_admin_delete_shops', {
+    p_business_ids: businessIds,
+    p_count: count,
+    p_reason: reason,
+    p_client_operation_id: clientOperationId,
+  })
+
+export interface DuplicateShop {
+  id: string
+  name: string
+  business_type: string
+  status: string
+  created_at: string
+  entries: number
+  last_entry_date: string | null
+}
+export interface DuplicateGroup {
+  owner_email: string | null
+  shops: DuplicateShop[]
+}
+
+/** Shops with the same owner and the same name. Refused for an admin limited to their own shops. */
+export const duplicateShops = () => callRpc<DuplicateGroup[]>('rpc_admin_duplicate_shops', {})
+
 /** Needs the edit_shops right. Only the kind changes; categories and entries stay as they are. */
 export const setShopType = (businessId: string, businessType: string, reason: string, clientOperationId: string) =>
   callRpc<{ id: string; business_type: string }>('rpc_admin_set_business_type', {

@@ -910,6 +910,23 @@
       "hint": "The lists and entries already saved stay as they are.",
       "save": "Save kind",
       "fillBoth": "Choose a different kind and give a reason."
+    },
+    "bulk": {
+      "select": "Select",
+      "chosen": "{n} shop chosen | {n} shops chosen",
+      "deleteChosen": "Delete {n} shop | Delete {n} shops",
+      "warning": "This removes {n} shop and its books for good. The people keep their accounts. | This removes {n} shops and their books for good. The people keep their accounts.",
+      "typeCount": "Type {n} to confirm",
+      "confirm": "Delete this shop | Delete these {n} shops",
+      "fillBoth": "Type the number of shops and give a reason.",
+      "done": "{n} shop was deleted. | {n} shops were deleted."
+    },
+    "dupes": {
+      "notice": "{n} shop looks like a copy of another shop by the same owner. | {n} shops look like copies of another shop by the same owner.",
+      "review": "Review",
+      "hide": "Hide",
+      "keep": "Keep",
+      "entries": "No entries | 1 entry | {n} entries"
     }
   },
   "home": {

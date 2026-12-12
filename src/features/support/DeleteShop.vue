@@ -22,7 +22,7 @@ const reason = ref('')
 const busy = ref(false)
 const error = ref<string | null>(null)
 const operationId = ref(crypto.randomUUID())
-const matches = computed(() => typed.value.trim() === props.shop.name)
+const matches = computed(() => typed.value.trim() === props.shop.name.trim())
 
 function start() {
   open.value = true

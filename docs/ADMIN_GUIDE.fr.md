@@ -123,6 +123,11 @@ Toute boutique qui a Azaria Plus a tous les outils Plus, affichés sur son accue
 
 La boutique et son cahier sont partis pour de bon. Les personnes gardent leur compte. La suppression est enregistrée avec votre nom, le nom de la boutique et votre raison. Ensuite, un compte qui ne possédait que cette boutique peut être supprimé si rien d'autre, dans le cahier d'une autre boutique, ne le nomme.
 
+## Supprimer plusieurs boutiques, et les copies (pour le superadministrateur)
+
+- **Plusieurs à la fois :** dans **Boutiques**, touchez **Choisir** à côté du nombre de boutiques. Un geste sur une boutique la coche. Touchez **Supprimer N boutiques** en bas, tapez le nombre de boutiques choisies et une raison. Chaque boutique est supprimée et enregistrée comme une suppression seule. 50 au plus à la fois. Un second geste ne fait rien.
+- **Copies :** quand une personne a créé deux boutiques ou plus avec le même nom (majuscules et espaces ignorés), un avis en haut de **Boutiques** le signale. Touchez **Voir** pour chaque groupe et ses écritures. La boutique qui a le plus d'écritures est marquée **Garder** ; les copies sans écriture sont déjà cochées. Décochez celles à garder, puis supprimez. Tous les admins voient l'avis ; seul un superadministrateur peut supprimer.
+
 ## Supprimer un compte (pour le superadministrateur)
 
 1. Ouvrez la **Console d'administration**, puis **Comptes**. Cherchez l'e-mail, ou touchez **Pas encore de boutique**.

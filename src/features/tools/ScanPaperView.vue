@@ -257,6 +257,8 @@ async function save() {
       capture="environment"
       class="sr-only"
       data-testid="paper-file"
+      :aria-label="t('tools.paper.takePhoto')"
+      tabindex="-1"
       @change="onFile"
     />
 

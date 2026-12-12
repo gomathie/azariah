@@ -131,6 +131,71 @@ test('a superadmin deletes a shop after typing its name and a reason, and a seco
   await expect(page.getByTestId('shop-count')).toHaveText('0 shops')
 })
 
+/** Run SQL on the LOCAL database and return the first column of each row. */
+function localRows(sql: string): string[] {
+  return execFileSync('docker', ['exec', DB_CONTAINER, 'psql', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1', '-tA', '-c', sql])
+    .toString()
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+}
+
+/** Shops made straight in the local database for this test's own throwaway account. */
+function localShops(email: string, names: string[]): string[] {
+  if (!email.endsWith('@example.test')) throw new Error('only throwaway test accounts')
+  return names.flatMap((name) =>
+    localRows(
+      `insert into public.businesses (name, business_type, country_code, timezone, currency_code, minor_unit, created_by)
+       select '${name.replace(/'/g, "''")}', 'retail', 'GH', 'Africa/Accra', 'GHS', 2, id from auth.users where email = '${email}' returning id`,
+    ).filter((line) => /^[0-9a-f-]{36}$/.test(line)),
+  )
+}
+
+test('a superadmin reviews duplicate shops, deletes the empty copies, and deletes several chosen shops at once', async ({ page }) => {
+  const { email, shop } = await openConsole(page)
+  const copies = localShops(email, [`${shop.toLowerCase()} `, shop.toUpperCase()])
+  await page.goto('/support?section=shops')
+  const dupes = page.getByTestId('duplicates')
+  await dupes.getByRole('button', { name: 'Review' }).click()
+  // Other leftovers in the local database may show here too: only this test's copies stay ticked.
+  const ticked = dupes.locator('input[type=checkbox]:checked')
+  for (let i = (await ticked.count()) - 1; i >= 0; i--) {
+    const row = ticked.nth(i).locator('xpath=ancestor::label[1]')
+    const id = ((await row.getAttribute('data-testid')) ?? '').replace('dupe-', '')
+    if (!copies.includes(id)) await ticked.nth(i).uncheck()
+  }
+  for (const id of copies) await expect(dupes.getByTestId(`dupe-${id}`).getByRole('checkbox')).toBeChecked()
+  await expect(dupes.getByText('Keep').first()).toBeVisible()
+  await dupes.getByTestId('dupes-delete').click()
+  const form = dupes.getByTestId('bulk-delete-form')
+  await form.getByLabel('Type 2 to confirm').fill('2')
+  await form.getByLabel('Why are you deleting it?').fill('duplicate copies')
+  await form.getByRole('button', { name: 'Delete these 2 shops' }).click()
+  await expect(page.getByTestId('shop-deleted')).toContainText('2 shops were deleted.')
+  expect(localRows(`select count(*) from public.businesses where id in ('${copies.join("','")}')`)).toEqual(['0'])
+
+  // Select mode: two more shops for this account, chosen in the list and deleted together.
+  const tag = `Zqe Bulk ${Date.now().toString(36)}`
+  const extra = localShops(email, [`${tag} A`, `${tag} B`])
+  await page.getByLabel('Shop name or owner email').fill(tag)
+  await page.getByRole('button', { name: 'Search' }).click()
+  await expect(page.getByTestId('shop-count')).toHaveText('2 shops')
+  await page.getByTestId('shops-select').click()
+  for (const name of [`${tag} A`, `${tag} B`]) await page.getByRole('button', { name: new RegExp(name) }).filter({ visible: true }).first().click()
+  await expect(page.getByTestId('bulk-bar')).toContainText('2 shops chosen')
+  await page.getByTestId('bulk-delete').click()
+  const bulk = page.getByTestId('bulk-bar').getByTestId('bulk-delete-form')
+  const confirm = bulk.getByRole('button', { name: 'Delete these 2 shops' })
+  await bulk.getByLabel('Type 2 to confirm').fill('3')
+  await expect(confirm).toBeDisabled()
+  await bulk.getByLabel('Type 2 to confirm').fill('2')
+  await bulk.getByLabel('Why are you deleting it?').fill('browser test shops')
+  await confirm.click()
+  await expect(page.getByTestId('shop-deleted')).toContainText('2 shops were deleted.')
+  await expect(page.getByTestId('shop-count')).toHaveText('0 shops')
+  expect(localRows(`select count(*) from public.businesses where id in ('${extra.join("','")}')`)).toEqual(['0'])
+})
+
 test('accounts can be narrowed to those with no shop', async ({ page }) => {
   await openConsole(page)
   await page.goto('/support?section=accounts')

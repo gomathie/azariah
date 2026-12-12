@@ -910,6 +910,23 @@
       "hint": "Nnwuma ne nsɛm a wɔakyerɛw dada no tena hɔ sɛnea ɛte.",
       "save": "Kora su no",
       "fillBoth": "Paw su foforo na ka nea enti."
+    },
+    "bulk": {
+      "select": "Paw",
+      "chosen": "Wɔapaw sotɔɔ {n} | Wɔapaw sotɔɔ {n}",
+      "deleteChosen": "Pepa sotɔɔ {n} | Pepa sotɔɔ {n}",
+      "warning": "Yei bɛpepa sotɔɔ {n} ne ne nkontaa koraa. Nnipa no bɛkora wɔn akawnt. | Yei bɛpepa sotɔɔ {n} ne wɔn nkontaa koraa. Nnipa no bɛkora wɔn akawnt.",
+      "typeCount": "Kyerɛw {n} na fa si so",
+      "confirm": "Pepa sotɔɔ yi | Pepa sotɔɔ {n} yi",
+      "fillBoth": "Kyerɛw sotɔɔ dodoɔ na ka deɛ enti.",
+      "done": "Wɔapepa sotɔɔ {n}. | Wɔapepa sotɔɔ {n}."
+    },
+    "dupes": {
+      "notice": "Sotɔɔ {n} te sɛ wura koro no sotɔɔ foforɔ bi nsɛsoɔ. | Sotɔɔ {n} te sɛ wura koro no sotɔɔ foforɔ bi nsɛsoɔ.",
+      "review": "Hwɛ",
+      "hide": "Fa sie",
+      "keep": "Kora",
+      "entries": "Biribiara nni mu | Nsɛm 1 | Nsɛm {n}"
     }
   },
   "home": {

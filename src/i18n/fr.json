@@ -910,6 +910,23 @@
       "hint": "Les listes et les écritures déjà enregistrées restent telles quelles.",
       "save": "Enregistrer le type",
       "fillBoth": "Choisissez un autre type et donnez une raison."
+    },
+    "bulk": {
+      "select": "Choisir",
+      "chosen": "{n} boutique choisie | {n} boutiques choisies",
+      "deleteChosen": "Supprimer {n} boutique | Supprimer {n} boutiques",
+      "warning": "Cela supprime {n} boutique et ses comptes pour de bon. Les personnes gardent leur compte. | Cela supprime {n} boutiques et leurs comptes pour de bon. Les personnes gardent leur compte.",
+      "typeCount": "Tapez {n} pour confirmer",
+      "confirm": "Supprimer cette boutique | Supprimer ces {n} boutiques",
+      "fillBoth": "Tapez le nombre de boutiques et donnez une raison.",
+      "done": "{n} boutique a été supprimée. | {n} boutiques ont été supprimées."
+    },
+    "dupes": {
+      "notice": "{n} boutique ressemble à une copie d’une autre boutique du même propriétaire. | {n} boutiques ressemblent à des copies d’une autre boutique du même propriétaire.",
+      "review": "Voir",
+      "hide": "Masquer",
+      "keep": "Garder",
+      "entries": "Aucune écriture | 1 écriture | {n} écritures"
     }
   },
   "home": {
