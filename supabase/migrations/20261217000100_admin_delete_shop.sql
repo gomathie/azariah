@@ -56,7 +56,9 @@ begin
   -- Shares owed to an account manager point at the shop and at the payment with RESTRICT.
   delete from public.commissions where business_id = p_business_id;
 
-  -- Photos are in Storage, not in a table that cascades from the shop.
+  -- Photos are in Storage, not in a table that cascades from the shop. Direct deletes are
+  -- refused unless this setting is on for the current statement.
+  perform set_config('storage.allow_delete_query', 'true', true);
   delete from storage.objects
    where bucket_id = 'papers'
      and name like p_business_id::text || '/%';

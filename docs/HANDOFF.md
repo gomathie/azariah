@@ -3,12 +3,22 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-12 — Admin can delete a shop, change its kind, and a second tap saves once
+
+- **Owner's word:** "admins should be able to delete shops", "admin should also be able to change business type for a shop", and "also allow idenpotency on button to prevent duplications".
+- **Delete a shop:** superadmin only, matching account deletion. The admin types the shop name again and gives a reason. `rpc_admin_delete_shop` deletes commissions first (RESTRICT), then paper photos, then the shop. People keep their accounts. Audited as `shop.deleted` with no shop id so the trail stays. The stored operation result is also kept with no shop id, so a retry still finds it after the shop is gone.
+- **Change kind:** an admin with `edit_shops`, for a shop they may see. Five set-up kinds only. Only `businesses.business_type` changes; starter categories and saved entries stay, so a later correction never rewrites the books. The owner still cannot change the kind on the shop's own screens.
+- **One save per tap:** Delete shop, Change kind and Delete account keep one `p_client_operation_id` for the open form, ignore a second submit while busy, and the database returns the first answer for a repeated id. Shop-panel actions that write (open, payments, Plus, suspend, assign, early-feature switches) also ignore a second tap while one is in flight.
+- **Trade-off:** deleting a shop cannot be undone from the console. Changing the kind does not add the new kind's starter categories.
+- **Verification:** SQL `0036`, `0039`, `0040`; unit `ShopDrawer.spec.ts`; Playwright admin console kind change and shop delete. Migrations stay local until a dry run and the owner's go-ahead.
+- **Rollback:** revert the three migrations and the console controls. Do not push them without the owner's word.
+
 ## 2026-12-12 — Basic shop logos & Pharmacy template + gated batch/expiry management (ADR-016)
 
 - **Owner's word:** 2026-12-06 ("Initially I thought that businesses adding their logos to show on their invoices and receipts should be in plus. But let's move it to basic version for everyone to be able to do that") and 2026-12-08 ("add pharmacy... when someone selects pharmacy they get the template at once... won't go away from the core product, hide it under a premium pricing").
 - **How — Basic branding:** Migration `20261218000100_basic_branding_and_pharmacy_type.sql` removes the `assert_feature(..., 'branding')` gate from `rpc_get_branding`, `rpc_save_branding`, and `document_branding`, exposing **Your name on your receipts** in `BusinessSettingsView.vue` (`shop-branding` row). Hiding `"Made with Azaria"` (`hide_footer`) remains gated by `has_plus` in SQL and UI so basic users get their own logo while Azaria keeps word-of-mouth branding.
 - **How — Pharmacy:** Migration `20261218000100` adds `'pharmacy'` to `businesses_business_type_check` and `create_business_core` (seeding pharmacy sale/expense/stock categories). Migration `20261218000200_pharmacy_management.sql` adds `'pharmacy'` to `early_features()`, extends `stock_items` (`generic_name`, `unit_label`, `pack_size`), adds `stock_batches` (derived balance, never stored), extends `stock_movements` (`batch_id`, `'expired'`), adds `transactions.prescription_ref`, drops the 11-arg `rpc_create_sale_with_items` in favour of a backward-compatible 12-arg version performing FEFO deduction (`expiry_date >= shop_today` earliest first), and updates `return_stock_on_reversal()` to restore exact `batch_id` rows. UI lives in `PharmacyView.vue`, `StockView.vue`, `SaleItems.vue`, `AddSaleView.vue`, and `TransactionDetailView.vue`.
-- **Trade-off:** Migrations and SQL tests (`0039`, `0040`, updated `0034`) plus `e2e/pharmacy.spec.ts` are verified statically and via CI (local Windows environment lacked Docker/Supabase runtime).
+- **Trade-off:** Migrations and SQL tests (`0041`, `0042`, `0043`, updated `0034`) plus `e2e/pharmacy.spec.ts` are verified statically and via CI (local Windows environment lacked Docker/Supabase runtime).
 - **Rollback:** Revert the branch before merging to `develop`; drop `20261218000200` and `20261218000100` if applied locally.
 
 ## 2026-12-06 — Install is a pop-up on Home; slow-connection tests; admin lists reload after a change

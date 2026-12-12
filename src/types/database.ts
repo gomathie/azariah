@@ -3,25 +3,7 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   
-  "graphql_public": {
-          Tables: {
-            [_ in never]: never
-          }
-          Views: {
-            [_ in never]: never
-          }
-          Functions: {
-            "graphql":
-{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
-                           }
-          }
-          Enums: {
-            [_ in never]: never
-          }
-          CompositeTypes: {
-            [_ in never]: never
-          }
-        },"public": {
+  "public": {
           Tables: {
             "account_manager_settings": {
                   Row: {
@@ -1369,6 +1351,9 @@ isOneToOne: true
               "amount_minor": number,"business_date": string,"contact_id": string,"description": string,"left_minor": number
             }[]
                            },
+"papers_business_id":
+{ Args: { "p_name": string }; Returns: string
+                           },
 "person_label":
 { Args: { "p_user_id": string }; Returns: string
                            },
@@ -1421,7 +1406,10 @@ isOneToOne: true
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "rpc_admin_delete_account":
-{ Args: { "p_email": string,"p_reason": string,"p_user_id": string }; Returns: Json
+{ Args: { "p_client_operation_id"?: string,"p_email": string,"p_reason": string,"p_user_id": string }; Returns: Json
+                           },
+"rpc_admin_delete_shop":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_name": string,"p_reason": string }; Returns: Json
                            },
 "rpc_admin_list_account_managers":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -1488,6 +1476,9 @@ isOneToOne: true
 "rpc_admin_set_business_status":
 { Args: { "p_business_id": string,"p_reason": string,"p_status": string }; Returns: Json
                            },
+"rpc_admin_set_business_type":
+{ Args: { "p_business_id": string,"p_business_type": string,"p_client_operation_id": string,"p_reason": string }; Returns: Json
+                           },
 "rpc_admin_set_discount_code_active":
 { Args: { "p_active": boolean,"p_id": string }; Returns: Json
                            },
@@ -1526,6 +1517,9 @@ isOneToOne: true
                            },
 "rpc_collect_list":
 { Args: { "p_business_id": string }; Returns: Json
+                           },
+"rpc_create_attachment":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_mime_type": string,"p_size_bytes": number,"p_transaction_id"?: string }; Returns: Json
                            },
 "rpc_create_business_and_owner":
 { Args: { "p_business_type": string,"p_client_operation_id": string,"p_country_code": string,"p_currency_code": string,"p_heard_from"?: string,"p_name": string,"p_referral_code"?: string,"p_referral_source"?: string,"p_timezone": string }; Returns: Json
@@ -1571,6 +1565,12 @@ isOneToOne: true
                            },
 "rpc_issue_document":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_kind": string,"p_transaction_id": string }; Returns: Json
+                           },
+"rpc_link_attachment":
+{ Args: { "p_attachment_id": string,"p_business_id": string,"p_client_operation_id": string,"p_transaction_id": string }; Returns: Json
+                           },
+"rpc_list_attachments":
+{ Args: { "p_business_id": string,"p_transaction_id": string }; Returns: Json
                            },
 "rpc_list_loans":
 { Args: { "p_business_id": string }; Returns: Json
@@ -1847,11 +1847,7 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "graphql_public": {
-          Enums: {
-            
-          }
-        },"public": {
+  "public": {
           Enums: {
             "account_type": ["cash", "mobile_money", "bank", "other", "cheque"],"business_role": ["owner", "manager", "staff", "viewer"],"category_kind": ["sale", "operating_expense", "stock_purchase"],"membership_status": ["active", "invited", "removed"],"transaction_kind": ["sale", "collection", "expense", "stock_purchase", "transfer", "owner_contribution", "owner_withdrawal", "opening_balance", "reversal", "loan_received", "loan_repayment", "deposit_received", "deposit_used"],"transaction_status": ["posted", "reversed"]
           }

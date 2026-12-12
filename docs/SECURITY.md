@@ -88,7 +88,7 @@ Since 2026-12-12 a superadmin can delete a shop from the Admin console (`rpc_adm
 
 - Superadmin only (`assert_super_admin`); no right can be handed out for it.
 - The admin types the shop name again and gives a reason. The database checks both.
-- The shop row is deleted. Tables that belong to the shop cascade. `commissions` is deleted first because it does not cascade. Paper photos in the private bucket `papers` are deleted too.
+- The shop row is deleted. Tables that belong to the shop cascade. `commissions` is deleted first because it does not cascade. Paper photos in the private bucket `papers` are deleted too, after the function turns on Storage's delete switch for that statement.
 - People who belonged to the shop keep their accounts.
 - Audited as `shop.deleted` with the name and the reason. The audit row has no shop id, so it stays after the shop is gone.
 - The screen sends `p_client_operation_id`. The stored result has no shop id, so a repeat still finds it after the shop is gone.
