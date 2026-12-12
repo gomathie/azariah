@@ -3,6 +3,16 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-12 — Admin can delete a shop, change its kind, and a second tap saves once
+
+- **Owner's word:** "admins should be able to delete shops", "admin should also be able to change business type for a shop", and "also allow idenpotency on button to prevent duplications".
+- **Delete a shop:** superadmin only, matching account deletion. The admin types the shop name again and gives a reason. `rpc_admin_delete_shop` deletes commissions first (RESTRICT), then paper photos, then the shop. People keep their accounts. Audited as `shop.deleted` with no shop id so the trail stays. The stored operation result is also kept with no shop id, so a retry still finds it after the shop is gone.
+- **Change kind:** an admin with `edit_shops`, for a shop they may see. Five set-up kinds only. Only `businesses.business_type` changes; starter categories and saved entries stay, so a later correction never rewrites the books. The owner still cannot change the kind on the shop's own screens.
+- **One save per tap:** Delete shop, Change kind and Delete account keep one `p_client_operation_id` for the open form, ignore a second submit while busy, and the database returns the first answer for a repeated id. Shop-panel actions that write (open, payments, Plus, suspend, assign, early-feature switches) also ignore a second tap while one is in flight.
+- **Trade-off:** deleting a shop cannot be undone from the console. Changing the kind does not add the new kind's starter categories.
+- **Verification:** SQL `0036`, `0039`, `0040`; unit `ShopDrawer.spec.ts`; Playwright admin console kind change and shop delete. Migrations stay local until a dry run and the owner's go-ahead.
+- **Rollback:** revert the three migrations and the console controls. Do not push them without the owner's word.
+
 ## 2026-12-06 — Install is a pop-up on Home; slow-connection tests; admin lists reload after a change
 
 - **Owner's word:** "instead of install from the profile change it to a pop up if not already installed to make it easier", and "add slow connection tests for payment, invoice, day count and customer forms".
