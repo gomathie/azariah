@@ -6,11 +6,15 @@ import { useBusinessStore } from '@/stores/business'
 import type { DirectoryShopRow } from '../api'
 import ShopDrawer from '../ShopDrawer.vue'
 
-const calls = vi.hoisted(() => ({ list: [] as { name: string; params: Record<string, unknown> }[] }))
+const calls = vi.hoisted(() => ({
+  list: [] as { name: string; params: Record<string, unknown> }[],
+  hold: null as Promise<void> | null,
+}))
 vi.mock('@/lib/supabase/rpc', async (original) => ({
   ...(await original<typeof import('@/lib/supabase/rpc')>()),
   callRpc: async (name: string, params: Record<string, unknown>) => {
     calls.list.push({ name, params })
+    if (calls.hold) await calls.hold
     if (name === 'rpc_admin_set_business_type') return { id: params.p_business_id, business_type: params.p_business_type }
     return null
   },
@@ -40,6 +44,7 @@ describe('Azaria Plus for one shop, in the shop panel', () => {
   beforeEach(() => {
     i18n.global.locale.value = 'en'
     calls.list = []
+    calls.hold = null
   })
 
   it('needs_the_right: an admin without the plus right sees no control', async () => {
@@ -77,11 +82,18 @@ describe('Azaria Plus for one shop, in the shop panel', () => {
     expect(calls.list.some((c) => c.name === 'rpc_admin_set_business_type')).toBe(false)
     await form.find('select').setValue('salon')
     await form.find('input').setValue('Wrong kind at set-up')
-    await form.trigger('submit')
-    await form.trigger('submit')
+    let release: () => void = () => undefined
+    calls.hold = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const first = form.trigger('submit')
+    const second = form.trigger('submit')
     await flushPromises()
     const sent = calls.list.filter((c) => c.name === 'rpc_admin_set_business_type')
     expect(sent).toHaveLength(1)
+    release()
+    await Promise.all([first, second])
+    await flushPromises()
     expect(sent[0]?.params).toMatchObject({
       p_business_id: 'shop-1',
       p_business_type: 'salon',
