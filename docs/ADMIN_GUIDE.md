@@ -103,6 +103,10 @@ An admin with the right **Switch Azaria Plus on or off for a shop** sees **Azari
 - The shop sees "On, from the Azaria team" or "Switched off by the Azaria team" on its Azaria Plus screen, and is offered nothing to pay while the switch is set.
 - Every change is kept with your name and the reason. Switching Plus on records no payment and earns no account manager a share.
 
+## A second shop for one person
+
+An account can set up one shop. It may set up more when one of the shops it owns has paid Plus time, Plus switched on by you (**Azaria Plus for this shop**), or the early feature **All your shops** switched on. Payments being off for everyone does not count. The database refuses a second shop otherwise (`AZ_SHOP_LIMIT`). Shops that already exist are not touched.
+
 ## Early features for one shop
 
 Nine tools are built but hidden. A shop sees a tool only when you switch it on for that shop. The ninth is **Scan a paper** (attach a photo or scan into a draft the shop confirms before saving). Printed slips are read on the phone. Handwriting uses a cloud reader only after the owner has set the Google Vision key on the Edge Functions; without that key the shop types the figures.

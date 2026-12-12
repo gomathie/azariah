@@ -142,6 +142,10 @@ Azaria Plus adds three things:
 
 The Azaria Plus screen shows what you get, lets you **try it free** with no payment, and shows the price. While Azaria is free for everyone, you already have Plus and nothing asks you to pay.
 
+### A second shop or branch
+
+Each account can set up one shop. To set up another shop or a branch, your shop needs Azaria Plus that you paid for, or Plus or **All your shops** switched on by the Azaria team. If you open the set-up screen without that, it tells you so and offers **See Azaria Plus**. The free time while Azaria is free for everyone does not count for this.
+
 ## Plus tools
 
 The Azaria team is trying some extra tools with a few shops. If one is switched on for your shop, **Plus tools** appears on Home and in Settings. If you do not see it, nothing is missing: your shop does not have a tool yet.

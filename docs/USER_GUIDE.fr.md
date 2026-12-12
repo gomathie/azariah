@@ -142,6 +142,10 @@ Azaria Plus ajoute trois choses :
 
 L'écran Azaria Plus montre ce que vous obtenez, vous laisse **essayer gratuitement** sans paiement, et affiche le prix. Tant qu'Azaria est gratuit pour tout le monde, vous avez déjà Plus et rien ne vous demande de payer.
 
+### Une deuxième boutique ou une succursale
+
+Chaque compte peut créer une boutique. Pour en créer une autre ou une succursale, votre boutique doit avoir Azaria Plus payé, ou Plus ou **Toutes vos boutiques** activé par l'équipe Azaria. Sinon, l'écran de création vous le dit et propose **Voir Azaria Plus**. La période gratuite pour tous ne compte pas ici.
+
 ## Outils Plus
 
 L'équipe Azaria essaie quelques outils en plus avec un petit nombre de boutiques. Si un outil est activé pour votre boutique, **Outils Plus** apparaît sur l'accueil et dans Paramètres. Si vous ne le voyez pas, rien ne manque : votre boutique n'a pas encore d'outil.

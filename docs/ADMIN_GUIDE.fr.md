@@ -103,6 +103,10 @@ Un admin qui a le droit **Activer ou désactiver Azaria Plus pour une boutique**
 - La boutique voit « Activé par l'équipe Azaria » ou « Désactivé par l'équipe Azaria » sur son écran Azaria Plus, et rien ne lui est proposé à payer tant que le réglage est en place.
 - Chaque changement est gardé avec votre nom et la raison. Activer Plus n'enregistre aucun paiement et ne rapporte aucune part à un chargé de comptes.
 
+## Une deuxième boutique pour une personne
+
+Un compte peut créer une boutique. Il peut en créer d'autres quand l'une de ses boutiques a du temps Plus payé, Plus activé par vous (**Azaria Plus pour cette boutique**), ou la nouveauté **Toutes vos boutiques** activée. Les paiements désactivés pour tous ne comptent pas. Sinon, la base de données refuse la deuxième boutique (`AZ_SHOP_LIMIT`). Les boutiques existantes ne changent pas.
+
 ## Nouveautés pour une boutique
 
 Neuf outils sont construits mais cachés. Une boutique ne voit un outil que si vous l'activez pour elle. Le neuvième est **Scanner un papier** (joindre une photo ou scanner en brouillon que la boutique confirme avant d’enregistrer). Les reçus imprimés sont lus sur le téléphone. L’écriture à la main n’utilise le lecteur dans le nuage que lorsque le propriétaire a posé la clé Google Vision sur les fonctions Edge ; sans cette clé, la boutique tape les chiffres.

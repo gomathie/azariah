@@ -167,3 +167,11 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
 - **Pharmacy business type (`pharmacy`).** Selecting **Pharmacy / chemist** at set-up seeds pharmacy categories (`Prescriptions`, `Over-the-counter (OTC)`, `Supplements and vitamins`, `Medical supplies`, `Cold chain and storage`, `Licensing and regulatory`, `Medicines and pharmaceuticals`) directly inside `create_business_core`.
 - **Gated pharmacy management (`pharmacy` early feature, ADR-015).** Deeper pharmacy workflows (batch & expiry tracking in `stock_batches`, pack-to-unit receiving, generic-name search, FEFO auto-deduction in `rpc_create_sale_with_items`, expired write-offs via `kind = 'expired'`, and optional `prescription_ref` on sales) stay gated by `has_feature(p_business_id, 'pharmacy')`.
 - **Core bookkeeping untouched.** Balances on batches and shelf items remain derived from `stock_movements` (ADR-003). A sale is never blocked by batch/stock counts, and reversing a sale restores exact batches. Clinical medical records, EMR charts, and per-item selling prices are ruled out to stay focused on small-business bookkeeping.
+
+## ADR-017 One shop per account unless Plus or the team allows more
+
+- **Decision (owner, 2026-12-13):** "when someone creates an account they should be able to create only one shop. They can create an additional shop or branch only when they are on subscribed Plus, or it has been turned on for them by an admin."
+- **Rule:** `create_business_core` refuses a new shop with `AZ_SHOP_LIMIT` when the person already owns an active shop, unless one of their owned shops has a running paid Plus period (`plus_until + billing_grace()`), the team Plus switch on (`plus_switch`), or the early feature `branches` on. `may_add_shop` is closed to API roles; the app asks `rpc_shop_allowance()`.
+- **Payments-off Plus does not count.** While payments are off every shop has Plus (ADR-010); counting that would make the rule empty.
+- **Existing shops are untouched.** People who own two or more shops today keep them; they only cannot add another without the allowance.
+- **Replays are safe:** the check sits after the operation-id replay, so repeating the first shop's request returns that shop.

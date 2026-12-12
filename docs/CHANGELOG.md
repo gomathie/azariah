@@ -19,6 +19,7 @@
 
 ### Added
 
+- **One shop per account.** A new account can set up one shop. To add a second shop or a branch, that shop needs Azaria Plus (paid, or switched on by the Azaria team), or the team switches on **All your shops** for it. The set-up screen says so instead of showing the form. Shops you already have are not touched.
 - **Shop logo and receipt colour for everyone.** Any shop owner or manager can now upload their business logo and choose a colour for invoices and receipts under **Shop details** without needing Azaria Plus. Hiding the Azaria footer stays in Plus.
 - **Pharmacy template and Pharmacy management.** Choosing **Pharmacy / chemist** when setting up a shop now seeds pharmacy sales, expense, and stock categories at once. For shops with the gated **Pharmacy & expiry** Plus tool switched on, Azaria also tracks batches, expiry dates (selling earliest expiry first), pack-to-unit receiving, generic name search, expired write-offs, and optional prescription references on sales.
 - **Easy spending.** With easy mode on, spending uses the same number pad and pictures as a sale: what kind, which account, then Save.

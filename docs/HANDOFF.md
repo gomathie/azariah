@@ -3,6 +3,16 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-13 — One shop per account; other branches brought into develop
+
+- **Owner's word:** "they should be able to create only one shop. They can create an additional shop or branch only when they are on subscribed Plus, or it has been turned on for them by an admin." ADR-017.
+- **How:** migration `20261218000500_one_shop_per_account.sql` adds `may_add_shop` (closed) and `rpc_shop_allowance` (signed-in), and patches `create_business_core` before the insert, after input checks and the replay. The set-up screen asks `rpc_shop_allowance` and shows a short note with **See Azaria Plus** instead of the form.
+- **Why payments-off Plus does not count:** every shop has Plus while payments are off, so counting it would let everyone add shops.
+- **Merge of `fix/mobile-admin-tabs-scrollbar`** (basic branding, pharmacy, integrations): its migrations clashed in number with develop's `20261217000100` to `000300` and were renamed to `20261218000100` to `000300`; tests to `0041` to `0043`. `20261218000400` lets the team change a shop's kind to pharmacy. Two pharmacy browser tests that had never run were fixed.
+- **Not merged:** `receipt` (public made-up receipts; see 2026-12-01).
+- **Trade-off:** someone with two shops today keeps both. A shop whose paid Plus ends keeps the shops it made, but cannot add more.
+- **Rollback:** a migration that restores `create_business_core` without the check; drop `rpc_shop_allowance` after the app stops calling it.
+
 ## 2026-12-12 — Admin can delete a shop, change its kind, and a second tap saves once
 
 - **Owner's word:** "admins should be able to delete shops", "admin should also be able to change business type for a shop", and "also allow idenpotency on button to prevent duplications".
