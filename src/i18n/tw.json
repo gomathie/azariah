@@ -875,6 +875,22 @@
       "confirm": "Yi akawnt yi fi hɔ",
       "fillBoth": "Kyerɛw email no pɛpɛɛpɛ na ka nea enti.",
       "done": "Wɔayi {email} afi hɔ."
+    },
+    "deleteShop": {
+      "action": "Yi sotɔɔ no fi hɔ",
+      "warning": "Yei yi sotɔɔ no ne ne nwoma fi hɔ koraa. Nnipa no kora wɔn akawnt.",
+      "typeName": "Kyerɛw {name} fa si so dua",
+      "reason": "Adɛn nti na woreyi afi hɔ?",
+      "confirm": "Yi sotɔɔ yi fi hɔ",
+      "fillBoth": "Kyerɛw sotɔɔ din no pɛpɛɛpɛ na ka nea enti.",
+      "done": "Wɔayi {name} afi hɔ."
+    },
+    "changeKind": {
+      "action": "Sesa sotɔɔ no su",
+      "kind": "Sotɔɔ no su",
+      "hint": "Nnwuma ne nsɛm a wɔakyerɛw dada no tena hɔ sɛnea ɛte.",
+      "save": "Kora su no",
+      "fillBoth": "Paw su foforo na ka nea enti."
     }
   },
   "home": {

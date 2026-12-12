@@ -875,6 +875,22 @@
       "confirm": "Delete this account",
       "fillBoth": "Type the email exactly and give a reason.",
       "done": "{email} was deleted."
+    },
+    "deleteShop": {
+      "action": "Delete shop",
+      "warning": "This removes the shop and its books for good. The people keep their accounts.",
+      "typeName": "Type {name} to confirm",
+      "reason": "Why are you deleting it?",
+      "confirm": "Delete this shop",
+      "fillBoth": "Type the shop name exactly and give a reason.",
+      "done": "{name} was deleted."
+    },
+    "changeKind": {
+      "action": "Change kind of shop",
+      "kind": "Kind of shop",
+      "hint": "The lists and entries already saved stay as they are.",
+      "save": "Save kind",
+      "fillBoth": "Choose a different kind and give a reason."
     }
   },
   "home": {

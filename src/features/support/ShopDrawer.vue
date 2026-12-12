@@ -25,6 +25,7 @@ import {
   type PaymentsMode,
   type ShopReferral,
 } from '@/features/support/api'
+import ChangeShopType from '@/features/support/ChangeShopType.vue'
 import DeleteShop from '@/features/support/DeleteShop.vue'
 import ShopFeatures from '@/features/support/ShopFeatures.vue'
 import StatusPill from '@/features/support/ui/StatusPill.vue'
@@ -63,6 +64,7 @@ const kindKnown = ['retail', 'food', 'services', 'salon', 'other']
 const kind = computed(() => (kindKnown.includes(props.shop.business_type) ? t(`onboarding.types.${props.shop.business_type}`) : props.shop.business_type))
 
 async function open(edit: boolean) {
+  if (busy.value) return
   busy.value = edit ? 'edit' : 'open'
   error.value = null
   try {
@@ -76,7 +78,8 @@ async function open(edit: boolean) {
 }
 
 async function changePayments(mode: PaymentsMode) {
-  if (mode === (props.shop.payments_mode ?? 'default')) return
+  if (busy.value || mode === (props.shop.payments_mode ?? 'default')) return
+  busy.value = 'payments'
   error.value = null
   notice.value = null
   try {
@@ -85,6 +88,8 @@ async function changePayments(mode: PaymentsMode) {
     notice.value = t('support.shopPaymentsSaved', { name: props.shop.name })
   } catch (e) {
     error.value = message(e)
+  } finally {
+    busy.value = null
   }
 }
 
@@ -95,6 +100,7 @@ const plusReason = ref('')
 const plusError = ref<string | null>(null)
 
 async function savePlus(mode: PaymentsMode) {
+  if (busy.value) return
   plusError.value = null
   if (mode !== 'default' && plusReason.value.trim().length < 3) {
     plusError.value = t('support.reasonNeeded')
@@ -117,6 +123,7 @@ async function savePlus(mode: PaymentsMode) {
 }
 
 async function confirmStatus() {
+  if (busy.value) return
   reasonError.value = null
   if (reason.value.trim().length < 3) {
     reasonError.value = t('support.reasonNeeded')
@@ -170,6 +177,7 @@ function startAssign() {
 }
 
 async function saveAssign() {
+  if (busy.value) return
   assignError.value = null
   const percent = parsePercent(pickRate.value)
   if (percent === undefined) {
@@ -254,6 +262,8 @@ onBeforeUnmount(() => {
         <StatusPill :tone="activity === 'active' ? 'good' : activity === 'quiet' ? 'warn' : 'quiet'">{{ t(`support.activity.${activity}`) }}</StatusPill>
         <StatusPill v-if="hasPlus" tone="good">Plus</StatusPill>
       </div>
+
+      <ChangeShopType v-if="business.can('edit_shops')" :shop="shop" @changed="emit('changed', $event)" />
 
       <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
         <dt class="text-slate-600">{{ t('support.cols.kind') }}</dt>

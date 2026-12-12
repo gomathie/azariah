@@ -875,6 +875,22 @@
       "confirm": "Supprimer ce compte",
       "fillBoth": "Tapez l’e-mail exactement et donnez une raison.",
       "done": "{email} a été supprimé."
+    },
+    "deleteShop": {
+      "action": "Supprimer la boutique",
+      "warning": "La boutique et son cahier sont supprimés pour de bon. Les personnes gardent leur compte.",
+      "typeName": "Tapez {name} pour confirmer",
+      "reason": "Pourquoi la supprimez-vous ?",
+      "confirm": "Supprimer cette boutique",
+      "fillBoth": "Tapez le nom de la boutique exactement et donnez une raison.",
+      "done": "{name} a été supprimée."
+    },
+    "changeKind": {
+      "action": "Changer le type de boutique",
+      "kind": "Type de boutique",
+      "hint": "Les listes et les écritures déjà enregistrées restent telles quelles.",
+      "save": "Enregistrer le type",
+      "fillBoth": "Choisissez un autre type et donnez une raison."
     }
   },
   "home": {

@@ -244,15 +244,30 @@ export async function searchShops(
 export type AccountFilter = 'no_shop' | 'unconfirmed'
 
 /** Superadmin only. The email is typed again by the admin; the database checks it and the reason. */
-export const deleteAccount = (userId: string, email: string, reason: string) =>
-  callRpc<{ id: string; deleted: boolean }>('rpc_admin_delete_account', { p_user_id: userId, p_email: email, p_reason: reason })
+export const deleteAccount = (userId: string, email: string, reason: string, clientOperationId: string) =>
+  callRpc<{ id: string; deleted: boolean }>('rpc_admin_delete_account', {
+    p_user_id: userId,
+    p_email: email,
+    p_reason: reason,
+    p_client_operation_id: clientOperationId,
+  })
 
 /** Superadmin only. The shop name is typed again; the books go with the shop. */
-export const deleteShop = (businessId: string, name: string, reason: string) =>
+export const deleteShop = (businessId: string, name: string, reason: string, clientOperationId: string) =>
   callRpc<{ id: string; deleted: boolean }>('rpc_admin_delete_shop', {
     p_business_id: businessId,
     p_name: name,
     p_reason: reason,
+    p_client_operation_id: clientOperationId,
+  })
+
+/** Needs the edit_shops right. Only the kind changes; categories and entries stay as they are. */
+export const setShopType = (businessId: string, businessType: string, reason: string, clientOperationId: string) =>
+  callRpc<{ id: string; business_type: string }>('rpc_admin_set_business_type', {
+    p_business_id: businessId,
+    p_business_type: businessType,
+    p_reason: reason,
+    p_client_operation_id: clientOperationId,
   })
 
 export async function searchAccounts(

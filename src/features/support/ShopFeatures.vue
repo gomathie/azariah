@@ -26,6 +26,7 @@ onMounted(async () => {
 })
 
 async function toggle(feature: EarlyFeature, next: boolean) {
+  if (busy.value) return
   busy.value = feature
   error.value = null
   try {

@@ -164,6 +164,7 @@ onMounted(() => {
     </div>
 
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
+    <AppAlert v-if="done" kind="success" data-testid="shop-deleted">{{ done }}</AppAlert>
     <p v-if="total !== null" class="text-sm text-slate-600" role="status" data-testid="shop-count">
       {{ t('support.shopCount', { n: total }, total) }}
     </p>
@@ -223,6 +224,6 @@ onMounted(() => {
       {{ t('support.more') }}
     </AppButton>
 
-    <ShopDrawer v-if="opened" :shop="opened" :general-on="generalOn" @close="setQuery({ shop: null })" @changed="replaceShop" />
+    <ShopDrawer v-if="opened" :shop="opened" :general-on="generalOn" @close="setQuery({ shop: null })" @changed="replaceShop" @deleted="shopDeleted" />
   </section>
 </template>

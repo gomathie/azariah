@@ -20,9 +20,16 @@ const typed = ref('')
 const reason = ref('')
 const busy = ref(false)
 const error = ref<string | null>(null)
+const operationId = ref(crypto.randomUUID())
 const matches = computed(() => !!props.account.email && typed.value.trim().toLowerCase() === props.account.email.toLowerCase())
 
+function start() {
+  open.value = true
+  operationId.value = crypto.randomUUID()
+}
+
 function close() {
+  if (busy.value) return
   open.value = false
   typed.value = ''
   reason.value = ''
@@ -30,6 +37,7 @@ function close() {
 }
 
 async function submit() {
+  if (busy.value) return
   if (!matches.value || reason.value.trim().length < 3) {
     error.value = t('support.deleteAccount.fillBoth')
     return
@@ -37,7 +45,7 @@ async function submit() {
   busy.value = true
   error.value = null
   try {
-    await deleteAccount(props.account.id, typed.value.trim(), reason.value.trim())
+    await deleteAccount(props.account.id, typed.value.trim(), reason.value.trim(), operationId.value)
     emit('deleted', props.account.id)
   } catch (e) {
     error.value = t(errorKey(e))
@@ -49,7 +57,7 @@ async function submit() {
 
 <template>
   <div v-if="account.email">
-    <button v-if="!open" type="button" class="text-sm underline text-red-800 min-h-11" data-testid="account-delete" @click="open = true">
+    <button v-if="!open" type="button" class="text-sm underline text-red-800 min-h-11" data-testid="account-delete" @click="start">
       {{ t('support.deleteAccount.action') }}
     </button>
     <form v-else class="mt-2 rounded-xl border border-red-200 bg-red-50 p-3 space-y-3 text-left" data-testid="account-delete-form" @submit.prevent="submit">
@@ -58,8 +66,8 @@ async function submit() {
       <AppInput v-model="reason" :label="t('support.deleteAccount.reason')" :maxlength="240" required />
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
       <div class="flex flex-wrap gap-2">
-        <AppButton type="submit" variant="danger" :loading="busy" :disabled="!matches">{{ t('support.deleteAccount.confirm') }}</AppButton>
-        <AppButton variant="ghost" @click="close">{{ t('app.cancel') }}</AppButton>
+        <AppButton type="submit" variant="danger" :loading="busy" :disabled="!matches || busy">{{ t('support.deleteAccount.confirm') }}</AppButton>
+        <AppButton type="button" variant="ghost" :disabled="busy" @click="close">{{ t('app.cancel') }}</AppButton>
       </div>
     </form>
   </div>
