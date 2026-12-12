@@ -164,6 +164,10 @@ PASS on 2026-12-06, local stack. Playwright full run 110 of 110 on the first pas
 
 PASS on 2026-12-06, local stack. Playwright full run 114 of 114 on the first pass. New: `e2e/share-link.spec.ts`, WhatsApp is handed a real PDF for a receipt and an invoice on a browser that can share files (the share sheet is a stand-in); `e2e/add-sale.spec.ts`, two quick taps with the accounts held back save one sale and one receipt (it fails against the old forms, which saved two). Unit 46 files, 296 tests. Lint, type-check and build. Not tested: a real phone, a real WhatsApp send, iPhone Safari, and slow-load cases for Record payment, invoice, day count and the customer form.
 
+## 2026-12-12: admin deletes a shop, changes its kind, and a second tap saves once
+
+PASS on 2026-12-12, local stack. SQL `0036_admin_delete_account`, `0039_admin_delete_shop` and `0040_admin_set_business_type`: 3 files, 52 tests. Unit `ShopDrawer.spec.ts`: 5 tests, including one held kind-save so a second submit is ignored and one operation id is sent. Playwright `e2e/admin-console.spec.ts` Chromium 5 of 5 against Vite with `VITE_E2E=1` on port 5174. Browser on that server: a shop started as a shop, an admin changed the kind to Salon with a reason, the shop list and Shop details both showed Salon / barber / beauty, and Delete this shop stayed disabled until the typed name matched, then was cancelled. Not run this check: the full SQL suite, the full browser suite, lint, type-check, build, a real phone, and the cloud database. Migrations `20261217000100` to `20261217000400` stay local.
+
 ## 2026-12-12 later: cloud reader when phone reading is unsure
 
 PASS on 2026-12-12. Lint (0 errors), type-check, unit 49 files 307 tests, `npm run build`. Playwright paper spec 1 of 1. Browser: printed TOTAL 45.00 still filled 45.00. A scribble with no real words made the phone reader invent `22`; the draft opened for checking, and the cloud reader is now asked in that unsure case once Vision is on. Cloud Vision itself was not called (no key, local edge runtime off).
