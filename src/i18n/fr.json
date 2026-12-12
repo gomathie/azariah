@@ -549,6 +549,8 @@
     "AZ_NOTHING_TO_USE": "Il n’y a pas d’acompte à utiliser, ou rien n’est dû.",
     "AZ_DEPOSIT_USED": "Un acompte a payé ceci. Annulez d’abord l’entrée « Payé avec l’acompte ».",
     "AZ_FEATURE_OFF": "Cet outil n’est pas activé pour votre boutique.",
+    "AZ_OCR_CLOUD_OFF": "La lecture de l’écriture à la main n’est pas encore activée. Tapez les chiffres vous-même.",
+    "AZ_OCR_UNAVAILABLE": "Azaria n’a pas pu lire cette photo pour le moment. Tapez les chiffres vous-même.",
     "AZ_NAME_TAKEN": "Vous avez déjà un article avec ce nom.",
     "AZ_NOT_ENOUGH_STOCK": "Il ne vous en reste pas autant. Comptez d’abord l’article.",
     "AZ_ACCOUNT_ON_TEAM": "Ce compte fait partie de l’équipe Azaria. Retirez-le d’abord de l’équipe.",
@@ -1208,8 +1210,11 @@
       "paper": "Joignez une photo à une vente ou une dépense, ou scannez un papier en brouillon que vous vérifiez avant d’enregistrer."
     },
     "paper": {
-      "intro": "Prenez une photo d’un reçu ou d’une note manuscrite. Azaria lit ce qu’elle peut sur ce téléphone. Vous vérifiez chaque chiffre, puis vous enregistrez.",
-      "honest": "Azaria lit ce qu’elle peut. Vérifiez chaque chiffre avant d’enregistrer. L’écriture à la main donne souvent peu — c’est normal : tapez les montants vous-même.",
+      "intro": "Prenez une photo d’un reçu ou d’une note manuscrite. Azaria lit les reçus imprimés sur ce téléphone, et l’écriture à la main quand cette lecture est activée. Vous vérifiez chaque chiffre, puis vous enregistrez.",
+      "honest": "Azaria lit ce qu’elle peut. Vérifiez chaque chiffre avant d’enregistrer. Si la photo est pâle ou l’écriture brouillonne, tapez les montants vous-même.",
+      "reading": "Lecture de la photo. Cela peut prendre une minute.",
+      "whatWeRead": "Ce qu’Azaria a lu :",
+      "readCloud": "Azaria a lu ceci avec le lecteur plus fort. Vérifiez chaque chiffre avant d’enregistrer.",
       "takePhoto": "Prendre ou choisir une photo",
       "kind": "De quoi s’agit-il ?",
       "kindSale": "Vente",

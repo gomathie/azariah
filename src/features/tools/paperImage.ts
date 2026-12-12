@@ -3,8 +3,8 @@
  * Returns null when the file is not a JPEG or PNG the browser can read, or stays too big.
  */
 export const PAPER_MAX_BYTES = 5 * 1024 * 1024
-const PAPER_SIDE = 1280
-const JPEG_QUALITY = 0.82
+const PAPER_SIDE = 2000
+const JPEG_QUALITY = 0.88
 
 export interface ShrunkPaper {
   blob: Blob
