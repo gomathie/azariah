@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(16);
+select plan(18);
 
 create schema if not exists tests;
 grant usage on schema tests to anon, authenticated;
@@ -43,17 +43,18 @@ select is((select count(*) from public.transactions where business_id = :'biz'),
 
 -- Who may ------------------------------------------------------------------------------------------------------
 select tests.authenticate(:'owner');
-select throws_like(format($$select public.rpc_admin_delete_shop(%L, 'Zqy Shop', 'Test shop')$$, :'biz'), '%AZ_FORBIDDEN%', 'a shop owner cannot delete a shop from the console');
+select throws_like(format($$select public.rpc_admin_delete_shop(%L, 'Zqy Shop', 'Test shop', gen_random_uuid())$$, :'biz'), '%AZ_FORBIDDEN%', 'a shop owner cannot delete a shop from the console');
 select tests.authenticate(:'admin');
-select throws_like(format($$select public.rpc_admin_delete_shop(%L, 'Zqy Shop', 'Test shop')$$, :'biz'), '%AZ_FORBIDDEN%', 'an admin with every right but not super cannot delete a shop');
+select throws_like(format($$select public.rpc_admin_delete_shop(%L, 'Zqy Shop', 'Test shop', gen_random_uuid())$$, :'biz'), '%AZ_FORBIDDEN%', 'an admin with every right but not super cannot delete a shop');
 select tests.clear_auth();
-select ok(not has_function_privilege('anon', 'public.rpc_admin_delete_shop(uuid, text, text)', 'execute'), 'a visitor cannot call it');
+select ok(not has_function_privilege('anon', 'public.rpc_admin_delete_shop(uuid, text, text, uuid)', 'execute'), 'a visitor cannot call it');
 
 -- What is asked ------------------------------------------------------------------------------------------------
 select tests.authenticate(:'super');
-select throws_like(format($$select public.rpc_admin_delete_shop(%L, 'Other Shop', 'Test shop')$$, :'biz'), '%AZ_INVALID_INPUT%', 'the name typed again must match');
-select throws_like(format($$select public.rpc_admin_delete_shop(%L, 'Zqy Shop', ' ')$$, :'biz'), '%AZ_INVALID_INPUT%', 'a reason is needed');
-select throws_like($$select public.rpc_admin_delete_shop(gen_random_uuid(), 'Nobody', 'Test shop')$$, '%AZ_NOT_FOUND%', 'a shop that does not exist');
+select throws_like(format($$select public.rpc_admin_delete_shop(%L, 'Other Shop', 'Test shop', gen_random_uuid())$$, :'biz'), '%AZ_INVALID_INPUT%', 'the name typed again must match');
+select throws_like(format($$select public.rpc_admin_delete_shop(%L, 'Zqy Shop', ' ', gen_random_uuid())$$, :'biz'), '%AZ_INVALID_INPUT%', 'a reason is needed');
+select throws_like(format($$select public.rpc_admin_delete_shop(%L, 'Zqy Shop', 'Test shop', null)$$, :'biz'), '%AZ_INVALID_INPUT%', 'an operation id is needed');
+select throws_like($$select public.rpc_admin_delete_shop(gen_random_uuid(), 'Nobody', 'Test shop', gen_random_uuid())$$, '%AZ_NOT_FOUND%', 'a shop that does not exist');
 select tests.clear_auth();
 select is((select count(*) from public.businesses where id = :'biz'), 1::bigint, 'a refusal leaves the shop');
 select is((select count(*) from public.transactions where business_id = :'biz'), 1::bigint, 'a refusal leaves the books');
