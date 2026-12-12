@@ -685,6 +685,19 @@
     "adminRemoved": "Removed from the team.",
     "adminYou": "You",
     "adminSelf": "You are a superadmin. Another superadmin must change or remove your entry.",
+    "integrations": "Integrations",
+    "googleVisionTitle": "Google Cloud Vision",
+    "googleVisionAbout": "Reads handwritten notes and faint receipts in Scan a paper when on-phone OCR misses an amount.",
+    "integrationKeyStored": "Saved key ending {hint}.",
+    "integrationKeyLabel": "Google Cloud Vision API key",
+    "integrationKeyKeep": "Leave blank to keep saved key, or paste a new key",
+    "integrationKeyHint": "Stored securely in the database for server-side reading only.",
+    "integrationKeyRequired": "Enter an API key before turning this integration on.",
+    "integrationSaved": "Integration saved.",
+    "integrationEnabled": "Google Cloud Vision turned on.",
+    "integrationDisabled": "Google Cloud Vision turned off.",
+    "integrationCleared": "Saved API key removed and integration turned off.",
+    "integrationClear": "Remove key",
     "rights": {
       "view_shops": "Open shops and look",
       "edit_shops": "Add or change anything in shops",
@@ -725,7 +738,8 @@
       "discounts": "Codes that take money off Azaria Plus.",
       "payments": "Turn payments on or off for everyone, and set the prices.",
       "admins": "Who is on the support team and what each person may do.",
-      "managers": "People who bring shops to Azaria and earn a share when those shops pay."
+      "managers": "People who bring shops to Azaria and earn a share when those shops pay.",
+      "integrations": "Connect external services such as Google Cloud Vision."
     },
     "stats": {
       "on": "ON",
@@ -1269,14 +1283,7 @@
       "removePhoto": "Remove photo",
       "attachHint": "Optional. Needs a connection. Saved with the entry after you tap Save.",
       "attachFailed": "The entry was saved, but the photo could not be attached. Try again from the daybook later.",
-      "attached": "Attached photo",
-      "testKeySummary": "Test Cloud Vision key (temporary)",
-      "testKeyLabel": "Google Cloud Vision API key",
-      "testKeyHint": "Kept only in this browser tab until Cloud Vision is set on Supabase.",
-      "testKeySaved": "Test key ready in this tab.",
-      "testKeyClear": "Clear key",
-      "testKeyRetry": "Re-read photo with this key",
-      "testKeyFailed": "Cloud Vision rejected that test key or request. Type the figures yourself, then save."
+      "attached": "Attached photo"
     },
     "collect": {
       "message": "Hello {name}. You owe {shop} {amount}. Please pay when you can. Thank you.",

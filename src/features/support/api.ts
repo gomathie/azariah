@@ -406,3 +406,30 @@ export function parsePercent(text: string): number | null | undefined {
   const value = Number(clean)
   return value >= 0 && value <= 50 ? value : undefined
 }
+
+export type IntegrationProvider = 'google_vision'
+
+export interface AdminIntegration {
+  provider: IntegrationProvider
+  enabled: boolean
+  has_key: boolean
+  key_hint: string | null
+  updated_at: string | null
+}
+
+/** Platform third-party integrations. Superadmin only; raw API keys are never returned. */
+export const listIntegrations = async () =>
+  (await callRpc<AdminIntegration[] | null>('rpc_admin_list_integrations', {})) ?? []
+
+export const setIntegration = (
+  provider: IntegrationProvider,
+  enabled: boolean,
+  apiKey: string | null = null,
+  clearKey = false,
+) =>
+  callRpc<AdminIntegration>('rpc_admin_set_integration', {
+    p_provider: provider,
+    p_enabled: enabled,
+    p_api_key: apiKey,
+    p_clear_key: clearKey,
+  })

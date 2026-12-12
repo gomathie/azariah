@@ -685,6 +685,19 @@
     "adminRemoved": "Retiré de l’équipe.",
     "adminYou": "Vous",
     "adminSelf": "Vous êtes superadministrateur. Un autre superadministrateur doit modifier ou retirer votre entrée.",
+    "integrations": "Intégrations",
+    "googleVisionTitle": "Google Cloud Vision",
+    "googleVisionAbout": "Lit les notes manuscrites et reçus pâles dans Scanner un papier quand l’OCR du téléphone ne trouve pas le montant.",
+    "integrationKeyStored": "Clé enregistrée se terminant par {hint}.",
+    "integrationKeyLabel": "Clé API Google Cloud Vision",
+    "integrationKeyKeep": "Laissez vide pour garder la clé enregistrée, ou collez une nouvelle clé",
+    "integrationKeyHint": "Conservée dans la base de données pour la lecture côté serveur uniquement.",
+    "integrationKeyRequired": "Saisissez une clé API avant d’activer cette intégration.",
+    "integrationSaved": "Intégration enregistrée.",
+    "integrationEnabled": "Google Cloud Vision activé.",
+    "integrationDisabled": "Google Cloud Vision désactivé.",
+    "integrationCleared": "Clé API supprimée et intégration désactivée.",
+    "integrationClear": "Retirer la clé",
     "rights": {
       "view_shops": "Ouvrir les boutiques et consulter",
       "edit_shops": "Ajouter ou modifier tout dans les boutiques",
@@ -725,7 +738,8 @@
       "discounts": "Des codes qui réduisent le prix d’Azaria Plus.",
       "payments": "Activez ou désactivez les paiements pour tous, et fixez les prix.",
       "admins": "Qui fait partie de l’équipe d’assistance et ce que chacun peut faire.",
-      "managers": "Les personnes qui amènent des boutiques sur Azaria et gagnent une part quand ces boutiques paient."
+      "managers": "Les personnes qui amènent des boutiques sur Azaria et gagnent une part quand ces boutiques paient.",
+      "integrations": "Connectez des services externes comme Google Cloud Vision."
     },
     "stats": {
       "on": "ACTIVÉS",
@@ -1269,14 +1283,7 @@
       "removePhoto": "Retirer la photo",
       "attachHint": "Facultatif. Besoin d’une connexion. Enregistré avec l’entrée après Enregistrer.",
       "attachFailed": "L’entrée est enregistrée, mais la photo n’a pas pu être jointe. Réessayez plus tard depuis le journal.",
-      "attached": "Photo jointe",
-      "testKeySummary": "Clé Cloud Vision de test (temporaire)",
-      "testKeyLabel": "Clé API Google Cloud Vision",
-      "testKeyHint": "Conservée uniquement dans cet onglet jusqu’à la configuration sur Supabase.",
-      "testKeySaved": "Clé de test prête dans cet onglet.",
-      "testKeyClear": "Effacer la clé",
-      "testKeyRetry": "Relire la photo avec cette clé",
-      "testKeyFailed": "Cloud Vision a refusé cette clé de test ou la requête. Tapez les chiffres vous-même, puis enregistrez."
+      "attached": "Photo jointe"
     },
     "collect": {
       "message": "Bonjour {name}. Vous devez {amount} à {shop}. Merci de payer dès que possible.",
