@@ -1,5 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { AdminIntegration } from '@/features/support/api'
 import { i18n } from '@/i18n'
 import IntegrationsPanel from '../IntegrationsPanel.vue'
 
@@ -9,7 +10,15 @@ vi.mock('@/lib/supabase/rpc', async (original) => ({
   callRpc: rpcMock,
 }))
 
-async function openPanel(initial = { provider: 'google_vision', enabled: false, has_key: false, key_hint: null, updated_at: null }) {
+async function openPanel(
+  initial: AdminIntegration = {
+    provider: 'google_vision',
+    enabled: false,
+    has_key: false,
+    key_hint: null,
+    updated_at: null,
+  },
+) {
   rpcMock.mockResolvedValueOnce([initial])
   const wrapper = mount(IntegrationsPanel, {
     global: { plugins: [i18n] },
