@@ -45,7 +45,7 @@ select ok(exists (select 1 from public.categories where business_id = :'biz' and
 
 -- Basic shop logo & colour work even when Plus is switched off for the shop; hide_footer stays false.
 select tests.authenticate(:'super');
-select public.rpc_admin_set_business_plus(:'biz', false, 'basic plan test');
+select public.rpc_admin_set_business_plus(:'biz', 'off', 'basic plan test');
 select tests.authenticate(:'owner');
 select public.rpc_save_branding(gen_random_uuid(), :'biz', 'data:image/png;base64,iVBORw0KGgo=', '#1d4ed8', true);
 select is(public.rpc_get_branding(:'biz') ->> 'colour', '#1d4ed8', '7. a basic shop can save its logo and colour without Plus');
