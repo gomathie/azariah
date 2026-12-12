@@ -17,7 +17,7 @@ export interface Business {
 
 export interface CreateBusinessInput {
   name: string
-  businessType: 'retail' | 'food' | 'services' | 'salon' | 'other'
+  businessType: 'retail' | 'food' | 'services' | 'salon' | 'pharmacy' | 'other'
   countryCode: string
   timezone: string
   currencyCode: string

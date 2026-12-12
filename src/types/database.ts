@@ -945,16 +945,42 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
-                },"stock_items": {
+                },"stock_batches": {
                   Row: {
-                    "business_id": string,"created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"low_at": number,"name": string,"updated_at": string
+                    "batch_no": string,"business_id": string,"created_at": string,"created_by": string | null,"expiry_date": string | null,"id": string,"is_active": boolean,"item_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name": string,"updated_at"?: string
+                    "batch_no": string,"business_id": string,"created_at"?: string,"created_by"?: string | null,"expiry_date"?: string | null,"id"?: string,"is_active"?: boolean,"item_id": string
                   }
                   Update: {
-                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name"?: string,"updated_at"?: string
+                    "batch_no"?: string,"business_id"?: string,"created_at"?: string,"created_by"?: string | null,"expiry_date"?: string | null,"id"?: string,"is_active"?: boolean,"item_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stock_batches_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "stock_batches_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "stock_items"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"stock_items": {
+                  Row: {
+                    "business_id": string,"created_at": string,"created_by": string | null,"generic_name": string | null,"id": string,"is_active": boolean,"low_at": number,"name": string,"pack_size": number,"unit_label": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name": string,"pack_size"?: number,"unit_label"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name"?: string,"pack_size"?: number,"unit_label"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -967,14 +993,14 @@ isOneToOne: false
                   ]
                 },"stock_movements": {
                   Row: {
-                    "business_id": string,"created_at": string,"created_by": string | null,"id": string,"item_id": string,"kind": string,"quantity": number,"transaction_id": string | null
+                    "batch_id": string | null,"business_id": string,"created_at": string,"created_by": string | null,"id": string,"item_id": string,"kind": string,"quantity": number,"transaction_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id": string,"kind": string,"quantity": number,"transaction_id"?: string | null
+                    "batch_id"?: string | null,"business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id": string,"kind": string,"quantity": number,"transaction_id"?: string | null
                   }
                   Update: {
-                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id"?: string,"kind"?: string,"quantity"?: number,"transaction_id"?: string | null
+                    "batch_id"?: string | null,"business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"item_id"?: string,"kind"?: string,"quantity"?: number,"transaction_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -1079,14 +1105,14 @@ isOneToOne: true
                   ]
                 },"transactions": {
                   Row: {
-                    "amount_minor": number,"business_date": string,"business_id": string,"category_id": string | null,"client_operation_id": string,"contact_id": string | null,"created_at": string,"created_by": string,"currency_code": string,"description": string | null,"id": string,"kind": Database["public"]['Enums']["transaction_kind"],"note": string | null,"occurred_at": string,"reference": string | null,"reversed_by_transaction_id": string | null,"reverses_transaction_id": string | null,"status": Database["public"]['Enums']["transaction_status"],"updated_at": string
+                    "amount_minor": number,"business_date": string,"business_id": string,"category_id": string | null,"client_operation_id": string,"contact_id": string | null,"created_at": string,"created_by": string,"currency_code": string,"description": string | null,"id": string,"kind": Database["public"]['Enums']["transaction_kind"],"note": string | null,"occurred_at": string,"prescription_ref": string | null,"reference": string | null,"reversed_by_transaction_id": string | null,"reverses_transaction_id": string | null,"status": Database["public"]['Enums']["transaction_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_minor": number,"business_date": string,"business_id": string,"category_id"?: string | null,"client_operation_id": string,"contact_id"?: string | null,"created_at"?: string,"created_by": string,"currency_code": string,"description"?: string | null,"id"?: string,"kind": Database["public"]['Enums']["transaction_kind"],"note"?: string | null,"occurred_at": string,"reference"?: string | null,"reversed_by_transaction_id"?: string | null,"reverses_transaction_id"?: string | null,"status"?: Database["public"]['Enums']["transaction_status"],"updated_at"?: string
+                    "amount_minor": number,"business_date": string,"business_id": string,"category_id"?: string | null,"client_operation_id": string,"contact_id"?: string | null,"created_at"?: string,"created_by": string,"currency_code": string,"description"?: string | null,"id"?: string,"kind": Database["public"]['Enums']["transaction_kind"],"note"?: string | null,"occurred_at": string,"prescription_ref"?: string | null,"reference"?: string | null,"reversed_by_transaction_id"?: string | null,"reverses_transaction_id"?: string | null,"status"?: Database["public"]['Enums']["transaction_status"],"updated_at"?: string
                   }
                   Update: {
-                    "amount_minor"?: number,"business_date"?: string,"business_id"?: string,"category_id"?: string | null,"client_operation_id"?: string,"contact_id"?: string | null,"created_at"?: string,"created_by"?: string,"currency_code"?: string,"description"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["transaction_kind"],"note"?: string | null,"occurred_at"?: string,"reference"?: string | null,"reversed_by_transaction_id"?: string | null,"reverses_transaction_id"?: string | null,"status"?: Database["public"]['Enums']["transaction_status"],"updated_at"?: string
+                    "amount_minor"?: number,"business_date"?: string,"business_id"?: string,"category_id"?: string | null,"client_operation_id"?: string,"contact_id"?: string | null,"created_at"?: string,"created_by"?: string,"currency_code"?: string,"description"?: string | null,"id"?: string,"kind"?: Database["public"]['Enums']["transaction_kind"],"note"?: string | null,"occurred_at"?: string,"prescription_ref"?: string | null,"reference"?: string | null,"reversed_by_transaction_id"?: string | null,"reverses_transaction_id"?: string | null,"status"?: Database["public"]['Enums']["transaction_status"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1508,7 +1534,7 @@ isOneToOne: true
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_received_minor": number }; Returns: Json
                            },
 "rpc_create_sale_with_items":
-{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_items"?: Json,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_received_minor": number }; Returns: Json
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_items"?: Json,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_prescription_ref"?: string,"p_received_minor": number }; Returns: Json
                            },
 "rpc_day_summary":
 { Args: { "p_business_id": string,"p_date"?: string }; Returns: Json
@@ -1573,6 +1599,12 @@ isOneToOne: true
 "rpc_my_shops_summary":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"rpc_pharmacy_dashboard":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
+"rpc_receive_pharmacy_batch":
+{ Args: { "p_batch_no": string,"p_business_id": string,"p_client_operation_id": string,"p_expiry_date": string,"p_extra_units"?: number,"p_item_id": string,"p_packs": number }; Returns: Json
+                           },
 "rpc_record_collection":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_contact_id": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
                            },
@@ -1630,6 +1662,9 @@ isOneToOne: true
 "rpc_save_collect_settings":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_momo_name": string,"p_momo_number": string,"p_remind_every_days": number }; Returns: Json
                            },
+"rpc_save_pharmacy_item":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_generic_name": string,"p_item_id": string,"p_low_at": number,"p_name": string,"p_pack_size": number,"p_unit_label": string }; Returns: Json
+                           },
 "rpc_save_stock_item":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_item_id": string,"p_low_at": number,"p_name": string,"p_quantity"?: number }; Returns: Json
                            },
@@ -1683,6 +1718,9 @@ isOneToOne: true
                            },
 "rpc_week_summary":
 { Args: { "p_business_id": string }; Returns: Json
+                           },
+"rpc_write_off_expired":
+{ Args: { "p_batch_id": string,"p_business_id": string,"p_client_operation_id": string }; Returns: Json
                            },
 "shop_today":
 { Args: { "p_business_id": string }; Returns: string

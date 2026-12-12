@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-12 — Basic shop logos & Pharmacy template + gated batch/expiry management (ADR-016)
+
+- **Owner's word:** 2026-12-06 ("Initially I thought that businesses adding their logos to show on their invoices and receipts should be in plus. But let's move it to basic version for everyone to be able to do that") and 2026-12-08 ("add pharmacy... when someone selects pharmacy they get the template at once... won't go away from the core product, hide it under a premium pricing").
+- **How — Basic branding:** Migration `20261217000100_basic_branding_and_pharmacy_type.sql` removes the `assert_feature(..., 'branding')` gate from `rpc_get_branding`, `rpc_save_branding`, and `document_branding`, exposing **Your name on your receipts** in `BusinessSettingsView.vue` (`shop-branding` row). Hiding `"Made with Azaria"` (`hide_footer`) remains gated by `has_plus` in SQL and UI so basic users get their own logo while Azaria keeps word-of-mouth branding.
+- **How — Pharmacy:** Migration `20261217000100` adds `'pharmacy'` to `businesses_business_type_check` and `create_business_core` (seeding pharmacy sale/expense/stock categories). Migration `20261217000200_pharmacy_management.sql` adds `'pharmacy'` to `early_features()`, extends `stock_items` (`generic_name`, `unit_label`, `pack_size`), adds `stock_batches` (derived balance, never stored), extends `stock_movements` (`batch_id`, `'expired'`), adds `transactions.prescription_ref`, drops the 11-arg `rpc_create_sale_with_items` in favour of a backward-compatible 12-arg version performing FEFO deduction (`expiry_date >= shop_today` earliest first), and updates `return_stock_on_reversal()` to restore exact `batch_id` rows. UI lives in `PharmacyView.vue`, `StockView.vue`, `SaleItems.vue`, `AddSaleView.vue`, and `TransactionDetailView.vue`.
+- **Trade-off:** Migrations and SQL tests (`0039`, `0040`, updated `0034`) plus `e2e/pharmacy.spec.ts` are verified statically and via CI (local Windows environment lacked Docker/Supabase runtime).
+- **Rollback:** Revert the branch before merging to `develop`; drop `20261217000200` and `20261217000100` if applied locally.
+
 ## 2026-12-06 — Install is a pop-up on Home; slow-connection tests; admin lists reload after a change
 
 - **Owner's word:** "instead of install from the profile change it to a pop up if not already installed to make it easier", and "add slow connection tests for payment, invoice, day count and customer forms".

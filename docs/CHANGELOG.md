@@ -19,6 +19,8 @@
 
 ### Added
 
+- **Shop logo and receipt colour for everyone.** Any shop owner or manager can now upload their business logo and choose a colour for invoices and receipts under **Shop details** without needing Azaria Plus. Hiding the Azaria footer stays in Plus.
+- **Pharmacy template and Pharmacy management.** Choosing **Pharmacy / chemist** when setting up a shop now seeds pharmacy sales, expense, and stock categories at once. For shops with the gated **Pharmacy & expiry** Plus tool switched on, Azaria also tracks batches, expiry dates (selling earliest expiry first), pack-to-unit receiving, generic name search, expired write-offs, and optional prescription references on sales.
 - **Easy spending.** With easy mode on, spending uses the same number pad and pictures as a sale: what kind, which account, then Save.
 - **A stronger Plus reminder** in the last day or two before Plus ends (Home card), on top of the week-before reminder.
 - **Scan a paper** (early feature for chosen shops). Attach a photo to a sale or spending, or scan a receipt into a draft you check before saving. Azaria reads what it can on your phone; nothing is posted until you confirm. Needs a connection.

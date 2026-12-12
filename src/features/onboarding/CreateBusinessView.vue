@@ -33,7 +33,10 @@ const toldBy = ref(remembered ?? '')
 const toldByEdited = ref(false)
 
 const typeOptions = computed(() =>
-  (['retail', 'food', 'services', 'salon', 'other'] as const).map((v) => ({ value: v, label: t(`onboarding.types.${v}`) })),
+  (['retail', 'food', 'services', 'salon', 'pharmacy', 'other'] as const).map((v) => ({
+    value: v,
+    label: t(`onboarding.types.${v}`),
+  })),
 )
 
 async function submit() {

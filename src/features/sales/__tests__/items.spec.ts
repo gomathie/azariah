@@ -48,4 +48,12 @@ describe('a sale and the stock it takes', () => {
     await expect(createSale({ ...sale, items: [{ id: rice, quantity: 0 }] })).rejects.toThrow(/quantity|too small|expected/i)
     expect(sent.calls).toHaveLength(0)
   })
+
+  it('sends an optional prescription ref through rpc_create_sale_with_items', async () => {
+    await createSale({ ...sale, prescriptionRef: 'RX-204' })
+    expect(sent.calls).toHaveLength(1)
+    expect(sent.calls[0]?.name).toBe('rpc_create_sale_with_items')
+    expect(sent.calls[0]?.params.p_prescription_ref).toBe('RX-204')
+    expect(sent.calls[0]?.params.p_items).toEqual([])
+  })
 })

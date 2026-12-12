@@ -109,6 +109,9 @@ async function reverse() {
       </p>
       <p>{{ row.business_date }}</p>
       <p v-if="row.description">{{ row.description }}</p>
+      <p v-if="row.prescription_ref" class="text-sm font-medium text-brand-800" data-testid="tx-rx-ref">
+        {{ t('tools.pharmacy.rxRef') }}: {{ row.prescription_ref }}
+      </p>
       <div v-if="papers.length" class="space-y-2" data-testid="paper-thumbs">
         <p class="text-sm font-medium text-slate-700">{{ t('tools.paper.attached') }}</p>
         <a
