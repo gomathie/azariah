@@ -48,3 +48,7 @@ Sales and expenses that fail because the phone is offline are stored in Dexie (`
 
 The daybook loads one page at a time, newest first, using `(business_date, created_at, id)`. The index is `transactions_daybook_keyset_idx`. Dashboard and report totals are computed in Postgres.
 
+## Paper reading
+
+Scan a paper prepares the photo on the phone, then reads print with the phone’s detector (when present) and `tesseract.js`. If no amount is found, the signed-in app may call Edge Function `paper-read`, which uses Google Cloud Vision. That call never posts money. The Vision key is a function secret, not a browser variable.
+

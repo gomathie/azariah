@@ -61,12 +61,22 @@ npx supabase secrets set PAYSTACK_SECRET_KEY=sk_test_... APP_URL=https://your-ap
 ```
 
    `APP_URL` is the app's public address with no slash at the end. It is the only origin allowed to call the functions and the place Paystack sends the owner back to.
-4. **Functions.** `npx supabase functions deploy billing-checkout billing-verify paystack-webhook --project-ref <ref>`. `supabase/config.toml` turns sign-in checking off for `paystack-webhook` only.
+4. **Functions.** `npx supabase functions deploy billing-checkout billing-verify paystack-webhook paper-read --project-ref <ref>`. `supabase/config.toml` turns sign-in checking off for `paystack-webhook` only.
 5. **Webhook.** In the Paystack dashboard, Settings, API Keys and Webhooks, set the webhook address to `https://<ref>.supabase.co/functions/v1/paystack-webhook`.
 6. **Try it.** With the test key, pay with Paystack's test Mobile Money number and test card. Plus must turn on through the webhook alone (close the browser tab before returning) and through the return screen alone.
 7. **Go live.** Swap in the live secret key with `supabase secrets set` and make one real payment of the shortest period.
 
 Local trial of the functions: put the Paystack test key in `PAYSTACK_SECRET_KEY` in `.env` (gitignored; `APP_URL=http://localhost:5173` is already there) and run `npx supabase functions serve --env-file .env`. The key has no `VITE_` prefix, so the build never puts it in the browser code. It does not go to Cloudflare either. Paystack cannot reach a local webhook without a tunnel; the return screen works without one.
+
+## Scan a paper: Google Vision
+
+Handwriting reading needs a Google Cloud Vision API key. It is an Edge Function secret, never a Cloudflare or `VITE_` variable.
+
+1. Create a Google Cloud project, turn on the Vision API, and create an API key restricted to that API.
+2. `npx supabase secrets set GOOGLE_VISION_API_KEY=... --project-ref zqxmlgeqvrmbczjsurtj`
+3. Deploy `paper-read` with the other functions (step 4 above). Until both the secret and the function are on the cloud, the shop still scans: print is read on the phone, and handwriting falls back to typing the figures.
+
+Local: put `GOOGLE_VISION_API_KEY` in gitignored `.env` and serve with `npx supabase functions serve --env-file .env`. The local stack often starts without the edge runtime; without it, Scan a paper still opens the draft from on-phone reading.
 
 If an owner says they paid and Plus is off: ask them to open Settings, Azaria Plus and tap **Check my payment**. If that fails, find the reference in the Paystack dashboard and compare it with `billing_payments`. Refunds are made in the Paystack dashboard; the app does not shorten Plus by itself.
 

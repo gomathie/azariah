@@ -104,7 +104,7 @@ Un admin qui a le droit **Activer ou désactiver Azaria Plus pour une boutique**
 
 ## Nouveautés pour une boutique
 
-Neuf outils sont construits mais cachés. Une boutique ne voit un outil que si vous l'activez pour elle. Le neuvième est **Scanner un papier** (joindre une photo ou scanner en brouillon que la boutique confirme avant d’enregistrer).
+Neuf outils sont construits mais cachés. Une boutique ne voit un outil que si vous l'activez pour elle. Le neuvième est **Scanner un papier** (joindre une photo ou scanner en brouillon que la boutique confirme avant d’enregistrer). Les reçus imprimés sont lus sur le téléphone. L’écriture à la main n’utilise le lecteur dans le nuage que lorsque le propriétaire a posé la clé Google Vision sur les fonctions Edge ; sans cette clé, la boutique tape les chiffres.
 
 - Ouvrez la **Console admin**, **Boutiques**, trouvez la boutique et touchez-la. Un admin qui a le droit **Activer ou désactiver Azaria Plus pour une boutique** voit **Nouveautés pour cette boutique**, avec un interrupteur par outil. Un geste enregistre ; un second désactive.
 - La boutique doit aussi avoir Azaria Plus. Tant qu'Azaria est gratuit pour tout le monde, toutes les boutiques l'ont.
