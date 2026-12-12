@@ -1269,7 +1269,14 @@
       "removePhoto": "Yi mfonini",
       "attachHint": "Ɛho nhia. Hia nkitahodie. Ɛkora ne nkyerɛwee no wɔ Save akyi.",
       "attachFailed": "Wɔakora nkyerɛwee no, nanso mfonini no antumi anka ho. San sɔ akyiri fi da nwoma no so.",
-      "attached": "Mfonini a ɛka ho"
+      "attached": "Mfonini a ɛka ho",
+      "testKeySummary": "Cloud Vision sɔhwɛ safoa (bere tiaa)",
+      "testKeyLabel": "Google Cloud Vision API safoa",
+      "testKeyHint": "Ɛtena saa browser tab yi mu nko ara kɔsi sɛ wɔbɛhyehyɛ no wɔ Supabase so.",
+      "testKeySaved": "Sɔhwɛ safoa no ayɛ krado wɔ saa tab yi mu.",
+      "testKeyClear": "Pepa safoa no",
+      "testKeyRetry": "Fa safoa yi kenkan mfonini no bio",
+      "testKeyFailed": "Cloud Vision annim saa sɔhwɛ safoa no anaa abisadeɛ no. Twerɛ nɔma no woankasa, na kora."
     },
     "collect": {
       "message": "Maakye {name}. Wode {shop} ka {amount}. Mesrɛ wo tua berɛ a wobɛtumi. Medaase.",

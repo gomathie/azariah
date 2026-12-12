@@ -1269,7 +1269,14 @@
       "removePhoto": "Remove photo",
       "attachHint": "Optional. Needs a connection. Saved with the entry after you tap Save.",
       "attachFailed": "The entry was saved, but the photo could not be attached. Try again from the daybook later.",
-      "attached": "Attached photo"
+      "attached": "Attached photo",
+      "testKeySummary": "Test Cloud Vision key (temporary)",
+      "testKeyLabel": "Google Cloud Vision API key",
+      "testKeyHint": "Kept only in this browser tab until Cloud Vision is set on Supabase.",
+      "testKeySaved": "Test key ready in this tab.",
+      "testKeyClear": "Clear key",
+      "testKeyRetry": "Re-read photo with this key",
+      "testKeyFailed": "Cloud Vision rejected that test key or request. Type the figures yourself, then save."
     },
     "collect": {
       "message": "Hello {name}. You owe {shop} {amount}. Please pay when you can. Thank you.",

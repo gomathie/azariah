@@ -24,7 +24,14 @@ import { useCatalogStore } from '@/stores/catalog'
 import { useFeatures } from '@/features/tools/features'
 import { shrinkPaper, type ShrunkPaper } from '@/features/tools/paperImage'
 import { draftFromPaper } from '@/features/tools/paperOcr'
-import { savePaperPhoto, linkAttachment, readPaperInCloud } from '@/features/tools/paperApi'
+import {
+  savePaperPhoto,
+  linkAttachment,
+  readPaperInCloud,
+  readPaperWithTestKey,
+  loadTestVisionKey,
+  saveTestVisionKey,
+} from '@/features/tools/paperApi'
 import { guessFromOcr, type PaperDraftGuess, type PaperDraftKind } from '@/features/tools/paperParse'
 import { errorKey } from '@/utils/errorMessage'
 
@@ -48,6 +55,16 @@ const error = ref<string | null>(null)
 const loading = ref(false)
 const readText = ref('')
 const fileInput = ref<HTMLInputElement | null>(null)
+const testVisionKey = ref(loadTestVisionKey())
+
+function onTestKeyUpdate(value: string) {
+  testVisionKey.value = value
+  saveTestVisionKey(value)
+}
+
+function clearTestKey() {
+  onTestKeyUpdate('')
+}
 
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
@@ -138,23 +155,34 @@ async function onFile(event: Event) {
     guess = { kind: 'expense', amountMinor: null, description: null, confidence: 'none' }
   }
   if (guess.amountMinor === null && !browserIsOffline()) {
+    let cloud = ''
     try {
-      const cloud = await Promise.race([
+      cloud = await Promise.race([
         readPaperInCloud(current.id, next.blob, next.mimeType),
         new Promise<string>((_, reject) => setTimeout(() => reject(new Error('cloud-timeout')), 25_000)),
       ])
-      if (cloud) {
-        const cloudGuess = guessFromOcr(cloud, minorUnit.value)
-        if (cloudGuess.amountMinor !== null || cloudGuess.confidence !== 'none') {
-          guess = cloudGuess
-          readText.value = cloud.slice(0, 800)
-          fromCloud = cloudGuess.amountMinor !== null
-        } else if (cloud.length > readText.value.length) {
-          readText.value = cloud.slice(0, 800)
-        }
-      }
     } catch {
       /* The person still types the figures. Cloud failure must not block Save. */
+    }
+    if (!cloud && testVisionKey.value.trim()) {
+      try {
+        cloud = await Promise.race([
+          readPaperWithTestKey(next.blob, testVisionKey.value),
+          new Promise<string>((_, reject) => setTimeout(() => reject(new Error('cloud-timeout')), 25_000)),
+        ])
+      } catch {
+        error.value = t('tools.paper.testKeyFailed')
+      }
+    }
+    if (cloud) {
+      const cloudGuess = guessFromOcr(cloud, minorUnit.value)
+      if (cloudGuess.amountMinor !== null || cloudGuess.confidence !== 'none') {
+        guess = cloudGuess
+        readText.value = cloud.slice(0, 800)
+        fromCloud = cloudGuess.amountMinor !== null
+      } else if (cloud.length > readText.value.length) {
+        readText.value = cloud.slice(0, 800)
+      }
     }
   }
   applyGuess(guess, fromCloud)
@@ -162,6 +190,34 @@ async function onFile(event: Event) {
   if (categories.value[0]) categoryId.value = categories.value[0].id
   step.value = 'review'
   loading.value = false
+}
+
+async function retryWithTestKey() {
+  const current = shrunk.value
+  if (loading.value || !current || !testVisionKey.value.trim()) return
+  if (browserIsOffline()) {
+    error.value = t('tools.paper.needConnection')
+    return
+  }
+  error.value = null
+  loading.value = true
+  try {
+    const cloud = await Promise.race([
+      readPaperWithTestKey(current.blob, testVisionKey.value),
+      new Promise<string>((_, reject) => setTimeout(() => reject(new Error('cloud-timeout')), 25_000)),
+    ])
+    if (cloud) {
+      const cloudGuess = guessFromOcr(cloud, minorUnit.value)
+      readText.value = cloud.slice(0, 800)
+      applyGuess(cloudGuess, cloudGuess.amountMinor !== null)
+    } else {
+      applyGuess({ kind: 'expense', amountMinor: null, description: null, confidence: 'none' }, false)
+    }
+  } catch {
+    error.value = t('tools.paper.testKeyFailed')
+  } finally {
+    loading.value = false
+  }
 }
 
 async function save() {
@@ -303,5 +359,35 @@ async function save() {
         {{ t('tools.paper.another') }}
       </AppButton>
     </template>
+
+    <details class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
+      <summary class="cursor-pointer font-medium text-slate-700">
+        {{ t('tools.paper.testKeySummary') }}
+      </summary>
+      <div class="mt-3 space-y-2">
+        <AppInput
+          :model-value="testVisionKey"
+          type="password"
+          autocomplete="off"
+          :label="t('tools.paper.testKeyLabel')"
+          :hint="testVisionKey.trim() ? t('tools.paper.testKeySaved') : t('tools.paper.testKeyHint')"
+          @update:model-value="onTestKeyUpdate"
+        />
+        <div class="flex flex-wrap gap-2">
+          <AppButton
+            v-if="step === 'review' && shrunk && testVisionKey.trim()"
+            type="button"
+            variant="secondary"
+            :disabled="loading"
+            @click="retryWithTestKey"
+          >
+            {{ t('tools.paper.testKeyRetry') }}
+          </AppButton>
+          <AppButton v-if="testVisionKey" type="button" variant="secondary" :disabled="loading" @click="clearTestKey">
+            {{ t('tools.paper.testKeyClear') }}
+          </AppButton>
+        </div>
+      </div>
+    </details>
   </section>
 </template>
