@@ -164,6 +164,10 @@ PASS on 2026-12-06, local stack. Playwright full run 110 of 110 on the first pas
 
 PASS on 2026-12-06, local stack. Playwright full run 114 of 114 on the first pass. New: `e2e/share-link.spec.ts`, WhatsApp is handed a real PDF for a receipt and an invoice on a browser that can share files (the share sheet is a stand-in); `e2e/add-sale.spec.ts`, two quick taps with the accounts held back save one sale and one receipt (it fails against the old forms, which saved two). Unit 46 files, 296 tests. Lint, type-check and build. Not tested: a real phone, a real WhatsApp send, iPhone Safari, and slow-load cases for Record payment, invoice, day count and the customer form.
 
+## 2026-12-12 later: cloud reader when phone reading is unsure
+
+PASS on 2026-12-12. Lint (0 errors), type-check, unit 49 files 307 tests, `npm run build`. Playwright paper spec 1 of 1. Browser: printed TOTAL 45.00 still filled 45.00. A scribble with no real words made the phone reader invent `22`; the draft opened for checking, and the cloud reader is now asked in that unsure case once Vision is on. Cloud Vision itself was not called (no key, local edge runtime off).
+
 ## 2026-12-12: Scan a paper, stronger phone reading and cloud handwriting
 
 PASS on 2026-12-12, local stack. Unit: 49 files, 307 tests (paper parse, prepare fallback, Vision helper, MoneyInput shows a set amount). Lint (0 errors), type-check and `npm run build`. Playwright `e2e/plus-tools.spec.ts` Chromium 11 of 11, then the paper spec again after the amount-field fix. Browser: printed TOTAL 45.00 filled 45.00 and saved GH₵45.00 with the photo. First unit run timed out starting three workers under load and passed on a rerun with two workers. Not run: full browser suite, SQL suite (no schema change), a live Google Vision call (no key on this machine), a real handwritten photo.
