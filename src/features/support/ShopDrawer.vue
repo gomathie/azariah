@@ -25,6 +25,7 @@ import {
   type PaymentsMode,
   type ShopReferral,
 } from '@/features/support/api'
+import DeleteShop from '@/features/support/DeleteShop.vue'
 import ShopFeatures from '@/features/support/ShopFeatures.vue'
 import StatusPill from '@/features/support/ui/StatusPill.vue'
 import { RpcError } from '@/lib/supabase/rpc'
@@ -32,7 +33,7 @@ import { useBusinessStore } from '@/stores/business'
 import { dateLocale, friendlyDate } from '@/utils/dates'
 
 const props = defineProps<{ shop: DirectoryShopRow; generalOn: boolean }>()
-const emit = defineEmits<{ close: []; changed: [shop: DirectoryShopRow] }>()
+const emit = defineEmits<{ close: []; changed: [shop: DirectoryShopRow]; deleted: [id: string] }>()
 
 const { t, locale } = useI18n()
 const router = useRouter()
@@ -366,6 +367,8 @@ onBeforeUnmount(() => {
           </div>
         </form>
       </div>
+
+      <DeleteShop v-if="business.superAdmin" :shop="shop" @deleted="emit('deleted', $event)" />
     </div>
   </div>
 </template>

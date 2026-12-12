@@ -38,6 +38,7 @@ const total = ref<number | null>(null)
 const hasMore = ref(false)
 const loading = ref(false)
 const error = ref<string | null>(null)
+const done = ref<string | null>(null)
 const generalOn = ref(false)
 const opened = computed(() => shops.value.find((shop) => shop.id === openId.value) ?? null)
 
@@ -90,6 +91,15 @@ async function load(reset: boolean) {
 function replaceShop(next: DirectoryShopRow) {
   shops.value = shops.value.map((shop) => (shop.id === next.id ? next : shop))
   // A list still on its way was asked for before this change and would put the old row back. Ask again.
+  if (loading.value) void load(true)
+}
+
+function shopDeleted(id: string) {
+  const gone = shops.value.find((shop) => shop.id === id)
+  shops.value = shops.value.filter((shop) => shop.id !== id)
+  if (total.value !== null) total.value = Math.max(0, total.value - 1)
+  done.value = t('support.deleteShop.done', { name: gone?.name ?? '' })
+  setQuery({ shop: null })
   if (loading.value) void load(true)
 }
 

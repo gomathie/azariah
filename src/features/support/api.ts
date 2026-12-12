@@ -247,6 +247,14 @@ export type AccountFilter = 'no_shop' | 'unconfirmed'
 export const deleteAccount = (userId: string, email: string, reason: string) =>
   callRpc<{ id: string; deleted: boolean }>('rpc_admin_delete_account', { p_user_id: userId, p_email: email, p_reason: reason })
 
+/** Superadmin only. The shop name is typed again; the books go with the shop. */
+export const deleteShop = (businessId: string, name: string, reason: string) =>
+  callRpc<{ id: string; deleted: boolean }>('rpc_admin_delete_shop', {
+    p_business_id: businessId,
+    p_name: name,
+    p_reason: reason,
+  })
+
 export async function searchAccounts(
   search: string | null,
   filter: AccountFilter | null = null,
