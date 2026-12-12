@@ -114,6 +114,14 @@ Neuf outils sont construits mais cachés. Une boutique ne voit un outil que si v
 - Chaque changement est enregistré avec votre nom.
 - Un chargé de comptes qui a des droits d'admin ne peut activer des outils que pour les boutiques qui lui sont rattachées.
 
+## Supprimer une boutique (pour le superadministrateur)
+
+1. Ouvrez la **Console d'administration**, puis **Boutiques**. Trouvez la boutique et touchez-la.
+2. Touchez **Supprimer la boutique**.
+3. Tapez le nom de la boutique à nouveau et dites pourquoi. Touchez **Supprimer cette boutique**. Un second appui pendant l'enregistrement ne fait rien.
+
+La boutique et son cahier sont partis pour de bon. Les personnes gardent leur compte. La suppression est enregistrée avec votre nom, le nom de la boutique et votre raison. Ensuite, un compte qui ne possédait que cette boutique peut être supprimé si rien d'autre, dans le cahier d'une autre boutique, ne le nomme.
+
 ## Supprimer un compte (pour le superadministrateur)
 
 1. Ouvrez la **Console d'administration**, puis **Comptes**. Cherchez l'e-mail, ou touchez **Pas encore de boutique**.

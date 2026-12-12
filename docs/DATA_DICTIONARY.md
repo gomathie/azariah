@@ -81,6 +81,8 @@ All four are closed to the API. Audit actions added: `account_manager.saved`, `.
 ### Other additions of 2026-12-05
 
 - `rpc_update_business_name(p_client_operation_id, p_business_id, p_name)`: the owner corrects the shop's name. Audit action `business.renamed`. Papers already issued keep the name they were issued with.
+- `rpc_admin_set_business_type(p_business_id, p_business_type, p_reason, p_client_operation_id)`: an admin with `edit_shops` corrects the shop's kind. Audit action `shop.type_changed`. Categories and entries stay.
+- `rpc_admin_delete_shop(p_business_id, p_name, p_reason, p_client_operation_id)`: a superadmin deletes a shop and its books. Audit action `shop.deleted` with no shop id.
 - `rpc_admin_dashboard()`, `rpc_admin_search_businesses(...)`, `rpc_admin_search_accounts(...)`: reads for the Admin console. Index `transactions_day_business_idx (business_date, business_id)`. The older `rpc_admin_overview`, `rpc_admin_list_businesses` and `rpc_admin_list_accounts` are still there and can be dropped once the new console is live.
 - A shop's activity, everywhere: **active** = an entry in the last 7 days; **quiet** = has entries, none in the last 7 days; **never** = no entry.
 

@@ -11,6 +11,7 @@ vi.mock('@/lib/supabase/rpc', async (original) => ({
   ...(await original<typeof import('@/lib/supabase/rpc')>()),
   callRpc: async (name: string, params: Record<string, unknown>) => {
     calls.list.push({ name, params })
+    if (name === 'rpc_admin_set_business_type') return { id: params.p_business_id, business_type: params.p_business_type }
     return null
   },
 }))

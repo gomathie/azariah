@@ -114,6 +114,14 @@ Nine tools are built but hidden. A shop sees a tool only when you switch it on f
 - Every change is recorded with your name.
 - An account manager with admin rights can switch tools only for the shops tagged to them.
 
+## Delete a shop (for the superadmin)
+
+1. Open **Admin console**, then **Shops**. Find the shop and tap it.
+2. Tap **Delete shop**.
+3. Type the shop name again and say why. Tap **Delete this shop**. A second tap while it is saving does nothing.
+
+The shop and its books are gone for good. The people keep their accounts. The deletion is recorded with your name, the shop name and your reason. After this, an account that owned only that shop can be deleted if nothing else in another shop's books names it.
+
 ## Delete an account (for the superadmin)
 
 1. Open **Admin console**, then **Accounts**. Search for the email, or tap **No shop yet**.
