@@ -564,6 +564,17 @@ One commit from the other contributor: on a phone the Admin console's tab row hi
 - **How:** easy-mode layout on `AddExpenseView` (same `createExpense`); `endingSoon` in `plusPrompt` when ≤2 days left; Playwright `e2e/plus-upgrade.spec.ts` (mocked billing status) and easy expense in `easy-mode.spec.ts`.
 - **Not done here:** live Paystack, Twi voice clips, field test, graduating early tools into `PLUS_BENEFITS`.
 
+## 2026-12-12: Scan a paper reads print better, and handwriting in the cloud
+
+- **Why:** after testing, the app could not scan written text. Tesseract LSTM is print-only. Owner: “BUILD BOTH” — stronger on-phone reading, and cloud reading for handwriting.
+- **How:** larger photo (2000 px), grey and contrast copy for OCR (`paperPrepare.ts`); phone `TextDetector` when present, then Tesseract English and French with AUTO / SPARSE_TEXT / SINGLE_BLOCK; 60 s wait. If no amount is found, Edge Function `paper-read` calls Google Vision `DOCUMENT_TEXT_DETECTION`. JWT plus `rpc_my_features` must include `paper`. Key is `GOOGLE_VISION_API_KEY` only. Missing key: cloud answers off and the person types. Save still posts only after the person confirms. ADR-015 amended.
+- **Benefit:** printed slips have a better chance; handwriting can be read once the Vision key and function are on the cloud.
+- **Trade-off:** Google receives the photo for that read. Without the key, behaviour stays type-the-figures. Local stack often runs without the edge runtime; the draft still opens.
+- **Verification:** unit 49 files, 307 tests; lint and type-check; `npm run build`; Playwright `e2e/plus-tools.spec.ts` Chromium 11 of 11. Browser: a printed `TOTAL 45.00` slip filled Amount 45.00, Save posted GH₵45.00 with the photo attached. Not tested: a real handwritten slip, a live Vision call, a real phone.
+- **Amount field:** `MoneyInput` now shows a figure the screen sets (Scan a paper). Before, the reader could find 45.00 while the box stayed empty.
+- **Rollback:** revert this change. Cloud needs `paper-read` deployed and the secret set only after the owner’s go-ahead.
+- **Owner steps still open:** Google Vision API key as a function secret; deploy `paper-read`; try a handwritten note on a real phone.
+
 ## 2026-12-11: Scan a paper (early feature `paper`)
 
 - **Why:** owner chose both attach-a-photo and scan-into-draft, gated as ADR-015 early feature (not a normal Plus perk).

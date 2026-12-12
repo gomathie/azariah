@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getCurrentInstance, ref, useId } from 'vue'
+import { getCurrentInstance, ref, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { parseMoney } from '@/utils/money'
 
@@ -20,6 +20,18 @@ const id = useId()
 const text = ref('')
 const invalid = ref(false)
 
+function displayFromMinor(value: bigint | null): string {
+  if (value === null) return ''
+  const unit = props.minorUnit
+  const negative = value < 0n
+  const abs = negative ? -value : value
+  const padded = abs.toString().padStart(unit + 1, '0')
+  const whole = unit > 0 ? padded.slice(0, padded.length - unit) || '0' : padded
+  const frac = unit > 0 ? padded.slice(padded.length - unit) : ''
+  const body = unit > 0 ? `${whole}.${frac}` : whole
+  return negative ? `-${body}` : body
+}
+
 function onInput(event: Event) {
   text.value = (event.target as HTMLInputElement).value
   if (text.value.trim() === '') {
@@ -35,6 +47,20 @@ function onInput(event: Event) {
   model.value = parsed
   if (unchanged) instance?.emit('update:modelValue', parsed)
 }
+
+// Scan a paper sets the amount after reading. The field must show that figure
+// unless the person is already typing (rewriting mid-type would eat "12.").
+watch(
+  model,
+  (value) => {
+    const focused = typeof document !== 'undefined' && document.activeElement?.id === id
+    if (focused) return
+    if (parseMoney(text.value, props.minorUnit) === value) return
+    text.value = displayFromMinor(value)
+    invalid.value = false
+  },
+  { immediate: true },
+)
 </script>
 
 <template>
