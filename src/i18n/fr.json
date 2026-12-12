@@ -1269,7 +1269,14 @@
       "removePhoto": "Retirer la photo",
       "attachHint": "Facultatif. Besoin d’une connexion. Enregistré avec l’entrée après Enregistrer.",
       "attachFailed": "L’entrée est enregistrée, mais la photo n’a pas pu être jointe. Réessayez plus tard depuis le journal.",
-      "attached": "Photo jointe"
+      "attached": "Photo jointe",
+      "testKeySummary": "Clé Cloud Vision de test (temporaire)",
+      "testKeyLabel": "Clé API Google Cloud Vision",
+      "testKeyHint": "Conservée uniquement dans cet onglet jusqu’à la configuration sur Supabase.",
+      "testKeySaved": "Clé de test prête dans cet onglet.",
+      "testKeyClear": "Effacer la clé",
+      "testKeyRetry": "Relire la photo avec cette clé",
+      "testKeyFailed": "Cloud Vision a refusé cette clé de test ou la requête. Tapez les chiffres vous-même, puis enregistrez."
     },
     "collect": {
       "message": "Bonjour {name}. Vous devez {amount} à {shop}. Merci de payer dès que possible.",
