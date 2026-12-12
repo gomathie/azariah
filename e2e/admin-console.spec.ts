@@ -107,7 +107,7 @@ test('shops can be searched and filtered, and a shop is acted on from its panel'
   // Escape closes the panel and Back does not reopen a closed one by surprise.
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: new RegExp(shop) }).first()).toContainText('Salon / barber / beauty')
+  await expect(page.getByRole('row', { name: new RegExp(shop) })).toContainText('Salon / barber / beauty')
 })
 
 test('a superadmin deletes a shop after typing its name and a reason, and a second tap does not run again', async ({ page }) => {

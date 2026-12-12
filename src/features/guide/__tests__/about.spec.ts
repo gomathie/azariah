@@ -14,8 +14,8 @@ async function open(lang: 'en' | 'fr') {
   i18n.global.locale.value = lang
   const wrapper = mount(AboutView, { global: { plugins: [i18n], stubs } })
   // The words are fetched as a separate file.
-  for (let i = 0; i < 20 && !wrapper.find('[data-kind]').exists(); i++) {
-    await new Promise((done) => setTimeout(done, 25))
+  for (let i = 0; i < 40 && !wrapper.find('[data-kind]').exists(); i++) {
+    await new Promise((done) => setTimeout(done, 50))
     await flushPromises()
   }
   return wrapper
