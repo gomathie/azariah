@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-13 — Plus tools work as soon as a shop has Plus
+
+- **Owner's word:** "when a shop has plus there is no need to click to go to plus feature. it should automatically reflect and useful." Asked how far: "Everything on for Plus" (chosen knowing that while payments are off every shop has Plus).
+- **How:** migration `20261219000100_plus_tools_automatic.sql`: `has_feature` = `has_plus` (plus the pharmacy exception); `rpc_my_features` lists every tool the shop has by that rule. Home shows the tools in one swipeable row under **Plus tools** with **See all** (`usePlusTools` in `src/features/tools/plusTools.ts`, shared with the tools page). Read aloud: the phone keeps `quiet` (switched off) instead of `listenOn`; the old key is ignored, so everyone with Plus hears the speakers until they switch them off.
+- **Kept:** easy mode stays a personal choice (it replaces Home). Pharmacy is automatic only for a pharmacy. The one-shop rule reads the explicit `branches` switch, not `has_feature`, or "All your shops" being on for everyone would let everyone add shops.
+- **Trade-off:** every live shop now has Scan a paper (photos in storage) and the public links of Get your money back and Record for a lender. The team takes them away from one shop by switching its Plus off. This reverses the 2026-12-05 decision that reading aloud is off until switched on.
+- **Rollback:** restore `has_feature` as `has_plus and feature_switched_on` and `rpc_my_features` from `20261213000100`; the switches in `business_features` are untouched.
+
 ## 2026-12-13 — One shop per account; other branches brought into develop
 
 - **Owner's word:** "they should be able to create only one shop. They can create an additional shop or branch only when they are on subscribed Plus, or it has been turned on for them by an admin." ADR-017.

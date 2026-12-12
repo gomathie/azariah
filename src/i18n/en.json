@@ -884,7 +884,7 @@
     "adminOwnShops": "Also an account manager: sees only the shops tagged to them.",
     "features": {
       "title": "Early features for this shop",
-      "hint": "The shop sees a tool only while its switch is on. Each change is recorded."
+      "hint": "With Azaria Plus a shop has every tool. Switch on Pharmacy here for a shop that is not a pharmacy, or All your shops to let the owner set up more shops. Each change is recorded."
     },
     "deleteAccount": {
       "action": "Delete account",
@@ -1216,9 +1216,9 @@
   },
   "tools": {
     "title": "Plus tools",
-    "intro": "Extra tools the Azaria team has switched on for your shop.",
-    "none": "No extra tool is switched on for your shop yet.",
-    "settingsHint": "Extra tools switched on for your shop",
+    "intro": "Extra tools that come with Azaria Plus.",
+    "none": "Your shop has no Plus tools right now. They come with Azaria Plus.",
+    "settingsHint": "Extra tools that come with Azaria Plus",
     "saved": "Saved",
     "change": "Change",
     "someone": "Someone",

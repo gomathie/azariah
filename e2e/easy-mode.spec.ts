@@ -37,11 +37,10 @@ async function turnOnEasyMode(page: Page) {
   await expect(page.getByTestId('simple-home')).toBeVisible()
 }
 
-/** Reading aloud is off until a person switches it on, in Settings under Azaria Plus. */
+/** Reading aloud is on with Plus until a person switches it off, in Settings under Azaria Plus. */
 async function turnOnReadAloud(page: Page) {
   await page.goto('/settings')
   const toggle = page.getByTestId('group-plus').getByRole('switch', { name: 'Read aloud' })
-  await toggle.click()
   await expect(toggle).toHaveAttribute('aria-checked', 'true')
 }
 
@@ -168,24 +167,22 @@ test('in Twi the speaker is shown switched off, with the reason', async ({ page 
   await signUpAndCreateBusiness(page)
   await page.goto('/settings/profile')
   await page.getByLabel('Language').selectOption('tw')
-  await page.goto('/settings')
-  await page.getByTestId('group-plus').getByTestId('listen-row').getByRole('switch').click()
   await page.goto('/')
   const speaker = page.getByTestId('listen').first()
   await expect(speaker).toBeDisabled()
   await expect(speaker).toHaveAttribute('aria-label', /Twi/)
 })
 
-test('read aloud is off until it is switched on under Azaria Plus in Settings', async ({ page }) => {
+test('read aloud is on with Plus and can be switched off under Azaria Plus in Settings', async ({ page }) => {
   await captureSpeech(page)
   await signUpAndCreateBusiness(page)
-  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
-  await expect(page.getByTestId('listen')).toHaveCount(0)
+  await expect(page.getByTestId('listen').first()).toBeVisible()
   await page.goto('/settings')
   const toggle = page.getByTestId('group-plus').getByTestId('listen-row').getByRole('switch')
-  await expect(toggle).toHaveAttribute('aria-checked', 'false')
-  await toggle.click()
   await expect(toggle).toHaveAttribute('aria-checked', 'true')
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-checked', 'false')
   await page.goto('/')
-  await expect(page.getByTestId('listen').first()).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+  await expect(page.getByTestId('listen')).toHaveCount(0)
 })

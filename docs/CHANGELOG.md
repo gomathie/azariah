@@ -19,6 +19,7 @@
 
 ### Added
 
+- **Plus tools are ready when you have Plus.** Stock, Get your money back, Your shop's day, Your week in words, Record for a lender, All your shops, Tax helper and Scan a paper now sit in one row on Home as soon as your shop has Azaria Plus. Nothing to switch on, no trip to the Plus screen. A pharmacy also gets Pharmacy & expiry. Read aloud is on with Plus; switch it off in Settings if you prefer.
 - **One shop per account.** A new account can set up one shop. To add a second shop or a branch, that shop needs Azaria Plus (paid, or switched on by the Azaria team), or the team switches on **All your shops** for it. The set-up screen says so instead of showing the form. Shops you already have are not touched.
 - **Shop logo and receipt colour for everyone.** Any shop owner or manager can now upload their business logo and choose a colour for invoices and receipts under **Shop details** without needing Azaria Plus. Hiding the Azaria footer stays in Plus.
 - **Pharmacy template and Pharmacy management.** Choosing **Pharmacy / chemist** when setting up a shop now seeds pharmacy sales, expense, and stock categories at once. For shops with the gated **Pharmacy & expiry** Plus tool switched on, Azaria also tracks batches, expiry dates (selling earliest expiry first), pack-to-unit receiving, generic name search, expired write-offs, and optional prescription references on sales.

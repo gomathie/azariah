@@ -136,7 +136,7 @@ Enregistrer les ventes et les dépenses, voir qui vous doit, le journal, les rap
 
 Azaria Plus ajoute trois choses :
 
-- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit le titre de la page ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint. Les haut-parleurs restent cachés tant que vous n'avez pas activé **Lecture à voix haute** dans Paramètres, sous Azaria Plus.
+- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit le titre de la page ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint. Les haut-parleurs sont là dès que votre boutique a Plus ; désactivez **Lecture à voix haute** dans Paramètres, sous Azaria Plus, si vous n'en voulez pas.
 - **Mode facile.** Activez-le dans Paramètres, sous **Ce téléphone**. L'accueil devient trois grands boutons (**J'ai vendu quelque chose**, **J'ai dépensé de l'argent**, **Qui me doit de l'argent**) avec ce que vous avez vendu aujourd'hui ; **Plus** ouvre l'accueil complet. Une vente se tape sur un pavé de chiffres à l'écran, avec des images pour payé en entier, payé en partie et pas encore payé : pas besoin de clavier. Chaque personne choisit le mode facile sur son propre téléphone.
 - **Liens clients** : envoyez à un client un lien privé vers une facture ou un reçu, qu'il ouvre sur n'importe quel téléphone, sans compte.
 
@@ -148,7 +148,7 @@ Chaque compte peut créer une boutique. Pour en créer une autre ou une succursa
 
 ## Outils Plus
 
-L'équipe Azaria essaie quelques outils en plus avec un petit nombre de boutiques. Si un outil est activé pour votre boutique, **Outils Plus** apparaît sur l'accueil et dans Paramètres. Si vous ne le voyez pas, rien ne manque : votre boutique n'a pas encore d'outil.
+Ces outils viennent avec Azaria Plus. Dès que votre boutique a Plus, ils sont sur l'accueil, sur une ligne sous **Outils Plus** : touchez-en un pour l'ouvrir, ou **Tout voir** pour la liste. Rien à activer d'abord. **Pharmacie et péremption** est là pour une pharmacie ; une autre boutique le demande à l'équipe Azaria.
 
 - **Récupérez votre argent.** La liste des clients qui vous doivent, ceux à relancer aujourd'hui en premier. Touchez **Envoyer le rappel sur WhatsApp** : votre WhatsApp s'ouvre avec le message déjà écrit, et vous l'envoyez. Le message contient un lien privé où le client voit ce qu'il doit. Ajoutez votre numéro mobile money sous **Comment vos clients vous paient** pour que le rappel dise où payer. Pour un client sans numéro, le bouton devient **Copier le rappel**.
 - **Votre nom sur vos reçus.** Choisissez votre logo et une couleur parmi six. Vos factures, vos reçus et leurs PDF les portent. Vous pouvez aussi retirer la ligne Azaria en bas.

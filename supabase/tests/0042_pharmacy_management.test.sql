@@ -40,14 +40,17 @@ insert into public.business_memberships (business_id, user_id, role, status) val
 
 select ok('pharmacy' = any (public.early_features()), '1. pharmacy is registered in early_features()');
 
--- Gated while pharmacy is off
+-- Gated while the shop has no Plus (a pharmacy gets the tool with Plus alone, 20261219000100)
+insert into public.business_plus_switches (business_id, plus_on, reason, updated_by) values (:'biz', false, 'test: no Plus', :'super');
 select tests.authenticate(:'owner');
 select throws_like(format($$select public.rpc_pharmacy_dashboard(%L)$$, :'biz'), '%AZ_FEATURE_OFF%', '2. dashboard refused when off');
 select throws_like(format($$select public.rpc_save_pharmacy_item(gen_random_uuid(), %L, null, 'Panadol', 'Paracetamol', 'Card', 10, 5)$$, :'biz'), '%AZ_FEATURE_OFF%', '3. save item refused when off');
 select throws_like(format($$select public.rpc_receive_pharmacy_batch(gen_random_uuid(), %L, %L, 'B1', current_date + 30, 1, 0)$$, :'biz', gen_random_uuid()), '%AZ_FEATURE_OFF%', '4. receive batch refused when off');
 select throws_like(format($$select public.rpc_write_off_expired(gen_random_uuid(), %L, %L)$$, :'biz', gen_random_uuid()), '%AZ_FEATURE_OFF%', '5. write off refused when off');
 
--- Turn pharmacy on
+-- Plus back: on by itself for a pharmacy (the admin switch below changes nothing)
+select tests.clear_auth();
+delete from public.business_plus_switches where business_id = :'biz';
 select tests.authenticate(:'super');
 select public.rpc_admin_set_business_feature(:'biz', 'pharmacy', true);
 

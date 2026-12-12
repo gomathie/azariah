@@ -884,7 +884,7 @@
     "adminOwnShops": "Ɔyɛ ɔhwɛfoɔ nso: ohunu sotɔɔ a wɔde ahyɛ ne nsa no nko ara.",
     "features": {
       "title": "Nneɛma foforɔ ma sotɔɔ yi",
-      "hint": "Sotɔɔ no hunu adwinnadeɛ bi berɛ a wɔasɔ wɔ ha nko ara. Wɔkyerɛw nsakraeɛ biara."
+      "hint": "Sɛ sotɔɔ wɔ Azaria Plus a, ɛwɔ nnwinnadeɛ nyinaa. Sɔ Pharmacy wɔ ha ma sotɔɔ a ɛnyɛ aduruyɛfoɔ sotɔɔ, anaa Wo sotɔɔ nyinaa ma wura no nya ɔkwan bue sotɔɔ foforɔ. Wɔkyerɛw nsakraeɛ biara."
     },
     "deleteAccount": {
       "action": "Yi akawnt no fi hɔ",
@@ -1216,9 +1216,9 @@
   },
   "tools": {
     "title": "Plus nnwinnadeɛ",
-    "intro": "Nnwinnadeɛ foforɔ a Azaria kuo no asɔ ama wo sotɔɔ.",
-    "none": "Wɔnnya nsɔɔ adwinnadeɛ foforɔ biara mmaa wo sotɔɔ.",
-    "settingsHint": "Nnwinnadeɛ foforɔ a wɔasɔ ama wo sotɔɔ",
+    "intro": "Nnwinnadeɛ foforɔ a ɛka Azaria Plus ho.",
+    "none": "Wo sotɔɔ nni Plus nnwinnadeɛ seesei. Ɛka Azaria Plus ho.",
+    "settingsHint": "Nnwinnadeɛ foforɔ a ɛka Azaria Plus ho",
     "saved": "Wɔakora",
     "change": "Sesa",
     "someone": "Obi",

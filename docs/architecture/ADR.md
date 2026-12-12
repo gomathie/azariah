@@ -161,6 +161,8 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
 - Ruled out: one switch for all nine (the owner wants to choose per shop); a per-feature price; a self-service "try this" button for shops; automatic WhatsApp or SMS sending; a built-in tax rate; making `paper` a normal Plus benefit without the team switch; cloud or paid vision APIs; automatic WhatsApp of scanned papers.
 - Not built: prices on stock items, a PDF of the lender's statement, staff-level limits on spending, Twi checked by a speaker, offline attach/scan queue, multi-page daybook batch import.
 
+- **Amended 2026-12-13 (owner's word: "when a shop has plus ... it should automatically reflect ... no need to go to plus before using plus feature"; option chosen: everything on for Plus).** `has_feature` is now `has_plus` alone, so every Plus shop has every tool, shown in a row on Home; reading aloud is on with Plus until a person switches it off. Exceptions: `pharmacy` is on by itself only for a shop of kind `pharmacy`, and the one-shop rule (ADR-017) still reads the team's explicit `branches` switch. While payments are off every shop has Plus, so every shop has the tools; switching Plus off for one shop removes them. Migration `20261219000100_plus_tools_automatic.sql`.
+
 ## ADR-016 Shop logos are Basic; Pharmacy template and gated batch/expiry management
 
 - **Basic receipt logo & colour (owner's 2026-12-06 change).** Every shop owner or manager can upload a small PNG/JPEG logo and pick a receipt colour under **Shop details** without needing Azaria Plus or an admin feature switch (`rpc_get_branding`, `rpc_save_branding`, `document_branding`). Hiding the `"Made with Azaria"` footer (`hide_footer`) stays gated behind `has_plus`.

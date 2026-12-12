@@ -884,7 +884,7 @@
     "adminOwnShops": "Aussi chargé de comptes : voit seulement les boutiques qui lui sont attribuées.",
     "features": {
       "title": "Nouveautés pour cette boutique",
-      "hint": "La boutique voit un outil seulement quand il est activé ici. Chaque changement est enregistré."
+      "hint": "Avec Azaria Plus, une boutique a tous les outils. Activez ici Pharmacie pour une boutique qui n’est pas une pharmacie, ou Toutes vos boutiques pour que le propriétaire crée d’autres boutiques. Chaque changement est enregistré."
     },
     "deleteAccount": {
       "action": "Supprimer le compte",
@@ -1216,9 +1216,9 @@
   },
   "tools": {
     "title": "Outils Plus",
-    "intro": "Des outils en plus que l’équipe Azaria a activés pour votre boutique.",
-    "none": "Aucun outil en plus n’est encore activé pour votre boutique.",
-    "settingsHint": "Outils en plus activés pour votre boutique",
+    "intro": "Des outils en plus, inclus dans Azaria Plus.",
+    "none": "Votre boutique n’a pas d’outils Plus pour le moment. Ils viennent avec Azaria Plus.",
+    "settingsHint": "Outils en plus, inclus dans Azaria Plus",
     "saved": "Enregistré",
     "change": "Modifier",
     "someone": "Quelqu’un",

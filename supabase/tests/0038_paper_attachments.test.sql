@@ -39,7 +39,10 @@ select (public.rpc_create_business_and_owner(gen_random_uuid(), 'Other Paper', '
 select tests.clear_auth();
 select tests.authenticate(:'uid');
 
--- Feature off: create is refused
+-- No Plus: create is refused
+select tests.clear_auth();
+insert into public.business_plus_switches (business_id, plus_on, reason, updated_by) values (:'biz', false, 'test: no Plus', :'uid');
+select tests.authenticate(:'uid');
 select throws_like(
   format($$select public.rpc_create_attachment(gen_random_uuid(), %L, 'image/jpeg', 1200, null)$$, :'biz'),
   '%AZ_FEATURE_OFF%',
@@ -47,7 +50,7 @@ select throws_like(
 );
 
 select tests.clear_auth();
-insert into public.business_features (business_id, feature) values (:'biz', 'paper');
+delete from public.business_plus_switches where business_id = :'biz';
 -- early_features() is closed to API roles; check it as the database owner.
 select ok('paper' = any (public.early_features()), 'paper is an early feature');
 select ok(
@@ -127,12 +130,12 @@ select is(
 );
 
 select tests.clear_auth();
-delete from public.business_features where business_id = :'biz' and feature = 'paper';
+insert into public.business_plus_switches (business_id, plus_on, reason, updated_by) values (:'biz', false, 'test: Plus off', :'uid');
 select tests.authenticate(:'uid');
 select is(
   public.rpc_list_attachments(:'biz', :'tx'),
   '[]'::jsonb,
-  'list is empty when the feature is switched off'
+  'list is empty when the shop loses Plus'
 );
 
 select * from finish();

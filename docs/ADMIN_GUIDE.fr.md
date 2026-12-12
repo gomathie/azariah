@@ -107,16 +107,13 @@ Un admin qui a le droit **Activer ou désactiver Azaria Plus pour une boutique**
 
 Un compte peut créer une boutique. Il peut en créer d'autres quand l'une de ses boutiques a du temps Plus payé, Plus activé par vous (**Azaria Plus pour cette boutique**), ou la nouveauté **Toutes vos boutiques** activée. Les paiements désactivés pour tous ne comptent pas. Sinon, la base de données refuse la deuxième boutique (`AZ_SHOP_LIMIT`). Les boutiques existantes ne changent pas.
 
-## Nouveautés pour une boutique
+## Outils Plus pour une boutique
 
-Neuf outils sont construits mais cachés. Une boutique ne voit un outil que si vous l'activez pour elle. Le neuvième est **Scanner un papier** (joindre une photo ou scanner en brouillon que la boutique confirme avant d’enregistrer). Les reçus imprimés sont lus sur le téléphone. L’écriture à la main n’utilise le lecteur dans le nuage que lorsque le propriétaire a posé la clé Google Vision sur les fonctions Edge ; sans cette clé, la boutique tape les chiffres.
+Toute boutique qui a Azaria Plus a tous les outils Plus, affichés sur son accueil sans rien à activer (décision du propriétaire du 2026-12-13). Tant qu'Azaria est gratuit pour tout le monde, c'est toutes les boutiques. Dans **Scanner un papier**, les reçus imprimés sont lus sur le téléphone ; l'écriture à la main n'utilise le lecteur dans le nuage qu'une fois la clé Google Vision posée et `paper-read` déployée.
 
-- Ouvrez la **Console admin**, **Boutiques**, trouvez la boutique et touchez-la. Un admin qui a le droit **Activer ou désactiver Azaria Plus pour une boutique** voit **Nouveautés pour cette boutique**, avec un interrupteur par outil. Un geste enregistre ; un second désactive.
-- La boutique doit aussi avoir Azaria Plus. Tant qu'Azaria est gratuit pour tout le monde, toutes les boutiques l'ont.
-- La boutique trouve ses outils sous **Outils Plus**, sur l'accueil et dans Paramètres, à la prochaine ouverture de l'application.
-- Désactiver un outil le cache tout de suite et arrête ses liens publics (ce que doit un client, le relevé pour un prêteur). Ce que la boutique a saisi est gardé et revient si vous réactivez l'outil.
-- Chaque changement est enregistré avec votre nom.
-- Un chargé de comptes qui a des droits d'admin ne peut activer des outils que pour les boutiques qui lui sont rattachées.
+- Pour retirer les outils à une boutique, désactivez **Azaria Plus pour cette boutique**. Ses outils et leurs liens publics s'arrêtent tout de suite ; ce que la boutique a saisi est gardé.
+- **Nouveautés pour cette boutique** garde un interrupteur par outil, mais deux seulement changent quelque chose : **Pharmacie et péremption** pour une boutique qui n'est pas une pharmacie (une pharmacie l'a avec Plus), et **Toutes vos boutiques**, qui permet au propriétaire de créer d'autres boutiques.
+- Chaque changement est enregistré avec votre nom. Un chargé de comptes qui a des droits d'admin ne peut agir que pour les boutiques qui lui sont rattachées.
 
 ## Supprimer une boutique (pour le superadministrateur)
 

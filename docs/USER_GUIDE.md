@@ -136,7 +136,7 @@ Recording sales and spending, seeing who owes you, the daybook, reports and down
 
 Azaria Plus adds three things:
 
-- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the page title or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off. The speakers are off until you switch on **Read aloud** in Settings, under Azaria Plus.
+- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the page title or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off. The speakers are on as soon as your shop has Plus; switch **Read aloud** off in Settings, under Azaria Plus, if you do not want them.
 - **Easy mode.** Turn it on in Settings, under **This phone**. Home becomes three large buttons (**I sold something**, **I spent money**, **Who owes me**) with what you sold today; **More** opens the full Home. A sale is typed on a number pad on the screen, with pictures for paid in full, partly paid and not paid yet, so no keyboard is needed. Each person chooses easy mode on their own phone.
 - **Customer links**: send a customer a private link to an invoice or receipt, which they open on any phone with no account.
 
@@ -148,7 +148,7 @@ Each account can set up one shop. To set up another shop or a branch, your shop 
 
 ## Plus tools
 
-The Azaria team is trying some extra tools with a few shops. If one is switched on for your shop, **Plus tools** appears on Home and in Settings. If you do not see it, nothing is missing: your shop does not have a tool yet.
+These tools come with Azaria Plus. As soon as your shop has Plus they are on Home, in a row under **Plus tools**: tap one to open it, or **See all** for the list. Nothing to switch on first. **Pharmacy & expiry** is there for a pharmacy; another shop asks the Azaria team.
 
 - **Get your money back.** A list of who owes you, with the ones to remind today at the top. Tap **Send reminder on WhatsApp** and your own WhatsApp opens with the message written; you press send. The message carries a private link where the customer sees what they owe. Add your mobile money number under **How customers pay you** so the reminder says where to pay. A customer with no phone number gets **Copy the reminder** instead.
 - **Your name on your receipts.** Choose your logo and one of six colours. Your invoices, receipts and their PDFs carry them. You can also take "Made with azariabooks.com" off the bottom.

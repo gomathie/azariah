@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(68);
+select plan(72);
 
 create schema if not exists tests;
 grant usage on schema tests to anon, authenticated;
@@ -46,9 +46,19 @@ insert into public.contacts (business_id, name) values (:'biz', 'Abena') returni
 select tests.clear_auth();
 insert into public.business_memberships (business_id, user_id, role, status) values (:'biz', :'staff', 'staff', 'active');
 
--- Hidden until the team switches it on -----------------------------------------------------------------------
+select cardinality(public.early_features()) - 1 as nfeat \gset
+-- With Plus, every tool is on at once (20261219000100); pharmacy only for a pharmacy -----------------------------
 select tests.authenticate(:'owner');
-select is(public.rpc_my_features(:'biz'), '[]'::jsonb, 'hidden_by_default: a new shop has no early feature');
+select is(jsonb_array_length(public.rpc_my_features(:'biz')), :nfeat, 'plus_is_enough: a Plus shop has every tool but pharmacy');
+select ok(not (public.rpc_my_features(:'biz') ? 'pharmacy'), 'pharmacy is not on for a retail shop');
+select tests.authenticate(:'other');
+select is(jsonb_array_length(public.rpc_my_features(:'biz_other')), :nfeat, 'another Plus shop has them too');
+select tests.clear_auth();
+select ok(not public.may_add_shop(:'owner'), 'All your shops on through Plus does not lift the one-shop rule');
+-- Hidden when the shop has no Plus -------------------------------------------------------------------------------
+insert into public.business_plus_switches (business_id, plus_on, reason, updated_by) values (:'biz', false, 'test: no Plus', :'super');
+select tests.authenticate(:'owner');
+select is(public.rpc_my_features(:'biz'), '[]'::jsonb, 'hidden_without_plus: a shop without Plus has no tool');
 select throws_like(format($$select public.rpc_collect_list(%L)$$, :'biz'), '%AZ_FEATURE_OFF%', 'collect is refused while off');
 select throws_like(format($$select public.rpc_stock_list(%L)$$, :'biz'), '%AZ_FEATURE_OFF%', 'stock is refused while off');
 select throws_like(format($$select public.rpc_day_summary(%L)$$, :'biz'), '%AZ_FEATURE_OFF%', 'the day summary is refused while off');
@@ -61,6 +71,8 @@ select throws_like(format($$select public.rpc_admin_set_business_feature(%L, 'st
 select tests.authenticate(:'noright');
 select throws_like(format($$select public.rpc_admin_set_business_feature(%L, 'stock', true)$$, :'biz'), '%AZ_FORBIDDEN%', 'an admin without the Plus right is refused');
 
+select tests.clear_auth();
+delete from public.business_plus_switches where business_id = :'biz';
 select tests.authenticate(:'super');
 select throws_like(format($$select public.rpc_admin_set_business_feature(%L, 'teleport', true)$$, :'biz'), '%AZ_INVALID_INPUT%', 'an unknown feature is refused');
 select public.rpc_admin_set_business_feature(:'biz', f, true) from unnest(array['collect','branding','oversight','weekly_summary','stock','loan_record','branches','tax']) f;
@@ -68,9 +80,9 @@ select is(jsonb_array_length(public.rpc_admin_business_features(:'biz') -> 'on')
 select tests.clear_auth();
 select is((select count(*) from public.audit_events where business_id = :'biz' and action = 'feature.set'), 8::bigint, 'each switch is in the audit trail');
 select tests.authenticate(:'owner');
-select is(jsonb_array_length(public.rpc_my_features(:'biz')), 8, 'the shop now has all eight');
+select is(jsonb_array_length(public.rpc_my_features(:'biz')), :nfeat, 'the shop has every tool but pharmacy');
 select tests.authenticate(:'other');
-select is(public.rpc_my_features(:'biz_other'), '[]'::jsonb, 'another shop still has none');
+select ok(public.rpc_my_features(:'biz_other') ? 'stock', 'another Plus shop has the tools without a switch');
 select throws_like(format($$select public.rpc_my_features(%L)$$, :'biz'), '%AZ_%', 'and cannot ask about this shop');
 
 -- 1. collect ---------------------------------------------------------------------------------------------------

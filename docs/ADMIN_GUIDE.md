@@ -107,16 +107,13 @@ An admin with the right **Switch Azaria Plus on or off for a shop** sees **Azari
 
 An account can set up one shop. It may set up more when one of the shops it owns has paid Plus time, Plus switched on by you (**Azaria Plus for this shop**), or the early feature **All your shops** switched on. Payments being off for everyone does not count. The database refuses a second shop otherwise (`AZ_SHOP_LIMIT`). Shops that already exist are not touched.
 
-## Early features for one shop
+## Plus tools for one shop
 
-Nine tools are built but hidden. A shop sees a tool only when you switch it on for that shop. The ninth is **Scan a paper** (attach a photo or scan into a draft the shop confirms before saving). Printed slips are read on the phone. Handwriting uses a cloud reader only after the owner has set the Google Vision key on the Edge Functions; without that key the shop types the figures.
+Every shop with Azaria Plus has every Plus tool, shown on its Home with nothing to switch on (owner's decision of 2026-12-13). While Azaria is free for everyone, that is every shop. Printed slips in **Scan a paper** are read on the phone; handwriting uses a cloud reader only after the Google Vision key is set and `paper-read` is deployed.
 
-- Open **Admin console**, **Shops**, find the shop and tap it. An admin with the right **Switch Azaria Plus on or off for a shop** sees **Early features for this shop**, with one switch per tool. A tap saves; a second tap switches it off again.
-- The shop also needs Azaria Plus. While Azaria is free for everyone, every shop has it.
-- The shop finds its tools under **Plus tools** on Home and in Settings the next time it opens the app.
-- Switching a tool off hides it at once and stops its public links (what a customer owes, the lender's statement). What the shop typed is kept and comes back if you switch the tool on again.
-- Every change is recorded with your name.
-- An account manager with admin rights can switch tools only for the shops tagged to them.
+- To take the tools away from one shop, switch **Azaria Plus for this shop** off. Its tools and their public links (what a customer owes, the lender's statement) stop at once; what the shop typed is kept.
+- **Early features for this shop** still has one switch per tool, but only two change anything: **Pharmacy & expiry** for a shop that is not a pharmacy (a pharmacy has it with Plus), and **All your shops**, which lets the owner set up more shops (see "A second shop for one person").
+- Every change is recorded with your name. An account manager with admin rights can switch only for the shops tagged to them.
 
 ## Delete a shop (for the superadmin)
 

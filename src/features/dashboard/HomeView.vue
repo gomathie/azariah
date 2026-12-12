@@ -16,6 +16,7 @@ import { getDaybook, type DaybookRow } from '@/features/daybook/api'
 import { getDashboard, type DashboardSummary } from '@/features/dashboard/api'
 import { useBusinessStore } from '@/stores/business'
 import { useFeatures } from '@/features/tools/features'
+import { usePlusTools } from '@/features/tools/plusTools'
 import { formatMoney } from '@/utils/money'
 import { dateLocale, localDate, startOfMonth, startOfWeek } from '@/utils/dates'
 
@@ -30,6 +31,7 @@ const role = computed(() => business.current?.role ?? 'viewer')
 
 // Plus tools the team switched on for this shop. Nothing is shown to a shop that has none.
 const features = useFeatures()
+const plusTools = usePlusTools()
 watch(() => business.current?.id, () => void features.ensure(), { immediate: true })
 
 // Easy mode shows the simple Home; "More" opens the full one until the person leaves the page.
@@ -208,15 +210,26 @@ watch(
       </div>
       <p class="rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-700">{{ t('dashboard.profitNote') }}</p>
 
-      <RouterLink
-        v-if="features.features.value.length > 0"
-        :to="{ name: 'tools' }"
-        class="flex items-center justify-between gap-3 rounded-2xl border border-brand-200 bg-brand-50 px-4 min-h-14"
-        data-testid="home-tools"
-      >
-        <span class="font-semibold text-brand-900">{{ t('tools.title') }}</span>
-        <span aria-hidden="true" class="text-brand-800 text-xl leading-none">›</span>
-      </RouterLink>
+      <!-- Plus tools, each one tap from Home. One quiet row that swipes sideways, so Home stays clean. -->
+      <section v-if="plusTools.tools.value.length > 0" class="space-y-2" data-testid="home-tools">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-slate-900">{{ t('tools.title') }}</h2>
+          <RouterLink :to="{ name: 'tools' }" class="text-sm font-medium text-brand-800 underline min-h-10 flex items-center">
+            {{ t('home.seeAll') }}
+          </RouterLink>
+        </div>
+        <div class="no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 flex gap-2 overflow-x-auto md:flex-wrap">
+          <RouterLink
+            v-for="tool in plusTools.tools.value"
+            :key="tool.feature"
+            :to="{ name: tool.route }"
+            class="shrink-0 inline-flex items-center min-h-11 px-4 rounded-full border border-slate-200 bg-white text-sm font-medium text-slate-800 shadow-sm hover:border-brand-300 hover:bg-brand-50"
+            :data-testid="`home-tool-${tool.feature}`"
+          >
+            {{ t(`tools.names.${tool.feature}`) }}
+          </RouterLink>
+        </div>
+      </section>
 
       <div class="space-y-2">
         <div class="flex items-center justify-between">

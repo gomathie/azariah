@@ -3,7 +3,8 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { signUpAndCreateBusiness } from './helpers'
 
-// Early features (ADR-015): tools the Azaria team switches on for one shop at a time.
+// Plus tools (ADR-015, amended 2026-12-13): a shop with Azaria Plus has every tool; pharmacy only for a pharmacy
+// or when the team switches it on.
 // Only the team can switch one on, so the test asks the LOCAL database container directly, the way
 // the admin console test makes its admin. It refuses anything but a throwaway test account.
 
@@ -31,6 +32,18 @@ function switchOnLocally(email: string, features: string[]) {
     `insert into public.business_features (business_id, feature)
      select m.business_id, f from public.business_memberships m join auth.users u on u.id = m.user_id, unnest(array[${list}]) f
      where u.email = '${email}' on conflict do nothing`,
+  )
+}
+
+/** The team switches Plus off for this account's shop, or back to the usual rule. Local database only. */
+function plusLocally(email: string, on: boolean) {
+  if (!email.endsWith('@example.test')) throw new Error('only throwaway test accounts')
+  psql(
+    on
+      ? `delete from public.business_plus_switches where business_id in (select m.business_id from public.business_memberships m join auth.users u on u.id = m.user_id where u.email = '${email}')`
+      : `insert into public.business_plus_switches (business_id, plus_on, reason)
+         select m.business_id, false, 'e2e: no Plus' from public.business_memberships m join auth.users u on u.id = m.user_id
+         where u.email = '${email}' on conflict (business_id) do update set plus_on = false`,
   )
 }
 
@@ -69,21 +82,24 @@ const TINY_PNG = Buffer.from(
 
 test.skip(!!process.env.CI, 'needs the local database container')
 
-test('a shop sees no tool until the team switches one on', async ({ page }) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Tools Hidden')
-  await expect(page.getByTestId('home-tools')).toHaveCount(0)
-  await page.goto('/tools/stock')
-  await expect(page).toHaveURL(/\/$/)
-  await page.goto('/settings')
-  await expect(page.getByTestId('settings-tools')).toHaveCount(0)
+test('a Plus shop has every tool on Home at once; a shop without Plus has none', async ({ page }) => {
+  const { email } = await signUpAndCreateBusiness(page, 'Zqe Tools Shown')
+  // While payments are off every shop has Plus, so nothing needs switching on.
+  const row = page.getByTestId('home-tools')
+  await expect(row.getByTestId('home-tool-stock')).toBeVisible()
+  await expect(row.getByTestId('home-tool-collect')).toBeVisible()
+  await expect(row.getByTestId('home-tool-pharmacy')).toHaveCount(0)
+  await row.getByTestId('home-tool-stock').click()
+  await expect(page).toHaveURL(/\/tools\/stock$/)
 
-  switchOnLocally(email, ['stock'])
+  plusLocally(email, false)
+  await page.reload()
   await page.goto('/')
-  await page.getByTestId('home-tools').click()
-  await expect(page.getByTestId('tool-stock')).toBeVisible()
-  await expect(page.getByTestId('tool-collect')).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
+  await expect(page.getByTestId('home-tools')).toHaveCount(0)
   await page.goto('/tools/tax')
   await expect(page).toHaveURL(/\/$/)
+  plusLocally(email, true)
 })
 
 test('get your money back: the list, where to pay, and the page the customer opens', async ({ page, browser, context, browserName }) => {
@@ -212,11 +228,7 @@ test('stock: add an item, sell some, and see it run low', async ({ page }) => {
 
 test('stock: a sale that says what was sold takes it off the shelf, and undoing it puts it back', async ({ page }) => {
   const { email } = await signUpAndCreateBusiness(page, 'Zqe Stock Sale Shop')
-  // Without the tool, the sale form has no items.
-  await page.goto('/add/sale')
-  await expect(page.getByLabel('Sale amount')).toBeVisible()
-  await expect(page.getByTestId('sale-items')).toHaveCount(0)
-
+  // Every Plus shop has Stock (20261219000100); the switch below only keeps the test independent of that rule.
   switchOnLocally(email, ['stock'])
   await page.goto('/tools/stock')
   await page.getByTestId('stock-add').click()
@@ -318,14 +330,9 @@ test('scan a paper: attach on spending and confirm a draft before save', async (
   test.setTimeout(180_000)
   const { email } = await signUpAndCreateBusiness(page, 'Zqe Paper Shop')
 
-  await page.goto('/add/expense')
-  await expect(page.getByTestId('paper-attach')).toHaveCount(0)
-  await page.goto('/tools/paper')
-  await expect(page).toHaveURL(/\/$/)
-
   switchOnLocally(email, ['paper'])
   await page.goto('/')
-  await page.getByTestId('home-tools').click()
+  await page.getByTestId('home-tools').getByRole('link', { name: 'See all' }).click()
   await expect(page.getByTestId('tool-paper')).toBeVisible()
 
   await page.goto('/add/expense')
@@ -354,7 +361,7 @@ test('scan a paper: attach on spending and confirm a draft before save', async (
   await expect(page).toHaveURL(/\/daybook\//, { timeout: 30_000 })
 })
 
-test('the team switches a tool on for one shop from the admin console', async ({ page }) => {
+test('the team switches the pharmacy tool on for a shop that is not a pharmacy', async ({ page }) => {
   const { email } = await signUpAndCreateBusiness(page, 'Zqe Switch Shop')
   makeLocalSuperAdmin(email)
   await page.goto('/support?section=shops')
@@ -364,15 +371,24 @@ test('the team switches a tool on for one shop from the admin console', async ({
   await expect(page.getByTestId('shop-count')).toHaveText('1 shop')
   await page.getByRole('button', { name: /Zqe Switch Shop/ }).first().click()
   const panel = page.getByRole('dialog')
-  const stock = panel.getByTestId('feature-stock')
-  await expect(stock).toHaveAttribute('aria-checked', 'false')
-  await stock.click()
-  await expect(stock).toHaveAttribute('aria-checked', 'true')
+  const pharmacy = panel.getByTestId('feature-pharmacy')
+  await expect(pharmacy).toHaveAttribute('aria-checked', 'false')
   await page.keyboard.press('Escape')
-
   await page.goto('/tools')
   await expect(page.getByTestId('tool-stock')).toBeVisible()
-  await expect(page.getByTestId('tool-tax')).toHaveCount(0)
+  await expect(page.getByTestId('tool-pharmacy')).toHaveCount(0)
+
+  await page.goto('/support?section=shops')
+  await page.getByLabel('Shop name or owner email').fill(email)
+  await page.getByRole('button', { name: 'Search' }).click()
+  await expect(page.getByTestId('shop-count')).toHaveText('1 shop')
+  await page.getByRole('button', { name: /Zqe Switch Shop/ }).first().click()
+  const again = page.getByRole('dialog').getByTestId('feature-pharmacy')
+  await again.click()
+  await expect(again).toHaveAttribute('aria-checked', 'true')
+  await page.keyboard.press('Escape')
+  await page.goto('/tools')
+  await expect(page.getByTestId('tool-pharmacy')).toBeVisible()
 })
 
 test('every tool on a phone-size and a computer-size screen', async ({ page }, testInfo) => {
