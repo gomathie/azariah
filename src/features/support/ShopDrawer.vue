@@ -58,7 +58,7 @@ const message = (e: unknown) =>
 const entryDay = (iso: string | null) =>
   iso ? friendlyDate(iso, locale.value, { today: t('app.today'), yesterday: t('app.yesterday') }) : t('support.never')
 const longDay = (iso: string) => new Intl.DateTimeFormat(dateLocale(locale.value), { dateStyle: 'medium' }).format(new Date(iso))
-const kindKnown = ['retail', 'food', 'services', 'salon', 'other']
+const kindKnown = ['retail', 'food', 'services', 'salon', 'pharmacy', 'other']
 const kind = computed(() => (kindKnown.includes(props.shop.business_type) ? t(`onboarding.types.${props.shop.business_type}`) : props.shop.business_type))
 
 async function open(edit: boolean) {

@@ -95,6 +95,7 @@
       "food": "Alimentation / traiteur",
       "services": "Services / artisanat",
       "salon": "Salon de coiffure / beauté",
+      "pharmacy": "Pharmacie / dépôt pharmaceutique",
       "other": "Autre"
     },
     "country": "Pays",
@@ -1194,7 +1195,8 @@
       "loan_record": "Relevé pour un prêteur",
       "branches": "Toutes vos boutiques",
       "tax": "Aide pour l’impôt",
-      "paper": "Scanner un papier"
+      "paper": "Scanner un papier",
+      "pharmacy": "Pharmacie et dates"
     },
     "about": {
       "collect": "Voyez qui relancer aujourd’hui et envoyez le rappel en un geste.",
@@ -1205,7 +1207,42 @@
       "loan_record": "Un relevé de votre activité à montrer à une banque ou à un prêteur.",
       "branches": "Toutes vos boutiques, côte à côte.",
       "tax": "Vos ventes mois par mois, avec une estimation à votre taux.",
-      "paper": "Joignez une photo à une vente ou une dépense, ou scannez un papier en brouillon que vous vérifiez avant d’enregistrer."
+      "paper": "Joignez une photo à une vente ou une dépense, ou scannez un papier en brouillon que vous vérifiez avant d’enregistrer.",
+      "pharmacy": "Suivez les lots, les dates d’expiration, les boîtes et les références d’ordonnance."
+    },
+    "pharmacy": {
+      "expired": "Expiré",
+      "soon30": "Dans 30 jours",
+      "soon90": "Dans 90 jours",
+      "addItem": "Ajouter un médicament",
+      "receiveBatch": "Recevoir un lot",
+      "itemName": "Nom du médicament ou article",
+      "itemNamePlaceholder": "ex. Panadol 500mg",
+      "genericName": "Nom générique (facultatif)",
+      "genericPlaceholder": "ex. Paracétamol",
+      "unitLabel": "Unité vendue",
+      "unitPlaceholder": "ex. Plaquette, Flacon",
+      "packSize": "Unités par boîte",
+      "packHint": "Combien d’unités vendues dans une boîte.",
+      "selectItem": "Quel médicament ?",
+      "batchNo": "Numéro de lot",
+      "expiryDate": "Date d’expiration",
+      "packs": "Boîtes / cartons",
+      "extraUnits": "Unités en plus",
+      "receivePreview": "Ajoute {total} {unit} ({packSize} par boîte).",
+      "itemSaved": "Médicament enregistré.",
+      "batchSaved": "Lot ajouté au rayon.",
+      "writtenOff": "Lot expiré retiré.",
+      "batchesTitle": "Lots en rayon (expiration la plus proche d’abord)",
+      "noBatches": "Aucun lot en rayon. Ajoutez un médicament puis recevez un premier lot.",
+      "noExpiry": "Sans date",
+      "writeOff": "Retirer l’expiré",
+      "confirmWriteOff": "Confirmer le retrait",
+      "paperTip": "Acheté chez un grossiste ? Gardez le bon avec",
+      "stockHint": "Suivez les lots, dates et boîtes dans",
+      "nextExpiry": "Exp {date}",
+      "rxRef": "Réf. ordonnance (facultatif)",
+      "rxRefPlaceholder": "ex. RX-104"
     },
     "paper": {
       "intro": "Prenez une photo d’un reçu ou d’une note manuscrite. Azaria lit ce qu’elle peut sur ce téléphone. Vous vérifiez chaque chiffre, puis vous enregistrez.",
@@ -1273,7 +1310,8 @@
         "c5": "Noir"
       },
       "hideFooter": "Cacher « Fait avec Azaria »",
-      "hideFooterHint": "Retire la ligne Azaria en bas de vos factures et reçus."
+      "hideFooterHint": "Retire la ligne Azaria en bas de vos factures et reçus.",
+      "hideFooterPlus": "Azaria Plus retire la ligne Azaria en bas des factures et reçus."
     },
     "day": {
       "countTitle": "Compter l’argent",

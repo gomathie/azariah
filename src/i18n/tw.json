@@ -95,6 +95,7 @@
       "food": "Aduane",
       "services": "Dwumadie / nsaanodwuma",
       "salon": "Tirinwoyɛ / ahoɔfɛ adwuma",
+      "pharmacy": "Aduruyɛbea / kɛmist",
       "other": "Foforo"
     },
     "country": "Ɔman",
@@ -1194,7 +1195,8 @@
       "loan_record": "Krataa ma bosea mafoɔ",
       "branches": "Wo sotɔɔ nyinaa",
       "tax": "Toɔ mmoa",
-      "paper": "Skan krataa"
+      "paper": "Skan krataa",
+      "pharmacy": "Aduru ne nna a ɛsɛe"
     },
     "about": {
       "collect": "Hwɛ wɔn a ɛsɛ sɛ wokae wɔn nnɛ na fa nkaeɛ no mena prɛko.",
@@ -1205,7 +1207,42 @@
       "loan_record": "Wo adwuma ho krataa a wode bɛkyerɛ sikakorabea anaa bosea mafoɔ.",
       "branches": "Wo sotɔɔ nyinaa, baako ne baako nkyɛn.",
       "tax": "Wo adetɔn bosome biara, ne akontaabuo wɔ wo dodoɔ so.",
-      "paper": "Fa mfonini ka adetɔn anaa sika a wode dii dwuma ho, anaa skan krataa ma ɛyɛ draft a wohwɛ ansa na woakora."
+      "paper": "Fa mfonini ka adetɔn anaa sika a wode dii dwuma ho, anaa skan krataa ma ɛyɛ draft a wohwɛ ansa na woakora.",
+      "pharmacy": "Hwɛ aduru akuw, da a ɛsɛe, adaka dodoɔ ne adanseɛ nɔma."
+    },
+    "pharmacy": {
+      "expired": "Asɛe",
+      "soon30": "Wɔ nna 30 mu",
+      "soon90": "Wɔ nna 90 mu",
+      "addItem": "Fa aduru ka ho",
+      "receiveBatch": "Gye aduru kuw",
+      "itemName": "Aduru din",
+      "itemNamePlaceholder": "sɛ: Panadol 500mg",
+      "genericName": "Din foforo (ɛnyɛ ɔhyɛ)",
+      "genericPlaceholder": "sɛ: Paracetamol",
+      "unitLabel": "Deɛ wotɔn baako",
+      "unitPlaceholder": "sɛ: Card, Toa",
+      "packSize": "Dodoɔ wɔ adaka mu",
+      "packHint": "Dodoɔ a ɛwɔ adaka baako mu.",
+      "selectItem": "Aduru bɛn?",
+      "batchNo": "Batch nɔma",
+      "expiryDate": "Da a ɛsɛe",
+      "packs": "Nnaka",
+      "extraUnits": "Deɛ ɛka ho",
+      "receivePreview": "Ɛde {total} {unit} bɛka ho ({packSize} wɔ adaka mu).",
+      "itemSaved": "Wɔakora aduru no.",
+      "batchSaved": "Wɔade kuw no ato hɔ.",
+      "writtenOff": "Wɔayi deɛ asɛe no afiri hɔ.",
+      "batchesTitle": "Aduru akuw a ɛwɔ hɔ",
+      "noBatches": "Aduru kuw biara nni hɔ ɛ. Fa aduru ka ho ansa.",
+      "noExpiry": "Da nni hɔ",
+      "writeOff": "Yi deɛ asɛe",
+      "confirmWriteOff": "Si so dua",
+      "paperTip": "Wotɔ fii adetɔnfoɔ hɔ? Fa krataa no sie wɔ",
+      "stockHint": "Hwɛ batch ne da a ɛsɛe wɔ",
+      "nextExpiry": "Exp {date}",
+      "rxRef": "Adanseɛ nɔma (ɛnyɛ ɔhyɛ)",
+      "rxRefPlaceholder": "sɛ: RX-104"
     },
     "paper": {
       "intro": "Twa mfonini a ɛyɛ risiiti anaa nkyerɛw a wɔde nsa atwerɛ. Azaria kenkan deɛ ɛtumi wɔ fon yi so. Wohwɛ nɔma biara, na woakora.",
@@ -1273,7 +1310,8 @@
         "c5": "Tuntum"
       },
       "hideFooter": "Fa “Wɔde Azaria na ɛyɛeɛ” sie",
-      "hideFooterHint": "Yi Azaria nsɛm no firi wo invɔɛs ne risiiti ase."
+      "hideFooterHint": "Yi Azaria nsɛm no firi wo invɔɛs ne risiiti ase.",
+      "hideFooterPlus": "Azaria Plus na ɛyi Azaria nsɛm no firi invɔɛs ne risiiti ase."
     },
     "day": {
       "countTitle": "Kan sika no",

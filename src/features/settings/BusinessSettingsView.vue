@@ -82,7 +82,7 @@ function displayName(type: 'region' | 'currency', code: string): string {
     return code
   }
 }
-const kindKnown = ['retail', 'food', 'services', 'salon', 'other']
+const kindKnown = ['retail', 'food', 'services', 'salon', 'pharmacy', 'other']
 const facts = computed(() => {
   const b = business.current
   if (!b) return []
@@ -240,6 +240,13 @@ async function toggle(method: PaymentMethod, next: boolean) {
       </ul>
       <p v-if="!canChange" class="text-sm text-slate-600">{{ t('payMethods.ownerOnly') }}</p>
     </div>
+
+    <section v-if="canChange" class="space-y-2" data-testid="shop-branding">
+      <h2 class="text-lg font-semibold text-slate-900">{{ t('tools.names.branding') }}</h2>
+      <div :class="rows">
+        <SettingsRow icon="sale" :title="t('tools.names.branding')" :hint="t('tools.about.branding')" :to="{ name: 'tool-branding' }" />
+      </div>
+    </section>
 
     <section class="space-y-2" data-testid="shop-people">
       <h2 class="text-lg font-semibold text-slate-900">{{ t('settings.members') }}</h2>

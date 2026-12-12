@@ -46,7 +46,7 @@ const message = (e: unknown) =>
 const entryDay = (iso: string | null) =>
   iso ? friendlyDate(iso, locale.value, { today: t('app.today'), yesterday: t('app.yesterday') }) : t('support.never')
 const shortDay = (iso: string) => new Intl.DateTimeFormat(dateLocale(locale.value), { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso))
-const kindKnown = ['retail', 'food', 'services', 'salon', 'other']
+const kindKnown = ['retail', 'food', 'services', 'salon', 'pharmacy', 'other']
 const kind = (shop: DirectoryShopRow) => (kindKnown.includes(shop.business_type) ? t(`onboarding.types.${shop.business_type}`) : shop.business_type)
 const hasPlus = (shop: DirectoryShopRow) =>
   shop.plus_mode === 'on' || (shop.plus_mode !== 'off' && !!shop.plus_until && new Date(shop.plus_until) > new Date())

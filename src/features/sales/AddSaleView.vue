@@ -55,6 +55,7 @@ const contactId = ref<string | null>(null)
 const categoryId = ref('')
 const description = ref('')
 const note = ref('')
+const prescriptionRef = ref('')
 /** Stock items this sale takes off the shelf (shown only to a shop with the Stock tool). */
 const soldItems = ref<SoldItem[]>([])
 const when = ref(nowLocalInput())
@@ -116,6 +117,7 @@ function startAgain() {
   partPaid.value = false
   contactId.value = null
   soldItems.value = []
+  prescriptionRef.value = ''
   payWith.value = catalog.accounts[0]?.id ?? ''
   when.value = nowLocalInput()
   error.value = null
@@ -206,6 +208,7 @@ async function submit() {
       description: description.value.trim() || soldItems.value.map((i) => `${i.quantity} × ${i.name}`).join(', ').slice(0, 240) || null,
       note: note.value.trim() || null,
       items: soldItems.value.map((i) => ({ id: i.id, quantity: i.quantity })),
+      prescriptionRef: prescriptionRef.value.trim() || null,
     })
     const offline = isSavedOnDevice(result)
     if (paper.value && !offline) {
@@ -338,6 +341,14 @@ function nowLocalInput(): string {
     </p>
     <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
     <SaleItems v-model="soldItems" :business-id="business.current?.id" />
+    <AppInput
+      v-if="features.has('pharmacy')"
+      v-model="prescriptionRef"
+      :label="t('tools.pharmacy.rxRef')"
+      :placeholder="t('tools.pharmacy.rxRefPlaceholder')"
+      :maxlength="60"
+      data-testid="sale-rx-ref"
+    />
     <button
       type="button"
       class="text-sm text-brand-800 underline min-h-10"

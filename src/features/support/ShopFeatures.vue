@@ -45,7 +45,7 @@ async function toggle(feature: EarlyFeature, next: boolean) {
     <p class="text-sm text-slate-600">{{ t('support.features.hint') }}</p>
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <ul v-if="on" class="divide-y divide-slate-200">
-      <li v-for="feature in EARLY_FEATURES" :key="feature" class="py-2 flex items-center justify-between gap-3">
+      <li v-for="feature in EARLY_FEATURES.filter((f) => f !== 'branding')" :key="feature" class="py-2 flex items-center justify-between gap-3">
         <span class="min-w-0 text-slate-900">{{ t(`tools.names.${feature}`) }}</span>
         <AppSwitch
           :model-value="on.includes(feature)"

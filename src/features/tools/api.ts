@@ -15,6 +15,7 @@ export const EARLY_FEATURES = [
   'branches',
   'tax',
   'paper',
+  'pharmacy',
 ] as const
 export type EarlyFeature = (typeof EARLY_FEATURES)[number]
 
@@ -166,10 +167,14 @@ export const weekSummary = (businessId: string) => callRpc<WeekSummary>('rpc_wee
 export interface StockItem {
   id: string
   name: string
+  generic_name?: string | null
+  unit_label?: string
+  pack_size?: number
   low_at: number
   quantity: number
   sold_30d: number
   low: boolean
+  next_expiry?: string | null
 }
 
 export const stockList = (businessId: string) =>

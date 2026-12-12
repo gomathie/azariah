@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 import AppInput from '@/components/ui/AppInput.vue'
 import { stockList, type StockItem } from '@/features/tools/api'
 import { useFeatures } from '@/features/tools/features'
+import { dayName } from '@/features/tools/useToolData'
 
 export interface SoldItem {
   id: string
@@ -32,7 +33,7 @@ watch(
     if (!id) return
     try {
       await features.ensure()
-      if (!features.has('stock')) return
+      if (!features.has('stock') && !features.has('pharmacy')) return
       const found = await stockList(id)
       if (props.businessId === id) items.value = found.items
     } catch {
@@ -48,7 +49,11 @@ const quantityOf = (id: string) => chosen.value.find((c) => c.id === id)?.quanti
 const canTake = (item: StockItem) => Math.max(0, Math.floor(item.quantity))
 const shown = computed(() => {
   const text = find.value.trim().toLowerCase()
-  return text ? items.value.filter((i) => i.name.toLowerCase().includes(text)) : items.value
+  return text
+    ? items.value.filter(
+        (i) => i.name.toLowerCase().includes(text) || (i.generic_name?.toLowerCase().includes(text) ?? false),
+      )
+    : items.value
 })
 const summary = computed(() => chosen.value.map((c) => `${number(c.quantity)} × ${c.name}`).join(', '))
 
@@ -95,9 +100,19 @@ watch(
       <ul class="divide-y divide-slate-200">
         <li v-for="item in shown" :key="item.id" class="py-2 flex items-center justify-between gap-3" data-testid="sale-item">
           <span class="min-w-0">
-            <span class="block text-slate-900 break-words">{{ item.name }}</span>
+            <span class="block text-slate-900 break-words">
+              {{ item.name }}
+              <span v-if="item.generic_name" class="text-xs text-slate-600">· {{ item.generic_name }}</span>
+            </span>
             <span class="block text-sm" :class="canTake(item) === 0 ? 'text-amber-900' : 'text-slate-600'">
-              {{ canTake(item) === 0 ? t('sale.items.noneLeft') : t('sale.items.left', { n: number(item.quantity) }) }}
+              {{
+                canTake(item) === 0
+                  ? t('sale.items.noneLeft')
+                  : item.unit_label && item.unit_label !== 'unit'
+                    ? `${number(item.quantity)} ${item.unit_label}`
+                    : t('sale.items.left', { n: number(item.quantity) })
+              }}
+              <template v-if="item.next_expiry"> · {{ t('tools.pharmacy.nextExpiry', { date: dayName(item.next_expiry, locale) }) }}</template>
             </span>
           </span>
           <span class="shrink-0 flex items-center gap-1">

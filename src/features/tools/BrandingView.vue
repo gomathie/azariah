@@ -8,9 +8,11 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 import { getBranding, saveBranding } from '@/features/tools/api'
 import { shrinkLogo } from '@/features/tools/logo'
 import { useToolData } from '@/features/tools/useToolData'
+import { useBillingStore } from '@/stores/billing'
 
-/** The shop's own logo and colour on invoices, receipts and customer statements, and no Azaria line at the bottom. */
+/** The shop's own logo and colour on invoices, receipts and customer statements (basic); hiding the Azaria line is Plus. */
 const { t } = useI18n()
+const billing = useBillingStore()
 const { data, error, loading, run, business } = useToolData(getBranding)
 
 /** A short list instead of a colour wheel: every one of these stays readable with white text. */
@@ -28,6 +30,8 @@ watch(data, (d) => {
   logo.value = d.logo
   colour.value = d.colour
   hideFooter.value = d.hide_footer
+  const id = business.current?.id
+  if (id && billing.businessId !== id) void billing.load(id).catch(() => undefined)
 })
 
 async function pick(event: Event) {
@@ -101,12 +105,15 @@ async function save() {
       <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 flex items-center justify-between gap-3">
         <span class="min-w-0">
           <span class="block font-medium text-slate-900">{{ t('tools.branding.hideFooter') }}</span>
-          <span class="block text-sm text-slate-600">{{ t('tools.branding.hideFooterHint') }}</span>
+          <span class="block text-sm text-slate-600">
+            {{ billing.hasPlus ? t('tools.branding.hideFooterHint') : t('tools.branding.hideFooterPlus') }}
+          </span>
         </span>
         <AppSwitch
-          :model-value="hideFooter"
+          :model-value="billing.hasPlus && hideFooter"
           :label="t('tools.branding.hideFooter')"
-          :state-text="hideFooter ? t('payMethods.on') : t('payMethods.off')"
+          :state-text="billing.hasPlus && hideFooter ? t('payMethods.on') : t('payMethods.off')"
+          :disabled="!billing.hasPlus"
           @toggle="hideFooter = $event"
         />
       </div>

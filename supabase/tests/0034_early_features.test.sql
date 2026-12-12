@@ -56,7 +56,7 @@ select throws_like(format($$select public.rpc_week_summary(%L)$$, :'biz'), '%AZ_
 select throws_like(format($$select public.rpc_business_statement(%L)$$, :'biz'), '%AZ_FEATURE_OFF%', 'the business statement is refused while off');
 select throws_like(format($$select public.rpc_tax_summary(%L)$$, :'biz'), '%AZ_FEATURE_OFF%', 'the tax summary is refused while off');
 select throws_like($$select public.rpc_my_shops_summary()$$, '%AZ_FEATURE_OFF%', 'the shops summary is refused while off');
-select throws_like(format($$select public.rpc_get_branding(%L)$$, :'biz'), '%AZ_FEATURE_OFF%', 'branding is refused while off');
+select is(public.rpc_get_branding(:'biz') ->> 'hide_footer', 'false', 'basic branding defaults are readable without enabling early features');
 select throws_like(format($$select public.rpc_admin_set_business_feature(%L, 'stock', true)$$, :'biz'), '%AZ_FORBIDDEN%', 'owner_cannot_switch: a shop cannot switch a feature on for itself');
 select tests.authenticate(:'noright');
 select throws_like(format($$select public.rpc_admin_set_business_feature(%L, 'stock', true)$$, :'biz'), '%AZ_FORBIDDEN%', 'an admin without the Plus right is refused');
@@ -120,7 +120,7 @@ select is(public.rpc_get_document(:'biz', :'doc') -> 'branding' ->> 'hide_footer
 select tests.authenticate(:'super');
 select public.rpc_admin_set_business_feature(:'biz', 'branding', false);
 select tests.authenticate(:'owner');
-select is(public.rpc_get_document(:'biz', :'doc') -> 'branding', 'null'::jsonb, 'switched off again, the receipt goes back to the Azaria look');
+select is(public.rpc_get_document(:'biz', :'doc') -> 'branding' ->> 'colour', '#aa3300', 'basic shop logo and colour stay on receipts even when the early switch is off');
 
 -- 3. oversight -------------------------------------------------------------------------------------------------
 select tests.authenticate(:'staff');
