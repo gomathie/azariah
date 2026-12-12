@@ -23,6 +23,11 @@ describe('paperParse', () => {
     expect(guess.amountMinor).toBe(8000n)
   })
 
+  it('reads a handwritten-style amount line the same way as print', () => {
+    const guess = guessFromOcr('paid Amina 45 cedis', 2)
+    expect(guess.amountMinor).toBe(4500n)
+  })
+
   it('returns none when there is no readable text', () => {
     expect(guessFromOcr('   ', 2)).toEqual({
       kind: 'expense',

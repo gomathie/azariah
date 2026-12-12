@@ -550,6 +550,8 @@
     "AZ_NOTHING_TO_USE": "Sika biara nni hɔ a watua ato hɔ, anaasɛ ɔmfa ka biara.",
     "AZ_DEPOSIT_USED": "Sika a watua ato hɔ na ɛtuaa yei. Twa “Wɔde sika a watua ato hɔ atua” no mu kan.",
     "AZ_FEATURE_OFF": "Wɔnsɔɔ adwinnadeɛ yi mmaa wo sotɔɔ.",
+    "AZ_OCR_CLOUD_OFF": "Wɔnsɔɔ nsa nkyerɛw kenkan. Twerɛ nɔma no woankasa.",
+    "AZ_OCR_UNAVAILABLE": "Azaria antumi ankenkan mfonini yi seesei. Twerɛ nɔma no woankasa.",
     "AZ_NAME_TAKEN": "Wowɔ adeɛ bi a ɛwɔ din yi dada.",
     "AZ_NOT_ENOUGH_STOCK": "Deɛ aka no nnɔɔso saa. Kan adeɛ no kan.",
     "AZ_ACCOUNT_ON_TEAM": "Akawnt yi wɔ Azaria kuo no mu. Yi no fi kuo no mu kan.",
@@ -1245,8 +1247,11 @@
       "rxRefPlaceholder": "sɛ: RX-104"
     },
     "paper": {
-      "intro": "Twa mfonini a ɛyɛ risiiti anaa nkyerɛw a wɔde nsa atwerɛ. Azaria kenkan deɛ ɛtumi wɔ fon yi so. Wohwɛ nɔma biara, na woakora.",
-      "honest": "Azaria kenkan deɛ ɛtumi. Hwɛ nɔma biara ansa na woakora. Nsa nkyerɛw taa nnya kakra — ɛyɛ: twerɛ nɔma no woankasa.",
+      "intro": "Twa mfonini a ɛyɛ risiiti anaa nkyerɛw a wɔde nsa atwerɛ. Azaria kenkan krataa a wɔatintim wɔ fon yi so, na nsa nkyerɛw sɛ wɔasɔ saa kenkan no. Wohwɛ nɔma biara, na woakora.",
+      "honest": "Azaria kenkan deɛ ɛtumi. Hwɛ nɔma biara ansa na woakora. Sɛ mfonini no yɛ den anaa nkyerɛw no yɛ sakasaka a, twerɛ nɔma no woankasa.",
+      "reading": "Rekenkan mfonini no. Ɛbɛtumi agye simma baako.",
+      "whatWeRead": "Deɛ Azaria kenkanee:",
+      "readCloud": "Azaria de kenkan a ɛyɛ den kɛsee kenkan yei. Hwɛ nɔma biara ansa na woakora.",
       "takePhoto": "Twa anaa yi mfonini",
       "kind": "Deɛn nie?",
       "kindSale": "Adetɔn",

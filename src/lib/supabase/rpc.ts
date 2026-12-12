@@ -27,6 +27,8 @@ export type AzariaErrorCode =
   | 'AZ_NOTHING_TO_USE'
   | 'AZ_DEPOSIT_USED'
   | 'AZ_FEATURE_OFF'
+  | 'AZ_OCR_CLOUD_OFF'
+  | 'AZ_OCR_UNAVAILABLE'
   | 'AZ_NAME_TAKEN'
   | 'AZ_NOT_ENOUGH_STOCK'
   | 'AZ_ACCOUNT_ON_TEAM'
