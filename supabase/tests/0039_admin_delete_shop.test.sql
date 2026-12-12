@@ -61,7 +61,8 @@ select is((select count(*) from public.transactions where business_id = :'biz'),
 
 -- What is deleted ----------------------------------------------------------------------------------------------
 select tests.authenticate(:'super');
-select is(public.rpc_admin_delete_shop(:'biz', ' Zqy Shop ', 'Test shop') ->> 'deleted', 'true', 'the superadmin deletes the shop');
+select is(public.rpc_admin_delete_shop(:'biz', ' Zqy Shop ', 'Test shop', 'dddd0000-0000-0000-0000-000000000001') ->> 'deleted', 'true', 'the superadmin deletes the shop');
+select is(public.rpc_admin_delete_shop(:'biz', 'Zqy Shop', 'Test shop', 'dddd0000-0000-0000-0000-000000000001') ->> 'deleted', 'true', 'the same request again returns the first answer');
 select tests.clear_auth();
 select is((select count(*) from public.businesses where id = :'biz'), 0::bigint, 'the shop is gone');
 select is((select count(*) from public.transactions where business_id = :'biz'), 0::bigint, 'the books are gone');
@@ -70,7 +71,7 @@ select is((select count(*) from public.business_memberships where business_id = 
 select is((select count(*) from auth.users where id = :'owner'), 1::bigint, 'the owner account stays');
 select is((select count(*) from public.audit_events where action = 'shop.deleted' and entity_id = :'biz'
            and actor_id = :'super' and data ->> 'reason' = 'Test shop' and data ->> 'name' = 'Zqy Shop'), 1::bigint,
-         'the deletion is in the audit trail with its reason');
+         'the deletion is in the audit trail once, with its reason');
 
 select * from finish();
 rollback;

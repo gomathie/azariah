@@ -55,7 +55,7 @@ select throws_like(format($$select public.rpc_admin_delete_account(%L, 'zqx-nosh
 select tests.authenticate(:'admin');
 select throws_like(format($$select public.rpc_admin_delete_account(%L, 'zqx-noshop@example.test', 'Test account')$$, :'noshop'), '%AZ_FORBIDDEN%', 'an admin with every right but not super cannot delete an account');
 select tests.clear_auth();
-select ok(not has_function_privilege('anon', 'public.rpc_admin_delete_account(uuid, text, text)', 'execute'), 'a visitor cannot call it');
+select ok(not has_function_privilege('anon', 'public.rpc_admin_delete_account(uuid, text, text, uuid)', 'execute'), 'a visitor cannot call it');
 
 -- What is asked ------------------------------------------------------------------------------------------------
 select tests.authenticate(:'super');
@@ -75,12 +75,13 @@ select is((select count(*) from public.business_memberships where business_id = 
 
 -- What is deleted ----------------------------------------------------------------------------------------------
 select tests.authenticate(:'super');
-select is(public.rpc_admin_delete_account(:'noshop', ' ZQX-NoShop@example.test ', 'Test account') ->> 'deleted', 'true', 'an account with no shop is deleted');
+select is(public.rpc_admin_delete_account(:'noshop', ' ZQX-NoShop@example.test ', 'Test account', 'ffff0000-0000-0000-0000-000000000001') ->> 'deleted', 'true', 'an account with no shop is deleted');
+select is(public.rpc_admin_delete_account(:'noshop', 'zqx-noshop@example.test', 'Test account', 'ffff0000-0000-0000-0000-000000000001') ->> 'deleted', 'true', 'the same request again returns the first answer');
 select is(public.rpc_admin_delete_account(:'idle', 'zqx-idle@example.test', 'Left the shop') ->> 'deleted', 'true', 'staff who never entered anything are deleted');
 select tests.clear_auth();
 select is((select count(*) from auth.users where id in (:'noshop', :'idle')), 0::bigint, 'both accounts are gone');
 select is((select count(*) from public.audit_events where action = 'account.deleted' and entity_id in (:'noshop', :'idle')
-           and actor_id = :'super' and data ->> 'reason' in ('Test account', 'Left the shop')), 2::bigint, 'each deletion is in the audit trail with its reason');
+           and actor_id = :'super' and data ->> 'reason' in ('Test account', 'Left the shop')), 2::bigint, 'each deletion is in the audit trail once, with its reason');
 
 select * from finish();
 rollback;

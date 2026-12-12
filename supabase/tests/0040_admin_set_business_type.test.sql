@@ -92,6 +92,9 @@ select is((select count(*) from public.audit_events where action = 'shop.type_ch
            and actor_id = :'editor' and data ->> 'from' = 'retail' and data ->> 'to' = 'salon'
            and data ->> 'reason' = 'Wrong kind at set-up'), 1::bigint,
          'the change is in the audit trail once, with the reason');
+select tests.authenticate(:'am');
+select is(public.rpc_admin_set_business_type(:'biz', 'food', 'Should be a food shop', gen_random_uuid()) ->> 'business_type',
+  'food', 'a manager-admin can change a shop tagged to them');
 
 select * from finish();
 rollback;
