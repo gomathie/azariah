@@ -3,6 +3,16 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-13 — Clean layout on a computer
+
+Owner: "are buttons reviewed on the web too ... verify clean design on web too". Twelve screens were photographed at 1366 by 900 (welcome, Home, Add, sale, invoice, expense, customers, loans, settings, Plus, tools, stock, About, Admin console). Most were clean. Fixed:
+
+- The page title in the top bar sat 24 pixels left of the content under it; the bar's inner width now matches the content (`PageHeader.vue`).
+- Entry forms stretched their fields and Save across about 860 pixels; on a computer a form's fields stop at 40rem and the pinned Save bar at 42rem (`main.css`, rule under `.app-main > form`). Phones are unchanged.
+- "Add customer" and "Add an item" ran the full width of a list page; on a computer they fit their words, like "I took a loan" (`CustomersView.vue`, `StockView.vue`).
+
+Looked at and left: the Admin console's dark side bar is pinned to the window, so it only looked short in a full-page picture; "More shops" and "Show more" stay full width, as a list's last row. No database change. Type-check, lint and build PASS; accessibility browser test 4 of 4.
+
 ## 2026-12-13 — One button style
 
 - **Owner's word:** "check dribble for inspirations and refine all button" and "we give priority to simplicity and clean design".

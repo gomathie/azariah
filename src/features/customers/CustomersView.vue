@@ -129,7 +129,7 @@ async function save() {
     <AppAlert v-if="payMode" kind="info">{{ t('customers.choosePayer') }}</AppAlert>
     <AppAlert v-if="saved" kind="success">{{ saved }}</AppAlert>
 
-    <AppButton v-if="canWrite && editing === null" type="button" block @click="openForm(null)">
+    <AppButton v-if="canWrite && editing === null" type="button" block class="md:w-auto" @click="openForm(null)">
       {{ t('customers.add') }}
     </AppButton>
 

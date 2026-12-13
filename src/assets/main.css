@@ -38,6 +38,14 @@ body {
     margin-right: auto;
     width: 100%;
   }
+  /* A form keeps its fields at a comfortable reading width on a wide screen, lined up with the page title;
+     the pinned Save bar reaches 1rem past each side, as it does on a phone. */
+  .app-main > form > * {
+    max-width: 40rem;
+  }
+  .app-main > form > .sticky {
+    max-width: 42rem;
+  }
 }
 
 @media print {

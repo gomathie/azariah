@@ -14,7 +14,7 @@ const auth = useAuthStore()
 
 <template>
   <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-10 px-4 py-3">
-    <div class="max-w-4xl mx-auto flex items-center gap-3 w-full">
+    <div class="max-w-4xl md:max-w-[54rem] md:px-2 mx-auto flex items-center gap-3 w-full">
       <button
         v-if="back"
         type="button"

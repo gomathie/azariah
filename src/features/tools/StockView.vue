@@ -103,7 +103,7 @@ async function remove(item: StockItem) {
         <RouterLink :to="{ name: 'tool-pharmacy' }" class="text-sm font-semibold text-brand-800 underline shrink-0">{{ t('tools.names.pharmacy') }}</RouterLink>
       </div>
 
-      <AppButton v-if="manages && !adding" block data-testid="stock-add" @click="adding = true">{{ t('tools.stock.add') }}</AppButton>
+      <AppButton v-if="manages && !adding" block class="md:w-auto" data-testid="stock-add" @click="adding = true">{{ t('tools.stock.add') }}</AppButton>
       <form v-if="adding" class="rounded-xl border border-slate-200 bg-white p-4 space-y-3" @submit.prevent="addItem">
         <AppInput v-model="name" :label="t('tools.stock.name')" :maxlength="80" required :placeholder="t('tools.stock.namePlaceholder')" />
         <AppInput v-model="quantity" :label="t('tools.stock.haveNow')" inputmode="decimal" :maxlength="10" />
