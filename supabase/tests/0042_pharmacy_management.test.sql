@@ -34,6 +34,8 @@ insert into public.platform_admins (user_id, note, is_super) values (:'super', '
 
 select tests.authenticate(:'owner');
 select (public.rpc_create_business_and_owner(gen_random_uuid(), 'Zqph Care Pharmacy', 'pharmacy', 'GH', 'Africa/Accra', 'GHS') ->> 'business_id') as biz \gset
+-- Shops made before 2026-12-14 keep free Plus while payments are off; this test needs one.
+reset role; insert into public.business_free_plus (business_id) values (:'biz'); set role authenticated;
 select id as cash from public.money_accounts where business_id = :'biz' and type = 'cash' \gset
 select tests.clear_auth();
 insert into public.business_memberships (business_id, user_id, role, status) values (:'biz', :'staff', 'staff', 'active');

@@ -124,7 +124,7 @@ The round button at the top right opens your menu: your shop, another shop if yo
 Settings is arranged in groups:
 
 - **Your shop**: Shop details (name, phone, ways customers pay, and **Staff**: who can use the shop), Money accounts.
-- **Azaria Plus**: what you have now. "Free for now" means Azaria is free for everyone at the moment.
+- **Azaria Plus**: what you have now, shown only when your shop has Plus or can buy it. A shop set up from 14 December 2026 starts on the free plan, which keeps your logo and colour on invoices and receipts (Shop details, **Your name on your receipts**).
 - **This phone**: the language, and **Saved on this phone**, which shows entries still waiting to be sent.
 - **You**: your profile, and Sign out.
 - **Help**: the guides, Help and About Azaria. **Privacy and data** opens from the bottom of About.
@@ -140,7 +140,7 @@ Azaria Plus adds three things:
 - **Easy mode.** Turn it on in Settings, under **This phone**. Home becomes three large buttons (**I sold something**, **I spent money**, **Who owes me**) with what you sold today; **More** opens the full Home. A sale is typed on a number pad on the screen, with pictures for paid in full, partly paid and not paid yet, so no keyboard is needed. Each person chooses easy mode on their own phone.
 - **Customer links**: send a customer a private link to an invoice or receipt, which they open on any phone with no account.
 
-The Azaria Plus screen shows what you get, lets you **try it free** with no payment, and shows the price. While Azaria is free for everyone, you already have Plus and nothing asks you to pay.
+The Azaria Plus screen shows what you get, lets you **try it free** with no payment, and shows the price. While nobody is asked to pay, shops set up before 14 December 2026 already have Plus; a newer shop is on the free plan and sees nothing about Plus until it can be bought.
 
 ### A second shop or branch
 

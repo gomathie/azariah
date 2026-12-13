@@ -77,7 +77,7 @@ select is(public.rpc_billing_status(:'biz') ->> 'plus_set', 'off', 'the shop is 
 select tests.authenticate(:'helper');
 select is(public.rpc_admin_set_business_plus(:'biz', 'default') ->> 'plus_mode', 'default', 'going back to the usual rule needs no reason');
 select tests.authenticate(:'owner');
-select is(public.has_plus(:'biz'), true, 'default: payments are off, so the shop counts as having Plus again');
+select is(public.has_plus(:'biz'), false, 'default: a shop made after 2026-12-14 is back on the free plan');
 select is(public.rpc_billing_status(:'biz') ->> 'plus_set', null, 'and nothing says the team set it');
 
 -- An account manager can be given the right by a superadmin -----------------------------------------------------------

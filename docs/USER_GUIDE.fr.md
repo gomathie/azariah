@@ -124,7 +124,7 @@ Le bouton rond en haut à droite ouvre votre menu : votre boutique, une autre bo
 Les paramètres sont rangés par groupes :
 
 - **Votre boutique** : Détails de la boutique (nom, téléphone, moyens de paiement, et **Personnel** : qui peut utiliser la boutique), Comptes d'argent.
-- **Azaria Plus** : ce que vous avez maintenant. « Gratuit pour l'instant » veut dire qu'Azaria est gratuit pour tout le monde en ce moment.
+- **Azaria Plus** : ce que vous avez maintenant, affiché seulement si votre boutique a Plus ou peut l'acheter. Une boutique créée à partir du 14 décembre 2026 commence avec la formule gratuite, qui garde votre logo et votre couleur sur les factures et les reçus (Détails de la boutique).
 - **Ce téléphone** : la langue, et **Enregistré sur ce téléphone**, qui montre les entrées qui attendent d'être envoyées.
 - **Vous** : votre profil, et Se déconnecter.
 - **Aide** : les guides, Aide et À propos d'Azaria. **Confidentialité** s'ouvre en bas de la page À propos.
@@ -140,7 +140,7 @@ Azaria Plus ajoute trois choses :
 - **Mode facile.** Activez-le dans Paramètres, sous **Ce téléphone**. L'accueil devient trois grands boutons (**J'ai vendu quelque chose**, **J'ai dépensé de l'argent**, **Qui me doit de l'argent**) avec ce que vous avez vendu aujourd'hui ; **Plus** ouvre l'accueil complet. Une vente se tape sur un pavé de chiffres à l'écran, avec des images pour payé en entier, payé en partie et pas encore payé : pas besoin de clavier. Chaque personne choisit le mode facile sur son propre téléphone.
 - **Liens clients** : envoyez à un client un lien privé vers une facture ou un reçu, qu'il ouvre sur n'importe quel téléphone, sans compte.
 
-L'écran Azaria Plus montre ce que vous obtenez, vous laisse **essayer gratuitement** sans paiement, et affiche le prix. Tant qu'Azaria est gratuit pour tout le monde, vous avez déjà Plus et rien ne vous demande de payer.
+L'écran Azaria Plus montre ce que vous obtenez, vous laisse **essayer gratuitement** sans paiement, et affiche le prix. Tant que personne ne doit payer, les boutiques créées avant le 14 décembre 2026 ont déjà Plus ; une boutique plus récente a la formule gratuite et ne voit rien sur Plus tant qu'il ne peut pas être acheté.
 
 ### Une deuxième boutique ou une succursale
 

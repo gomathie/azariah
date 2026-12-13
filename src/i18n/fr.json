@@ -87,6 +87,7 @@
   "onboarding": {
     "title": "Configurez votre entreprise",
     "limit": "Votre compte a une boutique. Pour ajouter une autre boutique ou une succursale, il faut Azaria Plus, ou l’équipe Azaria peut l’activer pour vous.",
+    "limitFree": "Votre compte a une boutique. Pour ajouter une autre boutique ou une succursale, demandez à l’équipe Azaria.",
     "limitPlus": "Voir Azaria Plus",
     "limitBack": "Retour à ma boutique",
     "intro": "Juste l'essentiel. Vous pourrez modifier plus tard.",

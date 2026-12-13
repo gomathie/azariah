@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { signUpAndCreateBusiness } from './helpers'
+import { signUpAndCreateBusiness, signUpWithPlus } from './helpers'
 
 test('a customer link shows one real document without sign-in, until sharing stops', async ({ page, browser }) => {
-  await signUpAndCreateBusiness(page)
+  await signUpWithPlus(page)
   await page.goto('/add/receipt')
   await page.getByLabel('Amount received').fill('245')
   await page.getByLabel('Received into').selectOption({ label: 'Mobile Money' })
@@ -10,7 +10,7 @@ test('a customer link shows one real document without sign-in, until sharing sto
   await page.getByRole('button', { name: 'Make receipt' }).click()
   await expect(page.getByText(/RCT-\d+/).first()).toBeVisible()
 
-  // Payments are off locally, so every shop has Plus and can make a link.
+  // The shop keeps Plus (signUpWithPlus), so it can make a link.
   await page.getByRole('button', { name: 'Make a customer link' }).click()
   const linkText = page.getByText(/\/r\/[A-Za-z0-9_-]{22}$/)
   await expect(linkText).toBeVisible()

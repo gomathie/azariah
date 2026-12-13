@@ -109,7 +109,7 @@ Un compte peut créer une boutique. Il peut en créer d'autres quand l'une de se
 
 ## Outils Plus pour une boutique
 
-Toute boutique qui a Azaria Plus a tous les outils Plus, affichés sur son accueil sans rien à activer (décision du propriétaire du 2026-12-13). Tant qu'Azaria est gratuit pour tout le monde, c'est toutes les boutiques. Dans **Scanner un papier**, les reçus imprimés sont lus sur le téléphone ; l'écriture à la main n'utilise le lecteur dans le nuage qu'une fois la clé Google Vision posée et `paper-read` déployée.
+Toute boutique qui a Azaria Plus a tous les outils Plus, affichés sur son accueil sans rien à activer (décision du propriétaire du 2026-12-13). Tant que les paiements sont désactivés, ce sont les boutiques qui existaient le 14 décembre 2026 et celles réglées pour ne pas payer ; une boutique créée plus tard a la formule gratuite jusqu'à ce qu'elle paie ou que vous activiez Plus pour elle (ADR-010, modifié le 2026-12-14). Dans **Scanner un papier**, les reçus imprimés sont lus sur le téléphone ; l'écriture à la main n'utilise le lecteur dans le nuage qu'une fois la clé Google Vision posée et `paper-read` déployée.
 
 - Pour retirer les outils à une boutique, désactivez **Azaria Plus pour cette boutique**. Ses outils et leurs liens publics s'arrêtent tout de suite ; ce que la boutique a saisi est gardé.
 - **Nouveautés pour cette boutique** garde un interrupteur par outil, mais deux seulement changent quelque chose : **Pharmacie et péremption** pour une boutique qui n'est pas une pharmacie (une pharmacie l'a avec Plus), et **Toutes vos boutiques**, qui permet au propriétaire de créer d'autres boutiques.

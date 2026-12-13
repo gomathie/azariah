@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { signUpAndCreateBusiness } from './helpers'
+import { signUpAndCreateBusiness, signUpWithPlus } from './helpers'
 
 const DB_CONTAINER = 'supabase_db_azaria'
 
@@ -54,7 +54,7 @@ test('selecting pharmacy at setup seeds pharmacy categories immediately', async 
 })
 
 test('pharmacy batches, expiry radar, pack conversion and prescription ref stay gated until switched on', async ({ page }) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Pharma Plus')
+  const { email } = await signUpWithPlus(page, 'Zqe Pharma Plus')
   await page.goto('/tools/pharmacy')
   await expect(page).toHaveURL(/\/$/)
 

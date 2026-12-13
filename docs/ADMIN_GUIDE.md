@@ -109,7 +109,7 @@ An account can set up one shop. It may set up more when one of the shops it owns
 
 ## Plus tools for one shop
 
-Every shop with Azaria Plus has every Plus tool, shown on its Home with nothing to switch on (owner's decision of 2026-12-13). While Azaria is free for everyone, that is every shop. Printed slips in **Scan a paper** are read on the phone; handwriting uses a cloud reader only after the Google Vision key is set and `paper-read` is deployed.
+Every shop with Azaria Plus has every Plus tool, shown on its Home with nothing to switch on (owner's decision of 2026-12-13). While payments are off, that is every shop that existed on 14 December 2026 and every shop set not to pay; a shop made later is on the free plan until it pays or you switch Plus on for it (ADR-010, amended 2026-12-14). Printed slips in **Scan a paper** are read on the phone; handwriting uses a cloud reader only after the Google Vision key is set and `paper-read` is deployed.
 
 - To take the tools away from one shop, switch **Azaria Plus for this shop** off. Its tools and their public links (what a customer owes, the lender's statement) stop at once; what the shop typed is kept.
 - **Early features for this shop** still has one switch per tool, but only two change anything: **Pharmacy & expiry** for a shop that is not a pharmacy (a pharmacy has it with Plus), and **All your shops**, which lets the owner set up more shops (see "A second shop for one person").

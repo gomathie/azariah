@@ -33,6 +33,8 @@ select tests.create_user('share-stranger@example.test') as uid_other \gset
 
 select tests.authenticate(:'uid');
 select (public.rpc_create_business_and_owner(gen_random_uuid(), 'Sunrise Mini Mart', 'retail', 'GH', 'Africa/Accra', 'GHS') ->> 'business_id') as biz \gset
+-- Shops made before 2026-12-14 keep free Plus while payments are off; this test needs one.
+reset role; insert into public.business_free_plus (business_id) values (:'biz'); set role authenticated;
 select id as momo from public.money_accounts where business_id = :'biz' and type = 'mobile_money' \gset
 select (public.rpc_create_sale(gen_random_uuid(), :'biz', now(), 24500, 24500, :'momo', null, null, 'Rice and oil', null) ->> 'transaction_id') as tx \gset
 select (public.rpc_issue_document(gen_random_uuid(), :'biz', :'tx', 'receipt') ->> 'document_id') as doc \gset
@@ -41,6 +43,8 @@ select tests.clear_auth();
 select tests.create_user('share-other-owner@example.test') as uid_b \gset
 select tests.authenticate(:'uid_b');
 select (public.rpc_create_business_and_owner(gen_random_uuid(), 'Other Shop', 'retail', 'GH', 'Africa/Accra', 'GHS') ->> 'business_id') as biz_b \gset
+-- Shops made before 2026-12-14 keep free Plus while payments are off; this test needs one.
+reset role; insert into public.business_free_plus (business_id) values (:'biz_b'); set role authenticated;
 select tests.clear_auth();
 
 -- The table itself is closed to everyone but the functions.

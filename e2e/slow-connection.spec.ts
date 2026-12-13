@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { expect, test, type Page } from '@playwright/test'
-import { signUpAndCreateBusiness } from './helpers'
+import { signUpAndCreateBusiness, signUpWithPlus } from './helpers'
 
 // A slow phone: what a form needs (the shop's accounts, the customer list) arrives two seconds late, and the
 // person taps Save at once, or twice. Each entry must be saved once, and no tap may be lost or answered with
@@ -65,7 +65,7 @@ test('an invoice made with two quick taps before the accounts arrive records one
 
 test('the closing count saved before the accounts arrive is not lost', async ({ page }) => {
   test.skip(!!process.env.CI, 'needs the local database container')
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Slow Day Shop')
+  const { email } = await signUpWithPlus(page, 'Zqe Slow Day Shop')
   if (!email.endsWith('@example.test')) throw new Error('only throwaway test accounts')
   // Only the Azaria team can switch a tool on, so the LOCAL database is asked directly.
   execFileSync('docker', [

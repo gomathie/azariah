@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openAdd, PASSWORD, signUpAndCreateBusiness } from './helpers'
+import { keepPlusLocally, openAdd, PASSWORD, signUpAndCreateBusiness } from './helpers'
 
 // Plan Task 19 (help, privacy, settings, French core screens) and the 2026-11-22 browser checks
 // for customers and reports, which until now were only checked by hand.
@@ -78,10 +78,11 @@ test('a sale shows in the sales report, which downloads as PDF and Excel', async
 test('settings are grouped, and the owner can correct the shop name and their own name', async ({ page }) => {
   await signUpAndCreateBusiness(page, 'Sunrise Mni Mart')
   await page.goto('/settings')
-  for (const group of ['Your shop', 'Azaria Plus', 'This phone', 'You', 'Help', 'Your records']) {
+  for (const group of ['Your shop', 'This phone', 'You', 'Help', 'Your records']) {
     await expect(page.getByRole('heading', { level: 2, name: group, exact: true })).toBeVisible()
   }
-  await expect(page.getByTestId('group-plus')).toContainText('Free for now')
+  // A new shop is on the free plan while payments are off: no Azaria Plus group (2026-12-14).
+  await expect(page.getByTestId('group-plus')).toHaveCount(0)
 
   await page.getByRole('link', { name: /Shop details/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Shop details' })).toBeVisible()
@@ -132,4 +133,12 @@ test('a visitor reads About, with its parts laid out, and can start from there',
   expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ')}`)).toEqual([])
   await page.getByTestId('about-signup').click()
   await expect(page).toHaveURL(/signup|sign-up|register/)
+})
+
+test('a shop that kept Plus sees the Azaria Plus group, free for now', async ({ page }) => {
+  const { email } = await signUpAndCreateBusiness(page)
+  keepPlusLocally(email)
+  await page.goto('/settings')
+  await expect(page.getByRole('heading', { level: 2, name: 'Azaria Plus', exact: true })).toBeVisible()
+  await expect(page.getByTestId('group-plus')).toContainText('Free for now')
 })

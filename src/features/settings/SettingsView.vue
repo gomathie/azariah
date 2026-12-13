@@ -7,6 +7,7 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import SettingsRow from '@/components/ui/SettingsRow.vue'
 import AppSwitch from '@/components/ui/AppSwitch.vue'
 import { useEasyMode } from '@/features/easy/easyMode'
+import { usePlus } from '@/features/easy/plus'
 import { useFeatures } from '@/features/tools/features'
 import { canReadAdminGuide } from '@/features/guide/access'
 import { exportBusiness } from '@/features/settings/api'
@@ -26,6 +27,7 @@ const business = useBusinessStore()
 const billing = useBillingStore()
 const sync = useSyncStore()
 const easy = useEasyMode()
+const { plusOffered } = usePlus()
 const features = useFeatures()
 onMounted(() => void features.ensure())
 const error = ref<string | null>(null)
@@ -114,7 +116,8 @@ const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
       </div>
     </section>
 
-    <section data-testid="group-plus">
+    <!-- The free plan while payments are off has nothing to buy: no Plus group, no Plus switches. -->
+    <section v-if="plusOffered" data-testid="group-plus">
       <h2 :class="heading">{{ t('settings.groups.plus') }}</h2>
       <div :class="group">
         <SettingsRow icon="flag" :title="t('settings.plus')" :value="plusState" :to="{ name: 'plus' }" />
@@ -156,7 +159,7 @@ const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
           <span class="block text-sm text-slate-600">{{ install === 'ios' ? t('install.ios') : t('install.browser') }}</span>
         </div>
         <!-- Easy mode is an aid of Azaria Plus, chosen by each person on their own phone. -->
-        <div class="px-4 py-3 flex items-center justify-between gap-3" data-testid="easy-row">
+        <div v-if="plusOffered" class="px-4 py-3 flex items-center justify-between gap-3" data-testid="easy-row">
           <span class="min-w-0">
             <span class="block font-medium text-slate-900">{{ t('easy.title') }}</span>
             <span class="block text-sm text-slate-600">{{ easy.hasPlus.value ? t('easy.hint') : t('easy.needsPlus') }}</span>

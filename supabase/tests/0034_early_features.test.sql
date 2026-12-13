@@ -38,8 +38,12 @@ insert into public.platform_admins (user_id, note, rights) values (:'noright', '
 
 select tests.authenticate(:'other');
 select (public.rpc_create_business_and_owner(gen_random_uuid(), 'Zqf Other', 'retail', 'GH', 'Africa/Accra', 'GHS') ->> 'business_id') as biz_other \gset
+-- Shops made before 2026-12-14 keep free Plus while payments are off; this test needs one.
+reset role; insert into public.business_free_plus (business_id) values (:'biz_other'); set role authenticated;
 select tests.authenticate(:'owner');
 select (public.rpc_create_business_and_owner(gen_random_uuid(), 'Zqf Shop', 'retail', 'GH', 'Africa/Accra', 'GHS') ->> 'business_id') as biz \gset
+-- Shops made before 2026-12-14 keep free Plus while payments are off; this test needs one.
+reset role; insert into public.business_free_plus (business_id) values (:'biz'); set role authenticated;
 select id as cash from public.money_accounts where business_id = :'biz' and type = 'cash' \gset
 insert into public.contacts (business_id, name, phone) values (:'biz', 'Kofi', '0241112222') returning id as kofi \gset
 insert into public.contacts (business_id, name) values (:'biz', 'Abena') returning id as abena \gset

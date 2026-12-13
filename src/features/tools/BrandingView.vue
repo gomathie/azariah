@@ -102,7 +102,7 @@ async function save() {
         </div>
       </fieldset>
 
-      <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 flex items-center justify-between gap-3">
+      <div v-if="billing.plusOffered" class="rounded-xl border border-slate-200 bg-white px-4 py-3 flex items-center justify-between gap-3">
         <span class="min-w-0">
           <span class="block font-medium text-slate-900">{{ t('tools.branding.hideFooter') }}</span>
           <span class="block text-sm text-slate-600">

@@ -87,6 +87,7 @@
   "onboarding": {
     "title": "Set up your business",
     "limit": "Your account has one shop. To add another shop or a branch, your shop needs Azaria Plus, or the Azaria team can switch it on for you.",
+    "limitFree": "Your account has one shop. To add another shop or a branch, ask the Azaria team.",
     "limitPlus": "See Azaria Plus",
     "limitBack": "Back to my shop",
     "intro": "Just the basics. You can change these later.",

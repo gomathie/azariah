@@ -290,7 +290,7 @@ async function stopSharing() {
 
     <!-- Customer link: Azaria Plus. -->
     <div
-      v-if="paper && linksAvailable"
+      v-if="paper && linksAvailable && billing.plusOffered"
       class="rounded-2xl border border-slate-200 bg-white px-4 py-4 space-y-3"
     >
       <div class="flex items-center justify-between gap-3">

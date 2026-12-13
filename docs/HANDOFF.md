@@ -3,6 +3,17 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — New shops start on the free plan
+
+Owner's words: "when new accounts create their shops, they see all about basic plan. no need to show them Azaria Plus", and "by default let them upload their shop logo that will also be on their invoices and receipts in the free version".
+
+- Until now, while payments were off, every shop counted as having Plus, so a new shop got every Plus tool. Migration `20261220000100_new_shops_basic.sql` keeps free Plus only for the shops that existed on 2026-12-14 (table `business_free_plus`, RLS on, no grants; 20 shops on the cloud at the time), and for a shop the team set not to pay. A shop made later has Plus when it pays, or when the team switches Plus on for it. ADR-010 amended.
+- Why keep the existing shops: the owner spoke of new accounts; taking tools away from shops already using them is a separate decision for the owner.
+- Why a shop set not to pay still has Plus: otherwise that admin switch would do nothing for a new shop.
+- On screen (`plusOffered` in `usePlus` and the billing store): a shop with no Plus while payments are off sees no Plus group in Settings, no easy mode switch, no customer-link panel on a document, no "hide the footer" switch, no speaker screen in the tour, and the one-shop note says "ask the Azaria team" (new text `onboarding.limitFree` in English, French and Twi).
+- The logo was already free (ADR-016): Shop details, "Your name on your receipts". Nothing changed there except that the Plus-only footer switch is hidden on the free plan.
+- Tests: the SQL and browser tests that needed a Plus shop now put their shop on the kept-Plus list in the local database; new SQL test `0047_new_shops_basic.test.sql`.
+
 ## 2026-12-13 — The same check on a phone
 
 Owner: "check the phone view for consistency too". Forty-five screens were photographed at Pixel 5 size (393 pixels wide) with a shop that had one part-paid sale. The phone already matched the computer work (one column, the bottom bar now marks Daybook on an entry and Customers on a customer). Fixed:

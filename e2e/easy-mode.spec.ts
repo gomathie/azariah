@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { openAdd, signUpAndCreateBusiness } from './helpers'
+import { openAdd, signUpWithPlus } from './helpers'
 
 // Easy mode (Azaria Plus): the simple Home, a sale with the number pad and pictures, the saved
 // sheet with Undo, the listen button and the short tour. Payments are off on the local stack,
@@ -52,7 +52,7 @@ async function serious(page: Page) {
 test('a sale with the number pad is saved, said aloud, and can be undone, without a keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
   await captureSpeech(page)
-  await signUpAndCreateBusiness(page)
+  await signUpWithPlus(page)
   await turnOnReadAloud(page)
   await turnOnEasyMode(page)
   expect(await serious(page), 'simple home').toEqual([])
@@ -97,7 +97,7 @@ test('a sale with the number pad is saved, said aloud, and can be undone, withou
 
 test('spending with the number pad is saved without a keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
-  await signUpAndCreateBusiness(page)
+  await signUpWithPlus(page)
   await turnOnEasyMode(page)
 
   await page.getByRole('link', { name: /I spent money/ }).click()
@@ -112,7 +112,7 @@ test('spending with the number pad is saved without a keyboard', async ({ page }
 
 test('a partly paid sale in easy mode records what the customer still owes', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
-  await signUpAndCreateBusiness(page)
+  await signUpWithPlus(page)
   await turnOnEasyMode(page)
   await page.getByRole('link', { name: /I sold something/ }).click()
   const form = page.getByTestId('easy-sale')
@@ -130,7 +130,7 @@ test('a partly paid sale in easy mode records what the customer still owes', asy
 })
 
 test('on the full form, the saved note in the daybook offers Undo', async ({ page }) => {
-  await signUpAndCreateBusiness(page)
+  await signUpWithPlus(page)
   await openAdd(page)
   await page.getByRole('link', { name: /Money in/ }).click()
   await page.getByLabel('Sale amount').fill('75')
@@ -146,7 +146,7 @@ test('on the full form, the saved note in the daybook offers Undo', async ({ pag
 test('a new shop is offered the short tour, which can turn easy mode on', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
   await captureSpeech(page)
-  await signUpAndCreateBusiness(page)
+  await signUpWithPlus(page)
   await page.getByTestId('tour-offer').getByRole('link', { name: 'Show me' }).click()
   await expect(page.getByRole('heading', { level: 2, name: 'Record a sale' })).toBeVisible()
   expect(await serious(page), 'tour').toEqual([])
@@ -164,7 +164,7 @@ test('a new shop is offered the short tour, which can turn easy mode on', async 
 
 test('in Twi the speaker is shown switched off, with the reason', async ({ page }) => {
   await captureSpeech(page)
-  await signUpAndCreateBusiness(page)
+  await signUpWithPlus(page)
   await page.goto('/settings/profile')
   await page.getByLabel('Language').selectOption('tw')
   await page.goto('/')
@@ -175,7 +175,7 @@ test('in Twi the speaker is shown switched off, with the reason', async ({ page 
 
 test('read aloud is on with Plus and can be switched off under Azaria Plus in Settings', async ({ page }) => {
   await captureSpeech(page)
-  await signUpAndCreateBusiness(page)
+  await signUpWithPlus(page)
   await expect(page.getByTestId('listen').first()).toBeVisible()
   await page.goto('/settings')
   const toggle = page.getByTestId('group-plus').getByTestId('listen-row').getByRole('switch')

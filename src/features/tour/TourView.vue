@@ -18,15 +18,17 @@ const { t, locale } = useI18n()
 const router = useRouter()
 const easy = useEasyMode()
 
-const steps: { key: string; icon: IconName }[] = [
+const ALL_STEPS: { key: string; icon: IconName }[] = [
   { key: 'sale', icon: 'sale' },
   { key: 'spend', icon: 'expense' },
   { key: 'owes', icon: 'people' },
   { key: 'listen', icon: 'speaker' },
 ]
+/** The speaker is part of Azaria Plus; a shop on the free plan is not shown that screen. */
+const steps = computed(() => ALL_STEPS.filter((s) => s.key !== 'listen' || easy.hasPlus.value))
 const at = ref(0)
-const step = computed(() => steps[at.value]!)
-const last = computed(() => at.value === steps.length - 1)
+const step = computed(() => steps.value[Math.min(at.value, steps.value.length - 1)]!)
+const last = computed(() => at.value >= steps.value.length - 1)
 const words = computed(() => `${t(`tour.${step.value.key}.title`)}. ${t(`tour.${step.value.key}.body`)}`)
 
 /** Reads the screen that is showing. Called from a tap, which is what a browser needs before it speaks. */
@@ -34,7 +36,7 @@ function say() {
   if (speechState(locale.value) === 'ready') speak(words.value, locale.value)
 }
 function go(next: number) {
-  at.value = Math.min(steps.length - 1, Math.max(0, next))
+  at.value = Math.min(steps.value.length - 1, Math.max(0, next))
   say()
 }
 function finish(turnOn: boolean) {

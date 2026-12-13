@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(84);
+select plan(86);
 
 create schema if not exists tests;
 grant usage on schema tests to anon, authenticated;
@@ -45,7 +45,10 @@ select amount_minor as price_1m from public.billing_products where code = 'plus_
 -- 0. Payments are off until the platform admin turns them on ------------------------------------------
 select is(public.billing_payments_on(), false, 'payments start switched off');
 select tests.authenticate(:'owner_a');
-select is(public.has_plus(:'biz_a'), true, 'while payments are off every shop has Plus');
+select is(public.has_plus(:'biz_a'), false, 'new_shop_basic: a shop made now starts on the free plan, even while payments are off');
+select is((public.rpc_billing_status(:'biz_a') ->> 'has_plus')::boolean, false, 'and its status says so');
+reset role; insert into public.business_free_plus (business_id) values (:'biz_a'); set role authenticated;
+select is(public.has_plus(:'biz_a'), true, 'kept_plus: a shop that existed on 2026-12-14 keeps Plus while payments are off');
 select is((public.rpc_billing_status(:'biz_a') ->> 'payments_on')::boolean, false, 'the status says payments are off');
 select is((public.rpc_billing_status(:'biz_a') ->> 'can_pay')::boolean, false, 'while payments are off nobody is asked to pay');
 select throws_like(format($$select public.rpc_start_trial(gen_random_uuid(), %L)$$, :'biz_a'), '%AZ_PAYMENT_UNAVAILABLE%', 'no trial can be used up while payments are off');

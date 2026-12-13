@@ -42,8 +42,23 @@ test('an account with one shop is told how to add another instead of being offer
   await page.goto('/onboarding')
   const limit = page.getByTestId('shop-limit')
   await expect(limit).toBeVisible()
-  await expect(limit).toContainText('Azaria Plus')
+  // A new shop is on the free plan while payments are off: the note says to ask the team, with no Plus link.
+  await expect(limit).toContainText('ask the Azaria team')
+  await expect(limit.getByRole('link', { name: 'See Azaria Plus' })).toHaveCount(0)
   await expect(page.getByLabel('Business name')).toHaveCount(0)
   await limit.getByRole('link', { name: 'Back to my shop' }).click()
   await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible()
+})
+
+test('a new shop is on the free plan: Settings shows nothing about Azaria Plus, and the logo is free', async ({ page }) => {
+  await signUpAndCreateBusiness(page)
+  await page.goto('/settings')
+  await expect(page.getByTestId('group-shop')).toBeVisible()
+  await expect(page.getByTestId('group-plus')).toHaveCount(0)
+  await expect(page.getByTestId('easy-row')).toHaveCount(0)
+  await expect(page.getByText('Azaria Plus')).toHaveCount(0)
+  // The logo and colour for invoices and receipts are in Shop details, with no Plus switch beside them.
+  await page.goto('/tools/branding')
+  await expect(page.getByRole('button', { name: 'Save' })).toBeVisible()
+  await expect(page.getByText('Azaria Plus')).toHaveCount(0)
 })

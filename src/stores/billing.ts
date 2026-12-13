@@ -12,6 +12,8 @@ export const useBillingStore = defineStore('billing', () => {
 
   const hasPlus = computed(() => status.value?.has_plus === true)
   const inGrace = computed(() => status.value?.in_grace === true)
+  /** Mention Plus only when the shop has it or can buy it; the free plan with payments off sees none (2026-12-14). */
+  const plusOffered = computed(() => status.value?.has_plus === true || status.value?.payments_on === true)
 
   /** Whole days until the paid time runs out; 0 once it has. Null when the shop never had Plus. */
   function daysLeft(now: Date = new Date()): number | null {
@@ -32,5 +34,5 @@ export const useBillingStore = defineStore('billing', () => {
     businessId.value = null
   }
 
-  return { status, businessId, hasPlus, inGrace, daysLeft, load, reset }
+  return { status, businessId, hasPlus, inGrace, plusOffered, daysLeft, load, reset }
 })

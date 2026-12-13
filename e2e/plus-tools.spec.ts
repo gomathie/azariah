@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { signUpAndCreateBusiness } from './helpers'
+import { signUpWithPlus } from './helpers'
 
 // Plus tools (ADR-015, amended 2026-12-13): a shop with Azaria Plus has every tool; pharmacy only for a pharmacy
 // or when the team switches it on.
@@ -83,8 +83,8 @@ const TINY_PNG = Buffer.from(
 test.skip(!!process.env.CI, 'needs the local database container')
 
 test('a Plus shop has every tool on Home at once; a shop without Plus has none', async ({ page }) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Tools Shown')
-  // While payments are off every shop has Plus, so nothing needs switching on.
+  const { email } = await signUpWithPlus(page, 'Zqe Tools Shown')
+  // The shop keeps Plus (signUpWithPlus); nothing else needs switching on.
   const row = page.getByTestId('home-tools')
   await expect(row.getByTestId('home-tool-stock')).toBeVisible()
   await expect(row.getByTestId('home-tool-collect')).toBeVisible()
@@ -105,7 +105,7 @@ test('a Plus shop has every tool on Home at once; a shop without Plus has none',
 test('get your money back: the list, where to pay, and the page the customer opens', async ({ page, browser, context, browserName }) => {
   test.skip(browserName !== 'chromium')
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Collect Shop')
+  const { email } = await signUpWithPlus(page, 'Zqe Collect Shop')
   switchOnLocally(email, ['collect'])
   await creditSale(page)
 
@@ -149,7 +149,7 @@ test('get your money back: the list, where to pay, and the page the customer ope
 })
 
 test('your name on your receipts: a logo and a colour appear on a receipt', async ({ page }) => {
-  await signUpAndCreateBusiness(page, 'Zqe Brand Shop')
+  await signUpWithPlus(page, 'Zqe Brand Shop')
   await page.goto('/settings/business')
   await page.getByTestId('shop-branding').getByRole('link').click()
   await page.getByTestId('branding-file').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: TINY_PNG })
@@ -172,7 +172,7 @@ test('your name on your receipts: a logo and a colour appear on a receipt', asyn
 })
 
 test("your shop's day and your week in words", async ({ page }) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Day Shop')
+  const { email } = await signUpWithPlus(page, 'Zqe Day Shop')
   switchOnLocally(email, ['oversight', 'weekly_summary'])
   await creditSale(page)
 
@@ -198,7 +198,7 @@ test("your shop's day and your week in words", async ({ page }) => {
 })
 
 test('stock: add an item, sell some, and see it run low', async ({ page }) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Stock Shop')
+  const { email } = await signUpWithPlus(page, 'Zqe Stock Shop')
   switchOnLocally(email, ['stock'])
   await page.goto('/tools/stock')
   await expect(page.getByText('No items yet')).toBeVisible()
@@ -227,7 +227,7 @@ test('stock: add an item, sell some, and see it run low', async ({ page }) => {
 })
 
 test('stock: a sale that says what was sold takes it off the shelf, and undoing it puts it back', async ({ page }) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Stock Sale Shop')
+  const { email } = await signUpWithPlus(page, 'Zqe Stock Sale Shop')
   // Every Plus shop has Stock (20261219000100); the switch below only keeps the test independent of that rule.
   switchOnLocally(email, ['stock'])
   await page.goto('/tools/stock')
@@ -275,7 +275,7 @@ test('stock: a sale that says what was sold takes it off the shelf, and undoing 
 })
 
 test('record for a lender: a link shows the kept figures until it is stopped', async ({ page, browser }) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Lender Shop')
+  const { email } = await signUpWithPlus(page, 'Zqe Lender Shop')
   switchOnLocally(email, ['loan_record'])
   await creditSale(page)
   await page.goto('/tools/statement')
@@ -304,7 +304,7 @@ test('record for a lender: a link shows the kept figures until it is stopped', a
 })
 
 test('all your shops, and the tax helper', async ({ page }) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Many Shop')
+  const { email } = await signUpWithPlus(page, 'Zqe Many Shop')
   switchOnLocally(email, ['branches', 'tax'])
   await creditSale(page)
 
@@ -328,7 +328,7 @@ test('all your shops, and the tax helper', async ({ page }) => {
 test('scan a paper: attach on spending and confirm a draft before save', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium')
   test.setTimeout(180_000)
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Paper Shop')
+  const { email } = await signUpWithPlus(page, 'Zqe Paper Shop')
 
   switchOnLocally(email, ['paper'])
   await page.goto('/')
@@ -362,7 +362,7 @@ test('scan a paper: attach on spending and confirm a draft before save', async (
 })
 
 test('the team switches the pharmacy tool on for a shop that is not a pharmacy', async ({ page }) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Zqe Switch Shop')
+  const { email } = await signUpWithPlus(page, 'Zqe Switch Shop')
   makeLocalSuperAdmin(email)
   await page.goto('/support?section=shops')
   await page.getByLabel('Shop name or owner email').fill(email)
@@ -392,7 +392,7 @@ test('the team switches the pharmacy tool on for a shop that is not a pharmacy',
 })
 
 test('every tool on a phone-size and a computer-size screen', async ({ page }, testInfo) => {
-  const { email } = await signUpAndCreateBusiness(page, 'Sunrise Mini Mart')
+  const { email } = await signUpWithPlus(page, 'Sunrise Mini Mart')
   switchOnLocally(email, ALL)
   await creditSale(page)
   await page.goto('/')

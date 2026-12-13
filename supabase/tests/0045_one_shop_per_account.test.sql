@@ -41,7 +41,8 @@ select throws_like($$ select public.rpc_create_business_and_owner(gen_random_uui
 select is((public.rpc_create_business_and_owner('11111111-1111-4111-8111-111111111111', 'Zq1 First', 'retail', 'GH', 'Africa/Accra', 'GHS') ->> 'business_id'),
   :'first', 'a repeat of the first call still returns the first shop');
 
--- Payments off makes every shop count as Plus elsewhere; it does not open a second shop.
+-- A shop that kept free Plus (made before 2026-12-14) still cannot open a second shop.
+reset role; insert into public.business_free_plus (business_id) values (:'first'); set role authenticated;
 select is(public.has_plus(:'first'), true, 'the shop counts as Plus while payments are off');
 select tests.clear_auth();
 

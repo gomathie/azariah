@@ -12,6 +12,7 @@ import { useBusinessStore, type CreateBusinessInput } from '@/stores/business'
 import { useAuthStore } from '@/stores/auth'
 import { forgetCode, referralToSend, rememberedCode } from '@/features/referrals/referral'
 import { callRpc } from '@/lib/supabase/rpc'
+import { usePlus } from '@/features/easy/plus'
 
 const { t } = useI18n()
 const business = useBusinessStore()
@@ -30,6 +31,8 @@ const loading = ref(false)
 // One shop per account unless the shop has Azaria Plus or the team allows more (20261218000500).
 // The database decides; this only tells the person before they type. Without an answer, the form shows.
 const blocked = ref(false)
+// On the free plan with payments off there is no Plus to show, only the team to ask.
+const { plusOffered } = usePlus()
 onMounted(async () => {
   try {
     const allowance = await callRpc<{ owned: number; may_add: boolean }>('rpc_shop_allowance', {})
@@ -87,8 +90,8 @@ async function signOut() {
   <AuthLayout>
     <h1 class="text-xl font-semibold text-slate-900">{{ t('onboarding.title') }}</h1>
     <div v-if="blocked" class="space-y-4" data-testid="shop-limit">
-      <AppAlert kind="info">{{ t('onboarding.limit') }}</AppAlert>
-      <RouterLink :to="{ name: 'plus' }" class="btn btn-primary">
+      <AppAlert kind="info">{{ plusOffered ? t('onboarding.limit') : t('onboarding.limitFree') }}</AppAlert>
+      <RouterLink v-if="plusOffered" :to="{ name: 'plus' }" class="btn btn-primary">
         {{ t('onboarding.limitPlus') }}
       </RouterLink>
       <RouterLink :to="{ name: 'home' }" class="block text-center text-sm underline text-slate-700 min-h-10">{{ t('onboarding.limitBack') }}</RouterLink>

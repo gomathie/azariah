@@ -41,7 +41,7 @@ export function rememberedPlus(shopId: string, now: Date = new Date()): boolean 
   }
 }
 
-export function usePlus(): { hasPlus: ComputedRef<boolean> } {
+export function usePlus(): { hasPlus: ComputedRef<boolean>; plusOffered: ComputedRef<boolean> } {
   const billing = useBillingStore()
   const business = useBusinessStore()
 
@@ -65,5 +65,14 @@ export function usePlus(): { hasPlus: ComputedRef<boolean> } {
     if (billing.businessId === id && billing.status) return billing.status.has_plus === true
     return rememberedPlus(id)
   })
-  return { hasPlus }
+  /**
+   * Whether to mention Azaria Plus at all: the shop has it, or it can be bought. A shop on the free plan
+   * while payments are off has nothing to buy, so it sees no Plus screens or switches (owner, 2026-12-14).
+   */
+  const plusOffered = computed(() => {
+    if (hasPlus.value) return true
+    const id = business.current?.id
+    return !!id && billing.businessId === id && billing.status?.payments_on === true
+  })
+  return { hasPlus, plusOffered }
 }
