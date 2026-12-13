@@ -263,7 +263,7 @@ async function save() {
     />
 
     <template v-if="step === 'pick' || step === 'reading'">
-      <AppButton type="button" block size="lg" :loading="loading" data-testid="paper-pick" @click="openPicker">
+      <AppButton type="button" block size="lg" class="md:w-auto" :loading="loading" data-testid="paper-pick" @click="openPicker">
         {{ t('tools.paper.takePhoto') }}
       </AppButton>
       <p v-if="step === 'reading'" class="text-sm text-slate-600">{{ t('tools.paper.reading') }}</p>

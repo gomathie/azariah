@@ -6,7 +6,8 @@ import ListenButton from '@/components/ui/ListenButton.vue'
 import ProfileMenu from '@/components/ui/ProfileMenu.vue'
 import { useAuthStore } from '@/stores/auth'
 
-defineProps<{ title: string; back?: boolean }>()
+// wide: the Admin console's wider column (72rem), so the title lines up with its content.
+defineProps<{ title: string; back?: boolean; wide?: boolean }>()
 const router = useRouter()
 const { t } = useI18n()
 const auth = useAuthStore()
@@ -14,7 +15,10 @@ const auth = useAuthStore()
 
 <template>
   <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-10 px-4 py-3">
-    <div class="max-w-4xl md:max-w-[54rem] md:px-2 mx-auto flex items-center gap-3 w-full">
+    <div
+      class="min-h-12 md:px-2 mx-auto flex items-center gap-3 w-full"
+      :class="wide ? 'max-w-6xl md:max-w-[70rem]' : 'max-w-4xl md:max-w-[54rem]'"
+    >
       <button
         v-if="back"
         type="button"

@@ -107,7 +107,7 @@ async function signOut() {
 
 <template>
   <PageHeader :title="t('profile.title')" back />
-  <div class="p-4 md:p-6 space-y-8 max-w-2xl mx-auto">
+  <div class="p-4 md:p-6 space-y-8 max-w-2xl mx-auto md:*:max-w-[40rem]">
     <section class="space-y-4">
       <p><span class="text-slate-600">{{ t('profile.email') }}</span><br />{{ auth.user?.email }}</p>
       <form v-if="nameLoaded" class="space-y-3" novalidate @submit.prevent="saveName">

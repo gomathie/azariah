@@ -3,6 +3,20 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-13 — One look on every screen on a computer
+
+Owner: "check the pages on web for clean and consistent design and apply". Forty-four screens were photographed at 1366 by 900 with a shop that had one part-paid sale. Fixed:
+
+- The side menu (and the phone's bottom bar) marked Home as open on every screen: Vue Router treats a link to an empty child path as active under its parent. A menu item is now marked by the screen's path (`isOn` in `AppShell.vue`): Home only on Home, and Daybook, Customers, Add, Reports and Settings stay marked on the screens under them (an entry, a customer).
+- Screens started at two different left edges (16 and 24 pixels in). Every screen's top level now has the same column (56rem) and side padding on a computer, so its first line sits under the page title; Profile and Settings, which sat in a narrower centred column, use it too (`main.css`).
+- Forms inside a screen (shop name and phone, staff, profile, undo an entry) keep their fields at 40rem, like the entry forms.
+- The last hand-styled outline buttons use the shared classes: Owner money, Choose a picture, Send this day on WhatsApp, the share-link buttons on a document, Privacy and data and Sign in on About and the guide, Back to Azaria Plus, Remind on the account manager page. Stop sharing is a soft red button.
+- A screen's single main action fits its words on a computer and sits in a row with its partner: Move money with Owner money, Make invoice with Make receipt, Record payment, Take or choose a photo.
+- A customer's page shows what they still owe in the same dark summary card as Loans and Get your money back (`data-testid="still-owes"`; two browser tests read it).
+- The Admin console's title lines up with its wider column (`PageHeader` prop `wide`), and the top bar is the same height with or without a back button.
+
+No database change. Type-check and lint PASS; unit 52 files, 317 tests, PASS; browser tests for accessibility, collection, slow connection, deposits, money and accounts, and the daybook 14 of 14 PASS.
+
 ## 2026-12-13 — Clean layout on a computer
 
 Owner: "are buttons reviewed on the web too ... verify clean design on web too". Twelve screens were photographed at 1366 by 900 (welcome, Home, Add, sale, invoice, expense, customers, loans, settings, Plus, tools, stock, About, Admin console). Most were clean. Fixed:

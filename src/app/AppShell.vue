@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RouterLink, RouterView, useRouter } from 'vue-router'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import BrandMark from '@/components/BrandMark.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -12,6 +12,14 @@ import { useBusinessStore } from '@/stores/business'
 const { t } = useI18n()
 const business = useBusinessStore()
 const router = useRouter()
+const route = useRoute()
+
+// A menu item stays marked on the screens under it (an entry under Daybook, a customer under Customers).
+// RouterLink's own active class cannot do this: the screens are siblings, and Home's empty path would match them all.
+function isOn(name: string): boolean {
+  if (name === 'home') return route.name === 'home'
+  return route.path === `/${name}` || route.path.startsWith(`/${name}/`)
+}
 const addSheet = ref<InstanceType<typeof AddSheet> | null>(null)
 
 async function leaveSupport() {
@@ -46,15 +54,19 @@ const tabs = [
         v-for="tab in tabs"
         :key="tab.name"
         :to="{ name: tab.name }"
-        class="rounded-xl px-3 py-2 min-h-11 flex items-center gap-2 text-slate-700 hover:bg-slate-100"
-        active-class="bg-brand-50 text-brand-800 font-semibold"
+        class="rounded-xl px-3 py-2 min-h-11 flex items-center gap-2 hover:bg-slate-100"
+        :class="isOn(tab.name) ? 'bg-brand-50 text-brand-800 font-semibold' : 'text-slate-700'"
+        active-class=""
+        exact-active-class=""
       >
         <AppIcon :name="tab.icon" class="size-5 shrink-0" />{{ t(tab.labelKey) }}
       </RouterLink>
       <RouterLink
         :to="{ name: 'settings' }"
-        class="rounded-xl px-3 py-2 min-h-11 flex items-center gap-2 text-slate-700 hover:bg-slate-100 mt-auto"
-        active-class="bg-brand-50 text-brand-800 font-semibold"
+        class="rounded-xl px-3 py-2 min-h-11 flex items-center gap-2 hover:bg-slate-100 mt-auto"
+        :class="isOn('settings') ? 'bg-brand-50 text-brand-800 font-semibold' : 'text-slate-700'"
+        active-class=""
+        exact-active-class=""
       >
         <AppIcon name="settings" class="size-5 shrink-0" />{{ t('nav.settings') }}
       </RouterLink>
@@ -117,8 +129,10 @@ const tabs = [
         <RouterLink
           v-else
           :to="{ name: tab.name }"
-          class="flex flex-col items-center justify-center min-h-16 text-xs text-slate-600"
-          active-class="is-active text-brand-800 font-semibold"
+          class="flex flex-col items-center justify-center min-h-16 text-xs"
+          :class="isOn(tab.name) ? 'is-active text-brand-800 font-semibold' : 'text-slate-600'"
+          active-class=""
+          exact-active-class=""
         >
           <!-- The open tab sits on a soft pill, so it is found without reading the words. -->
           <span class="mb-0.5 flex items-center justify-center rounded-full px-4 py-1 [.is-active_&]:bg-brand-100">

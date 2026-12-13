@@ -130,11 +130,12 @@ async function reverse() {
         </a>
       </div>
       <AppAlert v-if="row.status === 'reversed'" kind="warning">{{ t('daybook.reversed') }}</AppAlert>
-      <div v-if="row.status === 'posted' && (row.kind === 'sale' || row.kind === 'collection')" class="space-y-2">
+      <div v-if="row.status === 'posted' && (row.kind === 'sale' || row.kind === 'collection')" class="flex flex-col md:flex-row gap-2">
         <AppButton
           v-if="row.kind === 'sale'"
           type="button"
           block
+          class="md:w-auto"
           :loading="paperLoading"
           @click="makePaper('invoice')"
           >{{ t('documents.makeInvoice') }}</AppButton
@@ -142,13 +143,14 @@ async function reverse() {
         <AppButton
           type="button"
           block
+          class="md:w-auto"
           variant="secondary"
           :loading="paperLoading"
           @click="makePaper('receipt')"
           >{{ t('documents.makeReceipt') }}</AppButton
         >
       </div>
-      <form v-if="canReverse" class="space-y-3" @submit.prevent="reverse">
+      <form v-if="canReverse" class="space-y-3 md:max-w-[40rem]" @submit.prevent="reverse">
         <AppInput v-model="reason" :label="t('daybook.reverseReason')" />
         <AppButton type="submit" variant="danger" :loading="loading">{{ t('daybook.reverse') }}</AppButton>
       </form>

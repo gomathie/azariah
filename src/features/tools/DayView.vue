@@ -182,7 +182,7 @@ const shareHref = computed(() => `https://wa.me/?text=${encodeURIComponent(share
         </ul>
       </div>
 
-      <a :href="shareHref" target="_blank" rel="noopener" class="flex items-center justify-center min-h-12 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 px-4">
+      <a :href="shareHref" target="_blank" rel="noopener" class="btn btn-secondary w-full">
         {{ t('tools.day.share') }}
       </a>
     </template>

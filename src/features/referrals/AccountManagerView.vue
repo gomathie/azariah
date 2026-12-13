@@ -310,7 +310,7 @@ onMounted(() => void load())
                 :href="nudge(shop) ?? undefined"
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center rounded-xl border border-brand-700 text-brand-800 font-semibold px-3 min-h-11 text-sm"
+                class="btn btn-secondary min-h-11 px-3 text-sm"
                 >{{ t('partner.remind') }}</a
               >
             </div>

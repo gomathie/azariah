@@ -217,7 +217,7 @@ const belief = (item: Span[]) => (item[0]?.bold ? { title: item[0].text, rest: i
             >
             <RouterLink
               :to="{ name: 'privacy' }"
-              class="flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold px-4 min-h-14 text-center"
+              class="btn btn-secondary btn-lg"
               data-testid="about-privacy"
               >{{ t('settings.privacy') }}</RouterLink
             >
@@ -231,7 +231,7 @@ const belief = (item: Span[]) => (item[0]?.bold ? { title: item[0].text, rest: i
             >
             <RouterLink
               :to="{ name: 'login' }"
-              class="flex items-center justify-center rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold px-4 min-h-14 text-center"
+              class="btn btn-secondary btn-lg"
               >{{ t('auth.signIn') }}</RouterLink
             >
           </template>

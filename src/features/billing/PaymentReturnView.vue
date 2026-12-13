@@ -66,7 +66,7 @@ onMounted(() => void check())
     </AppButton>
     <RouterLink
       :to="{ name: 'plus' }"
-      class="block rounded-xl border border-brand-200 bg-white text-brand-800 font-semibold min-h-12 leading-[3rem] text-center"
+      class="btn btn-secondary w-full"
       >{{ t('plus.back') }}</RouterLink
     >
   </section>

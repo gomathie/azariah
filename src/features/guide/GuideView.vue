@@ -395,7 +395,7 @@ function marked(span: Span): { text: string; hit: boolean }[] {
             >
             <RouterLink
               :to="{ name: 'privacy' }"
-              class="mt-3 block rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold px-4 min-h-14 leading-[3.5rem] text-center"
+              class="btn btn-secondary btn-lg mt-3 w-full"
               data-testid="about-privacy"
               >{{ t('settings.privacy') }}</RouterLink
             >

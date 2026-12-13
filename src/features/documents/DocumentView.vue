@@ -311,14 +311,14 @@ async function stopSharing() {
         <div class="grid grid-cols-2 gap-3">
           <button
             type="button"
-            class="min-h-12 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-900"
+            class="btn btn-secondary"
             @click="copyLink"
           >
             {{ copied ? t('documents.linkCopied') : t('documents.copyLink') }}
           </button>
           <button
             type="button"
-            class="min-h-12 rounded-xl border border-rose-300 bg-white hover:bg-rose-50 font-semibold text-rose-800 disabled:opacity-50"
+            class="btn bg-red-50 text-red-800 ring-1 ring-inset ring-red-100 hover:bg-red-100"
             :disabled="linkBusy"
             @click="stopSharing"
           >
@@ -331,7 +331,7 @@ async function stopSharing() {
         <p class="text-sm text-slate-600">{{ t('documents.linkIntro') }}</p>
         <button
           type="button"
-          class="w-full min-h-12 rounded-xl border border-brand-500 bg-white hover:bg-brand-50 font-semibold text-brand-800 disabled:opacity-50"
+          class="btn btn-secondary w-full"
           :disabled="linkBusy"
           @click="makeLink"
         >
@@ -356,7 +356,7 @@ async function stopSharing() {
         </template>
         <RouterLink
           :to="{ name: 'plus' }"
-          class="block text-center min-h-12 leading-[3rem] rounded-xl border border-brand-500 bg-white hover:bg-brand-50 font-semibold text-brand-800"
+          class="btn btn-secondary w-full"
         >
           {{ t('documents.seePlus') }}
         </RouterLink>

@@ -42,7 +42,7 @@ test('a payment saved with two quick taps before the accounts arrive is recorded
 
   await expect(page.getByRole('status')).toContainText('Payment recorded')
   // 40 owed, 15 paid once. Paid twice would leave 10.
-  await expect(page.getByText('Still owes').first()).toContainText('25.00')
+  await expect(page.getByTestId('still-owes')).toContainText('25.00')
 })
 
 test('an invoice made with two quick taps before the accounts arrive records one sale', async ({ page }) => {

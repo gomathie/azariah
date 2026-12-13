@@ -29,22 +29,30 @@ body {
 }
 
 /* On a computer, each app screen's own container is centred and wider. Only the screen's top level:
-   sections, forms and pop-ups inside a screen keep their own sizes, and the public landing page is untouched. */
+   sections, forms and pop-ups inside a screen keep their own sizes, and the public landing page is untouched.
+   Every screen uses the same column and the same side padding, so its first line starts under the page title. */
 @media (min-width: 768px) {
   .app-main > section,
-  .app-main > form {
+  .app-main > form,
+  .app-main > div.mx-auto {
     max-width: 56rem;
     margin-left: auto;
     margin-right: auto;
     width: 100%;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
   /* A form keeps its fields at a comfortable reading width on a wide screen, lined up with the page title;
-     the pinned Save bar reaches 1rem past each side, as it does on a phone. */
+     the pinned Save bar reaches 1.5rem past each side, as it does on a phone. */
   .app-main > form > * {
     max-width: 40rem;
   }
   .app-main > form > .sticky {
-    max-width: 42rem;
+    max-width: 43rem;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
 

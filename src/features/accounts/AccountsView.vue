@@ -34,17 +34,19 @@ watch(
 <template>
   <PageHeader :title="t('accounts.title')" />
   <section class="p-4 space-y-3 max-w-lg">
+    <div class="flex flex-col md:flex-row gap-3">
     <RouterLink
       :to="{ name: 'transfer' }"
-      class="btn btn-primary btn-lg w-full"
+      class="btn btn-primary w-full md:w-auto"
       >{{ t('accounts.transfer') }}</RouterLink
     >
     <RouterLink
       v-if="canOwnerMoney"
       :to="{ name: 'owner-money' }"
-      class="block rounded-xl bg-white border border-brand-200 text-brand-800 font-semibold min-h-14 leading-[3.5rem] text-center"
+      class="btn btn-secondary w-full md:w-auto"
       >{{ t('owner.title') }}</RouterLink
     >
+    </div>
     <AppAlert v-if="route.query.saved === 'owner'" kind="success">{{ t('owner.saved') }}</AppAlert>
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <ul class="divide-y divide-slate-200 bg-white rounded-xl border border-slate-200">

@@ -181,7 +181,7 @@ async function toggle(method: PaymentMethod, next: boolean) {
 <template>
   <PageHeader :title="t('businessSettings.title')" back />
   <section v-if="business.current" class="p-4 md:p-6 space-y-6 max-w-2xl mx-auto">
-    <form v-if="isOwner" class="space-y-3" novalidate @submit.prevent="saveName">
+    <form v-if="isOwner" class="space-y-3 md:max-w-[40rem]" novalidate @submit.prevent="saveName">
       <AppInput v-model="name" :label="t('businessSettings.name')" autocomplete="organization" :maxlength="120" />
       <AppAlert v-if="nameSaved" kind="success">{{ t('businessSettings.nameSaved') }}</AppAlert>
       <AppAlert v-if="nameError" kind="error">{{ nameError }}</AppAlert>
@@ -196,7 +196,7 @@ async function toggle(method: PaymentMethod, next: boolean) {
       </div>
     </dl>
 
-    <form v-if="phoneLoaded" class="space-y-3" @submit.prevent="savePhone">
+    <form v-if="phoneLoaded" class="space-y-3 md:max-w-[40rem]" @submit.prevent="savePhone">
       <AppInput
         v-model="phone"
         :label="t('businessSettings.phone')"

@@ -101,10 +101,11 @@ watch(
     <AppAlert v-if="route.query.saved === 'deposit'" kind="success">{{ t('customers.depositSaved') }}</AppAlert>
     <AppAlert v-if="usedNote" kind="success">{{ t('customers.depositUsed') }}</AppAlert>
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-    <p v-if="outstanding > 0n || deposit === 0n" class="text-slate-700">
-      {{ t('customers.stillOwes') }}:
-      {{ money(outstanding) }}
-    </p>
+    <!-- The same summary card as Loans and Get your money back: the label small, the amount large. -->
+    <div v-if="outstanding > 0n || deposit === 0n" class="rounded-2xl bg-brand-900 text-white p-5" data-testid="still-owes">
+      <p class="text-sm text-brand-100">{{ t('customers.stillOwes') }}</p>
+      <p class="text-3xl font-bold tabular-nums">{{ money(outstanding) }}</p>
+    </div>
     <p v-if="deposit > 0n" class="text-slate-700" data-testid="paid-ahead">
       {{ t('customers.paidAhead') }}: {{ money(deposit) }}
       <span class="block text-sm text-slate-600">{{ t('customers.paidAheadHint') }}</span>
@@ -114,7 +115,7 @@ watch(
     </AppButton>
     <RouterLink
       :to="{ name: 'record-payment', params: { contactId } }"
-      class="btn btn-primary btn-lg w-full"
+      class="btn btn-primary w-full md:w-auto"
       >{{ t('collection.record') }}</RouterLink
     >
     <h2 class="text-base font-semibold text-slate-900">{{ t('customers.statement') }}</h2>

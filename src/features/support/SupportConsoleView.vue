@@ -105,7 +105,7 @@ watch(
     </aside>
 
     <div class="flex-1 min-w-0">
-      <PageHeader :title="t('support.console')" />
+      <PageHeader :title="t('support.console')" wide />
 
       <!-- Phone: the same navigation as a row that scrolls sideways inside itself -->
       <nav

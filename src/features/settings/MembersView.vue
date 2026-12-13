@@ -68,7 +68,7 @@ function finish() {
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
 
-    <form v-if="canAdd" class="space-y-3" @submit.prevent="addPerson">
+    <form v-if="canAdd" class="space-y-3 md:max-w-[40rem]" @submit.prevent="addPerson">
       <AppInput v-model="name" :label="t('members.name')" :placeholder="t('members.namePlaceholder')" />
       <AppInput v-model="deviceName" :label="t('members.device')" :placeholder="t('members.devicePlaceholder')" />
       <fieldset class="space-y-2">

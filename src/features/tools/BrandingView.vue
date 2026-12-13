@@ -82,7 +82,7 @@ async function save() {
         <p class="font-semibold text-slate-900">{{ t('tools.branding.logo') }}</p>
         <p class="text-sm text-slate-600">{{ t('tools.branding.logoHint') }}</p>
         <div class="flex flex-wrap gap-2">
-          <label class="inline-flex items-center justify-center min-h-12 px-4 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 cursor-pointer focus-within:ring-2 focus-within:ring-brand-600">
+          <label class="btn btn-secondary cursor-pointer focus-within:ring-2 focus-within:ring-brand-600">
             <input type="file" accept="image/png,image/jpeg" class="sr-only" data-testid="branding-file" @change="pick" />
             {{ logo ? t('tools.branding.changeLogo') : t('tools.branding.chooseLogo') }}
           </label>
