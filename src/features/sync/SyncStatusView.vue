@@ -36,8 +36,8 @@ async function syncNow() {
     <AppAlert kind="warning">{{ t('sync.warning') }}</AppAlert>
     <AppAlert v-if="banner" kind="success">{{ banner }}</AppAlert>
     <p>{{ t('sync.pending', { count: rows.length }) }}</p>
-    <AppButton type="button" :loading="sync.syncing" @click="syncNow">{{ t('sync.syncNow') }}</AppButton>
-    <ul class="divide-y divide-slate-200 bg-white rounded-xl border border-slate-200">
+    <AppButton type="button" block class="md:w-auto" :loading="sync.syncing" @click="syncNow">{{ t('sync.syncNow') }}</AppButton>
+    <ul v-if="rows.length" class="divide-y divide-slate-200 bg-white rounded-xl border border-slate-200">
       <li v-for="row in rows" :key="row.id" class="px-4 py-3 min-h-14">
         <span class="block font-medium">{{ t(`daybook.kinds.${row.kind === 'expense' ? 'expense' : 'sale'}`) }}</span>
         <span class="block text-sm text-slate-500">{{ t(`sync.${row.status === 'saved_on_device' ? 'savedOnDevice' : row.status === 'needs_attention' ? 'needsAttention' : 'syncing'}`) }}</span>

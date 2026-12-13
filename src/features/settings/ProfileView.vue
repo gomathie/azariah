@@ -114,7 +114,7 @@ async function signOut() {
         <AppInput v-model="name" :label="t('profile.name')" autocomplete="name" :maxlength="120" />
         <AppAlert v-if="nameSaved" kind="success">{{ t('profile.nameSaved') }}</AppAlert>
         <AppAlert v-if="nameError" kind="error">{{ nameError }}</AppAlert>
-        <AppButton type="submit" variant="secondary" :loading="nameSaving">{{ t('profile.saveName') }}</AppButton>
+        <AppButton type="submit" :loading="nameSaving">{{ t('profile.saveName') }}</AppButton>
       </form>
     </section>
 
@@ -130,7 +130,7 @@ async function signOut() {
         <AppInput v-model="again" :label="t('profile.passwordAgain')" type="password" autocomplete="new-password" />
         <AppAlert v-if="passwordSaved" kind="success">{{ t('profile.passwordSaved') }}</AppAlert>
         <AppAlert v-if="passwordError" kind="error">{{ passwordError }}</AppAlert>
-        <AppButton type="submit" variant="secondary" :loading="passwordSaving">{{ t('auth.updatePassword') }}</AppButton>
+        <AppButton type="submit" :loading="passwordSaving">{{ t('auth.updatePassword') }}</AppButton>
       </form>
     </section>
 

@@ -32,7 +32,7 @@ watch(
 </script>
 
 <template>
-  <PageHeader :title="t('accounts.title')" />
+  <PageHeader :title="t('accounts.title')" back />
   <section class="p-4 space-y-3 max-w-lg">
     <div class="flex flex-col md:flex-row gap-3">
     <RouterLink

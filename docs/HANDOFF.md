@@ -3,6 +3,19 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-13 — The same check on a phone
+
+Owner: "check the phone view for consistency too". Forty-five screens were photographed at Pixel 5 size (393 pixels wide) with a shop that had one part-paid sale. The phone already matched the computer work (one column, the bottom bar now marks Daybook on an entry and Customers on a customer). Fixed:
+
+- "I took a loan" and "Sync now" were narrow while every other main action on a phone fills the width; both now fill the width on a phone and fit their words on a computer (`LoansView.vue`, `SyncStatusView.vue`).
+- Sync status drew an empty bordered list (a stray line) when nothing was waiting; the list now shows only with entries.
+- Profile's Save name and Update password were soft secondary buttons, while Shop details saves with the solid primary; both are primary now. Sign out stays secondary.
+- Money accounts opens from Settings but had no back arrow; it has one now.
+
+Also, at the owner's request, unused Docker images were removed (`docker image prune -a`, 3.7 GB); images used by a container, including the local Supabase stack, were kept, and volumes were not touched.
+
+No database change.
+
 ## 2026-12-13 — One look on every screen on a computer
 
 Owner: "check the pages on web for clean and consistent design and apply". Forty-four screens were photographed at 1366 by 900 with a shop that had one part-paid sale. Fixed:
