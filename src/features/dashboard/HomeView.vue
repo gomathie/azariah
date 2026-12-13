@@ -113,8 +113,8 @@ watch(
     <aside v-if="offerTour" class="rounded-2xl border border-brand-200 bg-brand-50 p-4 space-y-3" data-testid="tour-offer">
       <p class="font-semibold text-slate-900">{{ t('tour.offer') }}</p>
       <div class="flex flex-wrap gap-2">
-        <RouterLink :to="{ name: 'tour' }" class="inline-flex items-center rounded-xl bg-brand-700 text-white font-semibold px-4 min-h-12">{{ t('tour.show') }}</RouterLink>
-        <button type="button" class="rounded-xl border border-slate-300 bg-white font-semibold px-4 min-h-12" @click="easy.finishTour()">{{ t('plus.prompt.notNow') }}</button>
+        <RouterLink :to="{ name: 'tour' }" class="btn btn-primary">{{ t('tour.show') }}</RouterLink>
+        <button type="button" class="btn btn-secondary" @click="easy.finishTour()">{{ t('plus.prompt.notNow') }}</button>
       </div>
     </aside>
     <SimpleHome
@@ -128,7 +128,7 @@ watch(
       @more="full = true"
     />
     <template v-else-if="summary">
-      <button v-if="easy.active.value" type="button" class="w-full min-h-12 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900" data-testid="simple-back" @click="showSimple">
+      <button v-if="easy.active.value" type="button" class="btn btn-secondary w-full" data-testid="simple-back" @click="showSimple">
         {{ t('easy.simpleHome') }}
       </button>
       <p class="text-sm text-slate-600 truncate" data-testid="home-today">

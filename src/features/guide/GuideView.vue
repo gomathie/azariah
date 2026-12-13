@@ -390,7 +390,7 @@ function marked(span: Span): { text: string; hit: boolean }[] {
           <div v-if="!isGuide && auth.isSignedIn" class="pt-2">
             <RouterLink
               :to="{ name: 'guide', params: { which: 'user' } }"
-              class="block rounded-xl bg-brand-700 text-white font-semibold px-4 min-h-14 leading-[3.5rem] text-center"
+              class="btn btn-primary btn-lg w-full"
               >{{ t('guide.readUser') }}</RouterLink
             >
             <RouterLink

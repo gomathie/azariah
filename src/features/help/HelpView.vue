@@ -12,7 +12,7 @@ const cards = ['sale', 'expense', 'debt', 'move', 'reverse', 'paper'] as const
   <section class="p-4 md:p-6 space-y-3 max-w-2xl mx-auto">
     <RouterLink
       :to="{ name: 'guide', params: { which: 'user' } }"
-      class="block rounded-xl bg-brand-700 text-white font-semibold min-h-14 leading-[3.5rem] text-center"
+      class="btn btn-primary btn-lg w-full"
       >{{ t('guide.readUser') }}</RouterLink
     >
     <article v-for="card in cards" :key="card" class="rounded-xl border border-slate-200 bg-white p-4">

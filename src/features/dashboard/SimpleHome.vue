@@ -75,7 +75,7 @@ const actions = computed<{ to: { name: string }; label: string; icon: IconName; 
       </li>
     </ul>
 
-    <button type="button" class="w-full min-h-14 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900" data-testid="simple-more" @click="$emit('more')">
+    <button type="button" class="btn btn-secondary btn-lg w-full" data-testid="simple-more" @click="$emit('more')">
       {{ t('easy.more') }}
     </button>
   </div>

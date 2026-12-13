@@ -36,7 +36,7 @@ watch(
   <section class="p-4 space-y-3 max-w-lg">
     <RouterLink
       :to="{ name: 'transfer' }"
-      class="block rounded-xl bg-brand-700 text-white font-semibold min-h-14 leading-[3.5rem] text-center"
+      class="btn btn-primary btn-lg w-full"
       >{{ t('accounts.transfer') }}</RouterLink
     >
     <RouterLink

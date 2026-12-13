@@ -212,7 +212,7 @@ const belief = (item: Span[]) => (item[0]?.bold ? { title: item[0].text, rest: i
           <template v-if="auth.isSignedIn">
             <RouterLink
               :to="{ name: 'guide', params: { which: 'user' } }"
-              class="flex items-center justify-center rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 min-h-14 text-center"
+              class="btn btn-primary btn-lg"
               >{{ t('guide.readUser') }}</RouterLink
             >
             <RouterLink
@@ -225,7 +225,7 @@ const belief = (item: Span[]) => (item[0]?.bold ? { title: item[0].text, rest: i
           <template v-else>
             <RouterLink
               :to="{ name: 'signup' }"
-              class="flex items-center justify-center rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 min-h-14 text-center"
+              class="btn btn-primary btn-lg"
               data-testid="about-signup"
               >{{ t('auth.signUp') }}</RouterLink
             >

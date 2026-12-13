@@ -3,6 +3,12 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-13 — One button style
+
+- **Owner's word:** "check dribble for inspirations and refine all button" and "we give priority to simplicity and clean design".
+- **How:** `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-ghost`, `.btn-danger`, `.btn-lg` in `src/assets/main.css` (components layer). `AppButton.vue` uses them, and 19 links or buttons that had copied the look by hand now use them too. Taken from clean finance apps on Dribbble: a soft tint instead of an outline for the second choice, a slight press, one radius. Danger is red-700 (red-600 before) for contrast. The welcome page, avatars, chips and the guide's floating button keep their own look.
+- **Check:** accessibility browser test 4 of 4; phone screenshots of Home, Add sale, Loans, Customers, Settings and Help looked at.
+
 ## 2026-12-13 — Admin: delete several shops, and duplicate shops
 
 - **Owner's word:** "allow admin to select multiple stores to delete. and trigger duplicate shops for admins to see".

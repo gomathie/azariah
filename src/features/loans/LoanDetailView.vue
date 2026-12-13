@@ -71,7 +71,7 @@ watch([() => business.current?.id, loanId], () => void load(), { immediate: true
       <RouterLink
         v-if="canRecord && loan.outstanding_minor > 0"
         :to="{ name: 'loan-repay', params: { loanId: loan.id } }"
-        class="flex items-center justify-center min-h-12 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4"
+        class="btn btn-primary"
       >
         {{ t('loans.payBack') }}
       </RouterLink>

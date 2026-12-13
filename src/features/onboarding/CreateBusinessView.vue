@@ -88,7 +88,7 @@ async function signOut() {
     <h1 class="text-xl font-semibold text-slate-900">{{ t('onboarding.title') }}</h1>
     <div v-if="blocked" class="space-y-4" data-testid="shop-limit">
       <AppAlert kind="info">{{ t('onboarding.limit') }}</AppAlert>
-      <RouterLink :to="{ name: 'plus' }" class="flex items-center justify-center min-h-12 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4">
+      <RouterLink :to="{ name: 'plus' }" class="btn btn-primary">
         {{ t('onboarding.limitPlus') }}
       </RouterLink>
       <RouterLink :to="{ name: 'home' }" class="block text-center text-sm underline text-slate-700 min-h-10">{{ t('onboarding.limitBack') }}</RouterLink>

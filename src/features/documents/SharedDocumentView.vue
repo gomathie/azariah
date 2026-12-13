@@ -79,7 +79,7 @@ async function onDownload() {
         <DocumentCard :paper="paper" />
         <button
           type="button"
-          class="w-full min-h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 disabled:opacity-50"
+          class="btn btn-primary w-full"
           :disabled="downloading"
           @click="onDownload"
         >

@@ -13,6 +13,7 @@
 
 ### Changed
 
+- **Buttons look the same everywhere.** One shape and height, a solid button for the main action, a soft tinted one for the second choice, and a small press when you tap. Nothing moved.
 - **Installing Azaria is easier.** If Azaria is not on your home screen yet, a small box on Home offers it: tap **Install app**. On an iPhone it tells you where to tap. **Later** puts it away for a day, and **Settings** keeps an **Install app** line until Azaria is installed. It is no longer a line in the account menu.
 - **About Azaria has its own page.** The story, the five questions as numbered cards, what we believe, who Azaria is for and what it is not, each laid out to be read on a phone. A visitor can create an account from it. One sentence was corrected: the Azaria support team can open a shop to help, and each time is recorded for the owner to see.
 - **Home looks tidier.** The money you have sits on one card with each account beside it. Today, This week and This month are one control. Each figure has a small picture: green for money coming in, amber for money going out. The + button is larger, the open tab is marked, and the account menu has pictures beside each line. Nothing moved to a different screen and no figure changed.

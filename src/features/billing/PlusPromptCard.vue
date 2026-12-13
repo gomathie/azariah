@@ -48,7 +48,7 @@ function notNow() {
       <p class="text-sm text-slate-700">{{ t(`plus.prompt.${kind}.body`) }}</p>
     </div>
     <div class="flex flex-wrap gap-2">
-      <RouterLink :to="{ name: 'plus' }" class="min-h-12 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold inline-flex items-center">
+      <RouterLink :to="{ name: 'plus' }" class="btn btn-primary">
         {{ t(`plus.prompt.${kind}.action`) }}
       </RouterLink>
       <button type="button" class="min-h-12 px-4 rounded-xl font-medium text-slate-700 hover:bg-amber-100" @click="notNow">

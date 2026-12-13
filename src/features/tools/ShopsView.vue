@@ -70,7 +70,7 @@ async function open(id: string) {
       </li>
     </ul>
 
-    <RouterLink :to="{ name: 'onboarding' }" class="flex items-center justify-center min-h-12 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4" data-testid="shop-add">
+    <RouterLink :to="{ name: 'onboarding' }" class="btn btn-primary" data-testid="shop-add">
       {{ t('tools.shops.add') }}
     </RouterLink>
     <p class="text-sm text-slate-600">{{ t('tools.shops.note') }}</p>

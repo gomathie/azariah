@@ -249,7 +249,7 @@ async function stopSharing() {
     <div v-if="paper" class="grid grid-cols-2 gap-3">
       <button
         type="button"
-        class="min-h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4 disabled:opacity-50"
+        class="btn btn-primary"
         :disabled="downloading"
         @click="onDownload"
       >
@@ -346,7 +346,7 @@ async function stopSharing() {
           <button
             type="button"
             data-testid="link-try"
-            class="w-full min-h-12 rounded-xl bg-brand-700 hover:bg-brand-800 font-semibold text-white disabled:opacity-50"
+            class="btn btn-primary w-full"
             :disabled="linkBusy"
             @click="tryAndMakeLink"
           >

@@ -58,7 +58,7 @@ watch(() => business.current?.id, () => void load(), { immediate: true })
       <RouterLink
         v-if="canRecord"
         :to="{ name: 'loan-new' }"
-        class="flex items-center justify-center min-h-12 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold px-4"
+        class="btn btn-primary"
       >
         {{ t('loans.add') }}
       </RouterLink>

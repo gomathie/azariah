@@ -114,7 +114,7 @@ watch(
     </AppButton>
     <RouterLink
       :to="{ name: 'record-payment', params: { contactId } }"
-      class="block rounded-xl bg-brand-700 text-white font-semibold min-h-14 leading-[3.5rem] text-center"
+      class="btn btn-primary btn-lg w-full"
       >{{ t('collection.record') }}</RouterLink
     >
     <h2 class="text-base font-semibold text-slate-900">{{ t('customers.statement') }}</h2>
