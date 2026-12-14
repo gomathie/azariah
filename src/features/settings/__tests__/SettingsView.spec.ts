@@ -80,7 +80,7 @@ describe('SettingsView', () => {
     expect(row.text()).toContain('Read aloud')
     billing.status = { ...billing.status, payments_on: true, has_plus: false, trial_available: true }
     const without = await open('owner')
-    expect(without.find('[data-testid="listen-row"]').text()).toContain('Part of Azaria Plus')
+    expect(without.find('[data-testid="listen-row"]').text()).toContain('Part of Azaria Premium')
   })
 
   it('says everything is sent when nothing waits on this phone', async () => {

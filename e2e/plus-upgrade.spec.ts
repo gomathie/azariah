@@ -52,8 +52,8 @@ test('upgrade screen shows benefits, trial, periods, and Check on a pending paym
   await signUpAndCreateBusiness(page, 'Zqe Plus Screen')
   await mockBillingStatus(page)
   await page.goto('/settings/plus')
-  await expect(page.getByRole('heading', { name: 'Azaria Plus' })).toBeVisible()
-  await expect(page.getByText('What Plus gives you')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Azaria Premium' })).toBeVisible()
+  await expect(page.getByText('What Premium gives you')).toBeVisible()
   await expect(page.getByText('Azaria reads to you')).toBeVisible()
   await expect(page.getByTestId('plus-trial')).toBeVisible()
   await expect(page.getByRole('radio', { name: /1 month/ })).toBeVisible()
@@ -63,6 +63,6 @@ test('upgrade screen shows benefits, trial, periods, and Check on a pending paym
 test('while payments are off the upgrade screen says Plus is free for now', async ({ page }) => {
   await signUpAndCreateBusiness(page, 'Zqe Plus Free')
   await page.goto('/settings/plus')
-  await expect(page.getByRole('heading', { name: 'Azaria Plus' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Azaria Premium' })).toBeVisible()
   await expect(page.getByText('Azaria is free for now')).toBeVisible()
 })

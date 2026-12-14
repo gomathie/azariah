@@ -75,9 +75,9 @@ Paramètres, **Comptes d'argent** liste chaque compte et son solde. Touchez-en u
 Cette partie s'adresse au personnel d'assistance de la plateforme.
 
 - Ouvrez le bouton rond en haut à droite et choisissez **Console d'administration**.
-- **Vue d'ensemble** s'ouvre en premier. **À traiter** liste ce qu'une personne doit suivre : les boutiques inscrites qui n'ont pas commencé, les comptes sans boutique et, si vous pouvez voir les paiements, les paiements bloqués depuis plus d'un jour et les boutiques dont Plus se termine cette semaine. Chaque ligne ouvre la liste déjà filtrée. En dessous : les chiffres principaux comparés à la semaine d'avant, une courbe sur 30 jours et les boutiques les plus récentes.
+- **Vue d'ensemble** s'ouvre en premier. **À traiter** liste ce qu'une personne doit suivre : les boutiques inscrites qui n'ont pas commencé, les comptes sans boutique et, si vous pouvez voir les paiements, les paiements bloqués depuis plus d'un jour et les boutiques dont Premium se termine cette semaine. Chaque ligne ouvre la liste déjà filtrée. En dessous : les chiffres principaux comparés à la semaine d'avant, une courbe sur 30 jours et les boutiques les plus récentes.
 - Un seul sens pour l'activité partout : **Active**, une écriture dans les 7 derniers jours ; **Calme**, des écritures mais aucune dans les 7 derniers jours ; **Pas commencé**, aucune écriture.
-- **Boutiques** : cherchez par nom de boutique ou e-mail du propriétaire, et filtrez par activité, Plus et statut. Touchez une boutique pour ouvrir son panneau ; tout ce que vous pouvez faire sur une boutique s'y trouve, et rien dans la liste ne change une boutique par un appui involontaire.
+- **Boutiques** : cherchez par nom de boutique ou e-mail du propriétaire, et filtrez par activité, Premium et statut. Touchez une boutique pour ouvrir son panneau ; tout ce que vous pouvez faire sur une boutique s'y trouve, et rien dans la liste ne change une boutique par un appui involontaire.
 - **Ouvrir pour consulter** montre la boutique telle que le propriétaire la voit, avec un bandeau. Vous ne pouvez rien enregistrer ni modifier.
 - **Ouvrir pour modifier** vous permet de faire ce que le propriétaire peut faire. Ce que vous ajoutez ou modifiez est enregistré sous votre nom. Vous voyez ce bouton seulement si vous en avez le droit.
 - Une boutique reste ouverte deux heures, ou jusqu'à ce que vous touchiez **Quitter** ou rechargiez la page.
@@ -87,32 +87,32 @@ Cette partie s'adresse au personnel d'assistance de la plateforme.
 - **Comptes** liste toutes les personnes inscrites, les plus récentes d'abord, avec leurs boutiques. Cherchez par e-mail, ou filtrez sur **Pas encore de boutique** et **E-mail non confirmé**, les deux groupes à suivre.
 - **Équipe** est réservée au superadministrateur. Ajoutez une personne par l'e-mail de son compte Azaria et cochez ce qu'elle peut faire : ouvrir les boutiques et consulter, ajouter ou modifier tout dans les boutiques, suspendre des boutiques, ou gérer les codes de réduction, les paiements et les prix. Un changement s'applique tout de suite. Un superadministrateur peut tout faire et ne peut pas modifier sa propre entrée.
 - Chaque recherche, ouverture et modification est enregistrée, et le propriétaire peut voir quand sa boutique a été ouverte.
-- Choisissez **Codes de réduction** dans la Console d'administration pour offrir une réduction sur Azaria Plus. Tapez un code de 6 à 24 lettres ou chiffres, le pourcentage de réduction et sa durée : 30 jours, 90 jours, 1 an ou pour toujours. Vous pouvez aussi limiter le nombre de paiements qui peuvent l'utiliser.
+- Choisissez **Codes de réduction** dans la Console d'administration pour offrir une réduction sur Azaria Premium. Tapez un code de 6 à 24 lettres ou chiffres, le pourcentage de réduction et sa durée : 30 jours, 90 jours, 1 an ou pour toujours. Vous pouvez aussi limiter le nombre de paiements qui peuvent l'utiliser.
 - Choisissez **Paiements** dans la Console d'administration pour activer ou désactiver les paiements pour toutes les boutiques à la fois. Au départ, ils sont désactivés : personne ne doit payer et chaque boutique utilise tout gratuitement. Quand vous les activez, chaque boutique doit payer à partir de ce moment, et une confirmation vous est demandée. Sur le même écran, vous pouvez changer le prix de chaque formule ou cesser d'en proposer une.
-- Un code à 100 % active Plus sans rien à payer. Ne donnez un tel code qu'à la personne concernée, et limitez-le à un seul paiement.
+- Un code à 100 % active Premium sans rien à payer. Ne donnez un tel code qu'à la personne concernée, et limitez-le à un seul paiement.
 - **Désactiver** arrête un code tout de suite. Le temps qu'une boutique a déjà obtenu avec le code reste acquis.
-- La liste des boutiques montre jusqu'à quand chaque boutique a Plus. Vous ne pouvez pas activer Plus vous-même pour une boutique ; donnez un code au propriétaire.
+- La liste des boutiques montre jusqu'à quand chaque boutique a Premium. Vous ne pouvez pas activer Premium vous-même pour une boutique ; donnez un code au propriétaire.
 
-## Azaria Plus pour une boutique
+## Azaria Premium pour une boutique
 
-Un admin qui a le droit **Activer ou désactiver Azaria Plus pour une boutique** voit **Azaria Plus pour cette boutique** dans le panneau de la boutique.
+Un admin qui a le droit **Activer ou désactiver Azaria Premium pour une boutique** voit **Azaria Premium pour cette boutique** dans le panneau de la boutique.
 
-- **Activer Plus** : la boutique a toutes les fonctions Plus sans payer. Pour un cadeau, une démonstration ou une boutique que vous aidez. Écrivez la raison.
-- **Désactiver Plus** : la boutique n'a aucune fonction Plus, même si elle a payé et même quand Azaria est gratuit pour tout le monde. En cas d'abus ou après un remboursement. Écrivez la raison.
-- **Revenir à la règle habituelle** : la boutique a Plus quand elle a du temps payé ou un essai, ou tant que les paiements sont désactivés.
-- La boutique voit « Activé par l'équipe Azaria » ou « Désactivé par l'équipe Azaria » sur son écran Azaria Plus, et rien ne lui est proposé à payer tant que le réglage est en place.
-- Chaque changement est gardé avec votre nom et la raison. Activer Plus n'enregistre aucun paiement et ne rapporte aucune part à un chargé de comptes.
+- **Activer Premium** : la boutique a toutes les fonctions Premium sans payer. Pour un cadeau, une démonstration ou une boutique que vous aidez. Écrivez la raison.
+- **Désactiver Premium** : la boutique n'a aucune fonction Premium, même si elle a payé et même quand Azaria est gratuit pour tout le monde. En cas d'abus ou après un remboursement. Écrivez la raison.
+- **Revenir à la règle habituelle** : la boutique a Premium quand elle a du temps payé ou un essai, ou tant que les paiements sont désactivés.
+- La boutique voit « Activé par l'équipe Azaria » ou « Désactivé par l'équipe Azaria » sur son écran Azaria Premium, et rien ne lui est proposé à payer tant que le réglage est en place.
+- Chaque changement est gardé avec votre nom et la raison. Activer Premium n'enregistre aucun paiement et ne rapporte aucune part à un chargé de comptes.
 
 ## Une deuxième boutique pour une personne
 
-Un compte peut créer une boutique. Il peut en créer d'autres quand l'une de ses boutiques a du temps Plus payé, Plus activé par vous (**Azaria Plus pour cette boutique**), ou la nouveauté **Toutes vos boutiques** activée. Les paiements désactivés pour tous ne comptent pas. Sinon, la base de données refuse la deuxième boutique (`AZ_SHOP_LIMIT`). Les boutiques existantes ne changent pas.
+Un compte peut créer une boutique. Il peut en créer d'autres quand l'une de ses boutiques a du temps Premium payé, Premium activé par vous (**Azaria Premium pour cette boutique**), ou la nouveauté **Toutes vos boutiques** activée. Les paiements désactivés pour tous ne comptent pas. Sinon, la base de données refuse la deuxième boutique (`AZ_SHOP_LIMIT`). Les boutiques existantes ne changent pas.
 
-## Outils Plus pour une boutique
+## Outils Premium pour une boutique
 
-Toute boutique qui a Azaria Plus a tous les outils Plus, affichés sur son accueil sans rien à activer (décision du propriétaire du 2026-12-13). Tant que les paiements sont désactivés, ce sont seulement les boutiques pour lesquelles vous avez activé Plus, ou réglées pour ne pas payer ; toutes les autres, anciennes ou nouvelles, ont la formule gratuite (ADR-010, modifié le 2026-12-14). Les Paramètres d'une boutique en formule gratuite disent au propriétaire de parler à son gestionnaire de compte Azaria. Dans **Scanner un papier**, les reçus imprimés sont lus sur le téléphone ; l'écriture à la main n'utilise le lecteur dans le nuage qu'une fois la clé Google Vision posée et `paper-read` déployée.
+Toute boutique qui a Azaria Premium a tous les outils Premium, affichés sur son accueil sans rien à activer (décision du propriétaire du 2026-12-13). Tant que les paiements sont désactivés, ce sont seulement les boutiques pour lesquelles vous avez activé Premium, ou réglées pour ne pas payer ; toutes les autres, anciennes ou nouvelles, ont la formule gratuite (ADR-010, modifié le 2026-12-14). Les Paramètres d'une boutique en formule gratuite disent au propriétaire de parler à son gestionnaire de compte Azaria. Dans **Scanner un papier**, les reçus imprimés sont lus sur le téléphone ; l'écriture à la main n'utilise le lecteur dans le nuage qu'une fois la clé Google Vision posée et `paper-read` déployée.
 
-- Pour retirer les outils à une boutique, désactivez **Azaria Plus pour cette boutique**. Ses outils et leurs liens publics s'arrêtent tout de suite ; ce que la boutique a saisi est gardé.
-- **Nouveautés pour cette boutique** garde un interrupteur par outil, mais deux seulement changent quelque chose : **Pharmacie et péremption** pour une boutique qui n'est pas une pharmacie (une pharmacie l'a avec Plus), et **Toutes vos boutiques**, qui permet au propriétaire de créer d'autres boutiques.
+- Pour retirer les outils à une boutique, désactivez **Azaria Premium pour cette boutique**. Ses outils et leurs liens publics s'arrêtent tout de suite ; ce que la boutique a saisi est gardé.
+- **Nouveautés pour cette boutique** garde un interrupteur par outil, mais deux seulement changent quelque chose : **Pharmacie et péremption** pour une boutique qui n'est pas une pharmacie (une pharmacie l'a avec Premium), et **Toutes vos boutiques**, qui permet au propriétaire de créer d'autres boutiques.
 - Chaque changement est enregistré avec votre nom. Un chargé de comptes qui a des droits d'admin ne peut agir que pour les boutiques qui lui sont rattachées.
 
 ## Supprimer une boutique (pour le superadministrateur)
@@ -140,7 +140,7 @@ Azaria refuse de supprimer un compte qui possède une boutique, qui a des écrit
 
 ## Chargés de comptes (pour le superadministrateur)
 
-Un chargé de comptes amène des boutiques sur Azaria et gagne une part de ce que ces boutiques paient pour Azaria Plus. Ce n'est pas un administrateur : il ne peut pas ouvrir une boutique ni voir ses comptes.
+Un chargé de comptes amène des boutiques sur Azaria et gagne une part de ce que ces boutiques paient pour Azaria Premium. Ce n'est pas un administrateur : il ne peut pas ouvrir une boutique ni voir ses comptes.
 
 Ouvrez **Chargés de comptes** dans la Console d'administration.
 
@@ -151,6 +151,6 @@ Ouvrez **Chargés de comptes** dans la Console d'administration.
 - **À payer** liste ce que chaque chargé de comptes peut recevoir aujourd'hui. Une part attend 14 jours après le paiement de la boutique, pour qu'un remboursement dans ce délai ne coûte rien à personne. Payez la personne par Mobile Money ou par banque, tapez le **numéro de transaction** et touchez **Marquer comme payé**. « Sous le minimum » signale les petits montants que vous pouvez laisser s'accumuler.
 - Si le paiement d'une boutique a été remboursé, ouvrez **Afficher chaque paiement** et touchez **Annuler cette part**. Une part déjà payée ne peut pas être annulée.
 - L'interrupteur à côté d'un chargé de comptes l'arrête : son code ne lie plus de boutiques et il ne gagne plus rien de nouveau. Ce qu'il a déjà gagné reste.
-- **Un chargé de comptes qui aide aussi comme admin** : ajoutez-le dans **Équipe** avec les droits utiles, par exemple « Ouvrir les boutiques et regarder » et « Activer ou désactiver Azaria Plus pour une boutique ». Sa page de chargé de comptes et ses droits d'admin sont séparés ; retirer l'un laisse l'autre. Il voit seulement les boutiques qui lui sont attribuées : la liste Boutiques n'en contient aucune autre, et il n'a ni Vue d'ensemble ni Comptes. La liste Équipe l'indique à côté de son nom. Attribuez-lui une boutique dans **Chargés de comptes** et elle apparaît pour lui ; retirez-la et elle disparaît. Ne cochez pas « Paiements » pour lui : les prix et les codes de réduction concernent tout le monde, pas une seule boutique.
+- **Un chargé de comptes qui aide aussi comme admin** : ajoutez-le dans **Équipe** avec les droits utiles, par exemple « Ouvrir les boutiques et regarder » et « Activer ou désactiver Azaria Premium pour une boutique ». Sa page de chargé de comptes et ses droits d'admin sont séparés ; retirer l'un laisse l'autre. Il voit seulement les boutiques qui lui sont attribuées : la liste Boutiques n'en contient aucune autre, et il n'a ni Vue d'ensemble ni Comptes. La liste Équipe l'indique à côté de son nom. Attribuez-lui une boutique dans **Chargés de comptes** et elle apparaît pour lui ; retirez-la et elle disparaît. Ne cochez pas « Paiements » pour lui : les prix et les codes de réduction concernent tout le monde, pas une seule boutique.
 - **Règles pour tous** : le taux par défaut, les jours d'attente, le paiement minimum et les **Mois de gains par boutique**. Laissez les mois vides et une boutique fait gagner son chargé de comptes tant qu'elle reste la sienne. Écrivez un nombre (1 à 120) et chaque boutique ne fait gagner que pendant ce nombre de mois à partir du jour où elle est devenue la sienne ; cela vaut aussi pour les boutiques déjà liées, alors prévenez vos chargés de comptes avant. Un changement ne touche jamais les parts déjà gagnées.
 - Tant que les paiements sont désactivés pour tout le monde, les boutiques sont liées mais rien n'est gagné. La page du chargé de comptes le dit.

@@ -75,9 +75,9 @@ Settings, **Money accounts** lists each account and its balance. Tap one for its
 This part is for platform support staff.
 
 - Open the round button at the top right and choose **Admin console**.
-- **Overview** opens first. **Needs attention** lists what a person should follow up: shops that signed up and have not started, accounts with no shop, and, if you may see payments, payments stuck for more than a day and shops whose Plus ends this week. Each line opens the list already filtered. Below are the headline figures against the week before, a 30-day line, and the newest shops.
+- **Overview** opens first. **Needs attention** lists what a person should follow up: shops that signed up and have not started, accounts with no shop, and, if you may see payments, payments stuck for more than a day and shops whose Premium ends this week. Each line opens the list already filtered. Below are the headline figures against the week before, a 30-day line, and the newest shops.
 - One meaning of activity everywhere: **Active** is an entry in the last 7 days, **Quiet** has entries but none in the last 7 days, **Not started** has no entry at all.
-- **Shops**: search by shop name or owner email, and filter by activity, Plus and status. Tap a shop to open its panel; everything you can do to a shop is there, and nothing in the list changes a shop by a stray tap.
+- **Shops**: search by shop name or owner email, and filter by activity, Premium and status. Tap a shop to open its panel; everything you can do to a shop is there, and nothing in the list changes a shop by a stray tap.
 - **Open to look** shows the shop as the owner sees it, with a banner. You cannot record or change anything.
 - **Open to make changes** lets you do what the owner can do. What you add or change is saved under your own name. You see this button only if you have the right.
 - A shop stays open for two hours, or until you tap **Leave** or reload the page.
@@ -87,32 +87,32 @@ This part is for platform support staff.
 - **Accounts** lists everyone who signed up, newest first, with their shops. Search by email, or filter to **No shop yet** and **Email not confirmed**, the two groups worth following up.
 - **Team** is for the superadmin. Add a person by the email of their Azaria account and tick what they may do: open shops and look, add or change anything in shops, suspend shops, or manage discount codes, payments and prices. A change works at once. A superadmin can do everything and cannot change their own entry.
 - Every search, opening and change is recorded, and the owner can see when their shop was opened.
-- Choose **Discount codes** in the Admin console to give someone money off Azaria Plus. Type a code of 6 to 24 letters or numbers, the percent off, and how long it works: 30 days, 90 days, 1 year or for ever. You can also limit how many payments may use it.
+- Choose **Discount codes** in the Admin console to give someone money off Azaria Premium. Type a code of 6 to 24 letters or numbers, the percent off, and how long it works: 30 days, 90 days, 1 year or for ever. You can also limit how many payments may use it.
 - Choose **Payments** in the Admin console to turn payments on or off for every shop at once. Payments start off: nobody is asked to pay and every shop uses everything for free. When you turn them on, every shop is asked to pay from that moment, and you are asked to confirm first. On the same screen you can change the price of each plan or stop offering one.
-- A 100% code turns Plus on with nothing to pay. Give such a code only to the person it is meant for, and limit it to one payment.
+- A 100% code turns Premium on with nothing to pay. Give such a code only to the person it is meant for, and limit it to one payment.
 - **Switch off** stops a code at once. Time a shop already got with the code stays.
-- The shop list shows until when each shop has Plus. You cannot turn Plus on for a shop yourself; give the owner a code.
+- The shop list shows until when each shop has Premium. You cannot turn Premium on for a shop yourself; give the owner a code.
 
-## Azaria Plus for one shop
+## Azaria Premium for one shop
 
-An admin with the right **Switch Azaria Plus on or off for a shop** sees **Azaria Plus for this shop** in the shop's panel.
+An admin with the right **Switch Azaria Premium on or off for a shop** sees **Azaria Premium for this shop** in the shop's panel.
 
-- **Switch Plus on**: the shop has every Plus feature without paying. Use it for a gift, a demo or a shop you are helping. Type the reason.
-- **Switch Plus off**: the shop has no Plus feature, even if it paid and even while Azaria is free for everyone. Use it for abuse or after a refund. Type the reason.
-- **Go back to the usual rule**: the shop has Plus when it has paid time or a trial, or while payments are off.
-- The shop sees "On, from the Azaria team" or "Switched off by the Azaria team" on its Azaria Plus screen, and is offered nothing to pay while the switch is set.
-- Every change is kept with your name and the reason. Switching Plus on records no payment and earns no account manager a share.
+- **Switch Premium on**: the shop has every Premium feature without paying. Use it for a gift, a demo or a shop you are helping. Type the reason.
+- **Switch Premium off**: the shop has no Premium feature, even if it paid and even while Azaria is free for everyone. Use it for abuse or after a refund. Type the reason.
+- **Go back to the usual rule**: the shop has Premium when it has paid time or a trial, or while payments are off.
+- The shop sees "On, from the Azaria team" or "Switched off by the Azaria team" on its Azaria Premium screen, and is offered nothing to pay while the switch is set.
+- Every change is kept with your name and the reason. Switching Premium on records no payment and earns no account manager a share.
 
 ## A second shop for one person
 
-An account can set up one shop. It may set up more when one of the shops it owns has paid Plus time, Plus switched on by you (**Azaria Plus for this shop**), or the early feature **All your shops** switched on. Payments being off for everyone does not count. The database refuses a second shop otherwise (`AZ_SHOP_LIMIT`). Shops that already exist are not touched.
+An account can set up one shop. It may set up more when one of the shops it owns has paid Premium time, Premium switched on by you (**Azaria Premium for this shop**), or the early feature **All your shops** switched on. Payments being off for everyone does not count. The database refuses a second shop otherwise (`AZ_SHOP_LIMIT`). Shops that already exist are not touched.
 
-## Plus tools for one shop
+## Premium tools for one shop
 
-Every shop with Azaria Plus has every Plus tool, shown on its Home with nothing to switch on (owner's decision of 2026-12-13). While payments are off, that is only a shop you switched Plus on for, or set not to pay; every other shop, old or new, is on the free plan (ADR-010, amended 2026-12-14). A free-plan shop's Settings tells the owner to speak to their Azaria account manager, so expect those calls. Printed slips in **Scan a paper** are read on the phone; handwriting uses a cloud reader only after the Google Vision key is set and `paper-read` is deployed.
+Every shop with Azaria Premium has every Premium tool, shown on its Home with nothing to switch on (owner's decision of 2026-12-13). While payments are off, that is only a shop you switched Premium on for, or set not to pay; every other shop, old or new, is on the free plan (ADR-010, amended 2026-12-14). A free-plan shop's Settings tells the owner to speak to their Azaria account manager, so expect those calls. Printed slips in **Scan a paper** are read on the phone; handwriting uses a cloud reader only after the Google Vision key is set and `paper-read` is deployed.
 
-- To take the tools away from one shop, switch **Azaria Plus for this shop** off. Its tools and their public links (what a customer owes, the lender's statement) stop at once; what the shop typed is kept.
-- **Early features for this shop** still has one switch per tool, but only two change anything: **Pharmacy & expiry** for a shop that is not a pharmacy (a pharmacy has it with Plus), and **All your shops**, which lets the owner set up more shops (see "A second shop for one person").
+- To take the tools away from one shop, switch **Azaria Premium for this shop** off. Its tools and their public links (what a customer owes, the lender's statement) stop at once; what the shop typed is kept.
+- **Early features for this shop** still has one switch per tool, but only two change anything: **Pharmacy & expiry** for a shop that is not a pharmacy (a pharmacy has it with Premium), and **All your shops**, which lets the owner set up more shops (see "A second shop for one person").
 - Every change is recorded with your name. An account manager with admin rights can switch only for the shops tagged to them.
 
 ## Delete a shop (for the superadmin)
@@ -140,7 +140,7 @@ Azaria refuses to delete an account that owns a shop, that has entries in a shop
 
 ## Account managers (for the superadmin)
 
-An account manager brings shops to Azaria and earns a share of what those shops pay for Azaria Plus. They are not admins: they cannot open a shop or see its books.
+An account manager brings shops to Azaria and earns a share of what those shops pay for Azaria Premium. They are not admins: they cannot open a shop or see its books.
 
 Open **Account managers** in the Admin console.
 
@@ -151,6 +151,6 @@ Open **Account managers** in the Admin console.
 - **To pay** lists what each manager can be paid today. A share waits 14 days after the shop's payment, so a refund in that time costs nobody. Pay the person by Mobile Money or bank, type the **transaction number**, and tap **Mark as paid**. "Below the minimum" marks small amounts you may prefer to let add up.
 - If a shop's payment was refunded, open **Show each payment** and tap **Cancel this share**. A share already paid out cannot be cancelled.
 - The switch beside a manager turns them off: their code stops linking shops and they earn nothing new. What they already earned stays.
-- **An account manager who also helps as admin**: add them under **Team** with the rights they need, for example "Open shops and look" and "Switch Azaria Plus on or off for a shop". Their account-manager page and their admin rights are separate; taking one away leaves the other. They see only the shops tagged to them: the Shops list holds no other shop, and they have no Overview and no Accounts. The Team list says so beside their name. Tag a shop to them under **Account managers** and it appears for them; move it away and it is gone. Do not tick "Payments" for them: prices and discount codes are for everyone, not for one shop.
+- **An account manager who also helps as admin**: add them under **Team** with the rights they need, for example "Open shops and look" and "Switch Azaria Premium on or off for a shop". Their account-manager page and their admin rights are separate; taking one away leaves the other. They see only the shops tagged to them: the Shops list holds no other shop, and they have no Overview and no Accounts. The Team list says so beside their name. Tag a shop to them under **Account managers** and it appears for them; move it away and it is gone. Do not tick "Payments" for them: prices and discount codes are for everyone, not for one shop.
 - **Rules for everyone**: the default rate, the waiting days, the minimum payout, and **Months a shop earns**. Leave the months empty and a shop earns for its manager for as long as it stays theirs. Type a number (1 to 120) and each shop earns only for that many months from the day it became the manager's; this covers shops already linked too, so tell your managers before you set it. A change never touches shares already earned.
 - While payments are off for everyone, shops are linked but nothing is earned. The manager's page says so.

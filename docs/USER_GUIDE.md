@@ -15,7 +15,7 @@ Everything you can do in Azaria day to day. Read it in the app under Profile, Gu
 
 Home answers the questions you ask every day.
 
-On a phone the bar at the bottom has **Home**, **Daybook**, **+**, **Reports** and **Menu**. **Menu** holds the rest: Reports, Money accounts, Loans, Plus tools when you have them, Settings, Profile, Help and About Azaria.
+On a phone the bar at the bottom has **Home**, **Daybook**, **+**, **Reports** and **Menu**. **Menu** holds the rest: Reports, Money accounts, Loans, Premium tools when you have them, Settings, Profile, Help and About Azaria.
 
 - **Money available** is the money in your accounts right now: Cash, Mobile Money, and Bank if you use it. Tap an account to see what went in and out.
 - **Quick actions** take you straight to a sale, an expense, a customer payment, or moving money.
@@ -94,7 +94,7 @@ The daybook lists everything, newest first, grouped by day.
 - **Invoice**: tap **Add**, then **Invoice**. It records the sale and makes a bill with the customer's name that you can download as a PDF. It is not a second sale. Tap **Add items (optional)** to list each item with its price; the invoice shows them line by line.
 - **Receipt**: tap **Add**, then **Receipt**. Use it for a sale paid now, or pick a sale or payment already in the daybook. Download it as a PDF.
 - **Send it**: on any invoice or receipt, **Download PDF** saves it and **WhatsApp** sends it. On a phone, WhatsApp sends the PDF itself: your phone shows its list of apps, you choose WhatsApp, then the customer. On a computer, which cannot hand a file to WhatsApp, it sends the customer link or the document written out as a message.
-- **Customer link** (Azaria Plus): makes a private link your customer can open on any phone to see the document and download it, with no account. With Plus, on a computer, **WhatsApp** sends this link; on a phone it sends the PDF, and you can still copy the link. Tap **Stop sharing** to turn a link off for good; sharing again makes a new link. Only people with the link can see the document, and only that one document.
+- **Customer link** (Azaria Premium): makes a private link your customer can open on any phone to see the document and download it, with no account. With Premium, on a computer, **WhatsApp** sends this link; on a phone it sends the PDF, and you can still copy the link. Tap **Stop sharing** to turn a link off for good; sharing again makes a new link. Only people with the link can see the document, and only that one document.
 
 ## Reports
 
@@ -130,34 +130,34 @@ The round button at the top right opens your menu: your shop, another shop if yo
 Settings is arranged in groups:
 
 - **Your shop**: Shop details (name, phone, your logo and colour for invoices and receipts, ways customers pay, and **Staff**: who can use the shop), Money accounts.
-- **Azaria Plus**: what you have now. On the free plan it says to speak to your Azaria account manager to turn Plus on for you, and lists in short lines what Plus does. The free plan keeps your logo and colour on invoices and receipts (Shop details, **Your name on your receipts**).
+- **Azaria Premium**: what you have now. On the free plan it says to speak to your Azaria account manager to turn Premium on for you, and lists in short lines what Premium does. The free plan keeps your logo and colour on invoices and receipts (Shop details, **Your name on your receipts**).
 - **This phone**: the language, and **Saved on this phone**, which shows entries still waiting to be sent.
 - **You**: your profile, and Sign out.
 - **Help**: the guides, Help and About Azaria. **Privacy and data** opens from the bottom of About.
 - **Your records** (owner only): Download all my data.
 
-## Azaria Plus
+## Azaria Premium
 
 Recording sales and spending, seeing who owes you, the daybook, reports and downloading your data are free and stay free.
 
-Azaria Plus adds three things:
+Azaria Premium adds three things:
 
-- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the page title or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off. The speakers are on as soon as your shop has Plus; switch **Read aloud** off in Settings, under Azaria Plus, if you do not want them.
+- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the page title or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off. The speakers are on as soon as your shop has Premium; switch **Read aloud** off in Settings, under Azaria Premium, if you do not want them.
 - **Easy mode.** Turn it on in Settings, under **This phone**. Home becomes three large buttons (**I sold something**, **I spent money**, **Who owes me**) with what you sold today; **More** opens the full Home. A sale is typed on a number pad on the screen, with pictures for paid in full, partly paid and not paid yet, so no keyboard is needed. Each person chooses easy mode on their own phone.
 - **Customer links**: send a customer a private link to an invoice or receipt, which they open on any phone with no account.
 
-The Azaria Plus screen shows what you get, lets you **try it free** with no payment, and shows the price. While nobody is asked to pay, shops set up before 14 December 2026 already have Plus; a newer shop is on the free plan and sees nothing about Plus until it can be bought.
+The Azaria Premium screen shows what you get, lets you **try it free** with no payment, and shows the price. While nobody is asked to pay, shops set up before 14 December 2026 already have Premium; a newer shop is on the free plan and sees nothing about Premium until it can be bought.
 
 ### A second shop or branch
 
-Each account can set up one shop. To set up another shop or a branch, your shop needs Azaria Plus that you paid for, or Plus or **All your shops** switched on by the Azaria team. If you open the set-up screen without that, it tells you so and offers **See Azaria Plus**. The free time while Azaria is free for everyone does not count for this.
+Each account can set up one shop. To set up another shop or a branch, your shop needs Azaria Premium that you paid for, or Premium or **All your shops** switched on by the Azaria team. If you open the set-up screen without that, it tells you so and offers **See Azaria Premium**. The free time while Azaria is free for everyone does not count for this.
 
-## Plus tools
+## Premium tools
 
-These tools come with Azaria Plus. As soon as your shop has Plus they are on Home, in a row under **Plus tools**: tap one to open it, or **See all** for the list. Nothing to switch on first. **Pharmacy & expiry** is there for a pharmacy; another shop asks the Azaria team.
+These tools come with Azaria Premium. As soon as your shop has Premium they are on Home, in a row under **Premium tools**: tap one to open it, or **See all** for the list. Nothing to switch on first. **Pharmacy & expiry** is there for a pharmacy; another shop asks the Azaria team.
 
 - **Get your money back.** A list of who owes you, with the ones to remind today at the top. Tap **Send reminder on WhatsApp** and your own WhatsApp opens with the message written; you press send. The message carries a private link where the customer sees what they owe. Add your mobile money number under **How customers pay you** so the reminder says where to pay. A customer with no phone number gets **Copy the reminder** instead.
-- **Your name on your receipts.** In Shop details, under the phone: choose your logo and one of six colours, then tap **Save logo and colour**. Your invoices, receipts and their PDFs carry them. This is free; with Plus you can also take "Made with azariabooks.com" off the bottom.
+- **Your name on your receipts.** In Shop details, under the phone: choose your logo and one of six colours, then tap **Save logo and colour**. Your invoices, receipts and their PDFs carry them. This is free; with Premium you can also take "Made with azariabooks.com" off the bottom.
 - **Your shop's day.** At closing, whoever is in the shop counts the money and types the amount. The owner and manager see the day: sales, money received, spending, each count beside what the book expected, entries that were undone, and who entered what. **Send this day on WhatsApp** sends the summary to yourself or a partner.
 - **Your week in words.** The last seven days in a few plain sentences, which Azaria can read aloud.
 - **Stock.** Add the things you sell most and how many you have. Tap **Sold**, **Arrived** or **Count** to keep it right. Azaria marks an item that is running low. Tap **Set selling price** to save the price of one. When you add a sale, tap **Pick from stock** and choose the item: its price fills in, and saving the sale takes it off your stock; undoing the sale puts it back. This step is optional; a sale without it leaves stock as it is.
@@ -183,8 +183,8 @@ An account manager brings shops to Azaria. If the Azaria team has made you one, 
 
 - **Your code** and your link. Tap **Share on WhatsApp** or **Copy link**. A shop that signs up with your link, or types your code at set-up, is yours.
 - **Your QR code**: the same link as a picture. Show it on your phone, or tap **Save the picture** and print it. A shop owner points their camera at it and lands on your link.
-- **What you earn**: your share of what your shops pay for Azaria Plus. **Waiting** is earned but still inside the waiting days; **Ready to pay** can be paid to you; **Paid to you** has been sent, with the transaction number on each line. **Download statement (PDF)** gives you all of this on paper.
-- **Shops you brought**, with those that need a visit first: Plus ending within a week, then shops that have not started, then shops gone quiet. **Message on WhatsApp** opens a ready message; you choose the person.
+- **What you earn**: your share of what your shops pay for Azaria Premium. **Waiting** is earned but still inside the waiting days; **Ready to pay** can be paid to you; **Paid to you** has been sent, with the transaction number on each line. **Download statement (PDF)** gives you all of this on paper.
+- **Shops you brought**, with those that need a visit first: Premium ending within a week, then shops that have not started, then shops gone quiet. **Message on WhatsApp** opens a ready message; you choose the person.
 - If the Azaria team has set a limit, the page says for how many months a shop earns for you, and each shop shows the last day. Payments a shop makes after that day earn you nothing; what you already earned stays yours.
 
 You do not see any shop's sales, customers or money.

@@ -85,7 +85,7 @@ describe('the account manager page', () => {
     const wrapper = await open()
     const rows = wrapper.findAll('[data-testid="partner-shop"]')
     expect(rows).toHaveLength(2)
-    expect(rows[0]?.text()).toContain('Plus ends in 3 days')
+    expect(rows[0]?.text()).toContain('Premium ends in 3 days')
     expect(rows[0]?.text()).toContain('your share 8%')
     expect(decodeURIComponent(rows[0]?.find('a').attributes('href') ?? '')).toContain('Ama Salon')
     // A shop that is using Azaria and is not about to lapse needs no message.

@@ -83,7 +83,7 @@ test('settings are grouped, and the owner can correct the shop name and their ow
   }
   // A new shop is on the free plan while payments are off: Plus says who to ask, with nothing to buy (2026-12-14).
   await expect(page.getByTestId('group-plus')).toHaveCount(0)
-  await expect(page.getByTestId('group-plus-ask')).toContainText('Speak to your Azaria account manager to turn on Azaria Plus for you.')
+  await expect(page.getByTestId('group-plus-ask')).toContainText('Speak to your Azaria account manager to turn on Azaria Premium for you.')
   await expect(page.getByTestId('group-plus-ask').getByRole('listitem')).toHaveCount(10)
   await expect(page.getByTestId('group-plus-ask').getByRole('link')).toHaveCount(0)
 
@@ -142,7 +142,7 @@ test('a shop that kept Plus sees the Azaria Plus group, free for now', async ({ 
   const { email } = await signUpAndCreateBusiness(page)
   keepPlusLocally(email)
   await page.goto('/settings')
-  await expect(page.getByRole('heading', { level: 2, name: 'Azaria Plus', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Azaria Premium', exact: true })).toBeVisible()
   await expect(page.getByTestId('group-plus')).toContainText('Free for now')
   await expect(page.getByTestId('group-plus-ask')).toHaveCount(0)
 })

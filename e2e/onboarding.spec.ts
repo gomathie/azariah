@@ -44,7 +44,7 @@ test('an account with one shop is told how to add another instead of being offer
   await expect(limit).toBeVisible()
   // A new shop is on the free plan while payments are off: the note says to ask the team, with no Plus link.
   await expect(limit).toContainText('ask the Azaria team')
-  await expect(limit.getByRole('link', { name: 'See Azaria Plus' })).toHaveCount(0)
+  await expect(limit.getByRole('link', { name: 'See Azaria Premium' })).toHaveCount(0)
   await expect(page.getByLabel('Business name')).toHaveCount(0)
   await limit.getByRole('link', { name: 'Back to my shop' }).click()
   await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible()
@@ -57,13 +57,13 @@ test('a new shop is on the free plan: Settings says who turns Plus on, with noth
   await expect(page.getByTestId('group-plus')).toHaveCount(0)
   await expect(page.getByTestId('easy-row')).toHaveCount(0)
   await expect(page.getByTestId('group-plus-ask')).toContainText('account manager')
-  await expect(page.getByRole('link', { name: /Azaria Plus/ })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: /Azaria Premium/ })).toHaveCount(0)
   // The logo and colour for invoices and receipts are on Shop details itself, with no Plus switch beside them.
   await page.goto('/settings/business')
   await expect(page.getByTestId('shop-branding').getByRole('heading', { name: 'Your name on your receipts' })).toBeVisible()
   await expect(page.getByTestId('branding-file')).toBeAttached()
   await expect(page.getByRole('button', { name: 'Save logo and colour' })).toBeVisible()
-  await expect(page.getByText('Azaria Plus')).toHaveCount(0)
+  await expect(page.getByText('Azaria Premium')).toHaveCount(0)
   // The old address of the logo page still lands on Shop details.
   await page.goto('/tools/branding')
   await expect(page).toHaveURL(/\/settings\/business$/)

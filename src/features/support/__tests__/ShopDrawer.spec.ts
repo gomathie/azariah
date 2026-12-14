@@ -56,7 +56,7 @@ describe('Azaria Plus for one shop, in the shop panel', () => {
     const wrapper = await open(['view_shops', 'plus'])
     const box = wrapper.find('[data-testid="shop-plus"]')
     expect(box.text()).toContain('The usual rule')
-    await box.findAll('button').find((b) => b.text() === 'Switch Plus on')?.trigger('click')
+    await box.findAll('button').find((b) => b.text() === 'Switch Premium on')?.trigger('click')
     await box.find('form').trigger('submit')
     await flushPromises()
     expect(calls.list.some((c) => c.name === 'rpc_admin_set_business_plus')).toBe(false)

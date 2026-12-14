@@ -260,7 +260,7 @@ onBeforeUnmount(() => {
           {{ shop.status === 'active' ? t('support.statusActive') : t('support.statusSuspended') }}
         </StatusPill>
         <StatusPill :tone="activity === 'active' ? 'good' : activity === 'quiet' ? 'warn' : 'quiet'">{{ t(`support.activity.${activity}`) }}</StatusPill>
-        <StatusPill v-if="hasPlus" tone="good">Plus</StatusPill>
+        <StatusPill v-if="hasPlus" tone="good">Premium</StatusPill>
       </div>
 
       <ChangeShopType v-if="business.can('edit_shops')" :shop="shop" @changed="emit('changed', $event)" />

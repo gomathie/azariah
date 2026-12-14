@@ -260,7 +260,7 @@ onMounted(() => {
           <span class="flex flex-col items-end gap-1 shrink-0">
             <StatusPill v-if="shop.status === 'suspended'" tone="bad">{{ t('support.statusSuspended') }}</StatusPill>
             <StatusPill v-else :tone="tone(activityOf(shop))">{{ t(`support.activity.${activityOf(shop)}`) }}</StatusPill>
-            <StatusPill v-if="hasPlus(shop)" tone="good">Plus</StatusPill>
+            <StatusPill v-if="hasPlus(shop)" tone="good">Premium</StatusPill>
           </span>
         </button>
       </li>

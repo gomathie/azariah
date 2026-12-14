@@ -15,7 +15,7 @@ Tout ce que vous pouvez faire dans Azaria au quotidien. Lisez-le dans l'applicat
 
 L'accueil répond aux questions que vous vous posez chaque jour.
 
-Sur un téléphone, la barre du bas contient **Accueil**, **Journal**, **+**, **Rapports** et **Menu**. **Menu** regroupe le reste : Rapports, Comptes d’argent, Prêts, Outils Plus si vous les avez, Paramètres, Profil, Aide et À propos d’Azaria.
+Sur un téléphone, la barre du bas contient **Accueil**, **Journal**, **+**, **Rapports** et **Menu**. **Menu** regroupe le reste : Rapports, Comptes d’argent, Prêts, Outils Premium si vous les avez, Paramètres, Profil, Aide et À propos d’Azaria.
 
 - **Argent disponible** est l'argent dans vos comptes en ce moment : Espèces, Mobile Money, et Banque si vous l'utilisez. Touchez un compte pour voir les entrées et les sorties.
 - **Les actions rapides** vous mènent directement à une vente, une dépense, un paiement de client ou un déplacement d'argent.
@@ -94,7 +94,7 @@ Le journal liste tout, du plus récent au plus ancien, regroupé par jour.
 - **Facture** : touchez **Ajouter**, puis **Facture**. Elle enregistre la vente et crée une facture au nom du client, à télécharger en PDF. Ce n'est pas une deuxième vente.
 - **Reçu** : touchez **Ajouter**, puis **Reçu**. Utilisez-le pour une vente payée maintenant, ou choisissez une vente ou un paiement déjà dans le journal. Téléchargez-le en PDF.
 - **L’envoyer** : sur une facture ou un reçu, **Télécharger le PDF** l’enregistre et **WhatsApp** l’envoie. Sur un téléphone, WhatsApp envoie le PDF lui-même : votre téléphone affiche sa liste d’applications, vous choisissez WhatsApp, puis le client. Sur un ordinateur, qui ne peut pas donner un fichier à WhatsApp, il envoie le lien client ou le document écrit en message.
-- **Lien client** (Azaria Plus) : crée un lien privé que votre client ouvre sur n’importe quel téléphone pour voir le document et le télécharger, sans compte. Avec Plus, sur un ordinateur, **WhatsApp** envoie ce lien ; sur un téléphone il envoie le PDF, et vous pouvez toujours copier le lien. Touchez **Arrêter le partage** pour le désactiver définitivement ; partager à nouveau crée un nouveau lien. Seules les personnes ayant le lien voient le document, et seulement celui-là.
+- **Lien client** (Azaria Premium) : crée un lien privé que votre client ouvre sur n’importe quel téléphone pour voir le document et le télécharger, sans compte. Avec Premium, sur un ordinateur, **WhatsApp** envoie ce lien ; sur un téléphone il envoie le PDF, et vous pouvez toujours copier le lien. Touchez **Arrêter le partage** pour le désactiver définitivement ; partager à nouveau crée un nouveau lien. Seules les personnes ayant le lien voient le document, et seulement celui-là.
 
 ## Rapports
 
@@ -130,34 +130,34 @@ Le bouton rond en haut à droite ouvre votre menu : votre boutique, une autre bo
 Les paramètres sont rangés par groupes :
 
 - **Votre boutique** : Détails de la boutique (nom, téléphone, votre logo et votre couleur pour les factures et les reçus, moyens de paiement, et **Personnel** : qui peut utiliser la boutique), Comptes d'argent.
-- **Azaria Plus** : ce que vous avez maintenant. Avec la formule gratuite, il dit de parler à votre gestionnaire de compte Azaria pour qu'il active Plus, et liste en lignes courtes ce que fait Plus. La formule gratuite garde votre logo et votre couleur sur les factures et les reçus (Détails de la boutique).
+- **Azaria Premium** : ce que vous avez maintenant. Avec la formule gratuite, il dit de parler à votre gestionnaire de compte Azaria pour qu'il active Premium, et liste en lignes courtes ce que fait Premium. La formule gratuite garde votre logo et votre couleur sur les factures et les reçus (Détails de la boutique).
 - **Ce téléphone** : la langue, et **Enregistré sur ce téléphone**, qui montre les entrées qui attendent d'être envoyées.
 - **Vous** : votre profil, et Se déconnecter.
 - **Aide** : les guides, Aide et À propos d'Azaria. **Confidentialité** s'ouvre en bas de la page À propos.
 - **Vos données** (propriétaire seulement) : Télécharger toutes mes données.
 
-## Azaria Plus
+## Azaria Premium
 
 Enregistrer les ventes et les dépenses, voir qui vous doit, le journal, les rapports et le téléchargement de vos données sont gratuits et le restent.
 
-Azaria Plus ajoute trois choses :
+Azaria Premium ajoute trois choses :
 
-- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit le titre de la page ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint. Les haut-parleurs sont là dès que votre boutique a Plus ; désactivez **Lecture à voix haute** dans Paramètres, sous Azaria Plus, si vous n'en voulez pas.
+- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit le titre de la page ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint. Les haut-parleurs sont là dès que votre boutique a Premium ; désactivez **Lecture à voix haute** dans Paramètres, sous Azaria Premium, si vous n'en voulez pas.
 - **Mode facile.** Activez-le dans Paramètres, sous **Ce téléphone**. L'accueil devient trois grands boutons (**J'ai vendu quelque chose**, **J'ai dépensé de l'argent**, **Qui me doit de l'argent**) avec ce que vous avez vendu aujourd'hui ; **Plus** ouvre l'accueil complet. Une vente se tape sur un pavé de chiffres à l'écran, avec des images pour payé en entier, payé en partie et pas encore payé : pas besoin de clavier. Chaque personne choisit le mode facile sur son propre téléphone.
 - **Liens clients** : envoyez à un client un lien privé vers une facture ou un reçu, qu'il ouvre sur n'importe quel téléphone, sans compte.
 
-L'écran Azaria Plus montre ce que vous obtenez, vous laisse **essayer gratuitement** sans paiement, et affiche le prix. Tant que personne ne doit payer, les boutiques créées avant le 14 décembre 2026 ont déjà Plus ; une boutique plus récente a la formule gratuite et ne voit rien sur Plus tant qu'il ne peut pas être acheté.
+L'écran Azaria Premium montre ce que vous obtenez, vous laisse **essayer gratuitement** sans paiement, et affiche le prix. Tant que personne ne doit payer, les boutiques créées avant le 14 décembre 2026 ont déjà Premium ; une boutique plus récente a la formule gratuite et ne voit rien sur Premium tant qu'il ne peut pas être acheté.
 
 ### Une deuxième boutique ou une succursale
 
-Chaque compte peut créer une boutique. Pour en créer une autre ou une succursale, votre boutique doit avoir Azaria Plus payé, ou Plus ou **Toutes vos boutiques** activé par l'équipe Azaria. Sinon, l'écran de création vous le dit et propose **Voir Azaria Plus**. La période gratuite pour tous ne compte pas ici.
+Chaque compte peut créer une boutique. Pour en créer une autre ou une succursale, votre boutique doit avoir Azaria Premium payé, ou Premium ou **Toutes vos boutiques** activé par l'équipe Azaria. Sinon, l'écran de création vous le dit et propose **Voir Azaria Premium**. La période gratuite pour tous ne compte pas ici.
 
-## Outils Plus
+## Outils Premium
 
-Ces outils viennent avec Azaria Plus. Dès que votre boutique a Plus, ils sont sur l'accueil, sur une ligne sous **Outils Plus** : touchez-en un pour l'ouvrir, ou **Tout voir** pour la liste. Rien à activer d'abord. **Pharmacie et péremption** est là pour une pharmacie ; une autre boutique le demande à l'équipe Azaria.
+Ces outils viennent avec Azaria Premium. Dès que votre boutique a Premium, ils sont sur l'accueil, sur une ligne sous **Outils Premium** : touchez-en un pour l'ouvrir, ou **Tout voir** pour la liste. Rien à activer d'abord. **Pharmacie et péremption** est là pour une pharmacie ; une autre boutique le demande à l'équipe Azaria.
 
 - **Récupérez votre argent.** La liste des clients qui vous doivent, ceux à relancer aujourd'hui en premier. Touchez **Envoyer le rappel sur WhatsApp** : votre WhatsApp s'ouvre avec le message déjà écrit, et vous l'envoyez. Le message contient un lien privé où le client voit ce qu'il doit. Ajoutez votre numéro mobile money sous **Comment vos clients vous paient** pour que le rappel dise où payer. Pour un client sans numéro, le bouton devient **Copier le rappel**.
-- **Votre nom sur vos reçus.** Dans Détails de la boutique, sous le téléphone : choisissez votre logo et une couleur parmi six, puis touchez **Enregistrer le logo et la couleur**. Vos factures, vos reçus et leurs PDF les portent. C'est gratuit ; avec Plus, vous pouvez aussi retirer la ligne Azaria en bas.
+- **Votre nom sur vos reçus.** Dans Détails de la boutique, sous le téléphone : choisissez votre logo et une couleur parmi six, puis touchez **Enregistrer le logo et la couleur**. Vos factures, vos reçus et leurs PDF les portent. C'est gratuit ; avec Premium, vous pouvez aussi retirer la ligne Azaria en bas.
 - **La journée de votre boutique.** À la fermeture, la personne présente compte l'argent et écrit le montant. Le propriétaire et le gérant voient la journée : ventes, argent reçu, dépenses, chaque comptage à côté de ce que le livre attendait, les écritures annulées, et qui a saisi quoi. **Envoyer cette journée sur WhatsApp** envoie le résumé.
 - **Votre semaine en mots.** Les sept derniers jours en quelques phrases simples, qu'Azaria peut lire à voix haute.
 - **Stock.** Ajoutez ce que vous vendez le plus et combien vous en avez. Touchez **Vendu**, **Arrivé** ou **Compter** pour le tenir à jour. Azaria signale un article qui s'épuise. Touchez **Fixer le prix de vente** pour garder le prix d’une unité. Quand vous ajoutez une vente, touchez **Choisir dans le stock** et choisissez l’article : son prix se remplit, et enregistrer la vente le retire de votre stock ; annuler la vente le remet. Cette étape est facultative ; une vente sans elle laisse le stock tel quel.
@@ -183,8 +183,8 @@ Un chargé de comptes amène des boutiques sur Azaria. Si l'équipe Azaria vous 
 
 - **Votre code** et votre lien. Touchez **Partager sur WhatsApp** ou **Copier le lien**. Une boutique qui s'inscrit avec votre lien, ou saisit votre code à la création, est à vous.
 - **Votre code QR** : le même lien en image. Montrez-le sur votre téléphone, ou touchez **Enregistrer l'image** et imprimez-le. Le commerçant le vise avec son appareil photo et arrive sur votre lien.
-- **Ce que vous gagnez** : votre part de ce que vos boutiques paient pour Azaria Plus. **En attente** est gagné mais encore dans les jours d'attente ; **Prêt à payer** peut vous être payé ; **Payé à vous** a été envoyé, avec le numéro de transaction sur chaque ligne. **Télécharger le relevé (PDF)** vous donne tout cela sur papier.
-- **Boutiques que vous avez amenées**, celles qui ont besoin d'une visite d'abord : Plus qui se termine dans la semaine, puis les boutiques qui n'ont pas commencé, puis celles devenues calmes. **Écrire sur WhatsApp** ouvre un message prêt ; vous choisissez la personne.
+- **Ce que vous gagnez** : votre part de ce que vos boutiques paient pour Azaria Premium. **En attente** est gagné mais encore dans les jours d'attente ; **Prêt à payer** peut vous être payé ; **Payé à vous** a été envoyé, avec le numéro de transaction sur chaque ligne. **Télécharger le relevé (PDF)** vous donne tout cela sur papier.
+- **Boutiques que vous avez amenées**, celles qui ont besoin d'une visite d'abord : Premium qui se termine dans la semaine, puis les boutiques qui n'ont pas commencé, puis celles devenues calmes. **Écrire sur WhatsApp** ouvre un message prêt ; vous choisissez la personne.
 - Si l'équipe Azaria a fixé une limite, la page dit pendant combien de mois une boutique vous fait gagner, et chaque boutique affiche le dernier jour. Les paiements faits après ce jour ne vous rapportent rien ; ce que vous avez déjà gagné reste à vous.
 
 Vous ne voyez les ventes, les clients ni l'argent d'aucune boutique.

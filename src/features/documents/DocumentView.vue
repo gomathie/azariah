@@ -297,7 +297,7 @@ async function stopSharing() {
         <h2 class="font-semibold text-slate-900">{{ t('documents.linkTitle') }}</h2>
         <span
           class="text-xs font-bold rounded-full px-2 py-0.5 bg-amber-50 text-amber-900 border border-amber-300"
-          >Plus</span
+          >Premium</span
         >
       </div>
 
