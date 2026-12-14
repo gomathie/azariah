@@ -549,7 +549,13 @@
     "sharedOfflineHint": "Check your network and open the link again.",
     "sharedFooter": "Shared with azariabooks.com",
     "linkTry": "Try it free for 14 days",
-    "linkTryHint": "No payment now. The link is made straight away."
+    "linkTryHint": "No payment now. The link is made straight away.",
+    "items": "Items",
+    "item": "Item",
+    "qty": "Qty",
+    "price": "Price",
+    "total": "Total",
+    "continued": "continued"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

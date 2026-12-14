@@ -549,7 +549,13 @@
     "sharedOfflineHint": "Vérifiez votre réseau et rouvrez le lien.",
     "sharedFooter": "Partagé avec azariabooks.com",
     "linkTry": "Essayer gratuitement pendant 14 jours",
-    "linkTryHint": "Aucun paiement maintenant. Le lien est créé tout de suite."
+    "linkTryHint": "Aucun paiement maintenant. Le lien est créé tout de suite.",
+    "items": "Articles",
+    "item": "Article",
+    "qty": "Qté",
+    "price": "Prix",
+    "total": "Total",
+    "continued": "suite"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",

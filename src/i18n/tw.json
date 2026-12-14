@@ -549,7 +549,13 @@
     "sharedOfflineHint": "Hwɛ wo intanɛt na bue link no bio.",
     "sharedFooter": "Wɔde azariabooks.com akyɛ",
     "linkTry": "Sɔ hwɛ kwa nnafua 14",
-    "linkTryHint": "Wontua hwee seesei. Wɔyɛ link no ntɛm ara."
+    "linkTryHint": "Wontua hwee seesei. Wɔyɛ link no ntɛm ara.",
+    "items": "Nneɛma",
+    "item": "Adeɛ",
+    "qty": "Dodoɔ",
+    "price": "Boɔ",
+    "total": "Nyinaa",
+    "continued": "ɛtoa so"
   },
   "errors": {
     "generic": "Biribi ankɔ yie. Yɛsrɛ wo san sɔ hwɛ.",

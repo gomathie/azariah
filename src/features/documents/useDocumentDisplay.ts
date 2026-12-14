@@ -45,6 +45,10 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
     return formatMoney(BigInt(minor), paper.value?.currency_code ?? 'GHS', locale.value)
   }
 
+  function howMany(value: number): string {
+    return new Intl.NumberFormat(locale.value, { maximumFractionDigits: 2 }).format(Number(value))
+  }
+
   function fileMoney(minor: number): string {
     const currency = paper.value?.currency_code ?? 'GHS'
     return pdfMoney(minor, currency, minorUnitFor(currency))
@@ -84,6 +88,11 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
         paidInto: t('documents.paidInto'),
         thanks: t('documents.thanks'),
         madeWith: t('documents.madeWith'),
+        item: t('documents.item'),
+        qty: t('documents.qty'),
+        price: t('documents.price'),
+        continued: t('documents.continued'),
+        money: fileMoney,
       },
     )
   }
@@ -119,7 +128,11 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
       `• ${t('documents.number')}: ${doc.display_number}`,
       `• ${t('documents.date')}: ${niceDate(doc.business_date)}`,
       ...(doc.contact_name ? [`• ${t('documents.customer')}: ${doc.contact_name}`] : []),
-      ...(doc.description ? [`• ${t('documents.details')}: ${doc.description}`] : []),
+      ...(doc.lines?.length
+        ? doc.lines.map((line) => `• ${howMany(line.quantity)} × ${line.name} — ${money(line.line_minor)}`)
+        : doc.description
+          ? [`• ${t('documents.details')}: ${doc.description}`]
+          : []),
       `• ${doc.kind === 'invoice' ? t('documents.saleAmount') : t('documents.moneyReceived')}: ${money(doc.total_minor)}`,
       ...(doc.kind === 'invoice'
         ? [`• ${t('documents.moneyReceived')}: ${money(doc.received_minor)}`]

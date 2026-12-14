@@ -11,11 +11,19 @@ import { useDocumentDisplay, type DisplayDocument } from '@/features/documents/u
 import { safeColour, safeLogo } from '@/features/tools/logo'
 
 const props = defineProps<{ paper: DisplayDocument }>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { title, state, stamp, stampClass, initials, money, niceDate } = useDocumentDisplay(toRef(props, 'paper'))
 // The shop's own look, only when the database sent one. Checked again here before it is used as a style.
 const logo = computed(() => safeLogo(props.paper.branding?.logo))
 const accent = computed(() => safeColour(props.paper.branding?.colour) ?? '#0f766e')
+const lines = computed(() => props.paper.lines ?? [])
+// With lines, the saved description is usually just their names; show it only when the shop wrote something else.
+const details = computed(() => {
+  const text = props.paper.description
+  if (!text || lines.value.length === 0) return text
+  return text === lines.value.map((l) => l.name).join(', ').slice(0, 240) ? null : text
+})
+const howMany = (value: number) => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 2 }).format(Number(value))
 </script>
 
 <template>
@@ -53,15 +61,35 @@ const accent = computed(() => safeColour(props.paper.branding?.colour) ?? '#0f76
           <dt class="text-slate-600 shrink-0">{{ paper.kind === 'invoice' ? t('documents.billTo') : t('documents.customer') }}</dt>
           <dd class="font-semibold text-slate-900 text-right break-words min-w-0">{{ paper.contact_name }}</dd>
         </div>
-        <div v-if="paper.description" class="flex justify-between gap-4">
+        <div v-if="details" class="flex justify-between gap-4">
           <dt class="text-slate-600 shrink-0">{{ t('documents.details') }}</dt>
-          <dd class="font-medium text-slate-900 text-right break-words min-w-0">{{ paper.description }}</dd>
+          <dd class="font-medium text-slate-900 text-right break-words min-w-0">{{ details }}</dd>
         </div>
         <div v-if="paper.paid_into" class="flex justify-between gap-4">
           <dt class="text-slate-600 shrink-0">{{ t('documents.paidInto') }}</dt>
           <dd class="font-medium text-slate-900 text-right break-words min-w-0">{{ paper.paid_into }}</dd>
         </div>
       </dl>
+
+      <template v-if="lines.length > 0">
+        <div class="w-full border-t border-dashed border-slate-300" aria-hidden="true" />
+        <section class="w-full text-left" data-testid="document-lines">
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-600">{{ t('documents.items') }}</h2>
+          <ul class="mt-2 divide-y divide-slate-100">
+            <li v-for="(line, index) in lines" :key="index" class="py-2.5 flex justify-between gap-4" data-testid="document-line">
+              <span class="min-w-0">
+                <span class="block font-medium text-slate-900 break-words">{{ line.name }}</span>
+                <span class="block text-xs text-slate-600">{{ howMany(line.quantity) }} × {{ money(line.unit_price_minor) }}</span>
+              </span>
+              <span class="shrink-0 font-semibold text-slate-900">{{ money(line.line_minor) }}</span>
+            </li>
+          </ul>
+          <p class="pt-2.5 border-t border-slate-200 flex justify-between gap-4 text-sm">
+            <span class="font-semibold text-slate-900">{{ t('documents.total') }}</span>
+            <span class="font-semibold text-slate-900">{{ money(paper.total_minor) }}</span>
+          </p>
+        </section>
+      </template>
 
       <template v-if="paper.kind === 'invoice'">
         <div class="w-full border-t border-dashed border-slate-300" aria-hidden="true" />

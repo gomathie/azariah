@@ -144,3 +144,53 @@ describe('document pdf', () => {
     expect(shopInitials('   ')).toBe('?')
   })
 })
+
+describe('item lines in the pdf', () => {
+  const withLines = (n: number, name = (i: number) => `Item ${i}`): ShopDocument => ({
+    ...invoice,
+    description: null,
+    lines: Array.from({ length: n }, (_, i) => ({ name: name(i + 1), quantity: 2, unit_price_minor: 25000, line_minor: 50000 })),
+  })
+  const lineLabels: DocumentPdfLabels = {
+    ...labels,
+    item: 'Item',
+    qty: 'Qty',
+    price: 'Price',
+    continued: 'continued',
+    money: (minor) => pdfMoney(minor, 'GHS', 2),
+  }
+
+  it('lists each item with how many, the price of one and the line amount', async () => {
+    const bytes = await buildDocumentPdf(
+      { ...invoice, description: 'Rice 5 kg, Sugar', lines: [
+        { name: 'Rice 5 kg', quantity: 2, unit_price_minor: 25000, line_minor: 50000 },
+        { name: 'Sugar', quantity: 1.5, unit_price_minor: 333, line_minor: 500 },
+      ] },
+      lineLabels,
+    )
+    const text = pdfText(bytes)
+    for (const word of ['Item', 'Qty', 'Price', 'Rice 5 kg', 'GHS 250.00', 'GHS 500.00', 'Sugar', '1.5', 'GHS 3.33', 'GHS 5.00', 'Customer owes']) {
+      expect(text).toContain(word)
+    }
+    expect(text).not.toContain('What it is for')
+    expect((await PDFDocument.load(bytes)).getPageCount()).toBe(1)
+  })
+
+  it('wraps a long name and keeps three lines on one page', async () => {
+    const long = (i: number) => `${'Very long item name '.repeat(4).trim()} ${i}`
+    const bytes = await buildDocumentPdf(withLines(3, long), lineLabels)
+    expect((await PDFDocument.load(bytes)).getPageCount()).toBe(1)
+    expect(pdfText(bytes)).toContain('Very long item name')
+  })
+
+  it('carries 30 items onto a second page with the totals and the footer', async () => {
+    const bytes = await buildDocumentPdf(withLines(30), lineLabels)
+    const pdf = await PDFDocument.load(bytes)
+    expect(pdf.getPageCount()).toBe(2)
+    const text = pdfText(bytes)
+    expect(text).toContain('Item 30')
+    expect(text).toContain('continued')
+    expect(text).toContain('Customer owes')
+    expect(text.split('Thank you for your business!').length - 1).toBeGreaterThanOrEqual(2)
+  })
+})

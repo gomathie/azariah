@@ -26,6 +26,14 @@ export interface DocumentPdfLabels {
   paidInto?: string
   thanks: string
   madeWith: string
+  /** Column heads for item lines (ADR-018): "Item", "Qty", "Price". The amount column uses `amount`. */
+  item?: string
+  qty?: string
+  price?: string
+  /** "continued" on a second page of items. */
+  continued?: string
+  /** Writes a line's money the way the totals are written. */
+  money?: (minor: number) => string
 }
 
 // Re-exported so existing imports keep working; they live in a file without pdf-lib.
@@ -87,7 +95,7 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
   pdf.setProducer('Azaria')
   const pageW = 595.28
   const pageH = 841.89
-  const page = pdf.addPage([pageW, pageH])
+  let page = pdf.addPage([pageW, pageH])
   const regular = await pdf.embedFont(StandardFonts.Helvetica)
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold)
 
@@ -162,8 +170,50 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
   textRight(labels.dateValue ?? paper.business_date, right, y - 19, 12, regular, ink)
   y -= paper.contact_name && wrapToWidth(paper.contact_name, bold, 14, width / 2).length > 1 ? 74 : 58
 
-  // What it is for, with the amount: one row under a dark rule, only when the shop wrote it down.
-  if (paper.description) {
+  const lines = paper.lines ?? []
+  const footerTop = 64 + 26
+  /** A new page with a slim band, for items that do not fit; the totals follow on it. */
+  const nextPage = () => {
+    page = pdf.addPage([pageW, pageH])
+    page.drawRectangle({ x: 0, y: pageH - 40, width: pageW, height: 40, color: brand })
+    text(paper.business_name.slice(0, 60), left, pageH - 25, 11, bold, white)
+    textRight(`${kind} ${paper.display_number}${labels.continued ? ` (${labels.continued})` : ''}`, right, pageH - 25, 10, bold, white)
+    y = pageH - 40 - 40
+  }
+  if (lines.length > 0) {
+    const money = labels.money ?? ((minor: number) => String(minor))
+    const qtyRight = right - 200
+    const priceRight = right - 100
+    const nameWidth = qtyRight - 60 - left
+    const quantity = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/0$/, ''))
+    const head = () => {
+      text(labels.item ?? labels.details, left, y, 9.5, bold, muted)
+      textRight(labels.qty ?? '', qtyRight, y, 9.5, bold, muted)
+      textRight(labels.price ?? '', priceRight, y, 9.5, bold, muted)
+      textRight(labels.amount ?? labels.saleAmount, right, y, 9.5, bold, muted)
+      y -= 9
+      rule(y, left, right, 1, ink)
+      y -= 22
+    }
+    head()
+    for (const row of lines) {
+      const nameLines = wrapToWidth(row.name, regular, 11.5, nameWidth).slice(0, 4)
+      const rowH = nameLines.length * 15 + 8
+      if (y - rowH < footerTop + 24) {
+        nextPage()
+        head()
+      }
+      textRight(quantity(Number(row.quantity)), qtyRight, y, 11.5, regular, ink)
+      textRight(money(Number(row.unit_price_minor)), priceRight, y, 11.5, regular, ink)
+      textRight(money(Number(row.line_minor)), right, y, 11.5, bold, ink)
+      nameLines.forEach((nameLine, index) => text(nameLine, left, y - index * 15, 11.5, regular, ink))
+      y -= nameLines.length * 15 - 6
+      rule(y)
+      y -= 17
+    }
+    y -= 8
+  } else if (paper.description) {
+    // What it is for, with the amount: one row under a dark rule, only when the shop wrote it down.
     text(labels.details, left, y, 9.5, bold, muted)
     textRight(labels.amount ?? labels.saleAmount, right, y, 9.5, bold, muted)
     y -= 9
@@ -182,6 +232,9 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
     rule(y + 12)
     y -= 18
   }
+
+  // Totals and the stamp stay together; when they would reach the footer they start a new page.
+  if (y - 190 < footerTop) nextPage()
 
   // Totals, on the right; the last one in a light box that ends at the margin.
   const totalsLeft = right - 240
@@ -225,11 +278,14 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
   roundedRect(page, right - 14 - stampW, y - 30, stampW, 20, 10, stampColours.fill)
   page.drawText(stampText, { x: right - 14 - stampW + 11, y: y - 23.5, size: 9.5, font: bold, color: stampColours.text })
 
-  // Footer, at the bottom of the page.
+  // Footer, at the bottom of every page.
   const footerY = 64
-  rule(footerY + 26)
-  text(labels.thanks, left, footerY + 6, 10.5, regular, muted)
-  if (!paper.branding?.hide_footer) text(labels.madeWith, left, footerY - 9, 9, regular, muted)
+  for (const each of pdf.getPages()) {
+    page = each
+    rule(footerY + 26)
+    text(labels.thanks, left, footerY + 6, 10.5, regular, muted)
+    if (!paper.branding?.hide_footer) text(labels.madeWith, left, footerY - 9, 9, regular, muted)
+  }
 
   return pdf.save()
 }
