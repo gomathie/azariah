@@ -3,6 +3,13 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — Phone bar: Menu replaces Customers; Customers is a button on the Daybook
+
+- **What (owner's words):** "on mobile lets move customers tab at the bottom into the day book page as a button and bring Menu to replace it. the menu contains settings, reports etc".
+- **Bar (`AppShell.vue`, `phoneTabs`):** Home · Daybook · + · Reports · Menu. Menu went to the far right, where people look for it, rather than into Customers' old fourth place; Reports stays in the bar and is also the first line of the Menu. A tab stays marked on screens reached from it: Daybook on Customers, Menu on Money accounts, Loans, Plus tools, Settings, Profile, Help and Sync. Computers keep the side menu unchanged, with Customers in it.
+- **Menu (`/menu`, `MenuView.vue`):** Reports, Money accounts, Loans, Plus tools (only when the shop has tools), then Settings, Profile, Help, About Azaria. The profile menu at the top right is unchanged (shop switch, sign out).
+- **Daybook:** a Customers row at the top, phone only (`daybook-customers`).
+- **Checks:** unit 55 files, 335 tests, PASS. Type-check PASS; lint 0 errors. Browser on desktop and phone profiles: new `e2e/phone-menu.spec.ts` (with an accessibility check of the Menu), collection, deposits (now opens `/customers` directly; on a phone Home has no Customers link), accessibility, add-sale, daybook 24 of 24. Phone screenshots of Daybook and Menu checked by eye. No database change.
 ## 2026-12-14 — Only Plus hides "Made with azariabooks.com", on customer links too
 
 - **What (owner's words):** "only plus member can hide the made with azariabooks.com", then "yes add the test".

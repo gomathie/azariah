@@ -4,8 +4,8 @@ import { openAdd, signUpAndCreateBusiness } from './helpers'
 test('money paid ahead is kept as a deposit and pays for the next sale', async ({ page }) => {
   await signUpAndCreateBusiness(page)
 
-  // A customer who owes nothing brings 50.
-  await page.getByRole('link', { name: 'Customers' }).click()
+  // A customer who owes nothing brings 50. (On a phone Customers is reached from the Daybook, so go there directly.)
+  await page.goto('/customers')
   await expect(page.getByRole('heading', { name: 'Customers' })).toBeVisible()
   await page.getByRole('button', { name: 'Add customer' }).click()
   await page.getByLabel('Name').fill('Kofi')

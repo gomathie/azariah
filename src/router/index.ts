@@ -369,6 +369,12 @@ const router = createRouter({
           meta: { titleKey: 'help.title' },
         },
         {
+          path: 'menu',
+          name: 'menu',
+          component: () => import('@/features/menu/MenuView.vue'),
+          meta: { titleKey: 'nav.menu' },
+        },
+        {
           path: 'sync',
           name: 'sync',
           component: () => import('@/features/sync/SyncStatusView.vue'),

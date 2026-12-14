@@ -15,6 +15,8 @@ Everything you can do in Azaria day to day. Read it in the app under Profile, Gu
 
 Home answers the questions you ask every day.
 
+On a phone the bar at the bottom has **Home**, **Daybook**, **+**, **Reports** and **Menu**. **Menu** holds the rest: Reports, Money accounts, Loans, Plus tools when you have them, Settings, Profile, Help and About Azaria.
+
 - **Money available** is the money in your accounts right now: Cash, Mobile Money, and Bank if you use it. Tap an account to see what went in and out.
 - **Quick actions** take you straight to a sale, an expense, a customer payment, or moving money.
 - **Today, This week, This month** change the period for the six figures below them.
@@ -53,6 +55,8 @@ Cash and Mobile Money are always there. If customers also pay you by bank transf
 A cheque you receive stays under Cheque until you take it to the bank; then use **Move money** from Cheque to Bank. You can turn Bank or Cheque off again once nothing is left in it.
 
 ## Customers and what they owe
+
+On a phone, open **Daybook** and tap **Customers** at the top. On a computer, **Customers** is in the menu on the left.
 
 - **Add a customer**: open Customers and tap **Add customer**. A phone number is optional.
 - **Edit a customer**: tap **Edit** next to their name.

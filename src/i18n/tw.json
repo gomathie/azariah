@@ -41,7 +41,11 @@
     "profile": "Me ho nsɛm",
     "signOut": "Firi mu",
     "more": "Pii",
-    "accountMenu": "Me menu"
+    "accountMenu": "Me menu",
+    "menu": "Nneɛma a ɛwɔ mu",
+    "reportsHint": "Adetɔn, sika a wosɛe ne deɛ adetɔfoɔ de wo ka",
+    "loansHint": "Sika a wofɛmeeɛ ne deɛ wotuaeɛ",
+    "customersHint": "Wɔn a wɔde wo ka, ne akatua"
   },
   "auth": {
     "welcome": "Akwaaba Azaria",

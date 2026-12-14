@@ -15,6 +15,8 @@ Tout ce que vous pouvez faire dans Azaria au quotidien. Lisez-le dans l'applicat
 
 L'accueil répond aux questions que vous vous posez chaque jour.
 
+Sur un téléphone, la barre du bas contient **Accueil**, **Journal**, **+**, **Rapports** et **Menu**. **Menu** regroupe le reste : Rapports, Comptes d’argent, Prêts, Outils Plus si vous les avez, Paramètres, Profil, Aide et À propos d’Azaria.
+
 - **Argent disponible** est l'argent dans vos comptes en ce moment : Espèces, Mobile Money, et Banque si vous l'utilisez. Touchez un compte pour voir les entrées et les sorties.
 - **Les actions rapides** vous mènent directement à une vente, une dépense, un paiement de client ou un déplacement d'argent.
 - **Aujourd'hui, Cette semaine, Ce mois** changent la période des six chiffres affichés en dessous.
@@ -53,6 +55,8 @@ Les espèces et le Mobile Money sont toujours là. Si vos clients paient aussi p
 Un chèque reçu reste sous Chèque jusqu’à ce que vous le déposiez ; utilisez alors **Déplacer de l’argent** de Chèque vers Banque. Vous pouvez désactiver Banque ou Chèque quand il n’y reste plus rien.
 
 ## Les clients et ce qu'ils doivent
+
+Sur un téléphone, ouvrez **Journal** et touchez **Clients** en haut. Sur un ordinateur, **Clients** est dans le menu à gauche.
 
 - **Ajouter un client** : ouvrez Clients et touchez **Ajouter un client**. Le numéro de téléphone est facultatif.
 - **Modifier un client** : touchez **Modifier** à côté de son nom.

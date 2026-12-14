@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
+import AppIcon from '@/components/ui/AppIcon.vue'
 import { getDaybook, type DaybookCursor, type DaybookRow } from '@/features/daybook/api'
 import { useBusinessStore } from '@/stores/business'
 import { useSyncStore } from '@/stores/sync'
@@ -122,6 +123,21 @@ const dayLabel = (iso: string) =>
     </template>
   </PageHeader>
   <section class="p-4 md:p-6 space-y-3 max-w-4xl mx-auto">
+    <!-- On a phone Customers has no tab of its own; it is reached from here (computers keep it in the side menu). -->
+    <RouterLink
+      :to="{ name: 'customers' }"
+      class="md:hidden flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 min-h-14 hover:bg-slate-50"
+      data-testid="daybook-customers"
+    >
+      <AppIcon name="people" class="size-6 shrink-0 text-brand-700" />
+      <span class="flex-1 min-w-0">
+        <span class="block font-semibold text-slate-900">{{ t('nav.customers') }}</span>
+        <span class="block text-sm text-slate-600">{{ t('nav.customersHint') }}</span>
+      </span>
+      <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 5l7 7-7 7" />
+      </svg>
+    </RouterLink>
     <AppAlert v-if="savedMessage" kind="success">
       <span class="flex flex-wrap items-center justify-between gap-2">
         <span>{{ savedMessage }}</span>

@@ -34,6 +34,25 @@ const tabs = [
   { name: 'customers', labelKey: 'nav.customers', icon: 'people', primary: false },
   { name: 'reports', labelKey: 'nav.reports', icon: 'report', primary: false },
 ] as const
+
+// The phone's bar (owner, 2026-12-14): Customers moved to a button on the Daybook, and Menu holds
+// everything without a tab. Computers keep the side menu above.
+const phoneTabs = [
+  { name: 'home', labelKey: 'nav.home', icon: 'home', primary: false },
+  { name: 'daybook', labelKey: 'nav.daybook', icon: 'book', primary: false },
+  { name: 'add', labelKey: 'nav.add', icon: 'plus', primary: true },
+  { name: 'reports', labelKey: 'nav.reports', icon: 'report', primary: false },
+  { name: 'menu', labelKey: 'nav.menu', icon: 'menu', primary: false },
+] as const
+
+/** Screens reached from a phone tab keep that tab marked: customers from the Daybook, the rest from Menu. */
+const UNDER: Record<string, string[]> = {
+  daybook: ['customers'],
+  menu: ['accounts', 'loans', 'tools', 'settings', 'profile', 'help', 'sync'],
+}
+function phoneIsOn(name: string): boolean {
+  return isOn(name) || (UNDER[name] ?? []).some(isOn)
+}
 </script>
 
 <template>
@@ -99,13 +118,13 @@ const tabs = [
     <!-- On a phone, + opens a panel from the bottom instead of a page at the top of the screen. -->
     <AddSheet ref="addSheet" />
 
-    <!-- Mobile bottom navigation: Home · Daybook · Add · Customers · Reports -->
+    <!-- Mobile bottom navigation: Home · Daybook · Add · Reports · Menu -->
     <nav
       class="no-print md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-[0_-6px_20px_rgba(15,23,42,0.06)] grid grid-cols-5 pb-[env(safe-area-inset-bottom)]"
       :class="addSheet?.isOpen ? 'z-50' : ''"
       :aria-label="t('nav.more')"
     >
-      <template v-for="tab in tabs" :key="tab.name">
+      <template v-for="tab in phoneTabs" :key="tab.name">
         <button
           v-if="tab.primary"
           type="button"
@@ -130,7 +149,7 @@ const tabs = [
           v-else
           :to="{ name: tab.name }"
           class="flex flex-col items-center justify-center min-h-16 text-xs"
-          :class="isOn(tab.name) ? 'is-active text-brand-800 font-semibold' : 'text-slate-600'"
+          :class="phoneIsOn(tab.name) ? 'is-active text-brand-800 font-semibold' : 'text-slate-600'"
           active-class=""
           exact-active-class=""
         >

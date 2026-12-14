@@ -28,6 +28,7 @@ export type IconName =
   | 'clock'
   | 'half'
   | 'backspace'
+  | 'menu'
 
 defineProps<{ name: IconName }>()
 
@@ -58,6 +59,7 @@ const PATHS: Record<IconName, string[]> = {
   phone: ['M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3z', 'M11 18h2'],
   clock: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 7.5V12l3 2'],
   half: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 3v18', 'M12 7.5h6.7', 'M12 12h9', 'M12 16.5h6.7'],
+  menu: ['M4 7h16', 'M4 12h16', 'M4 17h16'],
   backspace: ['M8.5 5H20v14H8.5L3 12z', 'M12 9.5l5 5', 'M17 9.5l-5 5'],
 }
 </script>

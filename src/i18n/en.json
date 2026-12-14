@@ -41,7 +41,11 @@
     "profile": "Profile",
     "signOut": "Sign out",
     "more": "More",
-    "accountMenu": "Account menu"
+    "accountMenu": "Account menu",
+    "menu": "Menu",
+    "reportsHint": "Sales, spending and what customers owe",
+    "loansHint": "Money you borrowed and paid back",
+    "customersHint": "Who owes you, and payments"
   },
   "auth": {
     "welcome": "Welcome to Azaria",

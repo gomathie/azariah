@@ -41,7 +41,11 @@
     "profile": "Profil",
     "signOut": "Se déconnecter",
     "more": "Plus",
-    "accountMenu": "Menu du compte"
+    "accountMenu": "Menu du compte",
+    "menu": "Menu",
+    "reportsHint": "Ventes, dépenses et ce que les clients doivent",
+    "loansHint": "L’argent emprunté et remboursé",
+    "customersHint": "Qui vous doit, et les paiements"
   },
   "auth": {
     "welcome": "Bienvenue sur Azaria",
