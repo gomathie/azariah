@@ -236,14 +236,20 @@ test('stock: a sale that says what was sold takes it off the shelf, and undoing 
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByTestId('stock-quantity')).toHaveText('3')
 
+  // A selling price on the item fills in when it is picked on a sale (ADR-018).
+  await page.getByTestId('stock-set-price').click()
+  await page.getByLabel(/Selling price of one/).fill('45')
+  await page.getByRole('button', { name: 'Save' }).click()
+  await expect(page.getByTestId('stock-price')).toContainText('45.00')
+
   await page.goto('/add/sale')
-  await page.getByLabel('Sale amount').fill('90')
-  await page.getByTestId('sale-items-open').click()
-  await expect(page.getByTestId('sale-item')).toContainText('3 left')
+  await page.getByTestId('sale-lines-pick').click()
+  await expect(page.getByTestId('sale-lines-stock-item')).toContainText('3 left')
+  await page.getByTestId('sale-lines-stock-item').click()
+  await expect(page.getByTestId('sale-line-price').getByRole('textbox')).toHaveValue('45.00')
   const more = page.getByRole('button', { name: 'One more Rice 5 kg' })
   await more.click()
-  await more.click()
-  await expect(page.getByTestId('sale-items-summary')).toHaveText('2 × Rice 5 kg')
+  await expect(page.getByTestId('sale-lines-total')).toContainText('90.00')
   // No more can be taken than the shelf holds.
   await more.click()
   await expect(more).toBeDisabled()
@@ -251,8 +257,8 @@ test('stock: a sale that says what was sold takes it off the shelf, and undoing 
   await noSeriousProblems(page)
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page).toHaveURL(/daybook/)
-  // The items said what was sold.
-  await expect(page.getByText('2 × Rice 5 kg').first()).toBeVisible()
+  // The item says what was sold.
+  await expect(page.getByText('Rice 5 kg').first()).toBeVisible()
 
   await page.goto('/tools/stock')
   await expect(page.getByTestId('stock-quantity')).toHaveText('1')
@@ -260,10 +266,9 @@ test('stock: a sale that says what was sold takes it off the shelf, and undoing 
 
   // A second sale takes the last one; undoing it from the saved note puts that one back.
   await page.goto('/add/sale')
-  await page.getByLabel('Sale amount').fill('45')
-  await page.getByTestId('sale-items-open').click()
-  await expect(page.getByTestId('sale-item')).toContainText('1 left')
-  await page.getByRole('button', { name: 'One more Rice 5 kg' }).click()
+  await page.getByTestId('sale-lines-pick').click()
+  await expect(page.getByTestId('sale-lines-stock-item')).toContainText('1 left')
+  await page.getByTestId('sale-lines-stock-item').click()
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByRole('status')).toContainText('Sale recorded')
   await page.getByTestId('undo').click()

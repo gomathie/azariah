@@ -35,6 +35,8 @@ Ventes moins dépenses n'est pas votre bénéfice. Le stock qui vous reste, les 
 5. Si le client vous doit encore, choisissez son nom, ou ajoutez-le sur place.
 6. Touchez **Enregistrer**. Pour dire ce que vous avez vendu, changer la date ou ajouter une note, touchez d’abord **Plus d’options**.
 
+Pour détailler ce que vous avez vendu, touchez **Ajouter des articles (facultatif)** sous le montant. Pour chaque article, saisissez son nom, combien et le prix unitaire ; Azaria calcule chaque ligne et le montant. Touchez **Ajouter un autre article** pour le suivant, ou **Retirer** pour en enlever un. Les factures et reçus de cette vente montrent les articles.
+
 La partie non payée s’ajoute à ce que ce client vous doit.
 
 ## Enregistrer une dépense
@@ -154,7 +156,7 @@ Ces outils viennent avec Azaria Plus. Dès que votre boutique a Plus, ils sont s
 - **Votre nom sur vos reçus.** Dans Détails de la boutique, sous le téléphone : choisissez votre logo et une couleur parmi six, puis touchez **Enregistrer le logo et la couleur**. Vos factures, vos reçus et leurs PDF les portent. C'est gratuit ; avec Plus, vous pouvez aussi retirer la ligne Azaria en bas.
 - **La journée de votre boutique.** À la fermeture, la personne présente compte l'argent et écrit le montant. Le propriétaire et le gérant voient la journée : ventes, argent reçu, dépenses, chaque comptage à côté de ce que le livre attendait, les écritures annulées, et qui a saisi quoi. **Envoyer cette journée sur WhatsApp** envoie le résumé.
 - **Votre semaine en mots.** Les sept derniers jours en quelques phrases simples, qu'Azaria peut lire à voix haute.
-- **Stock.** Ajoutez ce que vous vendez le plus et combien vous en avez. Touchez **Vendu**, **Arrivé** ou **Compter** pour le tenir à jour. Azaria signale un article qui s'épuise. Quand vous ajoutez une vente, vous pouvez ouvrir **Qu’avez-vous vendu ?** et toucher **+** à côté de chaque article : enregistrer la vente les retire de votre stock, et annuler la vente les remet. Cette étape est facultative ; une vente sans elle laisse le stock tel quel.
+- **Stock.** Ajoutez ce que vous vendez le plus et combien vous en avez. Touchez **Vendu**, **Arrivé** ou **Compter** pour le tenir à jour. Azaria signale un article qui s'épuise. Touchez **Fixer le prix de vente** pour garder le prix d’une unité. Quand vous ajoutez une vente, touchez **Choisir dans le stock** et choisissez l’article : son prix se remplit, et enregistrer la vente le retire de votre stock ; annuler la vente le remet. Cette étape est facultative ; une vente sans elle laisse le stock tel quel.
 - **Relevé pour un prêteur.** Un relevé de 3, 6 ou 12 mois de votre activité. **Créer un lien** et envoyez-le à une banque ou à un prêteur. Le lien montre les chiffres tels qu'ils étaient ce jour-là et personne ne peut les changer. **Arrêter le lien** quand vous voulez.
 - **Toutes vos boutiques.** Si vous avez plusieurs boutiques, voyez pour chacune les ventes du jour, les ventes des 7 derniers jours, l'argent disponible et ce que les clients doivent, et ouvrez une boutique d'un seul geste.
 - **Aide pour l’impôt.** Vos ventes mois par mois. Écrivez le taux donné par votre bureau des impôts ou votre comptable pour voir une estimation. Ce n'est qu'une estimation : Azaria ne sait pas quel impôt s'applique à vous et n'envoie rien au fisc.

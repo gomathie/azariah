@@ -3,6 +3,17 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — Sale lines: a price on every item, for every shop (ADR-018)
+
+- **What (owner's words):** chose mock-up "Items B: price on every line", "every shop", then "yes approved, build it". Spec `docs/superpowers/specs/2026-12-14-sale-lines-design.md`, plan `docs/superpowers/plans/2026-12-14-sale-lines.md`.
+- **Database:** migration `20261222000100_sale_lines.sql`: table `sale_lines` (RLS on, no API grants), `stock_items.price_minor`, `rpc_set_stock_price`, `rpc_stock_list` with the price, `rpc_create_sale_with_items` with `p_lines` (13 arguments; the 12-argument one is dropped so PostgREST has one), `document_lines` patched into `document_payload` before `'paid_into'`. The sum check runs before the sale is written, so refused lines save nothing; lines are inserted only when the sale has none, so a replay stores nothing twice.
+- **Why the amount is locked to the lines:** a typed amount that differs from the items would make a receipt that does not add up. While there is a line the amount field is replaced by the total; removing the last line gives back an empty field rather than a stale figure.
+- **App:** `SaleLines.vue` on the full sale form, the invoice form and the paid-now receipt. Easy mode keeps `SaleItems.vue` (its stock picker, no prices): the number pad has no room for lines and the design left easy mode out. The provisional (offline) receipt shows the item names as its description. Stock: **Set selling price** on each item.
+- **Documents:** `DocumentCard.vue` lists the items and a Total; the PDF has an Item | Qty | Price | Amount table, a new page when rows reach the footer, and the footer on every page. A description that is only the item names is not repeated on the slip.
+- **Checks:** SQL 48 files, 1,048 tests, PASS (new `0048_sale_lines`, 31). Unit 55 files, 333 tests, PASS. Type-check and lint PASS. Browser (local, Chromium): `sale-lines` 5 new tests and `plus-tools` (stock test moved to lines) 16 of 16 after fixing one wrong figure in a new test; then sale-lines, add-sale, share-link, accessibility, easy-mode, provisional-receipt, slow-connection, pharmacy, offline 32 of 32. Sample PDFs (3 items; 30 items over two pages) checked by eye.
+- **Rollback:** the migration only adds; dropping `p_lines` means recreating the 12-argument function from `20261218000200` and removing the `'lines'` key from `document_payload`. Sales saved with lines keep their totals either way.
+- **Not deployed.** The migration is local only; push it (dry run, owner's go-ahead) before `main` is built from a commit that holds this work: the app sends `p_lines`, which the cloud function does not yet accept.
+
 ## 2026-12-14 — Download PDF no longer wraps on a phone
 
 - **What:** on a phone, **Download PDF** sat beside **WhatsApp** in two equal columns of about 158 pixels and broke onto two lines ("Télécharger le PDF" in French needs about 218). Below 640 pixels the two buttons now stack full width; from 640 up they stay side by side. Neither label wraps (`whitespace-nowrap`), and WhatsApp has the same corners as Download. The customer-link page's Download button gets the same no-wrap.

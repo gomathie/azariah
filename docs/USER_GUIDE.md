@@ -35,6 +35,8 @@ Sales minus spending is not your profit. Stock you still hold, credit sales and 
 5. If the customer still owes you, choose their name, or add them on the spot.
 6. Tap **Save**. To say what you sold, change the date or add a note, tap **More options** first.
 
+To list what you sold, tap **Add items (optional)** under the amount. For each item, type its name, how many and the price of one; Azaria works out each line and the amount. Tap **Add another item** for the next one, or **Remove** to take one out. Invoices and receipts for that sale show the items.
+
 The part not paid is added to what that customer owes.
 
 ## Record an expense
@@ -85,7 +87,7 @@ The daybook lists everything, newest first, grouped by day.
 
 ## Invoices and receipts
 
-- **Invoice**: tap **Add**, then **Invoice**. It records the sale and makes a bill with the customer's name that you can download as a PDF. It is not a second sale.
+- **Invoice**: tap **Add**, then **Invoice**. It records the sale and makes a bill with the customer's name that you can download as a PDF. It is not a second sale. Tap **Add items (optional)** to list each item with its price; the invoice shows them line by line.
 - **Receipt**: tap **Add**, then **Receipt**. Use it for a sale paid now, or pick a sale or payment already in the daybook. Download it as a PDF.
 - **Send it**: on any invoice or receipt, **Download PDF** saves it and **WhatsApp** sends it. On a phone, WhatsApp sends the PDF itself: your phone shows its list of apps, you choose WhatsApp, then the customer. On a computer, which cannot hand a file to WhatsApp, it sends the customer link or the document written out as a message.
 - **Customer link** (Azaria Plus): makes a private link your customer can open on any phone to see the document and download it, with no account. With Plus, on a computer, **WhatsApp** sends this link; on a phone it sends the PDF, and you can still copy the link. Tap **Stop sharing** to turn a link off for good; sharing again makes a new link. Only people with the link can see the document, and only that one document.
@@ -154,7 +156,7 @@ These tools come with Azaria Plus. As soon as your shop has Plus they are on Hom
 - **Your name on your receipts.** In Shop details, under the phone: choose your logo and one of six colours, then tap **Save logo and colour**. Your invoices, receipts and their PDFs carry them. This is free; with Plus you can also take "Made with azariabooks.com" off the bottom.
 - **Your shop's day.** At closing, whoever is in the shop counts the money and types the amount. The owner and manager see the day: sales, money received, spending, each count beside what the book expected, entries that were undone, and who entered what. **Send this day on WhatsApp** sends the summary to yourself or a partner.
 - **Your week in words.** The last seven days in a few plain sentences, which Azaria can read aloud.
-- **Stock.** Add the things you sell most and how many you have. Tap **Sold**, **Arrived** or **Count** to keep it right. Azaria marks an item that is running low. When you add a sale, you can open **What was sold?** and tap **+** beside each item: saving the sale takes them off your stock, and undoing the sale puts them back. This step is optional; a sale without it leaves stock as it is.
+- **Stock.** Add the things you sell most and how many you have. Tap **Sold**, **Arrived** or **Count** to keep it right. Azaria marks an item that is running low. Tap **Set selling price** to save the price of one. When you add a sale, tap **Pick from stock** and choose the item: its price fills in, and saving the sale takes it off your stock; undoing the sale puts it back. This step is optional; a sale without it leaves stock as it is.
 - **Record for a lender.** A statement of 3, 6 or 12 months of your business. **Make a link** and send it to a bank or lender. The link shows the figures as they were on that day and nobody can change them. **Stop the link** whenever you like.
 - **All your shops.** If you own more than one shop, see each one's sales today, sales in the last 7 days, money available and what customers owe, and open a shop with one tap.
 - **Tax helper.** Your sales month by month. Type the rate your tax office or accountant gave you to see an estimate. It is only an estimate: Azaria does not know which tax applies to you and sends nothing to the tax office.
