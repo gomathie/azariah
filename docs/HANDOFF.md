@@ -9,7 +9,7 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - Migration `20261224000100_invoice_pay_details.sql` (local only): table `business_pay_details` (RLS on, no API grants), `rpc_get_pay_details`, `rpc_set_pay_details` (owner or manager, `sync_replay`/`sync_record`, audit `business.pay_details_changed` without the numbers, all blank deletes the row), `document_payload` gains `pay_to` for invoices.
 - Screen: `ShopPayDetails.vue` in Shop details (owner and manager), checks in `payDetails.ts` matching the database; Save ignores a second tap. Invoices show **Pay to** under the stamp on the slip, in the PDF (new page if it would reach the footer) and in the WhatsApp text, only while money is owed (`showsPayTo`, `payToLines` in `documentText.ts`). Customer links show it too.
 - Checks: SQL 50 files, 1,088 tests, PASS (new `0050_invoice_pay_details`, 28). Unit 58 files, 345 tests, PASS. Type-check PASS; lint 0 errors; build PASS. Browser: new `e2e/pay-details.spec.ts` 4 of 4 (computer and phone); share-link, settings-and-reports, accessibility, slow-connection, sale-lines 25 of 25. Slip and PDF checked by eye.
-- Before a site holding this is built from `main`: push the migration (dry run, owner's go-ahead).
+- Deployed on 2026-12-14 at the owner's request: migration pushed after a dry run that listed only it, cloud read back, `main` and `develop` at the same commit, live bundle checked.
 
 ## 2026-12-14 — Azaria Plus is called Azaria Premium; owner's decisions recorded
 
