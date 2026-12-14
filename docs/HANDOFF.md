@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — Invoices and receipts: phone slip on screen, letterhead in the PDF
+
+- **What (owner's words):** "make sure our receipts and invoices are modern and clean"; of three mock-ups the owner said "B and C looks good" and agreed to B on screen and C for the PDF. This replaces the look approved on 2026-12-01 (ribbon, number tag, dark amount card, watermark).
+- **Screen (`DocumentCard.vue`, used by the shop's view and the customer link):** shop logo or initials centred, the amount large with the real stamp under it, plain rows (number, date, customer, what it is for, paid into), on an invoice what came in and what is still owed in the shop's colour, a scalloped bottom edge. No watermark, gradient or dark card.
+- **PDF (`buildDocumentPdf` in `pdf.ts`):** a band in the shop's colour with the logo on white and the name and phone, the kind of paper on the right; customer on the left, number and date on the right; "What it is for / Amount" only when the shop wrote a description; totals on the right with the last one in a light box; "Paid into" with the stamp in one box; thanks and "Made with azariabooks.com" at the foot of the page. Same words and order as the screen.
+- **Not changed:** what the documents say, the stamp rule, the provisional receipt, WhatsApp sending. Dribbble could not be read (it refuses automated readers), so the looks follow common clean-receipt patterns, not specific shots.
+- **Checks:** unit 52 files, 317 tests, PASS (PDF tests unchanged and passing). Type-check and lint PASS. Browser: share-link, plus-tools, accessibility, provisional-receipt, slow-connection, add-sale 26 of 26. Sample PDFs and phone screenshots checked by eye.
+
 ## 2026-12-14 — Plus off for current shops; logo and colour on Shop details
 
 - **What (owner's words):** "with the exception of all companies we turned on plus for, turn it off for all current companies", and "under plus write short phrases what plus can do; before the phrases, speak to your manager to turn on Azaria Plus for you". Earlier the same day: "your name on receipts should be in the business settings page where you set the business name and number".
