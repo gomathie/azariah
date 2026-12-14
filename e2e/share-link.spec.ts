@@ -134,3 +134,35 @@ test('on a phone that can share files, WhatsApp is handed the PDF itself, not a 
   expect(openedWhatsApp).toBe(false)
 })
 
+
+test('on a small phone the PDF and WhatsApp buttons keep their words on one line, in English and French', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await signUpAndCreateBusiness(page)
+  await page.goto('/add/receipt')
+  await page.getByLabel('Amount received').fill('50')
+  await page.getByRole('button', { name: 'Make receipt' }).click()
+  await expect(page.getByText(/RCT-\d+/).first()).toBeVisible()
+  const oneLine = async () => {
+    const buttons = [
+      page.getByRole('button', { name: /Download PDF|Télécharger le PDF/ }),
+      page.getByRole('button', { name: /WhatsApp/ }),
+    ]
+    for (const button of buttons) {
+      await expect(button).toHaveCount(1)
+      const label = button.locator('span').first()
+      const box = await label.boundingBox()
+      const lineHeight = await label.evaluate((el) => parseFloat(getComputedStyle(el).lineHeight))
+      expect(box!.height).toBeLessThan(lineHeight * 1.5)
+      const buttonBox = await button.boundingBox()
+      expect(buttonBox!.x + buttonBox!.width).toBeLessThanOrEqual(360)
+    }
+  }
+  await oneLine()
+  const url = page.url()
+  await page.goto('/settings/profile')
+  await page.getByLabel('Language').selectOption({ label: 'Français' })
+  await expect(page.getByRole('heading', { name: 'Profil', level: 1 })).toBeVisible()
+  await page.goto(url)
+  await expect(page.getByRole('button', { name: /Télécharger le PDF/ })).toBeVisible()
+  await oneLine()
+})

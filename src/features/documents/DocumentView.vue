@@ -245,11 +245,11 @@ async function stopSharing() {
 
     <DocumentCard v-if="paper" :paper="paper" />
 
-    <!-- Two ways to send it: a PDF to keep, or straight to WhatsApp. -->
-    <div v-if="paper" class="grid grid-cols-2 gap-3">
+    <!-- Two ways to send it: a PDF to keep, or straight to WhatsApp. Stacked on a phone so no label wraps in any language. -->
+    <div v-if="paper" class="grid grid-cols-1 sm:grid-cols-2 gap-3" data-testid="document-actions">
       <button
         type="button"
-        class="btn btn-primary"
+        class="btn btn-primary whitespace-nowrap"
         :disabled="downloading"
         @click="onDownload"
       >
@@ -271,7 +271,7 @@ async function stopSharing() {
       </button>
       <button
         type="button"
-        class="min-h-12 inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 disabled:opacity-50"
+        class="min-h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 whitespace-nowrap disabled:opacity-50"
         :aria-label="t('documents.shareWhatsApp')"
         :disabled="linkBusy"
         @click="shareWhatsApp"

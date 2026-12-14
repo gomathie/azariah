@@ -3,6 +3,11 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — Download PDF no longer wraps on a phone
+
+- **What:** on a phone, **Download PDF** sat beside **WhatsApp** in two equal columns of about 158 pixels and broke onto two lines ("Télécharger le PDF" in French needs about 218). Below 640 pixels the two buttons now stack full width; from 640 up they stay side by side. Neither label wraps (`whitespace-nowrap`), and WhatsApp has the same corners as Download. The customer-link page's Download button gets the same no-wrap.
+- **Test:** `e2e/share-link.spec.ts`, "on a small phone the PDF and WhatsApp buttons keep their words on one line", at 360 pixels in English and French; it failed on the old layout (label 48 px tall, one line is 24) and passes now. share-link, accessibility and slow-connection 12 of 12.
+
 ## 2026-12-14 — Invoices and receipts: phone slip on screen, letterhead in the PDF
 
 - **What (owner's words):** "make sure our receipts and invoices are modern and clean"; of three mock-ups the owner said "B and C looks good" and agreed to B on screen and C for the PDF. This replaces the look approved on 2026-12-01 (ribbon, number tag, dark amount card, watermark).
