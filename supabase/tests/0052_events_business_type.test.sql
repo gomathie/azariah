@@ -69,7 +69,7 @@ select is(
   0::bigint, 'a shop gets no events categories');
 
 select tests.clear_auth();
-select is((select count(*) from public.businesses where name = 'DJ Kofi Sounds'), 1::bigint, 'the repeat made one shop');
+select is((select count(*) from public.businesses where created_by = :'uid' and business_type = 'events'), 1::bigint, 'the repeat made one shop');
 
 -- an admin can change a shop to events, and the table accepts it
 select ok(

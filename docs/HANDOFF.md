@@ -11,6 +11,7 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - Screens: the kind lists in set-up, Shop details, the Admin console (list, panel, change kind) and the account-manager page. Twi label is an unreviewed translation.
 - Changed tests: `0044_set_business_type_pharmacy` looked for the exact old list of kinds; it now checks that pharmacy is in it. `e2e/admin-console.spec.ts` checked the shop's kind in a table row, which a phone does not have (the phone shows a list), so it failed on the phone profile before this change too; it now reads either.
 - Checks: SQL 52 files, 1,129 tests, PASS (new `0052_events_business_type`, 10). Unit 59 files, 354 tests, PASS. Type-check PASS; lint 0 errors. Browser: onboarding (new events test) and the admin console shop test, 14 of 14 on computer and phone.
+- Deployed on 2026-12-14 at the owner's request: migration pushed after a dry run that listed only it, cloud read back, `main` and `develop` at the same commit.
 
 ## 2026-12-14 — Discounts on a sale (Premium)
 
