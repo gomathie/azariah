@@ -37,6 +37,12 @@ test('a shop without Plus sells two typed items; the amount is their total and t
   await expect(lines.first()).toContainText('3 × GH₵45.00')
   await expect(lines.first()).toContainText('GH₵135.00')
   await expect(page.getByTestId('document-lines')).toContainText('Total')
+  // How it was paid sits low on the slip, with the stamp beside it.
+  await expect(page.getByTestId('document-paid')).toContainText('Paid by cash')
+  await expect(page.getByTestId('document-paid')).toContainText('Paid')
+  const lineBox = await lines.first().boundingBox()
+  const paidBox = await page.getByTestId('document-paid').boundingBox()
+  expect(paidBox!.y).toBeGreaterThan(lineBox!.y)
 })
 
 test('an invoice with items and nothing paid yet shows what the customer owes', async ({ page }) => {

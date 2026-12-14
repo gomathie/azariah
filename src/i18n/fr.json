@@ -555,7 +555,11 @@
     "qty": "Qté",
     "price": "Prix",
     "total": "Total",
-    "continued": "suite"
+    "continued": "suite",
+    "paidByCash": "Payé en espèces",
+    "paidByCheque": "Payé par chèque",
+    "paidThrough": "Payé par {name}",
+    "paidHow": "Paiement"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",

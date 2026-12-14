@@ -30,3 +30,16 @@ export function shopInitials(name: string): string {
   const letters = second ? [[...first][0], [...second][0]] : [...first].slice(0, 2)
   return letters.join('').toUpperCase()
 }
+
+/**
+ * How the money came, as one line: "Paid by cash", "Paid by cheque", "Paid through Mobile Money".
+ * `paidInto` is the account name, or several joined by ", " when the money went to more than one.
+ * Cash and cheque are known by the names Azaria gives them; any other account is named as it is.
+ */
+export function paidByKey(paidInto: string): { key: string; name?: string } {
+  const name = paidInto.trim()
+  const one = name.toLowerCase()
+  if (one === 'cash') return { key: 'documents.paidByCash' }
+  if (one === 'cheque') return { key: 'documents.paidByCheque' }
+  return { key: 'documents.paidThrough', name }
+}

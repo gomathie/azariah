@@ -8,6 +8,7 @@ import {
   pdfMoney,
   shopInitials,
 } from '@/features/documents/pdf'
+import { paidByKey } from '@/features/documents/documentText'
 import { minorUnitFor } from '@/utils/locales'
 import { formatMoney } from '@/utils/money'
 
@@ -40,6 +41,14 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
         ? 'bg-rose-50 text-rose-800 border-rose-200'
         : 'bg-amber-50 text-amber-900 border-amber-300',
   )
+
+  /** "Paid by cash", "Paid through Mobile Money"; empty when nothing was paid. */
+  const paidBy = computed(() => {
+    const into = paper.value?.paid_into
+    if (!into) return ''
+    const { key, name } = paidByKey(into)
+    return t(key, { name })
+  })
 
   function money(minor: number): string {
     return formatMoney(BigInt(minor), paper.value?.currency_code ?? 'GHS', locale.value)
@@ -85,7 +94,7 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
         number: t('documents.number'),
         details: t('documents.details'),
         amount: t('documents.amount'),
-        paidInto: t('documents.paidInto'),
+        paidBy: paidBy.value,
         thanks: t('documents.thanks'),
         madeWith: t('documents.madeWith'),
         item: t('documents.item'),
@@ -140,7 +149,7 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
       ...(doc.outstanding_minor > 0
         ? [`• ${t('documents.customerOwes')}: ${money(doc.outstanding_minor)}`]
         : []),
-      ...(doc.paid_into ? [`• ${t('documents.paidInto')}: ${doc.paid_into}`] : []),
+      ...(paidBy.value ? [`• ${paidBy.value}`] : []),
       `• ${stamp.value}`,
       '',
       t('documents.thanks'),
@@ -152,6 +161,7 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
     state,
     stamp,
     stampClass,
+    paidBy,
     initials,
     money,
     niceDate,

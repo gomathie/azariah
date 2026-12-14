@@ -3,6 +3,13 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — "Paid by cash", "Paid through Mobile Money"; the stamp sits low on the slip
+
+- **What (owner's words):** "Paid by cash", "Paid through Mobile money", "the paid position should come down".
+- **Wording:** `paidByKey` in `documentText.ts` turns the paid-into account names into one line: Cash gives "Paid by cash", Cheque gives "Paid by cheque", any other account (Mobile Money, Bank, a renamed account) gives "Paid through <name>". Several accounts are named together after "Paid through". Cash and Cheque are known by the names Azaria gives the default accounts (`create_business_core`), so a renamed cash account reads "Paid through <its name>". Used on the screen slip, the PDF (`paidBy` label), the WhatsApp text and the offline receipt.
+- **Position:** on the screen slip the stamp moved from under the amount to a box near the bottom, beside how it was paid, as the PDF already had it. With nothing paid the box holds the stamp alone.
+- **Checks:** documents, i18n and offline unit tests 32 of 32; type-check and lint PASS; browser sale-lines, share-link, provisional-receipt, accessibility 14 of 14; a phone screenshot checked by eye. No database change.
+
 ## 2026-12-14 — Sale lines: a price on every item, for every shop (ADR-018)
 
 - **What (owner's words):** chose mock-up "Items B: price on every line", "every shop", then "yes approved, build it". Spec `docs/superpowers/specs/2026-12-14-sale-lines-design.md`, plan `docs/superpowers/plans/2026-12-14-sale-lines.md`.

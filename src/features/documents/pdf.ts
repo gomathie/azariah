@@ -24,6 +24,8 @@ export interface DocumentPdfLabels {
   details: string
   amount?: string
   paidInto?: string
+  /** The whole line: "Paid by cash", "Paid through Mobile Money". Used instead of paidInto when given. */
+  paidBy?: string
   thanks: string
   madeWith: string
   /** Column heads for item lines (ADR-018): "Item", "Qty", "Price". The amount column uses `amount`. */
@@ -271,7 +273,9 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
   const stampW = bold.widthOfTextAtSize(stampText, 9.5) + 22
   const boxH = 40
   page.drawRectangle({ x: left, y: y - boxH, width, height: boxH, color: white, borderColor: line, borderWidth: 1 })
-  if (paper.paid_into && labels.paidInto) {
+  if (paper.paid_into && labels.paidBy) {
+    text(labels.paidBy, left + 14, y - 24, 10.5, bold, ink)
+  } else if (paper.paid_into && labels.paidInto) {
     text(labels.paidInto, left + 14, y - 24, 10.5, regular, muted)
     text(paper.paid_into, left + 14 + regular.widthOfTextAtSize(pdfSafe(labels.paidInto), 10.5) + 6, y - 24, 10.5, bold, ink)
   }

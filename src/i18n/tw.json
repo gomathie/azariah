@@ -555,7 +555,11 @@
     "qty": "Dodoɔ",
     "price": "Boɔ",
     "total": "Nyinaa",
-    "continued": "ɛtoa so"
+    "continued": "ɛtoa so",
+    "paidByCash": "Wɔde sika ankasa tuaeɛ",
+    "paidByCheque": "Wɔde kyɛk tuaeɛ",
+    "paidThrough": "Wɔfaa {name} so tuaeɛ",
+    "paidHow": "Akatua"
   },
   "errors": {
     "generic": "Biribi ankɔ yie. Yɛsrɛ wo san sɔ hwɛ.",

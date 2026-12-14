@@ -12,7 +12,7 @@ import { safeColour, safeLogo } from '@/features/tools/logo'
 
 const props = defineProps<{ paper: DisplayDocument }>()
 const { t, locale } = useI18n()
-const { title, state, stamp, stampClass, initials, money, niceDate } = useDocumentDisplay(toRef(props, 'paper'))
+const { title, state, stamp, stampClass, paidBy, initials, money, niceDate } = useDocumentDisplay(toRef(props, 'paper'))
 // The shop's own look, only when the database sent one. Checked again here before it is used as a style.
 const logo = computed(() => safeLogo(props.paper.branding?.logo))
 const accent = computed(() => safeColour(props.paper.branding?.colour) ?? '#0f766e')
@@ -43,7 +43,6 @@ const howMany = (value: number) => new Intl.NumberFormat(locale.value, { maximum
         <p class="text-4xl font-bold tracking-tight text-slate-900 break-words" :class="state === 'cancelled' ? 'line-through decoration-2' : ''">
           {{ money(paper.total_minor) }}
         </p>
-        <span class="text-xs font-semibold border rounded-full px-3 py-1" :class="stampClass">{{ stamp }}</span>
       </div>
 
       <div class="w-full border-t border-dashed border-slate-300" aria-hidden="true" />
@@ -64,10 +63,6 @@ const howMany = (value: number) => new Intl.NumberFormat(locale.value, { maximum
         <div v-if="details" class="flex justify-between gap-4">
           <dt class="text-slate-600 shrink-0">{{ t('documents.details') }}</dt>
           <dd class="font-medium text-slate-900 text-right break-words min-w-0">{{ details }}</dd>
-        </div>
-        <div v-if="paper.paid_into" class="flex justify-between gap-4">
-          <dt class="text-slate-600 shrink-0">{{ t('documents.paidInto') }}</dt>
-          <dd class="font-medium text-slate-900 text-right break-words min-w-0">{{ paper.paid_into }}</dd>
         </div>
       </dl>
 
@@ -104,6 +99,16 @@ const howMany = (value: number) => new Intl.NumberFormat(locale.value, { maximum
           </div>
         </dl>
       </template>
+
+      <!-- How it was paid, with the stamp from the real figures beside it, low on the slip as on the PDF. -->
+      <div
+        class="w-full rounded-xl border border-slate-200 px-4 py-3 flex items-center gap-3"
+        :class="paidBy ? 'justify-between' : 'justify-center'"
+        data-testid="document-paid"
+      >
+        <p v-if="paidBy" class="text-sm font-semibold text-slate-900 text-left break-words min-w-0">{{ paidBy }}</p>
+        <span class="shrink-0 text-xs font-semibold border rounded-full px-3 py-1" :class="stampClass">{{ stamp }}</span>
+      </div>
 
       <p v-if="state === 'cancelled'" class="text-sm font-bold text-rose-800">{{ t('documents.cancelled') }}</p>
 

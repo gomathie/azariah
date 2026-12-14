@@ -2,6 +2,7 @@ import { inflateSync } from 'node:zlib'
 import { PDFDocument } from 'pdf-lib'
 import { describe, expect, it } from 'vitest'
 import type { ShopDocument } from '@/features/documents/api'
+import { paidByKey } from '@/features/documents/documentText'
 import { buildDocumentPdf, paymentState, pdfMoney, pdfSafe, shopInitials, type DocumentPdfLabels } from '@/features/documents/pdf'
 
 function pdfText(bytes: Uint8Array): string {
@@ -192,5 +193,22 @@ describe('item lines in the pdf', () => {
     expect(text).toContain('continued')
     expect(text).toContain('Customer owes')
     expect(text.split('Thank you for your business!').length - 1).toBeGreaterThanOrEqual(2)
+  })
+})
+
+describe('how it was paid', () => {
+  it('says cash and cheque plainly and names any other account', () => {
+    expect(paidByKey('Cash')).toEqual({ key: 'documents.paidByCash' })
+    expect(paidByKey(' cheque ')).toEqual({ key: 'documents.paidByCheque' })
+    expect(paidByKey('Mobile Money')).toEqual({ key: 'documents.paidThrough', name: 'Mobile Money' })
+    expect(paidByKey('Cash, Mobile Money')).toEqual({ key: 'documents.paidThrough', name: 'Cash, Mobile Money' })
+  })
+
+  it('writes the whole line in the PDF', async () => {
+    const text = pdfText(
+      await buildDocumentPdf({ ...invoice, paid_into: 'Mobile Money' }, { ...labels, paidBy: 'Paid through Mobile Money' }),
+    )
+    expect(text).toContain('Paid through Mobile Money')
+    expect(text).not.toContain('Paid into')
   })
 })

@@ -11,7 +11,7 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import { getProvisionalReceipt, saleStatus } from '@/features/documents/provisional'
-import { shopInitials } from '@/features/documents/documentText'
+import { paidByKey, shopInitials } from '@/features/documents/documentText'
 import type { ProvisionalReceipt } from '@/lib/offline/db'
 import { useAuthStore } from '@/stores/auth'
 import { useBusinessStore } from '@/stores/business'
@@ -19,6 +19,11 @@ import { useSyncStore } from '@/stores/sync'
 import { formatMoney } from '@/utils/money'
 
 const { t, locale } = useI18n()
+/** "Paid by cash", "Paid through Mobile Money". */
+function paidByText(paidInto: string): string {
+  const { key, name } = paidByKey(paidInto)
+  return t(key, { name })
+}
 const route = useRoute()
 const router = useRouter()
 const business = useBusinessStore()
@@ -98,7 +103,7 @@ function shareWhatsApp() {
     ...(r.contactName ? [`• ${t('documents.customer')}: ${r.contactName}`] : []),
     ...(r.description ? [`• ${t('documents.details')}: ${r.description}`] : []),
     `• ${t('documents.moneyReceived')}: ${money(r.totalMinor)}`,
-    ...(r.paidInto ? [`• ${t('documents.paidInto')}: ${r.paidInto}`] : []),
+    ...(r.paidInto ? [`• ${paidByText(r.paidInto)}`] : []),
     '',
     t('documents.thanks'),
   ]
@@ -171,8 +176,8 @@ function shareWhatsApp() {
             <dd class="mt-0.5 text-sm font-semibold text-slate-900 break-words">{{ receipt.contactName }}</dd>
           </div>
           <div v-if="receipt.paidInto">
-            <dt class="text-xs text-slate-600">{{ t('documents.paidInto') }}</dt>
-            <dd class="mt-0.5 text-sm font-semibold text-slate-900">{{ receipt.paidInto }}</dd>
+            <dt class="text-xs text-slate-600">{{ t('documents.paidHow') }}</dt>
+            <dd class="mt-0.5 text-sm font-semibold text-slate-900">{{ paidByText(receipt.paidInto) }}</dd>
           </div>
         </dl>
 
