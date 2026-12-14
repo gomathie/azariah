@@ -33,7 +33,17 @@ interface Row {
 }
 
 let nextKey = 1
-const rows = ref<Row[]>([])
+// Lines already on the sale (added in easy mode before switching to this form) are shown, not dropped.
+const rows = ref<Row[]>(
+  lines.value.map((line) => ({
+    key: nextKey++,
+    name: line.name,
+    quantityText: String(line.quantity),
+    priceText: toMajorString(line.unitPriceMinor, props.minorUnit),
+    stockItemId: line.stockItemId ?? null,
+    max: null,
+  })),
+)
 const stock = ref<StockItem[]>([])
 const picking = ref(false)
 const find = ref('')

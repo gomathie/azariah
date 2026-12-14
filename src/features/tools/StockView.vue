@@ -14,7 +14,7 @@ import { dayName, useToolData } from '@/features/tools/useToolData'
 
 /**
  * What is on the shelf. Items that are running low come first. Three things can happen to an item: more
- * arrived, some were sold, or someone counted. A sale that names its items (SaleItems.vue) takes them off here
+ * arrived, some were sold, or someone counted. A sale that lists its items from stock (SaleLines.vue, EasySaleLines.vue) takes them off here
  * by itself, and undoing that sale puts them back.
  */
 const { t, locale } = useI18n()

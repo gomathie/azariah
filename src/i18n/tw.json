@@ -143,7 +143,6 @@
     "partPaid": "Wɔtuaa ne fa bi pɛ seesei",
     "items": {
       "title": "Dɛn na wotɔnee?",
-      "hint": "Ɛnyɛ dɛ ɛsɛ. Azaria yi firi wo nneɛma a aka mu.",
       "choose": "Yi",
       "close": "To mu",
       "find": "Hwehwɛ adeɛ",
@@ -1266,7 +1265,19 @@
     "owesMe": "Wɔn a wɔde me ka",
     "soldToday": "Deɛ matɔn nnɛ",
     "more": "Pii",
-    "simpleHome": "San kɔ deɛ ɛnyɛ den no so"
+    "simpleHome": "San kɔ deɛ ɛnyɛ den no so",
+    "lines": {
+      "hint": "Ɛnyɛ dɛ ɛsɛ. Mia + ma biribiara a wotɔn; sika no bɛyɛ ne nyinaa.",
+      "other": "Ade foforo",
+      "otherTitle": "Ade a ɛnni wo stock mu",
+      "name": "Ɛyɛ dɛn?",
+      "priceOf": "Baako bo",
+      "priceFor": "{name} baako bo",
+      "priceOnce": "Saa adetɔn yi nko ara. Wɔkora bo wɔ Stock mu.",
+      "noPrice": "Bo nni so",
+      "add": "Fa ka ho",
+      "fromItems": "efi nneɛma no mu"
+    }
   },
   "tour": {
     "title": "Nsrahwɛ tiawa",

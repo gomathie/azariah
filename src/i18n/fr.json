@@ -143,7 +143,6 @@
     "partPaid": "Seule une partie a été payée",
     "items": {
       "title": "Qu’avez-vous vendu ?",
-      "hint": "Facultatif. Azaria les retire de votre stock.",
       "choose": "Choisir",
       "close": "Fermer",
       "find": "Chercher un article",
@@ -1266,7 +1265,19 @@
     "owesMe": "Qui me doit de l’argent",
     "soldToday": "Vendu aujourd’hui",
     "more": "Plus",
-    "simpleHome": "Revenir à la vue simple"
+    "simpleHome": "Revenir à la vue simple",
+    "lines": {
+      "hint": "Facultatif. Touchez + pour chaque article vendu ; le montant devient le total.",
+      "other": "Autre article",
+      "otherTitle": "Un article hors de votre stock",
+      "name": "Qu’est-ce que c’est ?",
+      "priceOf": "Prix unitaire",
+      "priceFor": "Prix unitaire : {name}",
+      "priceOnce": "Pour cette vente seulement. Les prix se gardent dans Stock.",
+      "noPrice": "Pas encore de prix",
+      "add": "Ajouter",
+      "fromItems": "d’après les articles"
+    }
   },
   "tour": {
     "title": "Petite visite",

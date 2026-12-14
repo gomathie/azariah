@@ -143,7 +143,6 @@
     "partPaid": "Only part was paid now",
     "items": {
       "title": "What was sold?",
-      "hint": "Optional. Azaria takes these off your stock.",
       "choose": "Choose",
       "close": "Close",
       "find": "Find an item",
@@ -1266,7 +1265,19 @@
     "owesMe": "Who owes me",
     "soldToday": "Sold today",
     "more": "More",
-    "simpleHome": "Back to the simple view"
+    "simpleHome": "Back to the simple view",
+    "lines": {
+      "hint": "Optional. Tap + for each item sold; the amount becomes the total.",
+      "other": "Other item",
+      "otherTitle": "Something not in your stock",
+      "name": "What is it?",
+      "priceOf": "Price of one",
+      "priceFor": "Price of one {name}",
+      "priceOnce": "For this sale only. Prices are kept in Stock.",
+      "noPrice": "No price yet",
+      "add": "Add",
+      "fromItems": "from the items"
+    }
   },
   "tour": {
     "title": "Short tour",

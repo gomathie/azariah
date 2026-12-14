@@ -13,7 +13,7 @@ import ListenButton from '@/components/ui/ListenButton.vue'
 import NumberPad from '@/components/ui/NumberPad.vue'
 import PictureChoices from '@/components/ui/PictureChoices.vue'
 import type { IconName } from '@/components/ui/AppIcon.vue'
-import SaleItems, { type SoldItem } from '@/features/sales/SaleItems.vue'
+import EasySaleLines from '@/features/sales/EasySaleLines.vue'
 import SaleLines from '@/features/sales/SaleLines.vue'
 import { lineIsComplete, linesTotal, type SaleLine } from '@/features/sales/lines'
 import SavedSheet from '@/features/sales/SavedSheet.vue'
@@ -29,7 +29,7 @@ import { isSavedOnDevice, browserIsOffline } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
-import { formatMoney, parseMoney } from '@/utils/money'
+import { formatMoney, parseMoney, toMajorString } from '@/utils/money'
 import PaperAttach from '@/features/tools/PaperAttach.vue'
 import { useFeatures } from '@/features/tools/features'
 import { savePaperPhoto } from '@/features/tools/paperApi'
@@ -61,13 +61,15 @@ const categoryId = ref('')
 const description = ref('')
 const note = ref('')
 const prescriptionRef = ref('')
-/** Stock items this sale takes off the shelf: easy mode only, for a shop with the Stock tool. */
-const soldItems = ref<SoldItem[]>([])
-/** What was sold, line by line, on the full form. While there is a line the amount is their total. */
+/**
+ * What was sold, line by line: typed on the full form, tapped from stock in easy mode (EasySaleLines).
+ * While there is a line the amount is their total; removing the last line gives back an empty amount.
+ */
 const saleLines = ref<SaleLine[]>([])
 watch(saleLines, (now, before) => {
   if (now.length > 0) amount.value = linesTotal(now)
   else if (before.length > 0) amount.value = null
+  if (now.length > 0 || before.length > 0) amountText.value = ''
 })
 /** One discount on the whole sale (Azaria Premium, full form only). `amount` stays the subtotal. */
 const { hasPlus } = usePlus()
@@ -122,6 +124,8 @@ const paidOptions = computed<{ value: string; label: string; icon: IconName }[]>
 ])
 const accountIcon = (type: string): IconName => (type === 'cash' ? 'cash' : type === 'mobile_money' ? 'phone' : 'payment')
 const accountOptions = computed(() => catalog.accounts.map((a) => ({ value: a.id, label: a.name, icon: accountIcon(a.type) })))
+/** In easy mode the amount comes from the items while there are any; the pad then types only "Paid now". */
+const fromItems = computed(() => saleLines.value.length > 0)
 const shownText = (text: string) => (text === '' ? '0' : text)
 const speakable = (minor: bigint | null) => (minor === null ? '' : moneyForSpeech(minor, currency.value, minorUnit.value, locale.value))
 
@@ -136,7 +140,6 @@ function startAgain() {
   typing.value = 'amount'
   partPaid.value = false
   contactId.value = null
-  soldItems.value = []
   saleLines.value = []
   discount.value = null
   prescriptionRef.value = ''
@@ -235,10 +238,8 @@ async function submit() {
       moneyAccountId: receivedMinor.value > 0n ? accountId.value : null,
       contactId: contactId.value,
       categoryId: categoryId.value || null,
-      // With nothing typed, the items say what was sold: "2 × Rice 5 kg, 1 × Sugar".
-      description: description.value.trim() || soldItems.value.map((i) => `${i.quantity} × ${i.name}`).join(', ').slice(0, 240) || null,
+      description: description.value.trim() || null,
       note: note.value.trim() || null,
-      items: soldItems.value.map((i) => ({ id: i.id, quantity: i.quantity })),
       lines: saleLines.value.length > 0 ? saleLines.value : undefined,
       prescriptionRef: prescriptionRef.value.trim() || null,
       discount: discountForSale(amount.value, discount.value),
@@ -292,14 +293,17 @@ function nowLocalInput(): string {
         <button
           type="button"
           class="w-full rounded-2xl border-2 bg-white px-3 py-3 text-left"
-          :class="typing === 'amount' ? 'border-brand-700' : 'border-slate-200'"
-          :aria-pressed="typing === 'amount'"
+          :class="typing === 'amount' && !fromItems ? 'border-brand-700' : 'border-slate-200'"
+          :aria-pressed="typing === 'amount' && !fromItems"
+          :disabled="fromItems"
           data-testid="easy-amount"
           @click="typing = 'amount'"
         >
           <span class="block pr-10 text-sm font-medium text-slate-700">{{ t('sale.amount') }}</span>
-          <span class="block text-4xl font-semibold tabular-nums break-all text-slate-900">{{ shownText(amountText) }}</span>
-          <span class="block text-sm text-slate-600">{{ currency }}</span>
+          <span class="block text-4xl font-semibold tabular-nums break-all text-slate-900">{{
+            fromItems && amount !== null ? toMajorString(amount, minorUnit) : shownText(amountText)
+          }}</span>
+          <span class="block text-sm text-slate-600">{{ fromItems ? `${currency} · ${t('easy.lines.fromItems')}` : currency }}</span>
         </button>
         <ListenButton class="absolute top-1 right-1" :text="`${t('sale.amount')}. ${speakable(amount)}`" />
       </div>
@@ -319,7 +323,8 @@ function nowLocalInput(): string {
         <ListenButton class="absolute top-1 right-1" :text="`${t('easy.paidNow')}. ${speakable(received)}`" />
       </div>
     </div>
-    <NumberPad v-model="padText" :minor-unit="minorUnit" />
+    <EasySaleLines v-model="saleLines" :business-id="business.current?.id" :currency="currency" :minor-unit="minorUnit" />
+    <NumberPad v-if="!(fromItems && typing === 'amount')" v-model="padText" :minor-unit="minorUnit" />
     <PictureChoices v-model="paidState" :legend="t('easy.didTheyPay')" name="easy-paid" :options="paidOptions" />
     <PictureChoices
       v-if="mode !== 'none' && accountOptions.length > 1"
@@ -332,7 +337,6 @@ function nowLocalInput(): string {
       {{ t('sale.onCredit') }}: {{ formatMoney(credit, currency, locale) }}
     </p>
     <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
-    <SaleItems v-model="soldItems" :business-id="business.current?.id" />
     <div
       class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
     >

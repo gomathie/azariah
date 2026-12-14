@@ -3,6 +3,15 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — Item lines in easy mode
+
+- Owner's request: "now build lines in easy mode"; choice "Stock, plus Other item"; design approved ("yes approved, build it"): `docs/superpowers/specs/2026-12-14-easy-mode-lines-design.md`. ADR-018 amended.
+- `EasySaleLines.vue` replaces `SaleItems.vue` (deleted) on the easy sale. Taps change the same `SaleLine[]` the full form uses (`easyLines.ts`: `addStockLine`, `addOtherLine`, `stepLine`, whole pieces, capped by the shelf and at 50 lines). A price is asked in a panel with its own number pad. While there is a line the amount box shows the total "from the items", the main pad is hidden unless it is typing "Paid now", and the amount cannot be typed.
+- **Why a price given for an unpriced item is not saved on the item:** staff use easy mode too, and only an owner or manager may set a price (`rpc_set_stock_price`). It stays on the line, so the receipt is right.
+- **Why easy mode stopped sending `p_items`:** every item now has a price, so stock moves through `p_lines` like the full form; one path, and the receipt lists what moved.
+- `SaleLines.vue` now starts from the lines already on the sale, so switching from easy to the full form keeps them (before, it started empty).
+- Checks: unit 60 files, 360 tests, PASS (new `easyLines.spec.ts`, 6). Type-check PASS; lint 0 errors. Browser: new `e2e/easy-lines.spec.ts` 4 of 4 (computer and phone, with an accessibility check); easy-mode, sale-lines, plus-tools, add-sale, discounts, pharmacy, accessibility, offline 79 of 80, the one failure (public pages, a wait under load) passed alone. Screens checked by eye. No database change.
+
 ## 2026-12-14 — Events as a kind of shop
 
 - Owner shared a DJ's receipt and a photographer's invoice and asked for a kind of shop for such businesses; asked whether it should change only the label and starting categories or also the invoice (event details, due date, deposit), the owner answered "label and categories only for the events kind".
