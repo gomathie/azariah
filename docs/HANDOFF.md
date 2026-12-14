@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — Only Plus hides "Made with azariabooks.com", on customer links too
+
+- **What (owner's words):** "only plus member can hide the made with azariabooks.com", then "yes add the test".
+- **Found by the new test:** saving and showing the choice already needed Plus, but `document_branding` asked `has_plus`, which also needs the reader to be a member of the shop. A customer opening a share link is not, so a Plus shop that hid the line still showed it on `/r/<token>`. No live shop had hidden the line on 2026-12-14, so nobody saw it.
+- **Fix:** migration `20261223000100_footer_choice_on_links.sql` adds `shop_has_plus` (the same rule without membership; revoked from public, anon and authenticated), rewrites `has_plus` as `is_member and shop_has_plus` (same answer as before), and has `document_branding` use `shop_has_plus`. `document_branding` is reached only through `document_payload`, which is itself behind a member check or a share token.
+- **Test:** `supabase/tests/0049_footer_needs_plus.test.sql`, 12 tests: without Plus the choice is not kept; with Plus it hides the line in settings, on the receipt and on the customer link; when Plus ends the line comes back in all three; a save without Plus stores it as shown; Plus again needs a new choice; `shop_has_plus` is closed to the API.
+- **Checks:** SQL 49 files, 1,060 tests, PASS.
+
 ## 2026-12-14 — "Paid by cash", "Paid through Mobile Money"; the stamp sits low on the slip
 
 - **What (owner's words):** "Paid by cash", "Paid through Mobile money", "the paid position should come down".

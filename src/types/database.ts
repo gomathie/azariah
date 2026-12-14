@@ -1824,6 +1824,9 @@ isOneToOne: true
 "rpc_write_off_expired":
 { Args: { "p_batch_id": string,"p_business_id": string,"p_client_operation_id": string }; Returns: Json
                            },
+"shop_has_plus":
+{ Args: { "p_business_id": string }; Returns: boolean
+                           },
 "shop_today":
 { Args: { "p_business_id": string }; Returns: string
                            },
