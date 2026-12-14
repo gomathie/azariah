@@ -253,6 +253,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"business_pay_details": {
+                  Row: {
+                    "account_name": string | null,"account_number": string | null,"bank_branch": string | null,"bank_name": string | null,"business_id": string,"momo_name": string | null,"momo_number": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "account_name"?: string | null,"account_number"?: string | null,"bank_branch"?: string | null,"bank_name"?: string | null,"business_id": string,"momo_name"?: string | null,"momo_number"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "account_name"?: string | null,"account_number"?: string | null,"bank_branch"?: string | null,"bank_name"?: string | null,"business_id"?: string,"momo_name"?: string | null,"momo_number"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "business_pay_details_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: true
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"business_payment_switches": {
                   Row: {
                     "business_id": string,"payments_on": boolean,"updated_at": string,"updated_by": string | null
@@ -1379,6 +1399,9 @@ isOneToOne: true
 "document_lines":
 { Args: { "p_transaction_id": string }; Returns: Json
                            },
+"document_pay_to":
+{ Args: { "p_business_id": string,"p_kind": string }; Returns: Json
+                           },
 "document_payload":
 { Args: { "p_id": string }; Returns: Json
                            },
@@ -1437,6 +1460,9 @@ isOneToOne: true
                            },
 "papers_business_id":
 { Args: { "p_name": string }; Returns: string
+                           },
+"pay_details_json":
+{ Args: { "p_business_id": string }; Returns: Json
                            },
 "person_label":
 { Args: { "p_user_id": string }; Returns: string
@@ -1656,6 +1682,9 @@ isOneToOne: true
 "rpc_get_loan":
 { Args: { "p_business_id": string,"p_loan_id": string }; Returns: Json
                            },
+"rpc_get_pay_details":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
 "rpc_invite_member":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_email": string,"p_role": string }; Returns: Json
                            },
@@ -1769,6 +1798,9 @@ isOneToOne: true
                            },
 "rpc_set_business_phone":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_phone": string }; Returns: Json
+                           },
+"rpc_set_pay_details":
+{ Args: { "p_account_name": string,"p_account_number": string,"p_bank_branch": string,"p_bank_name": string,"p_business_id": string,"p_client_operation_id": string,"p_momo_name": string,"p_momo_number": string }; Returns: Json
                            },
 "rpc_set_payment_method":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_enabled": boolean,"p_method": string }; Returns: Json

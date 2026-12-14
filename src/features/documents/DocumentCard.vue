@@ -12,7 +12,7 @@ import { safeColour, safeLogo } from '@/features/tools/logo'
 
 const props = defineProps<{ paper: DisplayDocument }>()
 const { t, locale } = useI18n()
-const { title, state, stamp, stampClass, paidBy, initials, money, niceDate } = useDocumentDisplay(toRef(props, 'paper'))
+const { title, state, stamp, stampClass, paidBy, payTo, initials, money, niceDate } = useDocumentDisplay(toRef(props, 'paper'))
 // The shop's own look, only when the database sent one. Checked again here before it is used as a style.
 const logo = computed(() => safeLogo(props.paper.branding?.logo))
 const accent = computed(() => safeColour(props.paper.branding?.colour) ?? '#0f766e')
@@ -111,6 +111,12 @@ const howMany = (value: number) => new Intl.NumberFormat(locale.value, { maximum
       </div>
 
       <p v-if="state === 'cancelled'" class="text-sm font-bold text-rose-800">{{ t('documents.cancelled') }}</p>
+
+      <!-- Where to pay: the shop's bank and Mobile Money, while the invoice still has money owed on it. -->
+      <section v-if="payTo.length" class="w-full text-left space-y-1" data-testid="document-pay-to">
+        <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-600">{{ t('documents.payTo') }}</h3>
+        <p v-for="row in payTo" :key="row" class="text-sm text-slate-900 break-words">{{ row }}</p>
+      </section>
 
       <footer class="space-y-1 pt-1">
         <p class="text-sm font-medium text-slate-900">{{ t('documents.thanks') }}</p>

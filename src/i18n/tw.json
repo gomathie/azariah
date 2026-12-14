@@ -563,7 +563,12 @@
     "paidByCash": "Wɔde sika ankasa tuaeɛ",
     "paidByCheque": "Wɔde kyɛk tuaeɛ",
     "paidThrough": "Wɔfaa {name} so tuaeɛ",
-    "paidHow": "Akatua"
+    "paidHow": "Akatua",
+    "payTo": "Tua kɔ",
+    "payBank": "Sikakorabea",
+    "payAccountName": "Akawnt din",
+    "payAccountNumber": "Akawnt nɔma",
+    "payMomo": "Mobile Money"
   },
   "errors": {
     "generic": "Biribi ankɔ yie. Yɛsrɛ wo san sɔ hwɛ.",
@@ -1559,5 +1564,23 @@
       "payTo": "Fa mobile money tua kɔ",
       "payHint": "Sɛ wotua wie a, sotɔɔ no bɛtwerɛ na krataafa yi akyerɛ sika foforɔ no."
     }
+  },
+  "payDetails": {
+    "title": "Sɛnea wo adetɔfoɔ tua wo ka",
+    "intro": "Yɛtwerɛ yei gu wo invoice so na adetɔfoɔ ahunu baabi a wɔde sika no bɛkɔ. Hyɛ deɛ wode di dwuma no ma; gyae deɛ aka no.",
+    "bank": "Sikakorabea",
+    "bankName": "Sikakorabea din",
+    "accountName": "Akawnt din",
+    "accountNumber": "Akawnt nɔma",
+    "branch": "Baabi a ɛwɔ (sɛ wopɛ a)",
+    "momo": "Mobile Money",
+    "momoNumber": "Mobile Money nɔma",
+    "momoName": "Din a ɛwɔ Mobile Money no so (sɛ wopɛ a)",
+    "save": "Kora sɛnea adetɔfoɔ tua wo ka",
+    "saved": "Yɛakora. Wo invoice so kyerɛ seesei.",
+    "bankIncomplete": "Sikakorabea de, hyɛ sikakorabea din, akawnt din ne akawnt nɔma no ma.",
+    "numberInvalid": "Akawnt nɔma no nyɛ 4 kɔsi 34 nkyerɛwdeɛ anaa nɔma.",
+    "momoNeedsNumber": "Fa Mobile Money nɔma ka din yi ho.",
+    "momoInvalid": "Mobile Money nɔma yi nyɛ pɛ. Fa nɔma nko ara, te sɛ 024 123 4567."
   }
 }

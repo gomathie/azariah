@@ -1,4 +1,4 @@
-import type { ShopDocument } from '@/features/documents/api'
+import type { PayTo, ShopDocument } from '@/features/documents/api'
 
 /*
  * Small helpers shared by the document screens and the PDF. Kept apart from pdf.ts so a screen
@@ -42,4 +42,34 @@ export function paidByKey(paidInto: string): { key: string; name?: string } {
   if (one === 'cash') return { key: 'documents.paidByCash' }
   if (one === 'cheque') return { key: 'documents.paidByCheque' }
   return { key: 'documents.paidThrough', name }
+}
+
+/** Where to pay is printed only while an invoice still has money owed on it, and never on a cancelled one. */
+export function showsPayTo(
+  paper: Pick<ShopDocument, 'kind' | 'status' | 'outstanding_minor' | 'pay_to'>,
+): paper is typeof paper & { pay_to: PayTo } {
+  return (
+    paper.kind === 'invoice' &&
+    paper.status !== 'void' &&
+    paper.outstanding_minor > 0 &&
+    !!paper.pay_to &&
+    (paper.pay_to.bank_name !== null || paper.pay_to.momo_number !== null)
+  )
+}
+
+/**
+ * The lines of the Pay to block, the same on the slip, the PDF and in WhatsApp:
+ * "Bank: GCB Bank, Accra Central", "Account name: …", "Account number: …", "Mobile Money: 024 … (name)".
+ */
+export function payToLines(payTo: PayTo, t: (key: string) => string): string[] {
+  const out: string[] = []
+  if (payTo.bank_name) {
+    out.push(`${t('documents.payBank')}: ${payTo.bank_name}${payTo.bank_branch ? `, ${payTo.bank_branch}` : ''}`)
+    if (payTo.account_name) out.push(`${t('documents.payAccountName')}: ${payTo.account_name}`)
+    if (payTo.account_number) out.push(`${t('documents.payAccountNumber')}: ${payTo.account_number}`)
+  }
+  if (payTo.momo_number) {
+    out.push(`${t('documents.payMomo')}: ${payTo.momo_number}${payTo.momo_name ? ` (${payTo.momo_name})` : ''}`)
+  }
+  return out
 }

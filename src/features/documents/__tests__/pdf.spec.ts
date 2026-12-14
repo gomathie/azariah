@@ -211,4 +211,25 @@ describe('how it was paid', () => {
     expect(text).toContain('Paid through Mobile Money')
     expect(text).not.toContain('Paid into')
   })
+
+  it('prints Pay to with the bank and Mobile Money under the stamp', async () => {
+    const text = pdfText(
+      await buildDocumentPdf(invoice, {
+        ...labels,
+        payTo: { title: 'Pay to', lines: ['Bank: GCB Bank, Accra Central', 'Account number: 1234 5678 9012', 'Mobile Money: 024 123 4567'] },
+      }),
+    )
+    expect(text).toContain('Pay to')
+    expect(text).toContain('Account number: 1234 5678 9012')
+    expect(text).toContain('Mobile Money: 024 123 4567')
+  })
+
+  it('still prints Pay to after a long list of items', async () => {
+    const many = Array.from({ length: 22 }, (_, i) => ({ name: `Item ${i + 1}`, quantity: 1, unit_price_minor: 100, line_minor: 100 }))
+    const bytes = await buildDocumentPdf(
+      { ...invoice, lines: many, total_minor: 2200, received_minor: 0, outstanding_minor: 2200 },
+      { ...labels, payTo: { title: 'Pay to', lines: ['Bank: GCB Bank', 'Account name: Ama', 'Account number: 1234', 'Mobile Money: 024 123 4567'] } },
+    )
+    expect(pdfText(bytes)).toContain('Mobile Money: 024 123 4567')
+  })
 })

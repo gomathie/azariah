@@ -563,7 +563,12 @@
     "paidByCash": "Payé en espèces",
     "paidByCheque": "Payé par chèque",
     "paidThrough": "Payé par {name}",
-    "paidHow": "Paiement"
+    "paidHow": "Paiement",
+    "payTo": "Payer à",
+    "payBank": "Banque",
+    "payAccountName": "Titulaire",
+    "payAccountNumber": "Numéro de compte",
+    "payMomo": "Mobile Money"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
@@ -1559,5 +1564,23 @@
       "payTo": "Payez par mobile money au",
       "payHint": "Après votre paiement, la boutique l’enregistre et cette page montre le nouveau montant."
     }
+  },
+  "payDetails": {
+    "title": "Comment vos clients vous paient",
+    "intro": "Imprimé sur vos factures pour que les clients sachent où envoyer l’argent. Remplissez ce que vous utilisez ; laissez le reste vide.",
+    "bank": "Banque",
+    "bankName": "Nom de la banque",
+    "accountName": "Titulaire du compte",
+    "accountNumber": "Numéro de compte",
+    "branch": "Agence (facultatif)",
+    "momo": "Mobile Money",
+    "momoNumber": "Numéro Mobile Money",
+    "momoName": "Nom du compte Mobile Money (facultatif)",
+    "save": "Enregistrer comment vos clients vous paient",
+    "saved": "Enregistré. Vos factures l’affichent maintenant.",
+    "bankIncomplete": "Pour une banque, indiquez le nom de la banque, le titulaire et le numéro de compte.",
+    "numberInvalid": "Le numéro de compte doit avoir 4 à 34 lettres ou chiffres.",
+    "momoNeedsNumber": "Ajoutez le numéro Mobile Money pour ce nom.",
+    "momoInvalid": "Ce numéro Mobile Money ne semble pas correct. Utilisez des chiffres, par exemple 024 123 4567."
   }
 }

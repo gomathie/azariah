@@ -150,3 +150,31 @@ export async function setMyName(userId: string, name: string): Promise<string> {
   if (error) throw error
   return (data as { display_name: string | null }).display_name ?? ''
 }
+
+/** How customers pay the shop, printed on invoices. Every field null when nothing is saved. */
+export interface PayDetails {
+  bank_name: string | null
+  account_name: string | null
+  account_number: string | null
+  bank_branch: string | null
+  momo_number: string | null
+  momo_name: string | null
+}
+
+export async function getPayDetails(businessId: string): Promise<PayDetails> {
+  return callRpc<PayDetails>('rpc_get_pay_details', { p_business_id: businessId })
+}
+
+/** Owner or manager. All blank removes the details. The database checks every field again. */
+export async function setPayDetails(businessId: string, details: PayDetails) {
+  return callRpc<PayDetails>('rpc_set_pay_details', {
+    p_client_operation_id: crypto.randomUUID(),
+    p_business_id: businessId,
+    p_bank_name: details.bank_name,
+    p_account_name: details.account_name,
+    p_account_number: details.account_number,
+    p_bank_branch: details.bank_branch,
+    p_momo_number: details.momo_number,
+    p_momo_name: details.momo_name,
+  })
+}

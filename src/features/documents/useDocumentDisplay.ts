@@ -8,7 +8,7 @@ import {
   pdfMoney,
   shopInitials,
 } from '@/features/documents/pdf'
-import { paidByKey } from '@/features/documents/documentText'
+import { paidByKey, payToLines, showsPayTo } from '@/features/documents/documentText'
 import { minorUnitFor } from '@/utils/locales'
 import { formatMoney } from '@/utils/money'
 
@@ -49,6 +49,9 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
     const { key, name } = paidByKey(into)
     return t(key, { name })
   })
+
+  /** The Pay to lines for an unpaid invoice; empty when there is nothing to print. */
+  const payTo = computed(() => (paper.value && showsPayTo(paper.value) ? payToLines(paper.value.pay_to, t) : []))
 
   function money(minor: number): string {
     return formatMoney(BigInt(minor), paper.value?.currency_code ?? 'GHS', locale.value)
@@ -102,6 +105,7 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
         price: t('documents.price'),
         continued: t('documents.continued'),
         money: fileMoney,
+        payTo: payTo.value.length ? { title: t('documents.payTo'), lines: payTo.value } : undefined,
       },
     )
   }
@@ -151,6 +155,7 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
         : []),
       ...(paidBy.value ? [`• ${paidBy.value}`] : []),
       `• ${stamp.value}`,
+      ...(payTo.value.length ? ['', `*${t('documents.payTo')}*`, ...payTo.value] : []),
       '',
       t('documents.thanks'),
     ]
@@ -162,6 +167,7 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
     stamp,
     stampClass,
     paidBy,
+    payTo,
     initials,
     money,
     niceDate,

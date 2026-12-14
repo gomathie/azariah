@@ -36,6 +36,8 @@ export interface DocumentPdfLabels {
   continued?: string
   /** Writes a line's money the way the totals are written. */
   money?: (minor: number) => string
+  /** "Pay to" and its lines (bank, Mobile Money) for an unpaid invoice; left out otherwise. */
+  payTo?: { title: string; lines: string[] }
 }
 
 // Re-exported so existing imports keep working; they live in a file without pdf-lib.
@@ -281,6 +283,22 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
   }
   roundedRect(page, right - 14 - stampW, y - 30, stampW, 20, 10, stampColours.fill)
   page.drawText(stampText, { x: right - 14 - stampW + 11, y: y - 23.5, size: 9.5, font: bold, color: stampColours.text })
+  y -= boxH + 26
+
+  // Where to pay, under the stamp; it moves to a new page rather than run into the footer.
+  if (labels.payTo?.lines.length) {
+    const rows = labels.payTo.lines.flatMap((one) => wrapToWidth(pdfSafe(one), regular, 10.5, width))
+    if (y - 22 - rows.length * 15 < footerTop) {
+      nextPage()
+      y -= 10
+    }
+    text(labels.payTo.title, left, y, 11, bold, ink)
+    y -= 19
+    for (const row of rows) {
+      text(row, left, y, 10.5, regular, ink)
+      y -= 15
+    }
+  }
 
   // Footer, at the bottom of every page.
   const footerY = 64

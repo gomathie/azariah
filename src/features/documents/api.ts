@@ -20,8 +20,20 @@ export interface ShopDocument {
   paid_into?: string | null
   /** What was sold, line by line (ADR-018); empty or missing for a sale without lines. */
   lines?: DocumentLine[]
+  /** Where to pay, for an invoice whose shop has filled in How customers pay you; null otherwise. */
+  pay_to?: PayTo | null
   /** The shop's own logo and colour, when the team has switched branding on for it (ADR-015). */
   branding?: { logo: string | null; colour: string | null; hide_footer: boolean } | null
+}
+
+/** The shop's bank and Mobile Money details as printed on an invoice. */
+export interface PayTo {
+  bank_name: string | null
+  account_name: string | null
+  account_number: string | null
+  bank_branch: string | null
+  momo_number: string | null
+  momo_name: string | null
 }
 
 export interface DocumentLine {

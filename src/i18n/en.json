@@ -563,7 +563,12 @@
     "paidByCash": "Paid by cash",
     "paidByCheque": "Paid by cheque",
     "paidThrough": "Paid through {name}",
-    "paidHow": "Payment"
+    "paidHow": "Payment",
+    "payTo": "Pay to",
+    "payBank": "Bank",
+    "payAccountName": "Account name",
+    "payAccountNumber": "Account number",
+    "payMomo": "Mobile Money"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -1559,5 +1564,23 @@
       "payTo": "Pay by mobile money to",
       "payHint": "After you pay, the shop records it and this page shows the new amount."
     }
+  },
+  "payDetails": {
+    "title": "How customers pay you",
+    "intro": "Printed on your invoices so customers know where to send the money. Fill in what you use; leave the rest empty.",
+    "bank": "Bank",
+    "bankName": "Bank name",
+    "accountName": "Account name",
+    "accountNumber": "Account number",
+    "branch": "Branch (optional)",
+    "momo": "Mobile Money",
+    "momoNumber": "Mobile Money number",
+    "momoName": "Name on the Mobile Money account (optional)",
+    "save": "Save how customers pay you",
+    "saved": "Saved. Your invoices now show it.",
+    "bankIncomplete": "For a bank, fill in the bank name, the account name and the account number.",
+    "numberInvalid": "The account number should be 4 to 34 letters or numbers.",
+    "momoNeedsNumber": "Add the Mobile Money number for this name.",
+    "momoInvalid": "This Mobile Money number does not look right. Use numbers only, like 024 123 4567."
   }
 }

@@ -8,6 +8,7 @@ import AppInput from '@/components/ui/AppInput.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import SettingsRow from '@/components/ui/SettingsRow.vue'
 import ShopBranding from '@/features/settings/ShopBranding.vue'
+import ShopPayDetails from '@/features/settings/ShopPayDetails.vue'
 import {
   getBusinessPhone,
   getPaymentMethods,
@@ -217,6 +218,9 @@ async function toggle(method: PaymentMethod, next: boolean) {
 
     <!-- The logo and colour sit with the name and phone: all three go on every invoice and receipt. -->
     <ShopBranding v-if="canChange" />
+
+    <!-- Where customers send money, printed on invoices. -->
+    <ShopPayDetails v-if="canChange" />
 
     <div class="space-y-3">
       <h2 class="text-lg font-semibold text-slate-900">{{ t('payMethods.title') }}</h2>

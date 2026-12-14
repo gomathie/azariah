@@ -3,6 +3,21 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — How customers pay you: bank and Mobile Money on invoices
+
+- Owner's request: "add a section in business settings where businesses can add their bank details that will appear on an invoice"; answers: bank and Mobile Money, invoices only, free. Design: `docs/superpowers/specs/2026-12-14-invoice-pay-details-design.md`.
+- Migration `20261224000100_invoice_pay_details.sql` (local only): table `business_pay_details` (RLS on, no API grants), `rpc_get_pay_details`, `rpc_set_pay_details` (owner or manager, `sync_replay`/`sync_record`, audit `business.pay_details_changed` without the numbers, all blank deletes the row), `document_payload` gains `pay_to` for invoices.
+- Screen: `ShopPayDetails.vue` in Shop details (owner and manager), checks in `payDetails.ts` matching the database; Save ignores a second tap. Invoices show **Pay to** under the stamp on the slip, in the PDF (new page if it would reach the footer) and in the WhatsApp text, only while money is owed (`showsPayTo`, `payToLines` in `documentText.ts`). Customer links show it too.
+- Checks: SQL 50 files, 1,088 tests, PASS (new `0050_invoice_pay_details`, 28). Unit 58 files, 345 tests, PASS. Type-check PASS; lint 0 errors; build PASS. Browser: new `e2e/pay-details.spec.ts` 4 of 4 (computer and phone); share-link, settings-and-reports, accessibility, slow-connection, sale-lines 25 of 25. Slip and PDF checked by eye.
+- Before a site holding this is built from `main`: push the migration (dry run, owner's go-ahead).
+
+## 2026-12-14 — Azaria Plus is called Azaria Premium; owner's decisions recorded
+
+- **Decisions** (owner answered questions; written into ADR-010, ADR-015, ADR-016 and ADR-018): staff count the cash blind; the tax helper keeps no built-in rate; pharmacy tools stay Premium-only; SMS reminders for Premium shops, sent only when the person taps Send, 50 a month, through mNotify with Arkesel as backup (not built: needs both accounts, one registered sender name and the keys as function secrets); all four missing sale-line parts are wanted, discounts first.
+- **Rename** (owner: "let rename Plus to Premuim"; option chosen: only words people see). `en`, `fr`, `tw` language files (73 each), the Premium label on the customer-link panel and in the Admin console's shop list and panel, and the user and admin guides in English and French. French "Plus" meaning "more" or "later" (Plus tard, Plus d’options, the easy-mode **Plus** button) is unchanged. Internal names stay (`has_plus`, `plus_until`, right `plus`, `/settings/plus`, i18n keys, file names), so no migration. Older docs, ADRs and plans keep the word Plus for history.
+- Also fixed two lint errors already on `develop` (a `toThrow` without a message in `items.spec.ts`, an unused import in `e2e/pharmacy.spec.ts`).
+- Checks: unit 55 files, 335 tests, PASS; type-check PASS; lint 0 errors; build PASS; browser 50 of 50 over pharmacy, settings-and-reports, plus-upgrade, onboarding, sale-lines, plus-tools, share-link, easy-mode and admin-console (one stock test timed out at sign-up under load and passed alone). No database change.
+
 ## 2026-12-14 — Phone bar: Menu replaces Customers; Customers is a button on the Daybook
 
 - **What (owner's words):** "on mobile lets move customers tab at the bottom into the day book page as a button and bring Menu to replace it. the menu contains settings, reports etc".
