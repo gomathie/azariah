@@ -65,7 +65,7 @@ select tests.clear_auth();
 
 -- Someone who is not a member gets nothing, not another shop's figures.
 select tests.authenticate(:'uid_out');
-select is(public.rpc_report_sales(:'biz', '2026-01-01', '2026-01-31'), '{"total_minor":0,"lines":[]}'::jsonb, 'non-member sees zero and no lines');
+select is(public.rpc_report_sales(:'biz', '2026-01-01', '2026-01-31'), '{"total_minor":0,"discount_minor":0,"lines":[]}'::jsonb, 'non-member sees zero and no lines');
 select tests.clear_auth();
 
 select * from finish();

@@ -35,6 +35,7 @@ export type AzariaErrorCode =
   | 'AZ_ACCOUNT_ON_TEAM'
   | 'AZ_ACCOUNT_HAS_RECORDS'
   | 'AZ_LINES_TOTAL'
+  | 'AZ_DISCOUNT'
   /** Raised in the app, not the database: an entry saved on the phone was already sent, so it cannot be taken out of the queue. */
   | 'AZ_UNDO_SENT'
 

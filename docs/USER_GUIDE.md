@@ -39,6 +39,8 @@ Sales minus spending is not your profit. Stock you still hold, credit sales and 
 
 To list what you sold, tap **Add items (optional)** under the amount. For each item, type its name, how many and the price of one; Azaria works out each line and the amount. Tap **Add another item** for the next one, or **Remove** to take one out. Invoices and receipts for that sale show the items.
 
+With Azaria Premium you can also give a discount on the whole sale: tap **Add a discount**, choose GHS for **Money off** or % for **Percent off**, and type it. Azaria shows the subtotal, the discount and what the customer has to pay; that is the amount saved. Invoices and receipts show the subtotal and the discount, and Reports show **Discounts given** under Sales. Tap **Remove the discount** to take it off before you save.
+
 The part not paid is added to what that customer owes.
 
 ## Record an expense

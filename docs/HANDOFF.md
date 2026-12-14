@@ -3,6 +3,17 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — Discounts on a sale (Premium)
+
+- Owner's request: "now build discounts"; answers: one discount on the whole sale, money or percent, with or without items, one line in Reports; then "yes approved, build it should be under premuim". Design: `docs/superpowers/specs/2026-12-14-discounts-design.md`; ADR-018 amended.
+- Migration `20261225000100_sale_discounts.sql`: table `sale_discounts` (RLS on, no API grants); `rpc_create_sale_with_items` recreated with `p_discount_minor` and `p_discount_percent` (the 13-argument one dropped so PostgREST has one); refuses a discount without Premium (`AZ_PLUS_REQUIRED`) and a bad one (`AZ_DISCOUNT`); items must add up to amount plus discount; the row is written after the sale with `on conflict do nothing`, so a replay stores it once. `document_payload` gains `discount`; `rpc_report_sales` gains `discount_minor`.
+- **Why the sale amount is what the customer pays:** balances, debts, daybook and every report already read `transactions.amount_minor`; keeping it as the money actually due means none of them change and a discount can never make a customer owe more than they were charged. The subtotal lives only in `sale_discounts`.
+- **Why the percent is checked in both places:** the app works out the money from the percent (`percentOff` in `discount.ts`, half up) and sends both; the database refuses a pair that disagrees, so a document never prints "10%" next to a figure that is not 10%.
+- Screen: `SaleDiscount.vue` on the sale, invoice and paid-now receipt forms, only when the shop has Premium (`usePlus`); payment, credit and the provisional receipt use the amount after the discount. Documents (slip, PDF, WhatsApp) show Subtotal, Discount (10%) and Total; Reports show **Discounts given** under Sales (screen, PDF, Excel).
+- Changed an existing test: `0015_report_breakdowns` expected the old report shape without `discount_minor`.
+- Checks: SQL 51 files, 1,119 tests, PASS (new `0051_sale_discounts`, 31). Unit 59 files, 354 tests, PASS. Type-check PASS; lint 0 errors; build PASS. Browser: new `e2e/discounts.spec.ts` 8 of 8 (computer and phone); sale-lines, add-sale, share-link, provisional-receipt, slow-connection, offline, easy-mode, plus-tools, pharmacy, settings-and-reports, accessibility, pay-details 51 of 53, the two failures (a wait under load) passed alone. Form, slip and PDF checked by eye.
+- Deployed on 2026-12-14 at the owner's request: migration pushed after a dry run that listed only it, cloud read back, `main` and `develop` at the same commit.
+
 ## 2026-12-14 — How customers pay you: bank and Mobile Money on invoices
 
 - Owner's request: "add a section in business settings where businesses can add their bank details that will appear on an invoice"; answers: bank and Mobile Money, invoices only, free. Design: `docs/superpowers/specs/2026-12-14-invoice-pay-details-design.md`.

@@ -17,6 +17,9 @@ import SaleItems, { type SoldItem } from '@/features/sales/SaleItems.vue'
 import SaleLines from '@/features/sales/SaleLines.vue'
 import { lineIsComplete, linesTotal, type SaleLine } from '@/features/sales/lines'
 import SavedSheet from '@/features/sales/SavedSheet.vue'
+import SaleDiscount from '@/features/sales/SaleDiscount.vue'
+import { discountForSale, discountMinor, discountProblem, type DiscountEntry } from '@/features/sales/discount'
+import { usePlus } from '@/features/easy/plus'
 import { canUndo, type UndoTarget } from '@/features/sales/undo'
 import { useEasyMode } from '@/features/easy/easyMode'
 import { moneyForSpeech } from '@/utils/moneySpeech'
@@ -65,6 +68,15 @@ const saleLines = ref<SaleLine[]>([])
 watch(saleLines, (now, before) => {
   if (now.length > 0) amount.value = linesTotal(now)
   else if (before.length > 0) amount.value = null
+})
+/** One discount on the whole sale (Azaria Premium, full form only). `amount` stays the subtotal. */
+const { hasPlus } = usePlus()
+const discount = ref<DiscountEntry | null>(null)
+/** What the customer pays: the subtotal less a usable discount. */
+const toPay = computed(() => {
+  if (amount.value === null) return null
+  const off = discountMinor(amount.value, discount.value)
+  return off !== null && off > 0n && off < amount.value ? amount.value - off : amount.value
 })
 const when = ref(nowLocalInput())
 const showMore = ref(false)
@@ -126,6 +138,7 @@ function startAgain() {
   contactId.value = null
   soldItems.value = []
   saleLines.value = []
+  discount.value = null
   prescriptionRef.value = ''
   payWith.value = catalog.accounts[0]?.id ?? ''
   when.value = nowLocalInput()
@@ -135,14 +148,14 @@ function startAgain() {
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
 const receivedMinor = computed(() => {
-  if (amount.value === null) return null
-  if (mode.value === 'all') return amount.value
+  if (toPay.value === null) return null
+  if (mode.value === 'all') return toPay.value
   if (mode.value === 'none') return 0n
   return received.value
 })
 const credit = computed(() => {
-  if (amount.value === null || receivedMinor.value === null) return null
-  return amount.value - receivedMinor.value
+  if (toPay.value === null || receivedMinor.value === null) return null
+  return toPay.value - receivedMinor.value
 })
 const saleCategories = computed(() => catalog.categories.filter((c) => c.kind === 'sale'))
 
@@ -173,11 +186,16 @@ async function submit() {
     error.value = t('sale.lines.incomplete')
     return
   }
-  if (!current || amount.value === null || amount.value <= 0n || receivedMinor.value === null) {
+  if (!current || amount.value === null || amount.value <= 0n || toPay.value === null || receivedMinor.value === null) {
     error.value = t('errors.invalid_amount')
     return
   }
-  if (receivedMinor.value > amount.value) {
+  const discountIssue = discountProblem(amount.value, discount.value)
+  if (discountIssue) {
+    error.value = t(discountIssue)
+    return
+  }
+  if (receivedMinor.value > toPay.value) {
     error.value = t('errors.AZ_INVALID_AMOUNT')
     return
   }
@@ -212,7 +230,7 @@ async function submit() {
       clientOperationId: crypto.randomUUID(),
       businessId: current.id,
       occurredAt: new Date(when.value).toISOString(),
-      amountMinor: amount.value,
+      amountMinor: toPay.value,
       receivedMinor: receivedMinor.value,
       moneyAccountId: receivedMinor.value > 0n ? accountId.value : null,
       contactId: contactId.value,
@@ -223,6 +241,7 @@ async function submit() {
       items: soldItems.value.map((i) => ({ id: i.id, quantity: i.quantity })),
       lines: saleLines.value.length > 0 ? saleLines.value : undefined,
       prescriptionRef: prescriptionRef.value.trim() || null,
+      discount: discountForSale(amount.value, discount.value),
     })
     const offline = isSavedOnDevice(result)
     if (paper.value && !offline) {
@@ -236,7 +255,7 @@ async function submit() {
       ? { clientOperationId: result.clientOperationId }
       : { transactionId: result.transaction_id }
     if (simple.value) {
-      saved.value = { amountMinor: amount.value, offline, target }
+      saved.value = { amountMinor: toPay.value, offline, target }
       return
     }
     if (offline) notice.value = t('sync.savedOnDevice')
@@ -339,6 +358,7 @@ function nowLocalInput(): string {
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
     <MoneyInput v-if="saleLines.length === 0" v-model="amount" :label="t('sale.amount')" :currency="currency" :minor-unit="minorUnit" />
     <SaleLines v-model="saleLines" :business-id="business.current?.id" :currency="currency" :minor-unit="minorUnit" />
+    <SaleDiscount v-if="hasPlus" v-model="discount" :subtotal="amount" :currency="currency" :minor-unit="minorUnit" />
     <ChoiceButtons v-model="payWith" :legend="t('sale.paidHow')" name="pay-with" :options="payOptions" />
     <label v-if="payWith !== 'later'" class="flex items-center gap-3 min-h-12">
       <input v-model="partPaid" type="checkbox" class="size-5" />

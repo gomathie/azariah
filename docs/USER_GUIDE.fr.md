@@ -39,6 +39,8 @@ Ventes moins dépenses n'est pas votre bénéfice. Le stock qui vous reste, les 
 
 Pour détailler ce que vous avez vendu, touchez **Ajouter des articles (facultatif)** sous le montant. Pour chaque article, saisissez son nom, combien et le prix unitaire ; Azaria calcule chaque ligne et le montant. Touchez **Ajouter un autre article** pour le suivant, ou **Retirer** pour en enlever un. Les factures et reçus de cette vente montrent les articles.
 
+Avec Azaria Premium, vous pouvez aussi faire une remise sur toute la vente : touchez **Ajouter une remise**, choisissez GHS pour **Montant de la remise** ou % pour **Pourcentage de remise**, et tapez-la. Azaria montre le sous-total, la remise et ce que le client doit payer ; c’est ce montant qui est enregistré. Les factures et reçus montrent le sous-total et la remise, et les Rapports montrent **Remises accordées** sous les ventes. Touchez **Retirer la remise** pour l’enlever avant d’enregistrer.
+
 La partie non payée s’ajoute à ce que ce client vous doit.
 
 ## Enregistrer une dépense

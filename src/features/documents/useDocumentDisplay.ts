@@ -53,6 +53,14 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
   /** The Pay to lines for an unpaid invoice; empty when there is nothing to print. */
   const payTo = computed(() => (paper.value && showsPayTo(paper.value) ? payToLines(paper.value.pay_to, t) : []))
 
+  /** "Discount" or "Discount (10%)", for a sale with a discount. */
+  const discountLabel = computed(() => {
+    const percent = paper.value?.discount?.percent
+    if (percent === null || percent === undefined) return t('documents.discount')
+    const shown = new Intl.NumberFormat(locale.value, { maximumFractionDigits: 2 }).format(Number(percent))
+    return `${t('documents.discount')} (${shown}%)`
+  })
+
   function money(minor: number): string {
     return formatMoney(BigInt(minor), paper.value?.currency_code ?? 'GHS', locale.value)
   }
@@ -106,6 +114,14 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
         continued: t('documents.continued'),
         money: fileMoney,
         payTo: payTo.value.length ? { title: t('documents.payTo'), lines: payTo.value } : undefined,
+        discount: doc.discount
+          ? {
+              subtotalLabel: t('documents.subtotal'),
+              subtotal: fileMoney(doc.discount.subtotal_minor),
+              label: discountLabel.value,
+              amount: fileMoney(doc.discount.discount_minor),
+            }
+          : undefined,
       },
     )
   }
@@ -146,6 +162,12 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
         : doc.description
           ? [`• ${t('documents.details')}: ${doc.description}`]
           : []),
+      ...(doc.discount
+        ? [
+            `• ${t('documents.subtotal')}: ${money(doc.discount.subtotal_minor)}`,
+            `• ${discountLabel.value}: -${money(doc.discount.discount_minor)}`,
+          ]
+        : []),
       `• ${doc.kind === 'invoice' ? t('documents.saleAmount') : t('documents.moneyReceived')}: ${money(doc.total_minor)}`,
       ...(doc.kind === 'invoice'
         ? [`• ${t('documents.moneyReceived')}: ${money(doc.received_minor)}`]
@@ -168,6 +190,7 @@ export function useDocumentDisplay(paper: Readonly<Ref<DisplayDocument | null>>)
     stampClass,
     paidBy,
     payTo,
+    discountLabel,
     initials,
     money,
     niceDate,

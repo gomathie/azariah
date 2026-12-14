@@ -151,7 +151,7 @@ function downloadExcel() {
       [],
       ...body,
     ]
-    const bold = [0, 1, 4, ...(data.footer ? [rows.length - 1] : [])]
+    const bold = [0, 1, 4, ...(data.footer ? [rows.length - 1 - (data.after?.length ?? 0)] : [])]
     const widths = data.columns.map((_, i) => (i === 0 ? 30 : 18))
     save(buildXlsx(title.value, rows, { boldRows: bold, decimals: minorUnit.value, widths }), XLSX_MIME, 'xlsx')
   } catch {

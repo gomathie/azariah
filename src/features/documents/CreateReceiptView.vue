@@ -15,6 +15,9 @@ import { dropProvisionalReceipt, keepProvisionalReceipt } from '@/features/docum
 import { useAuthStore } from '@/stores/auth'
 import { createSale } from '@/features/sales/api'
 import SaleLines from '@/features/sales/SaleLines.vue'
+import SaleDiscount from '@/features/sales/SaleDiscount.vue'
+import { discountForSale, discountMinor, discountProblem, type DiscountEntry } from '@/features/sales/discount'
+import { usePlus } from '@/features/easy/plus'
 import { lineIsComplete, linesTotal, type SaleLine } from '@/features/sales/lines'
 import { isSavedOnDevice } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
@@ -44,6 +47,15 @@ const saleLines = ref<SaleLine[]>([])
 watch(saleLines, (now, before) => {
   if (now.length > 0) amount.value = linesTotal(now)
   else if (before.length > 0) amount.value = null
+})
+/** One discount on the whole sale (Azaria Premium). `amount` stays the subtotal. */
+const { hasPlus } = usePlus()
+const discount = ref<DiscountEntry | null>(null)
+/** What the customer pays: the subtotal less a usable discount. */
+const toPay = computed(() => {
+  if (amount.value === null) return null
+  const off = discountMinor(amount.value, discount.value)
+  return off !== null && off > 0n && off < amount.value ? amount.value - off : amount.value
 })
 
 // Load the provisional receipt page while the network is still here, so it can open offline.
@@ -94,8 +106,13 @@ async function submitNow() {
     return
   }
   const current = business.current
-  if (!current || amount.value === null || amount.value <= 0n) {
+  if (!current || amount.value === null || amount.value <= 0n || toPay.value === null) {
     error.value = t('errors.invalid_amount')
+    return
+  }
+  const discountIssue = discountProblem(amount.value, discount.value)
+  if (discountIssue) {
+    error.value = t(discountIssue)
     return
   }
   if (!accountId.value) {
@@ -126,7 +143,7 @@ async function submitNow() {
         businessName: current.name,
         contactName: catalog.contacts.find((c) => c.id === contactId.value)?.name ?? null,
         description: description.value.trim() || saleLines.value.map((l) => l.name).join(', ').slice(0, 240) || null,
-        totalMinor: Number(amount.value),
+        totalMinor: Number(toPay.value),
         currencyCode: current.currency_code,
         businessDate: when.value.slice(0, 10),
         paidInto: catalog.accounts.find((a) => a.id === accountId.value)?.name ?? null,
@@ -137,14 +154,15 @@ async function submitNow() {
           clientOperationId: saleId,
           businessId: current.id,
           occurredAt: new Date(when.value).toISOString(),
-          amountMinor: amount.value,
-          receivedMinor: amount.value,
+          amountMinor: toPay.value,
+          receivedMinor: toPay.value,
           moneyAccountId: accountId.value,
           contactId: contactId.value,
           categoryId: null,
           description: description.value.trim() || null,
           note: null,
           lines: saleLines.value.length > 0 ? saleLines.value : undefined,
+          discount: discountForSale(amount.value, discount.value),
         })
       } catch (e) {
         await dropProvisionalReceipt(saleId)
@@ -213,6 +231,7 @@ function nowLocalInput(): string {
       <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
       <MoneyInput v-if="saleLines.length === 0" v-model="amount" :label="t('collection.amount')" :currency="currency" :minor-unit="minorUnit" />
       <SaleLines v-model="saleLines" :business-id="business.current?.id" :currency="currency" :minor-unit="minorUnit" />
+      <SaleDiscount v-if="hasPlus" v-model="discount" :subtotal="amount" :currency="currency" :minor-unit="minorUnit" />
       <AppSelect
         v-model="accountId"
         :label="t('sale.account')"

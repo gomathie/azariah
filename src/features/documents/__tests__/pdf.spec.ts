@@ -232,4 +232,17 @@ describe('how it was paid', () => {
     )
     expect(pdfText(bytes)).toContain('Mobile Money: 024 123 4567')
   })
+
+  it('prints the subtotal and the discount above the totals', async () => {
+    const text = pdfText(
+      await buildDocumentPdf(
+        { ...invoice, discount: { subtotal_minor: 16500, discount_minor: 1500, percent: '10.00' } },
+        { ...labels, discount: { subtotalLabel: 'Subtotal', subtotal: 'GHS 165.00', label: 'Discount (10%)', amount: 'GHS 15.00' } },
+      ),
+    )
+    expect(text).toContain('Subtotal')
+    expect(text).toContain('GHS 165.00')
+    expect(text).toContain('Discount (10%)')
+    expect(text).toContain('-GHS 15.00')
+  })
 })

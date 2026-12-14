@@ -19,6 +19,8 @@ export interface ReportTableData {
   rows: Record<string, ReportCell>[]
   /** Totals line, or null when the report has none. */
   footer: Record<string, ReportCell> | null
+  /** Lines under the totals in plain type, e.g. "Discounts given" on Sales. */
+  after?: Record<string, ReportCell>[]
 }
 
 export interface ReportContext {
@@ -58,6 +60,11 @@ export function buildReport(name: ReportName, payload: unknown, ctx: ReportConte
         amount: amount(num(line.total_minor)),
       })),
       footer: { date: text(ctx.t('reports.total')), count: text(''), amount: amount(num(data.total_minor)) },
+      // Sales are the money charged; the discounts given on those sales (Azaria Premium) are shown apart.
+      after:
+        num(data.discount_minor) > 0
+          ? [{ date: text(ctx.t('reports.discountsGiven')), count: text(''), amount: amount(num(data.discount_minor)) }]
+          : [],
     }
   }
 
@@ -139,5 +146,10 @@ export function reportToSheet(table: ReportTableData): (string | number | { int:
       if (!column.numeric || cell.num === undefined) return cell.text
       return cell.whole ? { int: cell.num } : cell.num
     })
-  return [table.columns.map((c) => c.label), ...table.rows.map(line), ...(table.footer ? [line(table.footer)] : [])]
+  return [
+    table.columns.map((c) => c.label),
+    ...table.rows.map(line),
+    ...(table.footer ? [line(table.footer)] : []),
+    ...(table.after ?? []).map(line),
+  ]
 }

@@ -104,4 +104,18 @@ describe('a sale and the stock it takes', () => {
     expect(sent.calls[0]?.params.p_prescription_ref).toBe('RX-204')
     expect(sent.calls[0]?.params.p_items).toEqual([])
   })
+
+  it('sends a discount through the extended function, with the amount to pay', async () => {
+    await createSale({ ...sale, amountMinor: 4500n, receivedMinor: 4500n, discount: { minor: 500n, percent: 10 } })
+    expect(sent.calls[0]?.name).toBe('rpc_create_sale_with_items')
+    expect(sent.calls[0]?.params).toMatchObject({ p_amount_minor: 4500, p_discount_minor: 500, p_discount_percent: 10 })
+  })
+
+  it('refuses items that do not add up to the amount plus the discount', async () => {
+    await expect(
+      createSale({ ...sale, amountMinor: 4500n, receivedMinor: 4500n, discount: { minor: 400n, percent: null },
+        lines: [{ name: 'Rice', quantity: 1, unitPriceMinor: 5000n }] }),
+    ).rejects.toThrow(/lines/)
+    expect(sent.calls).toHaveLength(0)
+  })
 })

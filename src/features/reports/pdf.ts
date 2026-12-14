@@ -103,6 +103,13 @@ export async function buildReportPdf(input: ReportPdfInput): Promise<Uint8Array>
     page.drawLine({ start: { x: LEFT, y: y + 14 }, end: { x: RIGHT, y: y + 14 }, thickness: 0.75, color: ink })
     drawRow(columns.map((c) => show(footer[c.key], c.numeric)), bold)
   }
+  for (const row of input.table.after ?? []) {
+    if (y < 72) {
+      page = pdf.addPage(PAGE)
+      y = PAGE[1] - 56
+    }
+    drawRow(columns.map((c) => show(row[c.key], c.numeric)), regular)
+  }
 
   const pages = pdf.getPages()
   pages.forEach((p, i) => {

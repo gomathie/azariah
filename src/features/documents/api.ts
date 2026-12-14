@@ -22,6 +22,8 @@ export interface ShopDocument {
   lines?: DocumentLine[]
   /** Where to pay, for an invoice whose shop has filled in How customers pay you; null otherwise. */
   pay_to?: PayTo | null
+  /** One discount on the whole sale (Azaria Premium), or null. total_minor is already after it. */
+  discount?: { subtotal_minor: number; discount_minor: number; percent: number | string | null } | null
   /** The shop's own logo and colour, when the team has switched branding on for it (ADR-015). */
   branding?: { logo: string | null; colour: string | null; hide_footer: boolean } | null
 }

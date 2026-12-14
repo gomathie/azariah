@@ -935,6 +935,32 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"sale_discounts": {
+                  Row: {
+                    "business_id": string,"created_at": string,"discount_minor": number,"percent": number | null,"subtotal_minor": number,"transaction_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"discount_minor": number,"percent"?: number | null,"subtotal_minor": number,"transaction_id": string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"discount_minor"?: number,"percent"?: number | null,"subtotal_minor"?: number,"transaction_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sale_discounts_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sale_discounts_transaction_id_fkey"
+      columns: ["transaction_id"]
+isOneToOne: true
+      referencedRelation: "transactions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"sale_lines": {
                   Row: {
                     "business_id": string,"created_at": string,"id": string,"line_minor": number,"name": string,"position": number,"quantity": number,"stock_item_id": string | null,"transaction_id": string,"unit_price_minor": number
@@ -1396,6 +1422,9 @@ isOneToOne: true
 "document_branding":
 { Args: { "p_business_id": string }; Returns: Json
                            },
+"document_discount":
+{ Args: { "p_transaction_id": string }; Returns: Json
+                           },
 "document_lines":
 { Args: { "p_transaction_id": string }; Returns: Json
                            },
@@ -1650,7 +1679,7 @@ isOneToOne: true
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_received_minor": number }; Returns: Json
                            },
 "rpc_create_sale_with_items":
-{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_items"?: Json,"p_lines"?: Json,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_prescription_ref"?: string,"p_received_minor": number }; Returns: Json
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_discount_minor"?: number,"p_discount_percent"?: number,"p_items"?: Json,"p_lines"?: Json,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_prescription_ref"?: string,"p_received_minor": number }; Returns: Json
                            },
 "rpc_day_summary":
 { Args: { "p_business_id": string,"p_date"?: string }; Returns: Json

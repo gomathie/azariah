@@ -44,8 +44,13 @@ export const SaleInput = z
       )
       .max(MAX_LINES)
       .optional(),
+    /** One discount on the whole sale (Azaria Premium): the money off and the percent when typed as one. */
+    discount: z
+      .object({ minor: positiveMinor, percent: z.number().gt(0).lt(100).nullable() })
+      .nullable()
+      .optional(),
   })
-  .refine((value) => !value.lines?.length || linesTotal(value.lines) === value.amountMinor, {
+  .refine((value) => !value.lines?.length || linesTotal(value.lines) === value.amountMinor + (value.discount?.minor ?? 0n), {
     path: ['lines'],
   })
   .refine((value) => value.receivedMinor <= value.amountMinor, { path: ['receivedMinor'] })

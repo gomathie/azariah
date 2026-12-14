@@ -12,7 +12,7 @@ import { safeColour, safeLogo } from '@/features/tools/logo'
 
 const props = defineProps<{ paper: DisplayDocument }>()
 const { t, locale } = useI18n()
-const { title, state, stamp, stampClass, paidBy, payTo, initials, money, niceDate } = useDocumentDisplay(toRef(props, 'paper'))
+const { title, state, stamp, stampClass, paidBy, payTo, discountLabel, initials, money, niceDate } = useDocumentDisplay(toRef(props, 'paper'))
 // The shop's own look, only when the database sent one. Checked again here before it is used as a style.
 const logo = computed(() => safeLogo(props.paper.branding?.logo))
 const accent = computed(() => safeColour(props.paper.branding?.colour) ?? '#0f766e')
@@ -79,11 +79,40 @@ const howMany = (value: number) => new Intl.NumberFormat(locale.value, { maximum
               <span class="shrink-0 font-semibold text-slate-900">{{ money(line.line_minor) }}</span>
             </li>
           </ul>
+          <template v-if="paper.discount">
+            <p class="pt-2.5 border-t border-slate-200 flex justify-between gap-4 text-sm">
+              <span class="text-slate-600">{{ t('documents.subtotal') }}</span>
+              <span class="text-slate-900">{{ money(paper.discount.subtotal_minor) }}</span>
+            </p>
+            <p class="pt-1.5 flex justify-between gap-4 text-sm" data-testid="document-discount">
+              <span class="text-slate-600">{{ discountLabel }}</span>
+              <span class="text-slate-900">−{{ money(paper.discount.discount_minor) }}</span>
+            </p>
+          </template>
           <p class="pt-2.5 border-t border-slate-200 flex justify-between gap-4 text-sm">
             <span class="font-semibold text-slate-900">{{ t('documents.total') }}</span>
             <span class="font-semibold text-slate-900">{{ money(paper.total_minor) }}</span>
           </p>
         </section>
+      </template>
+
+      <!-- A discount on a sale without items: subtotal, money off and total on their own. -->
+      <template v-if="paper.discount && lines.length === 0">
+        <div class="w-full border-t border-dashed border-slate-300" aria-hidden="true" />
+        <dl class="w-full space-y-1.5 text-left text-sm">
+          <div class="flex justify-between gap-4">
+            <dt class="text-slate-600">{{ t('documents.subtotal') }}</dt>
+            <dd class="text-slate-900">{{ money(paper.discount.subtotal_minor) }}</dd>
+          </div>
+          <div class="flex justify-between gap-4" data-testid="document-discount">
+            <dt class="text-slate-600">{{ discountLabel }}</dt>
+            <dd class="text-slate-900">−{{ money(paper.discount.discount_minor) }}</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-t border-slate-200 pt-1.5">
+            <dt class="font-semibold text-slate-900">{{ t('documents.total') }}</dt>
+            <dd class="font-semibold text-slate-900">{{ money(paper.total_minor) }}</dd>
+          </div>
+        </dl>
       </template>
 
       <template v-if="paper.kind === 'invoice'">

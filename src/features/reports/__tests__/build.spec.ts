@@ -22,6 +22,13 @@ describe('buildReport', () => {
     expect(table.footer?.amount).toEqual({ text: 'GHS 170.00', num: 170 })
   })
 
+  it('shows the discounts given under the sales total, and nothing when there were none', () => {
+    const table = buildReport('sales', { total_minor: 9000, discount_minor: 1000, lines: [] }, ctx)
+    expect(table.after).toEqual([{ date: { text: 'reports.discountsGiven' }, count: { text: '' }, amount: { text: 'GHS 10.00', num: 10 } }])
+    expect(reportToSheet(table).at(-1)).toEqual(['reports.discountsGiven', '', 10])
+    expect(buildReport('sales', { total_minor: 9000, discount_minor: 0, lines: [] }, ctx).after).toEqual([])
+  })
+
   it('still shows the total when an older database sends no lines', () => {
     const table = buildReport('expenses', { total_minor: 2500 }, ctx)
     expect(table.rows).toEqual([])

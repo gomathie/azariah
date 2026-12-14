@@ -164,6 +164,19 @@
       "worked": "Amount, from the items",
       "thisItem": "this item",
       "incomplete": "Give each item a name, how many and a price, or remove it."
+    },
+    "discount": {
+      "add": "Add a discount",
+      "title": "Discount",
+      "how": "Discount as money or as a percent",
+      "amount": "Money off",
+      "percent": "Percent off",
+      "subtotal": "Subtotal",
+      "toPay": "To pay",
+      "remove": "Remove the discount",
+      "invalid": "Type the discount, or remove it.",
+      "tooBig": "The discount must be less than the sale amount.",
+      "percentInvalid": "Type a percent from 0.01 to 99.99."
     }
   },
   "expense": {
@@ -345,7 +358,8 @@
       "entry": "Entry",
       "note": "Note",
       "owes": "Owes"
-    }
+    },
+    "discountsGiven": "Discounts given"
   },
   "sync": {
     "title": "Sync status",
@@ -568,7 +582,9 @@
     "payBank": "Bank",
     "payAccountName": "Account name",
     "payAccountNumber": "Account number",
-    "payMomo": "Mobile Money"
+    "payMomo": "Mobile Money",
+    "subtotal": "Subtotal",
+    "discount": "Discount"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -606,7 +622,8 @@
     "AZ_NOT_ENOUGH_STOCK": "You do not have that many left. Count the item first.",
     "AZ_ACCOUNT_ON_TEAM": "This account is on the Azaria team. Take it off the team first.",
     "AZ_ACCOUNT_HAS_RECORDS": "This account cannot be deleted: it owns a shop, has entries in a shop’s book, or is an account manager. Suspend the shop instead.",
-    "AZ_LINES_TOTAL": "The items do not add up to the amount. Please check them and try again."
+    "AZ_LINES_TOTAL": "The items do not add up to the amount. Please check them and try again.",
+    "AZ_DISCOUNT": "The discount does not match the sale. Check it and save again."
   },
   "add": {
     "everyday": "Every day",

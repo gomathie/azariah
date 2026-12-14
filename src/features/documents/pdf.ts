@@ -38,6 +38,8 @@ export interface DocumentPdfLabels {
   money?: (minor: number) => string
   /** "Pay to" and its lines (bank, Mobile Money) for an unpaid invoice; left out otherwise. */
   payTo?: { title: string; lines: string[] }
+  /** "Subtotal" and "Discount (10%)" with their amounts written out, when the sale had a discount. */
+  discount?: { subtotalLabel: string; subtotal: string; label: string; amount: string }
 }
 
 // Re-exported so existing imports keep working; they live in a file without pdf-lib.
@@ -224,7 +226,7 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
     rule(y, left, right, 1, ink)
     const whatLines = wrapToWidth(paper.description, regular, 11.5, width - 150).slice(0, 8)
     y -= 22
-    textRight(labels.total, right, y, 11.5, bold, ink)
+    textRight(labels.discount?.subtotal ?? labels.total, right, y, 11.5, bold, ink)
     for (const whatLine of whatLines) {
       text(whatLine, left, y, 11.5, regular, ink)
       y -= 16
@@ -238,7 +240,7 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
   }
 
   // Totals and the stamp stay together; when they would reach the footer they start a new page.
-  if (y - 190 < footerTop) nextPage()
+  if (y - 190 - (labels.discount ? 40 : 0) < footerTop) nextPage()
 
   // Totals, on the right; the last one in a light box that ends at the margin.
   const totalsLeft = right - 240
@@ -249,6 +251,14 @@ export async function buildDocumentPdf(paper: ShopDocument, labels: DocumentPdfL
     text(label, totalsLeft, y, 12, bold, ink)
     textRight(amount, amountRight, y - 1, 15, bold, brand)
     y -= 34
+  }
+  if (labels.discount) {
+    text(labels.discount.subtotalLabel, totalsLeft, y, 11, regular, muted)
+    textRight(labels.discount.subtotal, amountRight, y, 11, regular, ink)
+    y -= 20
+    text(labels.discount.label, totalsLeft, y, 11, regular, muted)
+    textRight(`-${labels.discount.amount}`, amountRight, y, 11, regular, ink)
+    y -= 20
   }
   if (paper.kind === 'invoice') {
     text(labels.saleAmount, totalsLeft, y, 11, regular, muted)

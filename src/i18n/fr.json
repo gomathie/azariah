@@ -164,6 +164,19 @@
       "worked": "Montant, d’après les articles",
       "thisItem": "cet article",
       "incomplete": "Donnez à chaque article un nom, une quantité et un prix, ou retirez-le."
+    },
+    "discount": {
+      "add": "Ajouter une remise",
+      "title": "Remise",
+      "how": "Remise en argent ou en pourcentage",
+      "amount": "Montant de la remise",
+      "percent": "Pourcentage de remise",
+      "subtotal": "Sous-total",
+      "toPay": "À payer",
+      "remove": "Retirer la remise",
+      "invalid": "Tapez la remise, ou retirez-la.",
+      "tooBig": "La remise doit être inférieure au montant de la vente.",
+      "percentInvalid": "Tapez un pourcentage de 0,01 à 99,99."
     }
   },
   "expense": {
@@ -345,7 +358,8 @@
       "entry": "Entrée",
       "note": "Note",
       "owes": "Doit"
-    }
+    },
+    "discountsGiven": "Remises accordées"
   },
   "sync": {
     "title": "État de synchronisation",
@@ -568,7 +582,9 @@
     "payBank": "Banque",
     "payAccountName": "Titulaire",
     "payAccountNumber": "Numéro de compte",
-    "payMomo": "Mobile Money"
+    "payMomo": "Mobile Money",
+    "subtotal": "Sous-total",
+    "discount": "Remise"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
@@ -606,7 +622,8 @@
     "AZ_NOT_ENOUGH_STOCK": "Il ne vous en reste pas autant. Comptez d’abord l’article.",
     "AZ_ACCOUNT_ON_TEAM": "Ce compte fait partie de l’équipe Azaria. Retirez-le d’abord de l’équipe.",
     "AZ_ACCOUNT_HAS_RECORDS": "Ce compte ne peut pas être supprimé : il possède une boutique, a des écritures dans le cahier d’une boutique, ou est gestionnaire de comptes. Suspendez plutôt la boutique.",
-    "AZ_LINES_TOTAL": "Les articles ne correspondent pas au montant. Vérifiez-les et réessayez."
+    "AZ_LINES_TOTAL": "Les articles ne correspondent pas au montant. Vérifiez-les et réessayez.",
+    "AZ_DISCOUNT": "La remise ne correspond pas à la vente. Vérifiez-la et enregistrez à nouveau."
   },
   "add": {
     "everyday": "Tous les jours",

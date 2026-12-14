@@ -46,6 +46,16 @@ defineProps<{ table: ReportTableData; emptyText: string }>()
             {{ table.footer[column.key]?.text }}
           </td>
         </tr>
+        <tr v-for="(row, index) in table.after ?? []" :key="`after-${index}`" class="text-slate-700" data-testid="report-after">
+          <td
+            v-for="column in table.columns"
+            :key="column.key"
+            class="px-3 py-2"
+            :class="column.numeric ? 'text-right tabular-nums whitespace-nowrap' : 'text-left'"
+          >
+            {{ row[column.key]?.text }}
+          </td>
+        </tr>
       </tfoot>
     </table>
   </div>
