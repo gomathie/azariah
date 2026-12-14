@@ -213,6 +213,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"business_free_plus": {
+                  Row: {
+                    "business_id": string,"created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "business_free_plus_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: true
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"business_memberships": {
                   Row: {
                     "business_id": string,"created_at": string,"id": string,"invited_email": string | null,"role": Database["public"]['Enums']["business_role"],"status": Database["public"]['Enums']["membership_status"],"updated_at": string,"user_id": string
@@ -835,6 +855,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"platform_integrations": {
+                  Row: {
+                    "api_key": string | null,"enabled": boolean,"provider": string,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "api_key"?: string | null,"enabled"?: boolean,"provider": string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "api_key"?: string | null,"enabled"?: boolean,"provider"?: string,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"display_name": string | null,"id": string,"locale": string,"updated_at": string
@@ -877,6 +911,38 @@ isOneToOne: false
       foreignKeyName: "receivables_transaction_id_fkey"
       columns: ["transaction_id"]
 isOneToOne: true
+      referencedRelation: "transactions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"sale_lines": {
+                  Row: {
+                    "business_id": string,"created_at": string,"id": string,"line_minor": number,"name": string,"position": number,"quantity": number,"stock_item_id": string | null,"transaction_id": string,"unit_price_minor": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"id"?: string,"line_minor": number,"name": string,"position": number,"quantity": number,"stock_item_id"?: string | null,"transaction_id": string,"unit_price_minor": number
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"id"?: string,"line_minor"?: number,"name"?: string,"position"?: number,"quantity"?: number,"stock_item_id"?: string | null,"transaction_id"?: string,"unit_price_minor"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sale_lines_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sale_lines_stock_item_id_fkey"
+      columns: ["stock_item_id"]
+isOneToOne: false
+      referencedRelation: "stock_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sale_lines_transaction_id_fkey"
+      columns: ["transaction_id"]
+isOneToOne: false
       referencedRelation: "transactions"
       referencedColumns: ["id"]
     }
@@ -955,14 +1021,14 @@ isOneToOne: false
                   ]
                 },"stock_items": {
                   Row: {
-                    "business_id": string,"created_at": string,"created_by": string | null,"generic_name": string | null,"id": string,"is_active": boolean,"low_at": number,"name": string,"pack_size": number,"unit_label": string,"updated_at": string
+                    "business_id": string,"created_at": string,"created_by": string | null,"generic_name": string | null,"id": string,"is_active": boolean,"low_at": number,"name": string,"pack_size": number,"price_minor": number | null,"unit_label": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name": string,"pack_size"?: number,"unit_label"?: string,"updated_at"?: string
+                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name": string,"pack_size"?: number,"price_minor"?: number | null,"unit_label"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name"?: string,"pack_size"?: number,"unit_label"?: string,"updated_at"?: string
+                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name"?: string,"pack_size"?: number,"price_minor"?: number | null,"unit_label"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -986,6 +1052,12 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
+      foreignKeyName: "stock_movements_batch_id_fkey"
+      columns: ["batch_id"]
+isOneToOne: false
+      referencedRelation: "stock_batches"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "stock_movements_business_id_fkey"
       columns: ["business_id"]
 isOneToOne: false
@@ -1304,6 +1376,9 @@ isOneToOne: true
 "document_branding":
 { Args: { "p_business_id": string }; Returns: Json
                            },
+"document_lines":
+{ Args: { "p_transaction_id": string }; Returns: Json
+                           },
 "document_payload":
 { Args: { "p_id": string }; Returns: Json
                            },
@@ -1312,6 +1387,9 @@ isOneToOne: true
                            },
 "feature_switched_on":
 { Args: { "p_business_id": string,"p_feature": string }; Returns: boolean
+                           },
+"free_plus":
+{ Args: { "p_business_id": string }; Returns: boolean
                            },
 "has_admin_right":
 { Args: { "p_right": string }; Returns: boolean
@@ -1328,6 +1406,9 @@ isOneToOne: true
 "has_support_edit":
 { Args: { "p_business_id": string }; Returns: boolean
                            },
+"integration_secret":
+{ Args: { "p_provider": string }; Returns: Json
+                           },
 "is_account_manager":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -1336,6 +1417,9 @@ isOneToOne: true
                            },
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"may_add_shop":
+{ Args: { "p_user_id": string }; Returns: boolean
                            },
 "new_referral_code":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -1411,6 +1495,12 @@ isOneToOne: true
 "rpc_admin_delete_shop":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_name": string,"p_reason": string }; Returns: Json
                            },
+"rpc_admin_delete_shops":
+{ Args: { "p_business_ids": (string)[],"p_client_operation_id": string,"p_count": number,"p_reason": string }; Returns: Json
+                           },
+"rpc_admin_duplicate_shops":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "rpc_admin_list_account_managers":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -1424,6 +1514,9 @@ isOneToOne: true
 { Args: { "p_before"?: string,"p_limit"?: number,"p_search"?: string }; Returns: Json
                            },
 "rpc_admin_list_discount_codes":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"rpc_admin_list_integrations":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "rpc_admin_list_payouts":
@@ -1482,6 +1575,9 @@ isOneToOne: true
 "rpc_admin_set_discount_code_active":
 { Args: { "p_active": boolean,"p_id": string }; Returns: Json
                            },
+"rpc_admin_set_integration":
+{ Args: { "p_api_key"?: string,"p_clear_key"?: boolean,"p_enabled": boolean,"p_provider": string }; Returns: Json
+                           },
 "rpc_admin_set_payments_on":
 { Args: { "p_on": boolean }; Returns: Json
                            },
@@ -1528,7 +1624,7 @@ isOneToOne: true
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_received_minor": number }; Returns: Json
                            },
 "rpc_create_sale_with_items":
-{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_items"?: Json,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_prescription_ref"?: string,"p_received_minor": number }; Returns: Json
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_items"?: Json,"p_lines"?: Json,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_prescription_ref"?: string,"p_received_minor": number }; Returns: Json
                            },
 "rpc_day_summary":
 { Args: { "p_business_id": string,"p_date"?: string }; Returns: Json
@@ -1677,6 +1773,9 @@ isOneToOne: true
 "rpc_set_payment_method":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_enabled": boolean,"p_method": string }; Returns: Json
                            },
+"rpc_set_stock_price":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_item_id": string,"p_price_minor": number }; Returns: Json
+                           },
 "rpc_share_business_statement":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_months": number }; Returns: Json
                            },
@@ -1685,6 +1784,9 @@ isOneToOne: true
                            },
 "rpc_share_document":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_document_id": string }; Returns: Json
+                           },
+"rpc_shop_allowance":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "rpc_start_trial":
 { Args: { "p_business_id": string,"p_client_operation_id": string }; Returns: Json
