@@ -12,7 +12,7 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - **Documents:** `DocumentCard.vue` lists the items and a Total; the PDF has an Item | Qty | Price | Amount table, a new page when rows reach the footer, and the footer on every page. A description that is only the item names is not repeated on the slip.
 - **Checks:** SQL 48 files, 1,048 tests, PASS (new `0048_sale_lines`, 31). Unit 55 files, 333 tests, PASS. Type-check and lint PASS. Browser (local, Chromium): `sale-lines` 5 new tests and `plus-tools` (stock test moved to lines) 16 of 16 after fixing one wrong figure in a new test; then sale-lines, add-sale, share-link, accessibility, easy-mode, provisional-receipt, slow-connection, pharmacy, offline 32 of 32. Sample PDFs (3 items; 30 items over two pages) checked by eye.
 - **Rollback:** the migration only adds; dropping `p_lines` means recreating the 12-argument function from `20261218000200` and removing the `'lines'` key from `document_payload`. Sales saved with lines keep their totals either way.
-- **Not deployed.** The migration is local only; push it (dry run, owner's go-ahead) before `main` is built from a commit that holds this work: the app sends `p_lines`, which the cloud function does not yet accept.
+- **Deployed 2026-12-14 (owner: "yes push and deploy"):** the migration was pushed after a dry run that listed only it, and read back on the cloud before `main` was pushed, because the app sends `p_lines`, which the old cloud function did not accept.
 
 ## 2026-12-14 — Download PDF no longer wraps on a phone
 
