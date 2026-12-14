@@ -37,14 +37,28 @@ export async function createSale(input: SaleInput): Promise<SaleOutcome> {
     if (error instanceof RangeError) throw new RpcError('AZ_INVALID_AMOUNT', error.message, error)
     throw error
   }
-  // A sale that names stock items or a prescription ref goes through the extended function. A plain sale
-  // without items is sent via rpc_create_sale exactly as before.
+  // A sale that names stock items, item lines or a prescription ref goes through the extended function.
+  // A plain sale is sent via rpc_create_sale exactly as before.
   const items = parsed.items ?? []
   const rx = parsed.prescriptionRef?.trim() || null
-  const rpc = items.length > 0 || rx ? 'rpc_create_sale_with_items' : 'rpc_create_sale'
-  if (items.length > 0 || rx) {
+  let lines: Record<string, unknown>[] = []
+  try {
+    lines = (parsed.lines ?? []).map((line) => ({
+      name: line.name,
+      quantity: line.quantity,
+      unit_price_minor: minorForRpc(line.unitPriceMinor),
+      ...(line.stockItemId ? { stock_item_id: line.stockItemId } : {}),
+    }))
+  } catch (error) {
+    if (error instanceof RangeError) throw new RpcError('AZ_INVALID_AMOUNT', error.message, error)
+    throw error
+  }
+  const extended = items.length > 0 || lines.length > 0 || rx !== null
+  const rpc = extended ? 'rpc_create_sale_with_items' : 'rpc_create_sale'
+  if (extended) {
     params.p_items = items
     if (rx) params.p_prescription_ref = rx
+    if (lines.length > 0) params.p_lines = lines
   }
   const keep = () =>
     saveForLater({

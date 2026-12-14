@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { linesTotal, MAX_LINE_NAME, MAX_LINES, MAX_QUANTITY } from '@/features/sales/lines'
 
 /**
  * Client-side mirrors of the rpc_* arguments. Amounts are bigint minor units (ADR-001).
@@ -31,6 +32,21 @@ export const SaleInput = z
       .optional(),
     /** Optional dispensary reference tag when the Pharmacy feature is on. */
     prescriptionRef: z.string().max(60).nullable().optional(),
+    /** What was sold, line by line (ADR-018). When present the lines add up to amountMinor. */
+    lines: z
+      .array(
+        z.object({
+          name: z.string().trim().min(1).max(MAX_LINE_NAME),
+          quantity: z.number().positive().max(MAX_QUANTITY),
+          unitPriceMinor: positiveMinor,
+          stockItemId: z.uuid().nullable().optional(),
+        }),
+      )
+      .max(MAX_LINES)
+      .optional(),
+  })
+  .refine((value) => !value.lines?.length || linesTotal(value.lines) === value.amountMinor, {
+    path: ['lines'],
   })
   .refine((value) => value.receivedMinor <= value.amountMinor, { path: ['receivedMinor'] })
   .refine((value) => value.receivedMinor === value.amountMinor || value.contactId !== null, {

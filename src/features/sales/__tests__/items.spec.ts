@@ -1,7 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createSale } from '@/features/sales/api'
 
-const sent = vi.hoisted(() => ({ calls: [] as { name: string; params: Record<string, unknown> }[] }))
+const sent = vi.hoisted(() => ({
+  calls: [] as { name: string; params: Record<string, unknown> }[],
+  kept: [] as { rpc: string; params: Record<string, unknown> }[],
+  offline: false,
+}))
+vi.mock('@/lib/offline/save', () => ({
+  browserIsOffline: () => sent.offline,
+  saveForLater: async (op: { id: string; payload: { rpc: string; params: Record<string, unknown> } }) => {
+    sent.kept.push(op.payload)
+    return { status: 'saved_on_device', clientOperationId: op.id }
+  },
+}))
 vi.mock('@/lib/supabase/rpc', async (original) => ({
   ...(await original<typeof import('@/lib/supabase/rpc')>()),
   callRpc: async (name: string, params: Record<string, unknown>) => {
@@ -27,6 +38,8 @@ const rice = '44444444-4444-4444-8444-444444444444'
 describe('a sale and the stock it takes', () => {
   beforeEach(() => {
     sent.calls = []
+    sent.kept = []
+    sent.offline = false
   })
 
   it('sends a sale without items exactly as before', async () => {
@@ -46,6 +59,41 @@ describe('a sale and the stock it takes', () => {
 
   it('refuses a quantity that is not above zero before anything is sent', async () => {
     await expect(createSale({ ...sale, items: [{ id: rice, quantity: 0 }] })).rejects.toThrow(/quantity|too small|expected/i)
+    expect(sent.calls).toHaveLength(0)
+  })
+
+  it('sends item lines with prices in one call, amounts as numbers', async () => {
+    await createSale({
+      ...sale,
+      amountMinor: 73000n,
+      receivedMinor: 73000n,
+      lines: [
+        { name: 'Rice 5 kg', quantity: 2, unitPriceMinor: 25000n, stockItemId: rice },
+        { name: 'Sugar', quantity: 1, unitPriceMinor: 23000n },
+      ],
+    })
+    expect(sent.calls).toHaveLength(1)
+    expect(sent.calls[0]?.name).toBe('rpc_create_sale_with_items')
+    expect(sent.calls[0]?.params.p_lines).toEqual([
+      { name: 'Rice 5 kg', quantity: 2, unit_price_minor: 25000, stock_item_id: rice },
+      { name: 'Sugar', quantity: 1, unit_price_minor: 23000 },
+    ])
+    expect(JSON.stringify(sent.calls[0]?.params)).toContain('"unit_price_minor":25000')
+  })
+
+  it('refuses lines that do not add up to the amount before anything is sent', async () => {
+    await expect(
+      createSale({ ...sale, lines: [{ name: 'Rice', quantity: 1, unitPriceMinor: 4000n }] }),
+    ).rejects.toThrow()
+    expect(sent.calls).toHaveLength(0)
+  })
+
+  it('keeps the lines in the saved copy when the phone is offline', async () => {
+    sent.offline = true
+    await createSale({ ...sale, lines: [{ name: 'Rice', quantity: 2, unitPriceMinor: 2500n }] })
+    expect(sent.kept).toHaveLength(1)
+    expect(sent.kept[0]?.rpc).toBe('rpc_create_sale_with_items')
+    expect(sent.kept[0]?.params.p_lines).toEqual([{ name: 'Rice', quantity: 2, unit_price_minor: 2500 }])
     expect(sent.calls).toHaveLength(0)
   })
 
