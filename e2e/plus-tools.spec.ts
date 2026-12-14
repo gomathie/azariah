@@ -151,14 +151,13 @@ test('get your money back: the list, where to pay, and the page the customer ope
 test('your name on your receipts: a logo and a colour appear on a receipt', async ({ page }) => {
   await signUpWithPlus(page, 'Zqe Brand Shop')
   await page.goto('/settings/business')
-  await page.getByTestId('shop-branding').getByRole('link').click()
   await page.getByTestId('branding-file').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: TINY_PNG })
   await expect(page.getByTestId('branding-preview').locator('img')).toBeVisible()
   // The owner taps the colour circle itself.
   await page.locator('label', { has: page.getByRole('radio', { name: 'Blue' }) }).click()
   await expect(page.getByRole('radio', { name: 'Blue' })).toBeChecked()
   await page.getByRole('switch', { name: /Hide/ }).click()
-  await page.getByRole('button', { name: 'Save' }).click()
+  await page.getByRole('button', { name: 'Save logo and colour' }).click()
   await expect(page.getByText('Saved. Your invoices and receipts now carry your look.')).toBeVisible()
   await noSeriousProblems(page)
 
@@ -401,7 +400,6 @@ test('every tool on a phone-size and a computer-size screen', async ({ page }, t
   for (const path of [
     'tools',
     'tools/collect',
-    'tools/branding',
     'tools/day',
     'tools/week',
     'tools/stock',

@@ -237,10 +237,10 @@ const router = createRouter({
           meta: { titleKey: 'tools.names.collect', feature: 'collect' },
         },
         {
+          // The logo and colour now live in Shop details; old links land there.
           path: 'tools/branding',
           name: 'tool-branding',
-          component: () => import('@/features/tools/BrandingView.vue'),
-          meta: { titleKey: 'tools.names.branding' },
+          redirect: { name: 'business-settings' },
         },
         {
           path: 'tools/day',

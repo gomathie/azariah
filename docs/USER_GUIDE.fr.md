@@ -123,8 +123,8 @@ Le bouton rond en haut à droite ouvre votre menu : votre boutique, une autre bo
 
 Les paramètres sont rangés par groupes :
 
-- **Votre boutique** : Détails de la boutique (nom, téléphone, moyens de paiement, et **Personnel** : qui peut utiliser la boutique), Comptes d'argent.
-- **Azaria Plus** : ce que vous avez maintenant, affiché seulement si votre boutique a Plus ou peut l'acheter. Une boutique créée à partir du 14 décembre 2026 commence avec la formule gratuite, qui garde votre logo et votre couleur sur les factures et les reçus (Détails de la boutique).
+- **Votre boutique** : Détails de la boutique (nom, téléphone, votre logo et votre couleur pour les factures et les reçus, moyens de paiement, et **Personnel** : qui peut utiliser la boutique), Comptes d'argent.
+- **Azaria Plus** : ce que vous avez maintenant. Avec la formule gratuite, il dit de parler à votre gestionnaire de compte Azaria pour qu'il active Plus, et liste en lignes courtes ce que fait Plus. La formule gratuite garde votre logo et votre couleur sur les factures et les reçus (Détails de la boutique).
 - **Ce téléphone** : la langue, et **Enregistré sur ce téléphone**, qui montre les entrées qui attendent d'être envoyées.
 - **Vous** : votre profil, et Se déconnecter.
 - **Aide** : les guides, Aide et À propos d'Azaria. **Confidentialité** s'ouvre en bas de la page À propos.
@@ -151,7 +151,7 @@ Chaque compte peut créer une boutique. Pour en créer une autre ou une succursa
 Ces outils viennent avec Azaria Plus. Dès que votre boutique a Plus, ils sont sur l'accueil, sur une ligne sous **Outils Plus** : touchez-en un pour l'ouvrir, ou **Tout voir** pour la liste. Rien à activer d'abord. **Pharmacie et péremption** est là pour une pharmacie ; une autre boutique le demande à l'équipe Azaria.
 
 - **Récupérez votre argent.** La liste des clients qui vous doivent, ceux à relancer aujourd'hui en premier. Touchez **Envoyer le rappel sur WhatsApp** : votre WhatsApp s'ouvre avec le message déjà écrit, et vous l'envoyez. Le message contient un lien privé où le client voit ce qu'il doit. Ajoutez votre numéro mobile money sous **Comment vos clients vous paient** pour que le rappel dise où payer. Pour un client sans numéro, le bouton devient **Copier le rappel**.
-- **Votre nom sur vos reçus.** Choisissez votre logo et une couleur parmi six. Vos factures, vos reçus et leurs PDF les portent. Vous pouvez aussi retirer la ligne Azaria en bas.
+- **Votre nom sur vos reçus.** Dans Détails de la boutique, sous le téléphone : choisissez votre logo et une couleur parmi six, puis touchez **Enregistrer le logo et la couleur**. Vos factures, vos reçus et leurs PDF les portent. C'est gratuit ; avec Plus, vous pouvez aussi retirer la ligne Azaria en bas.
 - **La journée de votre boutique.** À la fermeture, la personne présente compte l'argent et écrit le montant. Le propriétaire et le gérant voient la journée : ventes, argent reçu, dépenses, chaque comptage à côté de ce que le livre attendait, les écritures annulées, et qui a saisi quoi. **Envoyer cette journée sur WhatsApp** envoie le résumé.
 - **Votre semaine en mots.** Les sept derniers jours en quelques phrases simples, qu'Azaria peut lire à voix haute.
 - **Stock.** Ajoutez ce que vous vendez le plus et combien vous en avez. Touchez **Vendu**, **Arrivé** ou **Compter** pour le tenir à jour. Azaria signale un article qui s'épuise. Quand vous ajoutez une vente, vous pouvez ouvrir **Qu’avez-vous vendu ?** et toucher **+** à côté de chaque article : enregistrer la vente les retire de votre stock, et annuler la vente les remet. Cette étape est facultative ; une vente sans elle laisse le stock tel quel.

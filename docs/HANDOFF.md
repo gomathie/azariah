@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — Plus off for current shops; logo and colour on Shop details
+
+- **What (owner's words):** "with the exception of all companies we turned on plus for, turn it off for all current companies", and "under plus write short phrases what plus can do; before the phrases, speak to your manager to turn on Azaria Plus for you". Earlier the same day: "your name on receipts should be in the business settings page where you set the business name and number".
+- **Plus off:** migration `20261221000100_plus_off_for_old_shops.sql` deletes every `business_free_plus` row whose shop has no team Plus switch on. On the cloud on 2026-12-14 (read before the change): payments off for everyone, no paid Plus, 20 shops on the list; Trace365 and HiTrace Solutions have the team's switch on and keep Plus; Charcoal Business was already switched off; INA TRAVEL AND TOURS has payments on for itself, so it had no free Plus. The other 16 lose Plus. Nothing else is deleted; the list's two remaining rows only matter if the team clears those switches.
+- **Settings:** a shop without Plus that cannot buy it (`plusOffered` false) sees the Azaria Plus group (`group-plus-ask`) with "Speak to your Azaria account manager to turn on Azaria Plus for you." and ten lines (`settings.plusCan.*`). "Account manager", not "manager": inside a shop "Manager" is a staff role, so "your manager" would have sent staff to the wrong person. No link or button: there is nothing to buy while payments are off.
+- **Logo and colour:** the form moved from `/tools/branding` into Shop details (`ShopBranding.vue`), under the phone, with its own **Save logo and colour**; `/tools/branding` redirects to Shop details; `BrandingView.vue` is gone.
+- **Checks:** SQL 47 files, 1,017 tests, PASS. Unit 52 files, 317 tests, PASS. Type-check and lint PASS. Browser: onboarding, settings-and-reports, accessibility, plus-tools 45 of 45 over two runs.
+
 ## 2026-12-14 — New shops start on the free plan
 
 Owner's words: "when new accounts create their shops, they see all about basic plan. no need to show them Azaria Plus", and "by default let them upload their shop logo that will also be on their invoices and receipts in the free version".

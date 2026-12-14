@@ -375,7 +375,20 @@
     "savedNone": "Ne nyinaa akɔ",
     "exportHint": "Sotɔɔ yi mu nsɛm nyinaa bi a wode bɛsie",
     "plusByTeamOn": "Azaria kuo no asɔ",
-    "plusByTeamOff": "Azaria kuo no adum"
+    "plusByTeamOff": "Azaria kuo no adum",
+    "plusAsk": "Kasa kyerɛ wo Azaria akawunt mmoafoɔ na ɔmfa Azaria Plus nsi hɔ mma wo.",
+    "plusCan": {
+      "collect": "Fa WhatsApp kae adetɔfoɔ a wɔde wo ka",
+      "links": "Fa link a ɛyɛ kokoam mena invɔɛs ne risiiti",
+      "easy": "Ɛkwan a ɛyɛ mmerɛ: nsɛnkyerɛnne akɛseɛ ne mfonini",
+      "listen": "Azaria kenkan sika dodoɔ kyerɛ wo",
+      "day": "Wo dwam da ne wo nnawɔtwe wɔ nsɛm a ɛyɛ mmerɛ mu",
+      "stock": "Nneɛma a ɛtɔ so ba fam wɔ adetɔn biara mu",
+      "lender": "Akontaabu krataa ma wo sikakorabea anaa wo bosafoɔ",
+      "tax": "Mmoa ma towtua",
+      "paper": "Fa krataa mfonini yɛ adetɔn anaa ka",
+      "footer": "Yi “Wɔde azariabooks.com na ɛyɛeɛ” firi wo risiiti so"
+    }
   },
   "businessSettings": {
     "title": "Sotɔɔ no ho nsɛm",
@@ -1368,7 +1381,8 @@
       },
       "hideFooter": "Fa “Wɔde Azaria na ɛyɛeɛ” sie",
       "hideFooterHint": "Yi Azaria nsɛm no firi wo invɔɛs ne risiiti ase.",
-      "hideFooterPlus": "Azaria Plus na ɛyi Azaria nsɛm no firi invɔɛs ne risiiti ase."
+      "hideFooterPlus": "Azaria Plus na ɛyi Azaria nsɛm no firi invɔɛs ne risiiti ase.",
+      "save": "Kora ahyɛnsodeɛ ne ahosuo"
     },
     "day": {
       "countTitle": "Kan sika no",

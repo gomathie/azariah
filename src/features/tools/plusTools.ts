@@ -6,7 +6,7 @@ import { useBusinessStore } from '@/stores/business'
 /** Where each tool opens. */
 export const TOOL_ROUTES: Record<EarlyFeature, string> = {
   collect: 'tool-collect',
-  branding: 'tool-branding',
+  branding: 'business-settings',
   oversight: 'tool-day',
   weekly_summary: 'tool-week',
   stock: 'tool-stock',

@@ -123,8 +123,8 @@ The round button at the top right opens your menu: your shop, another shop if yo
 
 Settings is arranged in groups:
 
-- **Your shop**: Shop details (name, phone, ways customers pay, and **Staff**: who can use the shop), Money accounts.
-- **Azaria Plus**: what you have now, shown only when your shop has Plus or can buy it. A shop set up from 14 December 2026 starts on the free plan, which keeps your logo and colour on invoices and receipts (Shop details, **Your name on your receipts**).
+- **Your shop**: Shop details (name, phone, your logo and colour for invoices and receipts, ways customers pay, and **Staff**: who can use the shop), Money accounts.
+- **Azaria Plus**: what you have now. On the free plan it says to speak to your Azaria account manager to turn Plus on for you, and lists in short lines what Plus does. The free plan keeps your logo and colour on invoices and receipts (Shop details, **Your name on your receipts**).
 - **This phone**: the language, and **Saved on this phone**, which shows entries still waiting to be sent.
 - **You**: your profile, and Sign out.
 - **Help**: the guides, Help and About Azaria. **Privacy and data** opens from the bottom of About.
@@ -151,7 +151,7 @@ Each account can set up one shop. To set up another shop or a branch, your shop 
 These tools come with Azaria Plus. As soon as your shop has Plus they are on Home, in a row under **Plus tools**: tap one to open it, or **See all** for the list. Nothing to switch on first. **Pharmacy & expiry** is there for a pharmacy; another shop asks the Azaria team.
 
 - **Get your money back.** A list of who owes you, with the ones to remind today at the top. Tap **Send reminder on WhatsApp** and your own WhatsApp opens with the message written; you press send. The message carries a private link where the customer sees what they owe. Add your mobile money number under **How customers pay you** so the reminder says where to pay. A customer with no phone number gets **Copy the reminder** instead.
-- **Your name on your receipts.** Choose your logo and one of six colours. Your invoices, receipts and their PDFs carry them. You can also take "Made with azariabooks.com" off the bottom.
+- **Your name on your receipts.** In Shop details, under the phone: choose your logo and one of six colours, then tap **Save logo and colour**. Your invoices, receipts and their PDFs carry them. This is free; with Plus you can also take "Made with azariabooks.com" off the bottom.
 - **Your shop's day.** At closing, whoever is in the shop counts the money and types the amount. The owner and manager see the day: sales, money received, spending, each count beside what the book expected, entries that were undone, and who entered what. **Send this day on WhatsApp** sends the summary to yourself or a partner.
 - **Your week in words.** The last seven days in a few plain sentences, which Azaria can read aloud.
 - **Stock.** Add the things you sell most and how many you have. Tap **Sold**, **Arrived** or **Count** to keep it right. Azaria marks an item that is running low. When you add a sale, you can open **What was sold?** and tap **+** beside each item: saving the sale takes them off your stock, and undoing the sale puts them back. This step is optional; a sale without it leaves stock as it is.

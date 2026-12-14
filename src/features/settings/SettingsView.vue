@@ -28,6 +28,8 @@ const billing = useBillingStore()
 const sync = useSyncStore()
 const easy = useEasyMode()
 const { plusOffered } = usePlus()
+/** What Plus does, in short lines, for a shop that does not have it and cannot buy it yet. */
+const PLUS_CAN = ['collect', 'links', 'easy', 'listen', 'day', 'stock', 'lender', 'tax', 'paper', 'footer'] as const
 const features = useFeatures()
 onMounted(() => void features.ensure())
 const error = ref<string | null>(null)
@@ -116,8 +118,20 @@ const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
       </div>
     </section>
 
-    <!-- The free plan while payments are off has nothing to buy: no Plus group, no Plus switches. -->
-    <section v-if="plusOffered" data-testid="group-plus">
+    <!-- The free plan while payments are off has nothing to buy: who to ask, and what Plus does. -->
+    <section v-if="!plusOffered" data-testid="group-plus-ask">
+      <h2 :class="heading">{{ t('settings.groups.plus') }}</h2>
+      <div class="bg-white rounded-xl border border-slate-200 px-4 py-4 space-y-3">
+        <p class="font-medium text-slate-900">{{ t('settings.plusAsk') }}</p>
+        <ul class="space-y-2 text-sm text-slate-700">
+          <li v-for="key in PLUS_CAN" :key="key" class="flex gap-2">
+            <svg class="size-4 mt-0.5 shrink-0 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+            <span>{{ t(`settings.plusCan.${key}`) }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section v-else data-testid="group-plus">
       <h2 :class="heading">{{ t('settings.groups.plus') }}</h2>
       <div :class="group">
         <SettingsRow icon="flag" :title="t('settings.plus')" :value="plusState" :to="{ name: 'plus' }" />

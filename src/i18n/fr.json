@@ -375,7 +375,20 @@
     "savedNone": "Tout est envoyé",
     "exportHint": "Une copie de tout ce que contient cette boutique, à garder",
     "plusByTeamOn": "Activé par l’équipe Azaria",
-    "plusByTeamOff": "Désactivé par l’équipe Azaria"
+    "plusByTeamOff": "Désactivé par l’équipe Azaria",
+    "plusAsk": "Parlez à votre gestionnaire de compte Azaria pour qu'il active Azaria Plus pour vous.",
+    "plusCan": {
+      "collect": "Rappeler sur WhatsApp les clients qui vous doivent",
+      "links": "Envoyer factures et reçus par un lien privé",
+      "easy": "Le mode simple, avec de grands boutons et des images",
+      "listen": "Azaria vous lit les montants à voix haute",
+      "day": "La journée de votre boutique et votre semaine en mots simples",
+      "stock": "Un stock qui baisse à chaque vente",
+      "lender": "Un relevé pour votre banque ou votre prêteur",
+      "tax": "Une aide pour les impôts",
+      "paper": "Scanner un papier pour en faire une vente ou une dépense",
+      "footer": "Retirer « Fait avec azariabooks.com » de vos reçus"
+    }
   },
   "businessSettings": {
     "title": "Détails de la boutique",
@@ -1368,7 +1381,8 @@
       },
       "hideFooter": "Cacher « Fait avec Azaria »",
       "hideFooterHint": "Retire la ligne Azaria en bas de vos factures et reçus.",
-      "hideFooterPlus": "Azaria Plus retire la ligne Azaria en bas des factures et reçus."
+      "hideFooterPlus": "Azaria Plus retire la ligne Azaria en bas des factures et reçus.",
+      "save": "Enregistrer le logo et la couleur"
     },
     "day": {
       "countTitle": "Compter l’argent",

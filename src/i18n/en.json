@@ -375,7 +375,20 @@
     "savedNone": "Everything is sent",
     "exportHint": "A copy of everything in this shop, for you to keep",
     "plusByTeamOn": "On, from the Azaria team",
-    "plusByTeamOff": "Switched off by the Azaria team"
+    "plusByTeamOff": "Switched off by the Azaria team",
+    "plusAsk": "Speak to your Azaria account manager to turn on Azaria Plus for you.",
+    "plusCan": {
+      "collect": "Remind customers who owe you on WhatsApp",
+      "links": "Send invoices and receipts as a private link",
+      "easy": "Easy mode with big buttons and pictures",
+      "listen": "Azaria reads amounts aloud to you",
+      "day": "Your shop's day and your week in plain words",
+      "stock": "Stock that goes down with each sale",
+      "lender": "A statement for your bank or lender",
+      "tax": "A tax helper",
+      "paper": "Scan a paper into a sale or expense",
+      "footer": "Take “Made with azariabooks.com” off your receipts"
+    }
   },
   "businessSettings": {
     "title": "Shop details",
@@ -1368,7 +1381,8 @@
       },
       "hideFooter": "Hide “Made with Azaria”",
       "hideFooterHint": "Take the Azaria line off the bottom of your invoices and receipts.",
-      "hideFooterPlus": "Azaria Plus removes the Azaria line from the bottom of invoices and receipts."
+      "hideFooterPlus": "Azaria Plus removes the Azaria line from the bottom of invoices and receipts.",
+      "save": "Save logo and colour"
     },
     "day": {
       "countTitle": "Count the money",

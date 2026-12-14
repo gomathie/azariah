@@ -4,13 +4,15 @@ import { useI18n } from 'vue-i18n'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppSwitch from '@/components/ui/AppSwitch.vue'
-import PageHeader from '@/components/ui/PageHeader.vue'
 import { getBranding, saveBranding } from '@/features/tools/api'
 import { shrinkLogo } from '@/features/tools/logo'
 import { useToolData } from '@/features/tools/useToolData'
 import { useBillingStore } from '@/stores/billing'
 
-/** The shop's own logo and colour on invoices, receipts and customer statements (basic); hiding the Azaria line is Plus. */
+/**
+ * The shop's logo and colour on invoices, receipts and customer statements, in Shop details next to the
+ * name and phone (free, ADR-016). Hiding the Azaria line is Plus and shows only where Plus is offered.
+ */
 const { t } = useI18n()
 const billing = useBillingStore()
 const { data, error, loading, run, business } = useToolData(getBranding)
@@ -39,6 +41,7 @@ async function pick(event: Event) {
   const file = input.files?.[0]
   if (!file) return
   logoProblem.value = false
+  saved.value = false
   const small = await shrinkLogo(file)
   // Cleared afterwards, so the same picture can be picked again.
   input.value = ''
@@ -47,6 +50,7 @@ async function pick(event: Event) {
 }
 
 async function save() {
+  if (saving.value) return
   saving.value = true
   saved.value = false
   const ok = await run((id) => saveBranding(id, { logo: logo.value, colour: colour.value, hide_footer: hideFooter.value }))
@@ -56,19 +60,21 @@ async function save() {
 </script>
 
 <template>
-  <PageHeader :title="t('tools.names.branding')" back />
-  <section class="p-4 md:p-6 space-y-4 max-w-2xl mx-auto">
-    <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-    <AppAlert v-if="saved" kind="success">{{ t('tools.branding.saved') }}</AppAlert>
+  <section class="space-y-3 md:max-w-[40rem]" data-testid="shop-branding" aria-labelledby="shop-branding-title">
+    <div>
+      <h2 id="shop-branding-title" class="text-lg font-semibold text-slate-900">{{ t('tools.names.branding') }}</h2>
+      <p class="text-sm text-slate-600">{{ t('tools.about.branding') }}</p>
+    </div>
     <p v-if="loading && !data" class="text-slate-600">{{ t('app.loading') }}</p>
+    <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
 
-    <form v-if="data" class="space-y-4" @submit.prevent="save">
+    <form v-if="data" class="space-y-3" @submit.prevent="save">
       <!-- What a receipt's top will look like. -->
       <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white" data-testid="branding-preview">
-        <div class="h-2" :style="{ backgroundColor: colour ?? '#0f766e' }" aria-hidden="true" />
+        <div class="h-2" :style="{ backgroundColor: colour ?? COLOURS[0] }" aria-hidden="true" />
         <div class="p-4 flex items-center gap-3">
           <img v-if="logo" :src="logo" alt="" class="size-12 rounded-xl object-contain bg-white border border-slate-200" />
-          <div v-else class="size-12 rounded-xl text-white flex items-center justify-center font-extrabold" :style="{ backgroundColor: colour ?? '#0f766e' }" aria-hidden="true">
+          <div v-else class="size-12 rounded-xl text-white flex items-center justify-center font-extrabold" :style="{ backgroundColor: colour ?? COLOURS[0] }" aria-hidden="true">
             {{ (business.current?.name ?? '').slice(0, 2).toUpperCase() }}
           </div>
           <div class="min-w-0">
@@ -86,7 +92,7 @@ async function save() {
             <input type="file" accept="image/png,image/jpeg" class="sr-only" data-testid="branding-file" @change="pick" />
             {{ logo ? t('tools.branding.changeLogo') : t('tools.branding.chooseLogo') }}
           </label>
-          <AppButton v-if="logo" variant="ghost" @click="logo = null">{{ t('tools.branding.removeLogo') }}</AppButton>
+          <AppButton v-if="logo" variant="ghost" @click="logo = null; saved = false">{{ t('tools.branding.removeLogo') }}</AppButton>
         </div>
         <p v-if="logoProblem" class="text-sm text-rose-800" role="alert">{{ t('tools.branding.logoProblem') }}</p>
       </div>
@@ -96,7 +102,7 @@ async function save() {
         <p class="font-semibold text-slate-900" aria-hidden="true">{{ t('tools.branding.colour') }}</p>
         <div class="grid grid-cols-6 gap-2 max-w-sm">
           <label v-for="(c, i) in COLOURS" :key="c" class="relative aspect-square w-full max-w-12 rounded-full cursor-pointer focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-brand-600" :style="{ backgroundColor: c }">
-            <input v-model="colour" type="radio" name="colour" :value="c" class="sr-only" :aria-label="t(`tools.branding.colours.c${i}`)" />
+            <input v-model="colour" type="radio" name="colour" :value="c" class="sr-only" :aria-label="t(`tools.branding.colours.c${i}`)" @change="saved = false" />
             <span v-if="(colour ?? COLOURS[0]) === c" class="absolute inset-0 flex items-center justify-center text-white text-xl font-bold" aria-hidden="true">✓</span>
           </label>
         </div>
@@ -114,11 +120,12 @@ async function save() {
           :label="t('tools.branding.hideFooter')"
           :state-text="billing.hasPlus && hideFooter ? t('payMethods.on') : t('payMethods.off')"
           :disabled="!billing.hasPlus"
-          @toggle="hideFooter = $event"
+          @toggle="hideFooter = $event; saved = false"
         />
       </div>
 
-      <AppButton type="submit" block size="lg" :loading="saving">{{ t('app.save') }}</AppButton>
+      <AppAlert v-if="saved" kind="success">{{ t('tools.branding.saved') }}</AppAlert>
+      <AppButton type="submit" :loading="saving">{{ t('tools.branding.save') }}</AppButton>
     </form>
   </section>
 </template>

@@ -7,6 +7,7 @@ import AppSwitch from '@/components/ui/AppSwitch.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import SettingsRow from '@/components/ui/SettingsRow.vue'
+import ShopBranding from '@/features/settings/ShopBranding.vue'
 import {
   getBusinessPhone,
   getPaymentMethods,
@@ -214,6 +215,9 @@ async function toggle(method: PaymentMethod, next: boolean) {
       </AppButton>
     </form>
 
+    <!-- The logo and colour sit with the name and phone: all three go on every invoice and receipt. -->
+    <ShopBranding v-if="canChange" />
+
     <div class="space-y-3">
       <h2 class="text-lg font-semibold text-slate-900">{{ t('payMethods.title') }}</h2>
       <p class="text-sm text-slate-600">{{ t('payMethods.intro') }}</p>
@@ -240,13 +244,6 @@ async function toggle(method: PaymentMethod, next: boolean) {
       </ul>
       <p v-if="!canChange" class="text-sm text-slate-600">{{ t('payMethods.ownerOnly') }}</p>
     </div>
-
-    <section v-if="canChange" class="space-y-2" data-testid="shop-branding">
-      <h2 class="text-lg font-semibold text-slate-900">{{ t('tools.names.branding') }}</h2>
-      <div :class="rows">
-        <SettingsRow icon="sale" :title="t('tools.names.branding')" :hint="t('tools.about.branding')" :to="{ name: 'tool-branding' }" />
-      </div>
-    </section>
 
     <section class="space-y-2" data-testid="shop-people">
       <h2 class="text-lg font-semibold text-slate-900">{{ t('settings.members') }}</h2>
