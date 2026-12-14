@@ -7,7 +7,7 @@ Amounts are minor units (`bigint`). GHS uses 2, so 100.00 is stored as 10000. A 
 | Table | What a row is |
 |---|---|
 | `profiles` | One row per signed-in user |
-| `businesses` | Name, kind (`business_type`: retail, food, services, salon, other), country, time zone, currency, minor unit. The kind is set at set-up; an admin with `edit_shops` can change it later through `rpc_admin_set_business_type`. |
+| `businesses` | Name, kind (`business_type`: retail, food, services, salon, pharmacy, events, other; the kind sets only the starting categories, and pharmacy also the Pharmacy tool), country, time zone, currency, minor unit. The kind is set at set-up; an admin with `edit_shops` can change it later through `rpc_admin_set_business_type`. |
 | `business_memberships` | Who can open a business, and as which role |
 | `business_preferences` | Extra settings for one business |
 | `money_accounts` | Cash, Mobile Money, bank, or other |

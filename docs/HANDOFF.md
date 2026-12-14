@@ -3,6 +3,15 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — Events as a kind of shop
+
+- Owner shared a DJ's receipt and a photographer's invoice and asked for a kind of shop for such businesses; asked whether it should change only the label and starting categories or also the invoice (event details, due date, deposit), the owner answered "label and categories only for the events kind".
+- Migration `20261226000100_events_business_type.sql`: kind `events` ("Events / DJ / photo and video"); a new events shop gets money-in categories Bookings, Show, Event covering, Equipment hire, Prints and albums (Show and Event covering added at the owner's word); spending Equipment and repairs, Crew and helpers; stock Event supplies. `create_business_core` and `rpc_admin_set_business_type` are patched from their current text (the migration stops if the text has changed), so nothing else in them moves; set-up stays idempotent. Existing shops are unchanged. Invoices and receipts are the same as for any shop.
+- **Why no "Deposits" category:** deposits paid ahead already have their own path (ADR-014, "Keep ... as a deposit"); a sale category with that name would put a deposit in sales.
+- Screens: the kind lists in set-up, Shop details, the Admin console (list, panel, change kind) and the account-manager page. Twi label is an unreviewed translation.
+- Changed tests: `0044_set_business_type_pharmacy` looked for the exact old list of kinds; it now checks that pharmacy is in it. `e2e/admin-console.spec.ts` checked the shop's kind in a table row, which a phone does not have (the phone shows a list), so it failed on the phone profile before this change too; it now reads either.
+- Checks: SQL 52 files, 1,129 tests, PASS (new `0052_events_business_type`, 10). Unit 59 files, 354 tests, PASS. Type-check PASS; lint 0 errors. Browser: onboarding (new events test) and the admin console shop test, 14 of 14 on computer and phone.
+
 ## 2026-12-14 — Discounts on a sale (Premium)
 
 - Owner's request: "now build discounts"; answers: one discount on the whole sale, money or percent, with or without items, one line in Reports; then "yes approved, build it should be under premuim". Design: `docs/superpowers/specs/2026-12-14-discounts-design.md`; ADR-018 amended.

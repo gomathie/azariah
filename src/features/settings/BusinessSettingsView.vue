@@ -84,7 +84,7 @@ function displayName(type: 'region' | 'currency', code: string): string {
     return code
   }
 }
-const kindKnown = ['retail', 'food', 'services', 'salon', 'pharmacy', 'other']
+const kindKnown = ['retail', 'food', 'services', 'salon', 'pharmacy', 'events', 'other']
 const facts = computed(() => {
   const b = business.current
   if (!b) return []

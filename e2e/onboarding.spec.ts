@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { PASSWORD, signUpAndCreateBusiness } from './helpers'
+import { PASSWORD, signUpAndCreateBusiness, uniqueEmail } from './helpers'
 
 test.describe('onboarding', () => {
   test('visitor is sent to the welcome screen', async ({ page }) => {
@@ -67,4 +67,29 @@ test('a new shop is on the free plan: Settings says who turns Plus on, with noth
   // The old address of the logo page still lands on Shop details.
   await page.goto('/tools/branding')
   await expect(page).toHaveURL(/\/settings\/business$/)
+})
+
+test('an events shop (DJ, photo and video) starts with its own categories and shows its kind', async ({ page }) => {
+  await page.goto('/signup')
+  await page.getByLabel('Email').fill(uniqueEmail('events'))
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD)
+  await page.getByRole('button', { name: 'Create account' }).click()
+  await expect(page).toHaveURL(/\/onboarding/, { timeout: 30_000 })
+
+  await page.getByLabel('Business name').fill('DJ Kofi Sounds')
+  await page.getByLabel('What do you do?').selectOption({ label: 'Events / DJ / photo and video' })
+  await page.getByRole('button', { name: 'Create business' }).click()
+  await expect(page).toHaveURL(/\/$/, { timeout: 30_000 })
+  // A new account is reminded to confirm its email; put it off if it shows (as in helpers.ts).
+  await page.getByRole('dialog').getByRole('button', { name: 'Later', exact: true }).click({ timeout: 8000 }).catch(() => {})
+
+  await page.goto('/add/sale')
+  await page.getByRole('button', { name: 'More options' }).click()
+  const category = page.getByLabel('Category')
+  for (const name of ['Bookings', 'Show', 'Event covering', 'Equipment hire', 'Prints and albums']) {
+    await expect(category.locator('option', { hasText: name })).toBeAttached()
+  }
+
+  await page.goto('/settings/business')
+  await expect(page.getByText('Events / DJ / photo and video')).toBeVisible()
 })

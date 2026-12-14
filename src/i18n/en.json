@@ -104,6 +104,7 @@
       "services": "Services / artisan",
       "salon": "Salon / barber / beauty",
       "pharmacy": "Pharmacy / chemist",
+      "events": "Events / DJ / photo and video",
       "other": "Other"
     },
     "country": "Country",

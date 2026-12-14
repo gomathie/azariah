@@ -49,7 +49,7 @@ const toldBy = ref(remembered ?? '')
 const toldByEdited = ref(false)
 
 const typeOptions = computed(() =>
-  (['retail', 'food', 'services', 'salon', 'pharmacy', 'other'] as const).map((v) => ({
+  (['retail', 'food', 'services', 'salon', 'pharmacy', 'events', 'other'] as const).map((v) => ({
     value: v,
     label: t(`onboarding.types.${v}`),
   })),
