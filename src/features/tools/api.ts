@@ -192,6 +192,15 @@ export const saveStockItem = (businessId: string, itemId: string | null, name: s
     p_quantity: quantity,
   })
 
+/** The selling price of one item, in minor units; null clears it. The sale form fills it in when the item is picked. */
+export const setStockPrice = (businessId: string, itemId: string, priceMinor: bigint | null) =>
+  callRpc<{ id: string; price_minor: number | null }>('rpc_set_stock_price', {
+    p_client_operation_id: op(),
+    p_business_id: businessId,
+    p_item_id: itemId,
+    p_price_minor: priceMinor === null ? null : minorForRpc(priceMinor),
+  })
+
 export const moveStock = (businessId: string, itemId: string, kind: 'in' | 'sold' | 'count', quantity: number) =>
   callRpc<{ id: string; quantity: number }>('rpc_stock_move', {
     p_client_operation_id: op(),

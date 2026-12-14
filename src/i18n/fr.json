@@ -1469,7 +1469,13 @@
       },
       "remove": "Retirer cet article",
       "removeYes": "Oui, le retirer",
-      "note": "Une vente qui dit ce qui a été vendu le retire d’ici. Annuler cette vente le remet."
+      "note": "Une vente qui dit ce qui a été vendu le retire d’ici. Annuler cette vente le remet.",
+      "priceIs": "Vendu {price} l’unité",
+      "noPrice": "Pas encore de prix de vente",
+      "setPrice": "Fixer le prix de vente",
+      "changePrice": "Changer le prix de vente",
+      "price": "Prix de vente d’une unité ({currency})",
+      "priceHint": "Rempli quand vous choisissez cet article dans une vente. Laissez vide pour l’effacer."
     },
     "statement": {
       "intro": "Un relevé de votre activité tiré de votre livre Azaria. Créez un lien et envoyez-le à une banque ou à un prêteur.",

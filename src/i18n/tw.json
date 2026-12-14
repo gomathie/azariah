@@ -1469,7 +1469,13 @@
       },
       "remove": "Yi adeɛ yi firi hɔ",
       "removeYes": "Aane, yi firi hɔ",
-      "note": "Adetɔn a ɛkyerɛ deɛ wɔtɔneeɛ no yi firi ha. Sɛ wotwa adetɔn no mu a, ɛsan ba."
+      "note": "Adetɔn a ɛkyerɛ deɛ wɔtɔneeɛ no yi firi ha. Sɛ wotwa adetɔn no mu a, ɛsan ba.",
+      "priceIs": "Ɛtɔn {price} biara",
+      "noPrice": "Tɔn boɔ nni hɔ da",
+      "setPrice": "Hyɛ tɔn boɔ",
+      "changePrice": "Sesa tɔn boɔ",
+      "price": "Baako tɔn boɔ ({currency})",
+      "priceHint": "Ɛbɛba ho bere a woyi saa adeɛ yi wɔ adetɔn mu. Gyaw no hunu na woayi afi hɔ."
     },
     "statement": {
       "intro": "Wo adwuma ho krataa a ɛfiri wo Azaria nwoma mu. Yɛ link na fa mena sikakorabea anaa bosea mafoɔ.",

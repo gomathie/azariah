@@ -6,7 +6,9 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import PageHeader from '@/components/ui/PageHeader.vue'
-import { moveStock, removeStockItem, saveStockItem, stockList, type StockItem } from '@/features/tools/api'
+import { moveStock, removeStockItem, saveStockItem, setStockPrice, stockList, type StockItem } from '@/features/tools/api'
+import { useBusinessStore } from '@/stores/business'
+import { formatMoney, parseMoney, toMajorString } from '@/utils/money'
 import { useFeatures } from '@/features/tools/features'
 import { dayName, useToolData } from '@/features/tools/useToolData'
 
@@ -31,6 +33,36 @@ const saving = ref(false)
 const open = ref<{ id: string; kind: 'in' | 'sold' | 'count' } | null>(null)
 const amount = ref('')
 const removing = ref<string | null>(null)
+/** The item whose selling price is being set. */
+const pricing = ref<string | null>(null)
+const priceText = ref('')
+const business = useBusinessStore()
+const currency = () => business.current?.currency_code ?? 'GHS'
+const minorUnit = () => business.current?.minor_unit ?? 2
+const money = (minor: number) => formatMoney(BigInt(minor), currency(), locale.value)
+
+function startPrice(item: StockItem) {
+  pricing.value = item.id
+  priceText.value = item.price_minor ? toMajorString(BigInt(item.price_minor), minorUnit()) : ''
+  open.value = null
+  removing.value = null
+}
+
+async function savePrice(item: StockItem) {
+  if (saving.value) return
+  const blank = priceText.value.trim() === ''
+  const price = blank ? null : parseMoney(priceText.value, minorUnit())
+  if (!blank && (price === null || price <= 0n)) {
+    error.value = t('errors.AZ_INVALID_AMOUNT')
+    return
+  }
+  saving.value = true
+  const ok = await run((id) => setStockPrice(id, item.id, price))
+  saving.value = false
+  if (!ok) return
+  pricing.value = null
+  await load()
+}
 
 const number = (value: number) => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 2 }).format(value)
 /** A typed amount as a number, or null when it is not a number from 0 to a million. */
@@ -127,6 +159,9 @@ async function remove(item: StockItem) {
                 {{ item.name }}
                 <span v-if="item.generic_name" class="text-sm font-normal text-slate-600">· {{ item.generic_name }}</span>
               </p>
+              <p class="text-sm text-slate-700" data-testid="stock-price">
+                {{ item.price_minor ? t('tools.stock.priceIs', { price: money(item.price_minor) }) : t('tools.stock.noPrice') }}
+              </p>
               <p v-if="item.low" class="text-sm font-medium text-amber-900">{{ t('tools.stock.low') }}</p>
               <p v-if="item.next_expiry" class="text-xs text-slate-600">{{ t('tools.pharmacy.nextExpiry', { date: dayName(item.next_expiry, locale) }) }}</p>
               <p v-if="item.sold_30d > 0" class="text-sm text-slate-600">{{ t('tools.stock.sold30', { n: number(item.sold_30d) }) }}</p>
@@ -151,7 +186,18 @@ async function remove(item: StockItem) {
             </div>
           </form>
 
-          <div v-if="manages && open?.id !== item.id">
+          <form v-if="pricing === item.id" class="space-y-3" data-testid="stock-price-form" @submit.prevent="savePrice(item)">
+            <AppInput v-model="priceText" :label="t('tools.stock.price', { currency: currency() })" inputmode="decimal" :maxlength="16" :hint="t('tools.stock.priceHint')" />
+            <div class="flex gap-2">
+              <AppButton type="submit" :loading="saving">{{ t('app.save') }}</AppButton>
+              <AppButton variant="ghost" @click="pricing = null">{{ t('app.cancel') }}</AppButton>
+            </div>
+          </form>
+
+          <div v-if="manages && open?.id !== item.id && pricing !== item.id" class="flex flex-wrap gap-x-5">
+            <button type="button" class="text-sm underline text-brand-800 min-h-11" data-testid="stock-set-price" @click="startPrice(item)">
+              {{ item.price_minor ? t('tools.stock.changePrice') : t('tools.stock.setPrice') }}
+            </button>
             <button v-if="removing !== item.id" type="button" class="text-sm underline text-slate-600 min-h-11" @click="removing = item.id">
               {{ t('tools.stock.remove') }}
             </button>
