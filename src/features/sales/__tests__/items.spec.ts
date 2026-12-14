@@ -84,7 +84,7 @@ describe('a sale and the stock it takes', () => {
   it('refuses lines that do not add up to the amount before anything is sent', async () => {
     await expect(
       createSale({ ...sale, lines: [{ name: 'Rice', quantity: 1, unitPriceMinor: 4000n }] }),
-    ).rejects.toThrow()
+    ).rejects.toThrow(/lines/)
     expect(sent.calls).toHaveLength(0)
   })
 

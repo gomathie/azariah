@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { signUpAndCreateBusiness, signUpWithPlus } from './helpers'
+import { signUpWithPlus } from './helpers'
 
 const DB_CONTAINER = 'supabase_db_azaria'
 
