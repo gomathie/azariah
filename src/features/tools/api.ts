@@ -175,6 +175,8 @@ export interface StockItem {
   sold_30d: number
   low: boolean
   next_expiry?: string | null
+  /** Selling price of one, in minor units; the sale form fills it in when the item is picked. */
+  price_minor?: number | null
 }
 
 export const stockList = (businessId: string) =>

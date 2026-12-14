@@ -147,6 +147,19 @@
       "less": "Un de moins : {name}",
       "more": "Un de plus : {name}",
       "noMatch": "Aucun article de ce nom."
+    },
+    "lines": {
+      "title": "Articles",
+      "add": "Ajouter des articles (facultatif)",
+      "addAnother": "Ajouter un autre article",
+      "name": "Article {n}",
+      "quantity": "Combien",
+      "price": "Prix unitaire",
+      "remove": "Retirer",
+      "pickStock": "Choisir dans le stock",
+      "worked": "Montant, d’après les articles",
+      "thisItem": "cet article",
+      "incomplete": "Donnez à chaque article un nom, une quantité et un prix, ou retirez-le."
     }
   },
   "expense": {
@@ -573,7 +586,8 @@
     "AZ_NAME_TAKEN": "Vous avez déjà un article avec ce nom.",
     "AZ_NOT_ENOUGH_STOCK": "Il ne vous en reste pas autant. Comptez d’abord l’article.",
     "AZ_ACCOUNT_ON_TEAM": "Ce compte fait partie de l’équipe Azaria. Retirez-le d’abord de l’équipe.",
-    "AZ_ACCOUNT_HAS_RECORDS": "Ce compte ne peut pas être supprimé : il possède une boutique, a des écritures dans le cahier d’une boutique, ou est gestionnaire de comptes. Suspendez plutôt la boutique."
+    "AZ_ACCOUNT_HAS_RECORDS": "Ce compte ne peut pas être supprimé : il possède une boutique, a des écritures dans le cahier d’une boutique, ou est gestionnaire de comptes. Suspendez plutôt la boutique.",
+    "AZ_LINES_TOTAL": "Les articles ne correspondent pas au montant. Vérifiez-les et réessayez."
   },
   "add": {
     "everyday": "Tous les jours",

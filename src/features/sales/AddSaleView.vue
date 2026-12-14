@@ -14,6 +14,8 @@ import NumberPad from '@/components/ui/NumberPad.vue'
 import PictureChoices from '@/components/ui/PictureChoices.vue'
 import type { IconName } from '@/components/ui/AppIcon.vue'
 import SaleItems, { type SoldItem } from '@/features/sales/SaleItems.vue'
+import SaleLines from '@/features/sales/SaleLines.vue'
+import { lineIsComplete, linesTotal, type SaleLine } from '@/features/sales/lines'
 import SavedSheet from '@/features/sales/SavedSheet.vue'
 import { canUndo, type UndoTarget } from '@/features/sales/undo'
 import { useEasyMode } from '@/features/easy/easyMode'
@@ -56,8 +58,14 @@ const categoryId = ref('')
 const description = ref('')
 const note = ref('')
 const prescriptionRef = ref('')
-/** Stock items this sale takes off the shelf (shown only to a shop with the Stock tool). */
+/** Stock items this sale takes off the shelf: easy mode only, for a shop with the Stock tool. */
 const soldItems = ref<SoldItem[]>([])
+/** What was sold, line by line, on the full form. While there is a line the amount is their total. */
+const saleLines = ref<SaleLine[]>([])
+watch(saleLines, (now, before) => {
+  if (now.length > 0) amount.value = linesTotal(now)
+  else if (before.length > 0) amount.value = null
+})
 const when = ref(nowLocalInput())
 const showMore = ref(false)
 const error = ref<string | null>(null)
@@ -117,6 +125,7 @@ function startAgain() {
   partPaid.value = false
   contactId.value = null
   soldItems.value = []
+  saleLines.value = []
   prescriptionRef.value = ''
   payWith.value = catalog.accounts[0]?.id ?? ''
   when.value = nowLocalInput()
@@ -160,7 +169,11 @@ async function submit() {
   if (loading.value) return
   error.value = null
   const current = business.current
-  if (!current || amount.value === null || receivedMinor.value === null) {
+  if (saleLines.value.length > 0 && !saleLines.value.every(lineIsComplete)) {
+    error.value = t('sale.lines.incomplete')
+    return
+  }
+  if (!current || amount.value === null || amount.value <= 0n || receivedMinor.value === null) {
     error.value = t('errors.invalid_amount')
     return
   }
@@ -208,6 +221,7 @@ async function submit() {
       description: description.value.trim() || soldItems.value.map((i) => `${i.quantity} × ${i.name}`).join(', ').slice(0, 240) || null,
       note: note.value.trim() || null,
       items: soldItems.value.map((i) => ({ id: i.id, quantity: i.quantity })),
+      lines: saleLines.value.length > 0 ? saleLines.value : undefined,
       prescriptionRef: prescriptionRef.value.trim() || null,
     })
     const offline = isSavedOnDevice(result)
@@ -323,7 +337,8 @@ function nowLocalInput(): string {
 
   <form v-else class="p-4 space-y-5 max-w-lg" @submit.prevent="submit">
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
-    <MoneyInput v-model="amount" :label="t('sale.amount')" :currency="currency" :minor-unit="minorUnit" />
+    <MoneyInput v-if="saleLines.length === 0" v-model="amount" :label="t('sale.amount')" :currency="currency" :minor-unit="minorUnit" />
+    <SaleLines v-model="saleLines" :business-id="business.current?.id" :currency="currency" :minor-unit="minorUnit" />
     <ChoiceButtons v-model="payWith" :legend="t('sale.paidHow')" name="pay-with" :options="payOptions" />
     <label v-if="payWith !== 'later'" class="flex items-center gap-3 min-h-12">
       <input v-model="partPaid" type="checkbox" class="size-5" />
@@ -340,7 +355,6 @@ function nowLocalInput(): string {
       {{ t('sale.onCredit') }}: {{ formatMoney(credit, currency, locale) }}
     </p>
     <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
-    <SaleItems v-model="soldItems" :business-id="business.current?.id" />
     <AppInput
       v-if="features.has('pharmacy')"
       v-model="prescriptionRef"

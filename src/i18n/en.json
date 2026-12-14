@@ -147,6 +147,19 @@
       "less": "One less {name}",
       "more": "One more {name}",
       "noMatch": "No item with that name."
+    },
+    "lines": {
+      "title": "Items",
+      "add": "Add items (optional)",
+      "addAnother": "Add another item",
+      "name": "Item {n}",
+      "quantity": "How many",
+      "price": "Price each",
+      "remove": "Remove",
+      "pickStock": "Pick from stock",
+      "worked": "Amount, from the items",
+      "thisItem": "this item",
+      "incomplete": "Give each item a name, how many and a price, or remove it."
     }
   },
   "expense": {
@@ -573,7 +586,8 @@
     "AZ_NAME_TAKEN": "You already have an item with this name.",
     "AZ_NOT_ENOUGH_STOCK": "You do not have that many left. Count the item first.",
     "AZ_ACCOUNT_ON_TEAM": "This account is on the Azaria team. Take it off the team first.",
-    "AZ_ACCOUNT_HAS_RECORDS": "This account cannot be deleted: it owns a shop, has entries in a shop’s book, or is an account manager. Suspend the shop instead."
+    "AZ_ACCOUNT_HAS_RECORDS": "This account cannot be deleted: it owns a shop, has entries in a shop’s book, or is an account manager. Suspend the shop instead.",
+    "AZ_LINES_TOTAL": "The items do not add up to the amount. Please check them and try again."
   },
   "add": {
     "everyday": "Every day",

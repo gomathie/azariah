@@ -14,6 +14,8 @@ import { getDaybook, type DaybookRow } from '@/features/daybook/api'
 import { dropProvisionalReceipt, keepProvisionalReceipt } from '@/features/documents/provisional'
 import { useAuthStore } from '@/stores/auth'
 import { createSale } from '@/features/sales/api'
+import SaleLines from '@/features/sales/SaleLines.vue'
+import { lineIsComplete, linesTotal, type SaleLine } from '@/features/sales/lines'
 import { isSavedOnDevice } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
@@ -37,6 +39,12 @@ const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const loading = ref(false)
 const transactionId = ref<string | null>(null)
+/** What was sold, line by line (ADR-018). While there is a line the amount is their total. */
+const saleLines = ref<SaleLine[]>([])
+watch(saleLines, (now, before) => {
+  if (now.length > 0) amount.value = linesTotal(now)
+  else if (before.length > 0) amount.value = null
+})
 
 // Load the provisional receipt page while the network is still here, so it can open offline.
 onMounted(() => {
@@ -81,6 +89,10 @@ async function submitNow() {
   if (loading.value) return
   error.value = null
   notice.value = null
+  if (saleLines.value.length > 0 && !saleLines.value.every(lineIsComplete)) {
+    error.value = t('sale.lines.incomplete')
+    return
+  }
   const current = business.current
   if (!current || amount.value === null || amount.value <= 0n) {
     error.value = t('errors.invalid_amount')
@@ -113,7 +125,7 @@ async function submitNow() {
         userId: auth.user?.id ?? '',
         businessName: current.name,
         contactName: catalog.contacts.find((c) => c.id === contactId.value)?.name ?? null,
-        description: description.value.trim() || null,
+        description: description.value.trim() || saleLines.value.map((l) => l.name).join(', ').slice(0, 240) || null,
         totalMinor: Number(amount.value),
         currencyCode: current.currency_code,
         businessDate: when.value.slice(0, 10),
@@ -132,6 +144,7 @@ async function submitNow() {
           categoryId: null,
           description: description.value.trim() || null,
           note: null,
+          lines: saleLines.value.length > 0 ? saleLines.value : undefined,
         })
       } catch (e) {
         await dropProvisionalReceipt(saleId)
@@ -198,7 +211,8 @@ function nowLocalInput(): string {
 
     <form v-if="source === 'now'" class="space-y-4" @submit.prevent="submitNow">
       <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
-      <MoneyInput v-model="amount" :label="t('collection.amount')" :currency="currency" :minor-unit="minorUnit" />
+      <MoneyInput v-if="saleLines.length === 0" v-model="amount" :label="t('collection.amount')" :currency="currency" :minor-unit="minorUnit" />
+      <SaleLines v-model="saleLines" :business-id="business.current?.id" :currency="currency" :minor-unit="minorUnit" />
       <AppSelect
         v-model="accountId"
         :label="t('sale.account')"

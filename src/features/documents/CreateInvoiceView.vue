@@ -11,6 +11,8 @@ import MoneyInput from '@/components/ui/MoneyInput.vue'
 import CustomerPicker from '@/features/customers/CustomerPicker.vue'
 import { issueDocument } from '@/features/documents/api'
 import { createSale } from '@/features/sales/api'
+import SaleLines from '@/features/sales/SaleLines.vue'
+import { lineIsComplete, linesTotal, type SaleLine } from '@/features/sales/lines'
 import { isSavedOnDevice } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
@@ -33,6 +35,12 @@ const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const loading = ref(false)
 const transactionId = ref<string | null>(null)
+/** What was sold, line by line (ADR-018). While there is a line the amount is their total. */
+const saleLines = ref<SaleLine[]>([])
+watch(saleLines, (now, before) => {
+  if (now.length > 0) amount.value = linesTotal(now)
+  else if (before.length > 0) amount.value = null
+})
 
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
@@ -67,8 +75,12 @@ async function submit() {
   if (loading.value) return
   error.value = null
   notice.value = null
+  if (saleLines.value.length > 0 && !saleLines.value.every(lineIsComplete)) {
+    error.value = t('sale.lines.incomplete')
+    return
+  }
   const current = business.current
-  if (!current || amount.value === null || receivedMinor.value === null) {
+  if (!current || amount.value === null || amount.value <= 0n || receivedMinor.value === null) {
     error.value = t('errors.invalid_amount')
     return
   }
@@ -109,6 +121,7 @@ async function submit() {
         categoryId: null,
         description: description.value.trim() || null,
         note: null,
+        lines: saleLines.value.length > 0 ? saleLines.value : undefined,
       })
       if (isSavedOnDevice(result)) {
         notice.value = t('documents.savedOffline')
@@ -137,7 +150,8 @@ function nowLocalInput(): string {
   <form class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto" @submit.prevent="submit">
     <p class="text-sm text-slate-700">{{ t('documents.invoiceIntro') }}</p>
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
-    <MoneyInput v-model="amount" :label="t('sale.amount')" :currency="currency" :minor-unit="minorUnit" />
+    <MoneyInput v-if="saleLines.length === 0" v-model="amount" :label="t('sale.amount')" :currency="currency" :minor-unit="minorUnit" />
+    <SaleLines v-model="saleLines" :business-id="business.current?.id" :currency="currency" :minor-unit="minorUnit" />
     <fieldset class="space-y-2">
       <legend class="text-sm font-medium text-slate-700">{{ t('sale.received') }}</legend>
       <label class="flex items-center gap-2 min-h-12">
