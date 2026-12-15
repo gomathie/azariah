@@ -1669,6 +1669,9 @@ isOneToOne: true
 "rpc_collect_list":
 { Args: { "p_business_id": string }; Returns: Json
                            },
+"rpc_correct_sale":
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_discount_minor"?: number,"p_discount_percent"?: number,"p_lines"?: Json,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_prescription_ref"?: string,"p_reason": string,"p_received_minor": number,"p_transaction_id": string }; Returns: Json
+                           },
 "rpc_create_attachment":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_mime_type": string,"p_size_bytes": number,"p_transaction_id"?: string }; Returns: Json
                            },
@@ -1713,6 +1716,9 @@ isOneToOne: true
                            },
 "rpc_get_pay_details":
 { Args: { "p_business_id": string }; Returns: Json
+                           },
+"rpc_get_sale_for_change":
+{ Args: { "p_business_id": string,"p_transaction_id": string }; Returns: Json
                            },
 "rpc_invite_member":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_email": string,"p_role": string }; Returns: Json
@@ -1884,6 +1890,9 @@ isOneToOne: true
                            },
 "rpc_write_off_expired":
 { Args: { "p_batch_id": string,"p_business_id": string,"p_client_operation_id": string }; Returns: Json
+                           },
+"sale_paid_later":
+{ Args: { "p_transaction_id": string }; Returns: number
                            },
 "shop_has_plus":
 { Args: { "p_business_id": string }; Returns: boolean

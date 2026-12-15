@@ -174,6 +174,7 @@ These tools come with Azaria Premium. As soon as your shop has Premium they are 
 These are free for everyone.
 
 - **Undo.** Straight after a sale is saved, an owner or an admin sees **Undo**. Tap it and the sale is taken back: nothing is deleted, the daybook shows the entry as reversed. A sale still waiting on the phone is simply removed. Staff do not see Undo.
+- **Change a sale.** An owner or a manager can fix a saved sale: open it in the daybook and tap **Change this sale**. The sale form opens with everything it had (items, amount, how it was paid, customer, date); change what is wrong and tap **Save changes**. The old sale shows as reversed with the reason "Changed" and the corrected one is saved in its place, in one step; stock and what the customer owes follow. An invoice or receipt made for the old sale is cancelled, so make a new one if the customer needs it. If a payment or a deposit was put against the sale, undo that payment first. Changing a sale needs a connection.
 - **Short tour.** A new shop is offered four screens that show how to record a sale, record spending, see who owes you, and listen. Open it again from Settings, under **Help**.
 
 ## If someone told you about Azaria

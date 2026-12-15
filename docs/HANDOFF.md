@@ -3,6 +3,17 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-14 — Changing a saved sale
+
+- Owner's request: "now build editing lines after saving"; choice "Any change, total too"; design approved: `docs/superpowers/specs/2026-12-14-change-sale-design.md`. ADR-018 amended.
+- Migration `20261227000100_change_sale.sql`: `rpc_get_sale_for_change` (any member; lines, discount, what was paid and into which account, the description only when it was typed, `blocked`), `rpc_correct_sale` (owner or manager), helper `sale_paid_later` (closed). The change calls `rpc_reverse_transaction` and `rpc_create_sale_with_items` inside one transaction with operation ids `md5(op || ':undo')` and `md5(op || ':sale')`, and records the whole answer under the screen's id.
+- **Why one function and not undo-then-save from the screen:** two calls could leave the sale undone if the second failed or the person left; one transaction gives both or neither.
+- **Why a later payment blocks it:** undoing a sale closes its debt; a payment already applied to that debt would be left pointing at a closed debt, and the customer's money would no longer count anywhere. The person undoes the payment first (the message says so).
+- **Why it is never queued offline:** the change must see the sale as the database has it now (paid since? already changed on another phone?).
+- Screen: **Change this sale** on a posted sale's page (owner, manager); `AddSaleView` with `?change=<id>` opens the full form filled in (never easy mode), waits for the sale before showing the item list, keeps one operation id per open form, hides the paper scan, and opens the daybook on the corrected sale.
+- Checks: SQL 53 files, 1,157 tests, PASS (new `0053_change_sale`, 28). Unit 60 files, 360 tests, PASS. Type-check PASS; lint 0 errors. Browser: new `e2e/change-sale.spec.ts` 2 of 2 (computer and phone; a double tap changes once; accessibility checked); add-sale, sale-lines, discounts, easy-lines, easy-mode, daybook, deposits, share-link, offline 60 of 60.
+- Deployed on 2026-12-15 at the owner's request: the migration was pushed after a dry run that listed only it; a second dry run reports the cloud up to date; read-back found both functions open only to signed-in people (not visitors) and the helper closed.
+
 ## 2026-12-14 — Item lines in easy mode
 
 - Owner's request: "now build lines in easy mode"; choice "Stock, plus Other item"; design approved ("yes approved, build it"): `docs/superpowers/specs/2026-12-14-easy-mode-lines-design.md`. ADR-018 amended.

@@ -80,3 +80,68 @@ export async function createSale(input: SaleInput): Promise<SaleOutcome> {
     throw error
   }
 }
+
+/** A saved sale as the change form needs it (rpc_get_sale_for_change), and whether it may be changed. */
+export interface SaleForChange {
+  transaction_id: string
+  occurred_at: string
+  amount_minor: number
+  received_minor: number
+  money_account_id: string | null
+  contact_id: string | null
+  category_id: string | null
+  description: string | null
+  note: string | null
+  prescription_ref: string | null
+  lines: { name: string; quantity: number; unit_price_minor: number; stock_item_id: string | null }[]
+  discount: { subtotal_minor: number; discount_minor: number; percent: number | null } | null
+  /** Why it may not be changed: not a sale, already undone, or a later payment or deposit applied to it. */
+  blocked: null | 'not_sale' | 'reversed' | 'has_payments'
+}
+
+export function getSaleForChange(businessId: string, transactionId: string) {
+  return callRpc<SaleForChange>('rpc_get_sale_for_change', { p_business_id: businessId, p_transaction_id: transactionId })
+}
+
+export interface CorrectionResult extends SaleResult {
+  replaces_transaction_id: string
+  reversal_transaction_id: string
+}
+
+/**
+ * Replaces a saved sale with a corrected one, in one step (design 2026-12-14-change-sale-design.md). Owner or
+ * manager; needs a connection (it is never queued). A retry with the same operation id changes nothing.
+ */
+export async function correctSale(transactionId: string, reason: string, input: SaleInput): Promise<CorrectionResult> {
+  const parsed = SaleInput.parse(input)
+  let params: Record<string, unknown>
+  try {
+    params = {
+      p_client_operation_id: parsed.clientOperationId,
+      p_business_id: parsed.businessId,
+      p_transaction_id: transactionId,
+      p_reason: reason,
+      p_occurred_at: parsed.occurredAt,
+      p_amount_minor: minorForRpc(parsed.amountMinor),
+      p_received_minor: minorForRpc(parsed.receivedMinor),
+      p_money_account_id: parsed.moneyAccountId,
+      p_contact_id: parsed.contactId,
+      p_category_id: parsed.categoryId,
+      p_description: parsed.description,
+      p_note: parsed.note,
+      p_lines: (parsed.lines ?? []).map((line) => ({
+        name: line.name,
+        quantity: line.quantity,
+        unit_price_minor: minorForRpc(line.unitPriceMinor),
+        ...(line.stockItemId ? { stock_item_id: line.stockItemId } : {}),
+      })),
+      p_prescription_ref: parsed.prescriptionRef?.trim() || null,
+      p_discount_minor: parsed.discount ? minorForRpc(parsed.discount.minor) : null,
+      p_discount_percent: parsed.discount?.percent ?? null,
+    }
+  } catch (error) {
+    if (error instanceof RangeError) throw new RpcError('AZ_INVALID_AMOUNT', error.message, error)
+    throw error
+  }
+  return callRpc<CorrectionResult>('rpc_correct_sale', params)
+}

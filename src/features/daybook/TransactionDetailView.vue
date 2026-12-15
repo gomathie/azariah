@@ -150,6 +150,14 @@ async function reverse() {
           >{{ t('documents.makeReceipt') }}</AppButton
         >
       </div>
+      <!-- Owner or manager: fix a saved sale in one step (design 2026-12-14-change-sale-design.md). -->
+      <RouterLink
+        v-if="canReverse && row.kind === 'sale'"
+        :to="{ name: 'add-sale', query: { change: row.id } }"
+        class="btn btn-secondary w-full md:w-auto"
+        data-testid="change-sale"
+        >{{ t('sale.change.open') }}</RouterLink
+      >
       <form v-if="canReverse" class="space-y-3 md:max-w-[40rem]" @submit.prevent="reverse">
         <AppInput v-model="reason" :label="t('daybook.reverseReason')" />
         <AppButton type="submit" variant="danger" :loading="loading">{{ t('daybook.reverse') }}</AppButton>

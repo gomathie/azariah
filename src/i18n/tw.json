@@ -177,6 +177,14 @@
       "invalid": "Kyerɛw deɛ wote so no, anaa yi fi hɔ.",
       "tooBig": "Deɛ wote so no nsɛ sɛ ɛso sene adetɔn no sika.",
       "percentInvalid": "Kyerɛw ɔha biara mu dodoɔ a ɛfiri 0.01 kɔsi 99.99."
+    },
+    "change": {
+      "open": "Sesa adetɔn yi",
+      "title": "Sesa adetɔn",
+      "save": "Kora nsesae no",
+      "reason": "Wɔsesaa no",
+      "needConnection": "Wohia intanɛt na woasesa adetɔn. San bɔ mmɔden bere a intanɛt wɔ hɔ.",
+      "done": "Wɔasesa adetɔn no."
     }
   },
   "expense": {
@@ -623,7 +631,8 @@
     "AZ_ACCOUNT_ON_TEAM": "Akawnt yi wɔ Azaria kuo no mu. Yi no fi kuo no mu kan.",
     "AZ_ACCOUNT_HAS_RECORDS": "Wɔntumi nyi akawnt yi mfi hɔ: ɛwɔ sotɔɔ, ɛwɔ nsɛm wɔ sotɔɔ bi nwoma mu, anaa ɛyɛ akawnt sohwɛfo. Gyina sotɔɔ no mmom.",
     "AZ_LINES_TOTAL": "Nneɛma no ne sika dodoɔ no nhyia. Hwɛ bio na san bɔ mmɔden.",
-    "AZ_DISCOUNT": "Deɛ wote so no ne adetɔn no nhyia. Hwɛ bio na kora."
+    "AZ_DISCOUNT": "Deɛ wote so no ne adetɔn no nhyia. Hwɛ bio na kora.",
+    "AZ_SALE_HAS_PAYMENTS": "Wɔde sika anaa deposit aka adetɔn yi ho. Twa saa sika no mu kan, na afei sesa adetɔn no."
   },
   "add": {
     "everyday": "Da biara",

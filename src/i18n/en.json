@@ -177,6 +177,14 @@
       "invalid": "Type the discount, or remove it.",
       "tooBig": "The discount must be less than the sale amount.",
       "percentInvalid": "Type a percent from 0.01 to 99.99."
+    },
+    "change": {
+      "open": "Change this sale",
+      "title": "Change sale",
+      "save": "Save changes",
+      "reason": "Changed",
+      "needConnection": "Changing a sale needs a connection. Try again when you are online.",
+      "done": "Sale changed."
     }
   },
   "expense": {
@@ -623,7 +631,8 @@
     "AZ_ACCOUNT_ON_TEAM": "This account is on the Azaria team. Take it off the team first.",
     "AZ_ACCOUNT_HAS_RECORDS": "This account cannot be deleted: it owns a shop, has entries in a shop’s book, or is an account manager. Suspend the shop instead.",
     "AZ_LINES_TOTAL": "The items do not add up to the amount. Please check them and try again.",
-    "AZ_DISCOUNT": "The discount does not match the sale. Check it and save again."
+    "AZ_DISCOUNT": "The discount does not match the sale. Check it and save again.",
+    "AZ_SALE_HAS_PAYMENTS": "A payment or a deposit was put against this sale. Undo that payment first, then change the sale."
   },
   "add": {
     "everyday": "Every day",

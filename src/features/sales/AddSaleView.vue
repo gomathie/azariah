@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
@@ -24,7 +24,7 @@ import { canUndo, type UndoTarget } from '@/features/sales/undo'
 import { useEasyMode } from '@/features/easy/easyMode'
 import { moneyForSpeech } from '@/utils/moneySpeech'
 import CustomerPicker from '@/features/customers/CustomerPicker.vue'
-import { createSale } from '@/features/sales/api'
+import { correctSale, createSale, getSaleForChange } from '@/features/sales/api'
 import { isSavedOnDevice, browserIsOffline } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
@@ -37,6 +37,18 @@ import type { ShrunkPaper } from '@/features/tools/paperImage'
 
 const { t, locale } = useI18n()
 const router = useRouter()
+/**
+ * `?change=<sale id>`: the owner or a manager fixes a saved sale (design 2026-12-14-change-sale-design.md). The full
+ * form opens filled in, and Save replaces the old sale with the corrected one in one step.
+ */
+const route = useRoute()
+const changeId = typeof route.query.change === 'string' ? route.query.change : null
+/** False until the sale to change has been read; the item list must start from its lines. */
+const changeReady = ref(changeId === null)
+/** Why this sale cannot be changed, said plainly; nothing to fill in then. */
+const changeBlocked = ref<string | null>(null)
+/** One open change form keeps one operation id, so a retry cannot change the sale twice (rule 10). */
+const changeOpId = crypto.randomUUID()
 const business = useBusinessStore()
 const catalog = useCatalogStore()
 const features = useFeatures()
@@ -89,7 +101,7 @@ const loading = ref(false)
 // Easy mode (Azaria Plus): the same sale, entered with a number pad and pictures. It fills the
 // same fields and saves through the same function as the full form.
 const easy = useEasyMode()
-const simple = ref(easy.active.value)
+const simple = ref(easy.active.value && changeId === null)
 const amountText = ref('')
 const receivedText = ref('')
 /** Which figure the number pad is typing into. */
@@ -173,6 +185,57 @@ watch(
   { immediate: true },
 )
 
+async function loadChange(businessId: string, transactionId: string) {
+  try {
+    const sale = await getSaleForChange(businessId, transactionId)
+    if (sale.blocked) {
+      changeBlocked.value =
+        sale.blocked === 'has_payments' ? t('errors.AZ_SALE_HAS_PAYMENTS') : sale.blocked === 'reversed' ? t('errors.AZ_ALREADY_REVERSED') : t('errors.generic')
+      return
+    }
+    const toPayBefore = BigInt(sale.amount_minor)
+    const paidBefore = BigInt(sale.received_minor)
+    saleLines.value = sale.lines.map((l) => ({
+      name: l.name,
+      quantity: Number(l.quantity),
+      unitPriceMinor: BigInt(l.unit_price_minor),
+      ...(l.stock_item_id ? { stockItemId: l.stock_item_id } : {}),
+    }))
+    amount.value = sale.lines.length > 0 ? amount.value : sale.discount ? BigInt(sale.discount.subtotal_minor) : toPayBefore
+    discount.value = sale.discount
+      ? sale.discount.percent !== null
+        ? { kind: 'percent', amountMinor: null, percentText: String(Number(sale.discount.percent)) }
+        : { kind: 'amount', amountMinor: BigInt(sale.discount.discount_minor), percentText: '' }
+      : null
+    if (paidBefore === 0n || !sale.money_account_id) {
+      payWith.value = 'later'
+      partPaid.value = false
+    } else {
+      payWith.value = sale.money_account_id
+      partPaid.value = paidBefore < toPayBefore
+      received.value = partPaid.value ? paidBefore : null
+    }
+    contactId.value = sale.contact_id
+    categoryId.value = sale.category_id ?? ''
+    description.value = sale.description ?? ''
+    note.value = sale.note ?? ''
+    prescriptionRef.value = sale.prescription_ref ?? ''
+    when.value = localInput(new Date(sale.occurred_at))
+    showMore.value = !!(sale.category_id || sale.description || sale.note)
+    changeReady.value = true
+  } catch (e) {
+    changeBlocked.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
+  }
+}
+
+watch(
+  () => business.current?.id,
+  (id) => {
+    if (id && changeId && !changeReady.value && !changeBlocked.value) void loadChange(id, changeId)
+  },
+  { immediate: true },
+)
+
 watch(
   () => catalog.accounts,
   (accounts) => {
@@ -229,7 +292,7 @@ async function submit() {
       error.value = t('tools.paper.needConnection')
       return
     }
-    const result = await createSale({
+    const input = {
       clientOperationId: crypto.randomUUID(),
       businessId: current.id,
       occurredAt: new Date(when.value).toISOString(),
@@ -243,7 +306,22 @@ async function submit() {
       lines: saleLines.value.length > 0 ? saleLines.value : undefined,
       prescriptionRef: prescriptionRef.value.trim() || null,
       discount: discountForSale(amount.value, discount.value),
-    })
+    }
+    if (changeId) {
+      // Changing a sale is never queued: it must see the sale as the database has it now.
+      if (browserIsOffline()) {
+        error.value = t('sale.change.needConnection')
+        return
+      }
+      const fixed = await correctSale(changeId, t('sale.change.reason'), { ...input, clientOperationId: changeOpId })
+      try {
+        await router.push({ name: 'daybook', query: { saved: 'sale', tx: fixed.transaction_id } })
+      } catch {
+        notice.value = t('sale.change.done')
+      }
+      return
+    }
+    const result = await createSale(input)
     const offline = isSavedOnDevice(result)
     if (paper.value && !offline) {
       try {
@@ -276,17 +354,25 @@ async function submit() {
 }
 
 function nowLocalInput(): string {
-  const date = new Date()
+  return localInput(new Date())
+}
+
+function localInput(date: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
 </script>
 
 <template>
-  <PageHeader :title="t('sale.add')" back />
+  <PageHeader :title="changeId ? t('sale.change.title') : t('sale.add')" back />
+
+  <section v-if="changeId && (!changeReady || changeBlocked)" class="p-4 max-w-lg" data-testid="change-sale-wait">
+    <AppAlert v-if="changeBlocked" kind="warning">{{ changeBlocked }}</AppAlert>
+    <p v-else class="text-slate-600">{{ t('app.loading') }}</p>
+  </section>
 
   <!-- Easy mode: number pad and pictures. No keyboard is needed for a sale paid in full. -->
-  <form v-if="simple" class="p-4 space-y-5 max-w-lg mx-auto" data-testid="easy-sale" @submit.prevent="submit">
+  <form v-else-if="simple" class="p-4 space-y-5 max-w-lg mx-auto" data-testid="easy-sale" @submit.prevent="submit">
     <!-- Each figure is a button that says where the pad types; its speaker sits beside it, not inside. -->
     <div class="grid gap-2" :class="mode === 'part' ? 'grid-cols-2' : 'grid-cols-1'">
       <div class="relative">
@@ -406,14 +492,14 @@ function nowLocalInput(): string {
       />
       <AppInput v-model="note" :label="t('sale.note')" />
     </template>
-    <PaperAttach v-if="features.has('paper')" v-model="paper" />
+    <PaperAttach v-if="features.has('paper') && !changeId" v-model="paper" />
     <!-- Save stays in reach of the thumb, just above the bottom bar, however long the form gets. -->
     <div
       class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
     >
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-      <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
-      <button v-if="easy.active.value" type="button" class="w-full text-sm text-brand-800 underline min-h-11" @click="simple = true">
+      <AppButton type="submit" block size="lg" :loading="loading" data-testid="sale-save">{{ changeId ? t('sale.change.save') : t('app.save') }}</AppButton>
+      <button v-if="easy.active.value && !changeId" type="button" class="w-full text-sm text-brand-800 underline min-h-11" @click="simple = true">
         {{ t('easy.simpleForm') }}
       </button>
     </div>
