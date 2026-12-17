@@ -200,7 +200,20 @@
     "description": "Pour quoi ?",
     "when": "Date et heure",
     "saved": "Dépense enregistrée",
-    "savedOffline": "Dépense enregistrée sur cet appareil. Elle sera synchronisée en ligne."
+    "savedOffline": "Dépense enregistrée sur cet appareil. Elle sera synchronisée en ligne.",
+    "stockCheck": "J'ai acheté du stock à revendre",
+    "whatForHint": "Quelques mots, par exemple : Transport au marché",
+    "whatForNeeded": "Écrivez quelques mots sur ce que c'était.",
+    "recent": "Déjà utilisé",
+    "lines": {
+      "title": "Ce que vous avez acheté",
+      "add": "Lister ce que vous avez acheté",
+      "cost": "Coût {price}"
+    },
+    "double": {
+      "question": "Vous avez enregistré le même montant pour la même chose à {time}. L'enregistrer encore ?",
+      "again": "Enregistrer encore"
+    }
   },
   "collection": {
     "record": "Enregistrer un paiement",

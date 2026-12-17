@@ -47,8 +47,11 @@ The part not paid is added to what that customer owes.
 
 1. Tap **+** at the bottom of the screen, then **Money out**.
 2. Enter the amount.
-3. Tap **Expense** for running costs such as rent, transport and airtime, or **Bought stock** for goods you bought to sell. Then tap a category and the account you paid from.
-4. Tap **Save**. **More options** lets you say what it was for, change the date or add a note.
+3. Write **What was it for?** in a few words, such as "Transport to market". Words you used before are shown under the box: tap one to use it again, with the category and account you chose last time. In easy mode this is not needed.
+4. Everyday costs such as rent, transport and airtime are chosen already. If you bought goods to sell, tick **I bought stock to sell**. Then check the **Category** and the account you paid from.
+5. Tap **Save**. **More options** lets you change the date or add a note. If you saved the same amount for the same thing in the last hour, Azaria asks before saving it again.
+
+**List what you bought.** Tap **List what you bought** to write each thing, how many and the price of one; the amount becomes their total. If your shop has the Stock tool and you ticked **I bought stock to sell**, tap **Pick from stock**: the items go onto your shelf when you save, and the price of one is kept as what the item cost, ready for next time. Undoing that spending takes them back off. A pharmacy still adds medicines through **Receive**, because they need a batch and an expiry date.
 
 ## Bank and cheque
 

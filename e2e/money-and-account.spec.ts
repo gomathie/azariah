@@ -61,6 +61,7 @@ test('Save tapped before the accounts have arrived waits for them: owner money, 
 
   await page.goto('/add/expense')
   await page.getByLabel('Amount paid').fill('50')
+  await page.getByLabel('What was it for?').fill('Transport')
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByText('Expense recorded')).toBeVisible()
 

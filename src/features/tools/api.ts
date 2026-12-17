@@ -177,6 +177,8 @@ export interface StockItem {
   next_expiry?: string | null
   /** Selling price of one, in minor units; the sale form fills it in when the item is picked. */
   price_minor?: number | null
+  /** Buying price of one: what the last stock purchase paid. Fills in the spending form. */
+  cost_minor?: number | null
 }
 
 export const stockList = (businessId: string) =>

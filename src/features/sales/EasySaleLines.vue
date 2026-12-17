@@ -15,11 +15,19 @@ import { addOtherLine, addStockLine, countOf, stepLine } from '@/features/sales/
 import { linesTotal, MAX_LINE_NAME, MAX_LINES, type SaleLine } from '@/features/sales/lines'
 import { formatMoney, parseMoney } from '@/utils/money'
 
-const props = defineProps<{
-  businessId: string | null | undefined
-  currency: string
-  minorUnit: number
-}>()
+const props = withDefaults(
+  defineProps<{
+    businessId: string | null | undefined
+    currency: string
+    minorUnit: number
+    /** "buy" on the easy spending form: the buying price fills in and there is no shelf limit. */
+    mode?: 'sale' | 'buy'
+    /** Whether stock items are listed; the spending form lists them only for a stock purchase. */
+    pickStock?: boolean
+  }>(),
+  { mode: 'sale', pickStock: true },
+)
+const buying = computed(() => props.mode === 'buy')
 const lines = defineModel<SaleLine[]>({ default: () => [] })
 const { t, locale } = useI18n()
 const features = useFeatures()
@@ -53,20 +61,30 @@ watch(
 const money = (minor: bigint) => formatMoney(minor, props.currency, locale.value)
 const number = (value: number) => new Intl.NumberFormat(locale.value, { maximumFractionDigits: 2 }).format(value)
 const onShelf = (item: StockItem) => Math.max(0, Math.floor(item.quantity))
-const priceOf = (item: StockItem) => (item.price_minor ? BigInt(item.price_minor) : null)
+/** How many may go on this list: what is on the shelf for a sale, no limit for a purchase. */
+const limit = (item: StockItem) => (buying.value ? null : onShelf(item))
+const priceOf = (item: StockItem) => {
+  const minor = buying.value ? item.cost_minor : item.price_minor
+  return minor ? BigInt(minor) : null
+}
+// A pharmacy takes stock in through Receive (batches and expiry dates), never through spending.
+const pickable = computed(() =>
+  props.pickStock && !(buying.value && features.has('pharmacy')) ? stock.value : [],
+)
+const title = computed(() => (buying.value ? t('expense.lines.title') : t('sale.items.title')))
 /** The price on this sale if the item is on it (a price given for this sale only), else the item's own. */
 const shownPrice = (item: StockItem) => lines.value.find((l) => l.stockItemId === item.id)?.unitPriceMinor ?? priceOf(item)
 const shown = computed(() => {
   const text = find.value.trim().toLowerCase()
   return text
-    ? stock.value.filter((i) => i.name.toLowerCase().includes(text) || (i.generic_name?.toLowerCase().includes(text) ?? false))
-    : stock.value
+    ? pickable.value.filter((i) => i.name.toLowerCase().includes(text) || (i.generic_name?.toLowerCase().includes(text) ?? false))
+    : pickable.value
 })
 /** Lines not tied to a stock item on this list: other items, and lines typed on the full form. */
 const otherLines = computed(() =>
   lines.value
     .map((line, index) => ({ line, index }))
-    .filter(({ line }) => !line.stockItemId || !stock.value.some((s) => s.id === line.stockItemId)),
+    .filter(({ line }) => !line.stockItemId || !pickable.value.some((s) => s.id === line.stockItemId)),
 )
 const total = computed(() => linesTotal(lines.value))
 const summary = computed(() => lines.value.map((l) => `${number(l.quantity)} × ${l.name}`).join(', '))
@@ -76,7 +94,7 @@ function more(item: StockItem) {
   const price = priceOf(item)
   const already = lines.value.find((l) => l.stockItemId === item.id)
   if (already || price) {
-    lines.value = addStockLine(lines.value, item, already?.unitPriceMinor ?? price ?? 0n, onShelf(item))
+    lines.value = addStockLine(lines.value, item, already?.unitPriceMinor ?? price ?? 0n, limit(item))
     return
   }
   void ask({ kind: 'price', item })
@@ -111,7 +129,7 @@ function addAsked() {
   if (!what || !canAdd.value || price === null) return
   lines.value =
     what.kind === 'price'
-      ? addStockLine(lines.value, what.item, price, onShelf(what.item))
+      ? addStockLine(lines.value, what.item, price, limit(what.item))
       : addOtherLine(lines.value, otherName.value, price)
   asking.value = null
 }
@@ -122,7 +140,7 @@ function onKey(event: KeyboardEvent) {
 
 <template>
   <fieldset class="rounded-xl border border-slate-200 bg-white" data-testid="easy-lines">
-    <legend class="sr-only">{{ t('sale.items.title') }}</legend>
+    <legend class="sr-only">{{ title }}</legend>
     <button
       type="button"
       class="w-full min-h-12 px-4 py-3 flex items-center justify-between gap-3 text-left"
@@ -131,7 +149,7 @@ function onKey(event: KeyboardEvent) {
       @click="open = !open"
     >
       <span class="min-w-0">
-        <span class="block font-medium text-slate-900">{{ t('sale.items.title') }}</span>
+        <span class="block font-medium text-slate-900">{{ title }}</span>
         <span v-if="summary" class="block text-sm text-slate-700 break-words" data-testid="easy-lines-summary">{{ summary }}</span>
         <span v-else class="block text-sm text-slate-600">{{ t('easy.lines.hint') }}</span>
       </span>
@@ -139,15 +157,15 @@ function onKey(event: KeyboardEvent) {
     </button>
 
     <div v-if="open" class="border-t border-slate-200 px-4 py-3 space-y-3">
-      <AppInput v-if="stock.length > 8" v-model="find" :label="t('sale.items.find')" inputmode="search" :maxlength="80" />
+      <AppInput v-if="pickable.length > 8" v-model="find" :label="t('sale.items.find')" inputmode="search" :maxlength="80" />
       <ul class="divide-y divide-slate-200">
         <li v-for="item in shown" :key="item.id" class="py-2 flex items-center justify-between gap-3" data-testid="easy-line-stock">
           <span class="min-w-0">
             <span class="block text-slate-900 break-words">{{ item.name }}</span>
-            <span class="block text-sm" :class="onShelf(item) === 0 ? 'text-amber-900' : 'text-slate-600'">
+            <span class="block text-sm" :class="!buying && onShelf(item) === 0 ? 'text-amber-900' : 'text-slate-600'">
               {{ shownPrice(item) !== null ? money(shownPrice(item)!) : t('easy.lines.noPrice') }}
               ·
-              {{ onShelf(item) === 0 ? t('sale.items.noneLeft') : t('sale.items.left', { n: number(onShelf(item)) }) }}
+              {{ !buying && onShelf(item) === 0 ? t('sale.items.noneLeft') : t('sale.items.left', { n: number(onShelf(item)) }) }}
             </span>
           </span>
           <span class="shrink-0 flex items-center gap-1">
@@ -167,7 +185,7 @@ function onKey(event: KeyboardEvent) {
             <button
               type="button"
               class="size-11 rounded-full border border-brand-700 bg-white text-2xl leading-none text-brand-800 disabled:opacity-40"
-              :disabled="countOf(lines, item.id) >= onShelf(item) || (countOf(lines, item.id) === 0 && full)"
+              :disabled="(limit(item) !== null && countOf(lines, item.id) >= limit(item)!) || (countOf(lines, item.id) === 0 && full)"
               :aria-label="t('sale.items.more', { name: item.name })"
               data-testid="easy-line-more"
               @click="more(item)"
@@ -177,7 +195,7 @@ function onKey(event: KeyboardEvent) {
           </span>
         </li>
       </ul>
-      <p v-if="stock.length > 0 && shown.length === 0" class="text-sm text-slate-600">{{ t('sale.items.noMatch') }}</p>
+      <p v-if="pickable.length > 0 && shown.length === 0" class="text-sm text-slate-600">{{ t('sale.items.noMatch') }}</p>
 
       <ul v-if="otherLines.length > 0" class="divide-y divide-slate-200 border-t border-slate-200">
         <li v-for="{ line, index } in otherLines" :key="index" class="py-2 flex items-center justify-between gap-3" data-testid="easy-line-other">

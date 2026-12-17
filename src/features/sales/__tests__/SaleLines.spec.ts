@@ -130,4 +130,67 @@ describe('item lines on a sale', () => {
     expect((wrapper.vm as unknown as { lines: SaleLine[] }).lines[0]?.quantity).toBe(2)
     wrapper.unmount()
   })
+
+  it('on a stock purchase fills in the buying price and allows more than is on the shelf', async () => {
+    answers.value = {
+      rpc_my_features: ['stock'],
+      rpc_stock_list: {
+        items: [{ id: 'milo', name: 'Milo tin', low_at: 0, quantity: 0, sold_30d: 0, low: false, price_minor: 2500, cost_minor: 2000 }],
+        low_count: 0,
+      },
+    }
+    const lines = ref<SaleLine[]>([])
+    const wrapper = mount(SaleLines, {
+      props: { businessId: 'shop-1', currency: 'GHS', minorUnit: 2, mode: 'buy', modelValue: lines.value, 'onUpdate:modelValue': (v: SaleLine[]) => (lines.value = v) },
+      global: { plugins: [i18n] },
+    })
+    await flushPromises()
+    await wrapper.find('[data-testid="sale-lines-pick"]').trigger('click')
+    const item = wrapper.find('[data-testid="sale-lines-stock-item"]')
+    expect(item.attributes('disabled')).toBeUndefined()
+    await item.trigger('click')
+    expect(lines.value[0]).toMatchObject({ name: 'Milo tin', unitPriceMinor: 2000n, stockItemId: 'milo' })
+    const more = wrapper.findAll('[data-testid="sale-line"] button').find((b) => b.text() === '+')!
+    for (let i = 0; i < 12; i++) await more.trigger('click')
+    expect(lines.value[0]?.quantity).toBe(13)
+    wrapper.unmount()
+  })
+
+  it('offers no stock picking on day-to-day spending, and drops the links when switched to it', async () => {
+    answers.value = {
+      rpc_my_features: ['stock'],
+      rpc_stock_list: {
+        items: [{ id: 'milo', name: 'Milo tin', low_at: 0, quantity: 5, sold_30d: 0, low: false, cost_minor: 2000 }],
+        low_count: 0,
+      },
+    }
+    const lines = ref<SaleLine[]>([])
+    const wrapper = mount(SaleLines, {
+      props: { businessId: 'shop-1', currency: 'GHS', minorUnit: 2, mode: 'buy', pickStock: true, modelValue: lines.value, 'onUpdate:modelValue': (v: SaleLine[]) => (lines.value = v) },
+      global: { plugins: [i18n] },
+    })
+    await flushPromises()
+    await wrapper.find('[data-testid="sale-lines-pick"]').trigger('click')
+    await wrapper.find('[data-testid="sale-lines-stock-item"]').trigger('click')
+    expect(lines.value[0]?.stockItemId).toBe('milo')
+    await wrapper.setProps({ pickStock: false })
+    expect(wrapper.find('[data-testid="sale-lines-pick"]').exists()).toBe(false)
+    expect(lines.value[0]?.name).toBe('Milo tin')
+    expect(lines.value[0]?.stockItemId).toBeUndefined()
+    wrapper.unmount()
+  })
+
+  it('offers no stock picking on spending in a pharmacy', async () => {
+    answers.value = {
+      rpc_my_features: ['stock', 'pharmacy'],
+      rpc_stock_list: { items: [{ id: 'p', name: 'Paracetamol', low_at: 0, quantity: 5, sold_30d: 0, low: false }], low_count: 0 },
+    }
+    const wrapper = mount(SaleLines, {
+      props: { businessId: 'shop-1', currency: 'GHS', minorUnit: 2, mode: 'buy' },
+      global: { plugins: [i18n] },
+    })
+    await flushPromises()
+    expect(wrapper.find('[data-testid="sale-lines-pick"]').exists()).toBe(false)
+    wrapper.unmount()
+  })
 })

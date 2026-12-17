@@ -162,6 +162,9 @@ async function remove(item: StockItem) {
               <p class="text-sm text-slate-700" data-testid="stock-price">
                 {{ item.price_minor ? t('tools.stock.priceIs', { price: money(item.price_minor) }) : t('tools.stock.noPrice') }}
               </p>
+              <p v-if="item.cost_minor" class="text-sm text-slate-600" data-testid="stock-cost">
+                {{ t('expense.lines.cost', { price: money(item.cost_minor) }) }}
+              </p>
               <p v-if="item.low" class="text-sm font-medium text-amber-900">{{ t('tools.stock.low') }}</p>
               <p v-if="item.next_expiry" class="text-xs text-slate-600">{{ t('tools.pharmacy.nextExpiry', { date: dayName(item.next_expiry, locale) }) }}</p>
               <p v-if="item.sold_30d > 0" class="text-sm text-slate-600">{{ t('tools.stock.sold30', { n: number(item.sold_30d) }) }}</p>

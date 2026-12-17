@@ -200,7 +200,20 @@
     "description": "Ɛyɛ deɛn ho ka?",
     "when": "Da ne berɛ",
     "saved": "Wɔatwerɛ ɛka no",
-    "savedOffline": "Wɔakora ɛka no wɔ fon yi so. Ɛbɛkɔ berɛ a intanɛt bɛba."
+    "savedOffline": "Wɔakora ɛka no wɔ fon yi so. Ɛbɛkɔ berɛ a intanɛt bɛba.",
+    "stockCheck": "Metɔɔ nneɛma sɛ mɛtɔn",
+    "whatForHint": "Nsɛm kakra, sɛ: Lɔre kɔ dwam",
+    "whatForNeeded": "Kyerɛw nsɛm kakra fa deɛ ɛyɛ ho.",
+    "recent": "Wɔde adi dwuma dada",
+    "lines": {
+      "title": "Deɛ wotɔeɛ",
+      "add": "Kyerɛw deɛ wotɔeɛ",
+      "cost": "Ne bo {price}"
+    },
+    "double": {
+      "question": "Wokyerɛw sika yi ara wɔ adeɛ koro yi ho wɔ {time}. Wobɛkyerɛw bio?",
+      "again": "Kyerɛw bio"
+    }
   },
   "collection": {
     "record": "Twerɛ akatua",

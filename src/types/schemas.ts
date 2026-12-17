@@ -61,16 +61,30 @@ export const SaleInput = z
     path: ['moneyAccountId'],
   })
 
-export const ExpenseInput = z.object({
-  clientOperationId,
-  businessId,
-  occurredAt,
-  amountMinor: positiveMinor,
-  moneyAccountId: z.uuid(),
-  categoryId: z.uuid(),
-  description,
-  note,
-})
+export const ExpenseInput = z
+  .object({
+    clientOperationId,
+    businessId,
+    occurredAt,
+    amountMinor: positiveMinor,
+    moneyAccountId: z.uuid(),
+    categoryId: z.uuid(),
+    description,
+    note,
+    /** What was bought, line by line (ADR-018). When present the lines add up to amountMinor. */
+    lines: z
+      .array(
+        z.object({
+          name: z.string().trim().min(1).max(MAX_LINE_NAME),
+          quantity: z.number().positive().max(MAX_QUANTITY),
+          unitPriceMinor: positiveMinor,
+          stockItemId: z.uuid().nullable().optional(),
+        }),
+      )
+      .max(MAX_LINES)
+      .optional(),
+  })
+  .refine((value) => !value.lines?.length || linesTotal(value.lines) === value.amountMinor, { path: ['lines'] })
 
 export const CollectionInput = z.object({
   clientOperationId,

@@ -4,6 +4,8 @@
  * Each line is a name, how many and the price of one; the line amount and the total are worked out here
  * the same way the database does. While there is a line, the form's amount is the total of the lines.
  * A shop with the Stock tool can also pick an item from its stock; its saved price fills in.
+ * The spending form uses it with mode "buy": the buying price fills in, there is no shelf limit (a purchase
+ * adds), and picking from stock is offered only for a stock purchase outside a pharmacy.
  */
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -13,11 +15,19 @@ import { useFeatures } from '@/features/tools/features'
 import { lineMinor, linesTotal, MAX_LINE_NAME, MAX_LINES, MAX_QUANTITY, type SaleLine } from '@/features/sales/lines'
 import { formatMoney, parseMoney, toMajorString } from '@/utils/money'
 
-const props = defineProps<{
-  businessId: string | null | undefined
-  currency: string
-  minorUnit: number
-}>()
+const props = withDefaults(
+  defineProps<{
+    businessId: string | null | undefined
+    currency: string
+    minorUnit: number
+    /** "buy" on the spending form. */
+    mode?: 'sale' | 'buy'
+    /** Whether stock items may be picked; the spending form allows it only for a stock purchase. */
+    pickStock?: boolean
+  }>(),
+  { mode: 'sale', pickStock: true },
+)
+const buying = computed(() => props.mode === 'buy')
 const lines = defineModel<SaleLine[]>({ default: () => [] })
 const { t, locale } = useI18n()
 const features = useFeatures()
@@ -117,8 +127,27 @@ async function loadStock() {
 }
 watch(() => props.businessId, loadStock, { immediate: true })
 
-const canPick = computed(() => stock.value.length > 0)
+// A pharmacy takes stock in through Receive (batches and expiry dates), never through spending.
+const canPick = computed(
+  () => props.pickStock && stock.value.length > 0 && !(buying.value && features.has('pharmacy')),
+)
 const onShelf = (item: StockItem) => Math.max(0, Math.floor(item.quantity))
+const fillPrice = (item: StockItem) => (buying.value ? item.cost_minor : item.price_minor)
+
+// Switching a purchase to day-to-day spending keeps the typed lines but no longer links them to stock.
+watch(
+  () => props.pickStock,
+  (allowed) => {
+    if (allowed) return
+    picking.value = false
+    if (!rows.value.some((r) => r.stockItemId)) return
+    for (const row of rows.value) {
+      row.stockItemId = null
+      row.max = null
+    }
+    publish()
+  },
+)
 const shown = computed(() => {
   const text = find.value.trim().toLowerCase()
   return text
@@ -136,8 +165,8 @@ function pick(item: StockItem) {
     add({
       name: item.name.slice(0, MAX_LINE_NAME),
       stockItemId: item.id,
-      max: onShelf(item),
-      priceText: item.price_minor ? toMajorString(BigInt(item.price_minor), props.minorUnit) : '',
+      max: buying.value ? null : onShelf(item),
+      priceText: fillPrice(item) ? toMajorString(BigInt(fillPrice(item)!), props.minorUnit) : '',
     })
   }
   picking.value = false
@@ -148,7 +177,7 @@ function pick(item: StockItem) {
 <template>
   <section class="space-y-3" data-testid="sale-lines">
     <template v-if="rows.length > 0">
-      <h2 class="text-sm font-medium text-slate-700">{{ t('sale.lines.title') }}</h2>
+      <h2 class="text-sm font-medium text-slate-700">{{ buying ? t('expense.lines.title') : t('sale.lines.title') }}</h2>
       <ul class="space-y-3">
         <li
           v-for="(row, index) in rows"
@@ -226,7 +255,7 @@ function pick(item: StockItem) {
 
     <div v-if="rows.length < MAX_LINES" class="flex flex-wrap gap-x-5 gap-y-1">
       <button type="button" class="min-h-11 text-sm font-medium text-brand-800 underline" data-testid="sale-lines-add" @click="add()">
-        {{ rows.length === 0 ? t('sale.lines.add') : t('sale.lines.addAnother') }}
+        {{ rows.length === 0 ? (buying ? t('expense.lines.add') : t('sale.lines.add')) : t('sale.lines.addAnother') }}
       </button>
       <button
         v-if="canPick"
@@ -247,17 +276,17 @@ function pick(item: StockItem) {
           <button
             type="button"
             class="w-full min-h-12 py-2 flex items-center justify-between gap-3 text-left disabled:opacity-50"
-            :disabled="onShelf(item) === 0"
+            :disabled="!buying && onShelf(item) === 0"
             data-testid="sale-lines-stock-item"
             @click="pick(item)"
           >
             <span class="min-w-0">
               <span class="block text-slate-900 break-words">{{ item.name }}</span>
               <span class="block text-sm text-slate-600">
-                {{ onShelf(item) === 0 ? t('sale.items.noneLeft') : t('sale.items.left', { n: onShelf(item) }) }}
+                {{ !buying && onShelf(item) === 0 ? t('sale.items.noneLeft') : t('sale.items.left', { n: onShelf(item) }) }}
               </span>
             </span>
-            <span v-if="item.price_minor" class="shrink-0 tabular-nums text-slate-900">{{ money(BigInt(item.price_minor)) }}</span>
+            <span v-if="fillPrice(item)" class="shrink-0 tabular-nums text-slate-900">{{ money(BigInt(fillPrice(item)!)) }}</span>
           </button>
         </li>
       </ul>

@@ -6,16 +6,16 @@
  */
 import { MAX_LINE_NAME, MAX_LINES, MAX_QUANTITY, type SaleLine } from '@/features/sales/lines'
 
-/** One more of a stock item, or a new line for it at `priceMinor`. `max` is what is left on the shelf. */
+/** One more of a stock item, or a new line for it at `priceMinor`. `max` is what is left on the shelf; null when buying. */
 export function addStockLine(
   lines: readonly SaleLine[],
   item: { id: string; name: string },
   priceMinor: bigint,
-  max: number,
+  max: number | null,
 ): SaleLine[] {
   const at = lines.findIndex((l) => l.stockItemId === item.id)
   if (at >= 0) return stepLine(lines, at, 1, max)
-  if (lines.length >= MAX_LINES || max < 1 || priceMinor <= 0n) return [...lines]
+  if (lines.length >= MAX_LINES || (max !== null && max < 1) || priceMinor <= 0n) return [...lines]
   return [...lines, { name: item.name.slice(0, MAX_LINE_NAME), quantity: 1, unitPriceMinor: priceMinor, stockItemId: item.id }]
 }
 

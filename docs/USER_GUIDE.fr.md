@@ -47,8 +47,11 @@ La partie non payée s’ajoute à ce que ce client vous doit.
 
 1. Touchez **+** en bas de l’écran, puis **Sortie d’argent**.
 2. Saisissez le montant.
-3. Touchez **Dépense** pour les frais courants (loyer, transport, crédit), ou **Achat de stock** pour les marchandises à revendre. Touchez ensuite une catégorie et le compte d’où l’argent est sorti.
-4. Touchez **Enregistrer**. **Plus d’options** permet de dire à quoi elle a servi, de changer la date ou d’ajouter une note.
+3. Écrivez **À quoi a-t-elle servi ?** en quelques mots, par exemple « Transport au marché ». Les mots déjà utilisés s’affichent sous la case : touchez-en un pour le reprendre, avec la catégorie et le compte choisis la dernière fois. En mode simple, ce n’est pas obligatoire.
+4. Les frais courants (loyer, transport, crédit) sont choisis d’avance. Si vous avez acheté des marchandises à revendre, cochez **J'ai acheté du stock à revendre**. Vérifiez ensuite la **Catégorie** et le compte d’où l’argent est sorti.
+5. Touchez **Enregistrer**. **Plus d’options** permet de changer la date ou d’ajouter une note. Si vous avez enregistré le même montant pour la même chose dans l’heure, Azaria demande avant de l’enregistrer encore.
+
+**Lister ce que vous avez acheté.** Touchez **Lister ce que vous avez acheté** pour écrire chaque chose, combien et le prix d’une ; le montant devient leur total. Si votre boutique a l’outil Stock et que vous avez coché l’achat de stock, touchez **Choisir dans le stock** : les articles vont sur votre étagère à l’enregistrement, et le prix d’un article est gardé comme son coût, prêt pour la prochaine fois. Annuler cette dépense les retire. Une pharmacie ajoute toujours ses médicaments par **Recevoir**, car il faut un lot et une date de péremption.
 
 ## Banque et chèque
 

@@ -6,13 +6,25 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
+import AppSelect from '@/components/ui/AppSelect.vue'
 import ChoiceButtons from '@/components/ui/ChoiceButtons.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import ListenButton from '@/components/ui/ListenButton.vue'
 import NumberPad from '@/components/ui/NumberPad.vue'
 import PictureChoices from '@/components/ui/PictureChoices.vue'
 import type { IconName } from '@/components/ui/AppIcon.vue'
-import { createExpense } from '@/features/expenses/api'
+import {
+  createExpense,
+  describeLines,
+  MAX_DESCRIPTION,
+  MIN_DESCRIPTION,
+  possibleDouble,
+  recentDescriptions,
+  type RecentDescription,
+} from '@/features/expenses/api'
+import SaleLines from '@/features/sales/SaleLines.vue'
+import EasySaleLines from '@/features/sales/EasySaleLines.vue'
+import { lineIsComplete, linesTotal, type SaleLine } from '@/features/sales/lines'
 import { useEasyMode } from '@/features/easy/easyMode'
 import { browserIsOffline, isSavedOnDevice } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
@@ -22,7 +34,7 @@ import PaperAttach from '@/features/tools/PaperAttach.vue'
 import { useFeatures } from '@/features/tools/features'
 import { savePaperPhoto } from '@/features/tools/paperApi'
 import type { ShrunkPaper } from '@/features/tools/paperImage'
-import { parseMoney } from '@/utils/money'
+import { parseMoney, toMajorString } from '@/utils/money'
 import { moneyForSpeech } from '@/utils/moneySpeech'
 
 const { t, locale } = useI18n()
@@ -44,6 +56,39 @@ const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const loading = ref(false)
 const paper = ref<ShrunkPaper | null>(null)
+const descriptionError = ref<string | null>(null)
+/** The time of a possible double entry, while the form asks whether to save again. */
+const doubleAt = ref<string | null>(null)
+const recent = ref<RecentDescription[]>([])
+
+/** What was bought, line by line (ADR-018). While there are lines the amount is their total. */
+const buyLines = ref<SaleLine[]>([])
+const fromItems = computed(() => buyLines.value.length > 0)
+/** The description the lines last filled in, so a typed one is never overwritten. */
+let filledFromLines = ''
+watch(
+  buyLines,
+  (now, before) => {
+    if (now.length > 0) amount.value = linesTotal(now)
+    else if (before.length > 0) amount.value = null
+    if (now.length > 0 || before.length > 0) amountText.value = ''
+    const words = describeLines(now)
+    if (description.value.trim() === '' || description.value === filledFromLines) {
+      description.value = words
+      filledFromLines = words
+    }
+  },
+  { deep: true },
+)
+// Day-to-day spending never adds to the shelf: its lines keep their words but lose the stock link.
+watch(
+  () => kind.value,
+  (now) => {
+    if (now === 'operating' && buyLines.value.some((l) => l.stockItemId)) {
+      buyLines.value = buyLines.value.map((l) => ({ name: l.name, quantity: l.quantity, unitPriceMinor: l.unitPriceMinor }))
+    }
+  },
+)
 
 /** Easy mode: number pad and pictures. Same save path as the full form. */
 const simple = ref(easy.active.value)
@@ -60,10 +105,11 @@ const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
 const categoryKind = computed(() => (kind.value === 'stock' ? 'stock_purchase' : 'operating_expense'))
 const categories = computed(() => catalog.categories.filter((c) => c.kind === categoryKind.value))
-const kindOptions = computed(() => [
-  { value: 'operating', label: t('expense.operating'), hint: t('expense.operatingHint') },
-  { value: 'stock', label: t('expense.stock'), hint: t('expense.stockHint') },
-])
+const categoryOptions = computed(() => categories.value.map((c) => ({ value: c.id, label: c.name })))
+const boughtStock = computed({
+  get: () => kind.value === 'stock',
+  set: (on: boolean) => (kind.value = on ? 'stock' : 'operating'),
+})
 const kindPictureOptions = computed<{ value: string; label: string; icon: IconName }[]>(() => [
   { value: 'operating', label: t('expense.operating'), icon: 'expense' },
   { value: 'stock', label: t('expense.stock'), icon: 'stock' },
@@ -86,6 +132,7 @@ watch(
     if (id) {
       accountsReady = catalog.load(id).catch(() => undefined)
       void features.ensure()
+      void loadRecent(id)
     }
   },
   { immediate: true },
@@ -105,12 +152,49 @@ watch(
   { immediate: true },
 )
 
-async function submit() {
+async function loadRecent(id: string) {
+  recent.value = []
+  try {
+    const found = await recentDescriptions(id)
+    if (business.current?.id === id) recent.value = found
+  } catch {
+    // Offline or not yet there: the field still works without suggestions.
+  }
+}
+
+/** Tapping a recent description fills it, and what was chosen with it last time when that still exists. */
+function useRecent(item: RecentDescription) {
+  description.value = item.description
+  descriptionError.value = null
+  kind.value = item.kind === 'stock_purchase' ? 'stock' : 'operating'
+  void nextTick(() => {
+    if (item.category_id && categories.value.some((c) => c.id === item.category_id)) categoryId.value = item.category_id
+    if (item.money_account_id && catalog.accounts.some((a) => a.id === item.money_account_id)) {
+      accountId.value = item.money_account_id
+    }
+  })
+}
+
+const atTime = (iso: string) => new Intl.DateTimeFormat(locale.value, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso))
+
+async function submit(again = false) {
   error.value = null
+  descriptionError.value = null
+  if (!again) doubleAt.value = null
   const current = business.current
   if (loading.value) return
   if (!current || amount.value === null) {
     error.value = t('errors.invalid_amount')
+    return
+  }
+  if (buyLines.value.length > 0 && !buyLines.value.every(lineIsComplete)) {
+    error.value = t('sale.lines.incomplete')
+    return
+  }
+  const words = description.value.trim()
+  // The full form needs a few words about what the money was for; easy mode does not (owner, 2026-12-17).
+  if (!simple.value && words.length < MIN_DESCRIPTION) {
+    descriptionError.value = t('expense.whatForNeeded')
     return
   }
   // A person on a slow phone can tap Save before the shop's accounts have arrived. Save waits for them instead
@@ -127,6 +211,20 @@ async function submit() {
     return
   }
   try {
+    // The same amount for the same thing within the hour is asked about once before it is saved again.
+    if (!again && words && !browserIsOffline()) {
+      try {
+        const twin = await possibleDouble(current.id, amount.value, words)
+        if (twin.found && twin.at) {
+          doubleAt.value = twin.at
+          loading.value = false
+          return
+        }
+      } catch {
+        // No answer: save as before rather than block the entry.
+      }
+    }
+    doubleAt.value = null
     if (paper.value && browserIsOffline()) {
       error.value = t('tools.paper.needConnection')
       loading.value = false
@@ -140,8 +238,9 @@ async function submit() {
         amountMinor: amount.value,
         moneyAccountId: accountId.value,
         categoryId: categoryId.value,
-        description: description.value.trim() || null,
+        description: words || null,
         note: note.value.trim() || null,
+        lines: buyLines.value.length > 0 ? buyLines.value : undefined,
       },
       kind.value,
     )
@@ -156,7 +255,10 @@ async function submit() {
     }
     if (offline) notice.value = t('sync.savedOnDevice')
     try {
-      await router.push({ name: 'daybook', query: { saved: offline ? 'offline' : 'expense' } })
+      await router.push({
+        name: 'daybook',
+        query: offline ? { saved: 'offline' } : { saved: 'expense', tx: result.transaction_id },
+      })
     } catch {
       if (!offline) error.value = t('errors.generic')
     }
@@ -178,20 +280,24 @@ function nowLocalInput(): string {
   <PageHeader :title="t('expense.add')" back />
 
   <!-- Easy mode: number pad and pictures. No keyboard is needed for a spend paid from one account. -->
-  <form v-if="simple" class="p-4 space-y-5 max-w-lg mx-auto" data-testid="easy-expense" @submit.prevent="submit">
+  <form v-if="simple" class="p-4 space-y-5 max-w-lg mx-auto" data-testid="easy-expense" @submit.prevent="submit()">
     <div class="relative">
       <button
         type="button"
-        class="w-full rounded-2xl border-2 border-brand-700 bg-white px-3 py-3 text-left"
+        class="w-full rounded-2xl border-2 bg-white px-3 py-3 text-left"
+        :class="fromItems ? 'border-slate-200' : 'border-brand-700'"
+        :disabled="fromItems"
         data-testid="easy-expense-amount"
       >
         <span class="block pr-10 text-sm font-medium text-slate-700">{{ t('expense.amount') }}</span>
-        <span class="block text-4xl font-semibold tabular-nums break-all text-slate-900">{{ shownText(amountText) }}</span>
-        <span class="block text-sm text-slate-600">{{ currency }}</span>
+        <span class="block text-4xl font-semibold tabular-nums break-all text-slate-900">{{
+          fromItems && amount !== null ? toMajorString(amount, minorUnit) : shownText(amountText)
+        }}</span>
+        <span class="block text-sm text-slate-600">{{ fromItems ? `${currency} · ${t('easy.lines.fromItems')}` : currency }}</span>
       </button>
       <ListenButton class="absolute top-1 right-1" :text="`${t('expense.amount')}. ${speakable(amount)}`" />
     </div>
-    <NumberPad v-model="padText" :minor-unit="minorUnit" />
+    <NumberPad v-if="!fromItems" v-model="padText" :minor-unit="minorUnit" />
     <PictureChoices
       :model-value="kind"
       :legend="t('expense.kind')"
@@ -199,6 +305,31 @@ function nowLocalInput(): string {
       :options="kindPictureOptions"
       @update:model-value="kind = $event as 'operating' | 'stock'"
     />
+    <EasySaleLines
+      v-model="buyLines"
+      mode="buy"
+      :pick-stock="kind === 'stock'"
+      :business-id="business.current?.id"
+      :currency="currency"
+      :minor-unit="minorUnit"
+    />
+    <div v-if="recent.length > 0" class="space-y-2">
+      <p class="text-sm font-medium text-slate-700">{{ t('expense.recent') }}</p>
+      <div class="flex flex-wrap gap-2">
+        <button
+          v-for="item in recent"
+          :key="item.description"
+          type="button"
+          class="min-h-11 rounded-full border px-4 text-sm"
+          :class="description === item.description ? 'border-brand-700 bg-brand-50 text-brand-900' : 'border-slate-300 bg-white text-slate-900'"
+          :aria-pressed="description === item.description"
+          data-testid="expense-recent"
+          @click="useRecent(item)"
+        >
+          {{ item.description }}
+        </button>
+      </div>
+    </div>
     <PictureChoices
       v-if="accountOptions.length > 1"
       v-model="accountId"
@@ -209,30 +340,71 @@ function nowLocalInput(): string {
     <div
       class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
     >
+      <div v-if="doubleAt" class="rounded-xl border border-amber-300 bg-amber-50 p-3 space-y-2" role="alert" data-testid="expense-double">
+        <p class="text-sm text-amber-950">{{ t('expense.double.question', { time: atTime(doubleAt) }) }}</p>
+        <div class="flex gap-2">
+          <AppButton type="button" variant="secondary" @click="doubleAt = null">{{ t('app.cancel') }}</AppButton>
+          <AppButton type="button" :loading="loading" data-testid="expense-double-save" @click="submit(true)">{{ t('expense.double.again') }}</AppButton>
+        </div>
+      </div>
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-      <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+      <AppButton v-if="!doubleAt" type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
       <button type="button" class="w-full text-sm text-brand-800 underline min-h-11" @click="simple = false">
         {{ t('easy.fullForm') }}
       </button>
     </div>
   </form>
 
-  <form v-else class="p-4 space-y-5 max-w-lg" @submit.prevent="submit">
+  <form v-else class="p-4 space-y-5 max-w-lg" novalidate @submit.prevent="submit()">
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
-    <MoneyInput v-model="amount" :label="t('expense.amount')" :currency="currency" :minor-unit="minorUnit" />
-    <ChoiceButtons
-      :model-value="kind"
-      :legend="t('expense.kind')"
-      name="spend-kind"
-      :options="kindOptions"
-      @update:model-value="kind = $event as 'operating' | 'stock'"
+    <MoneyInput v-if="!fromItems" v-model="amount" :label="t('expense.amount')" :currency="currency" :minor-unit="minorUnit" />
+    <div class="space-y-2">
+      <AppInput
+        v-model="description"
+        :label="t('expense.description')"
+        :hint="t('expense.whatForHint')"
+        :error="descriptionError"
+        :maxlength="MAX_DESCRIPTION"
+        required
+        data-testid="expense-description"
+        @update:model-value="descriptionError = null"
+      />
+      <div v-if="recent.length > 0" class="flex flex-wrap gap-2" :aria-label="t('expense.recent')" role="group">
+        <button
+          v-for="item in recent"
+          :key="item.description"
+          type="button"
+          class="min-h-10 rounded-full border px-3 text-sm"
+          :class="description === item.description ? 'border-brand-700 bg-brand-50 text-brand-900' : 'border-slate-300 bg-white text-slate-900'"
+          :aria-pressed="description === item.description"
+          data-testid="expense-recent"
+          @click="useRecent(item)"
+        >
+          {{ item.description }}
+        </button>
+      </div>
+    </div>
+    <label class="flex items-start gap-3 min-h-11 cursor-pointer" data-testid="expense-bought-stock">
+      <input v-model="boughtStock" type="checkbox" class="mt-1 size-5 rounded border-slate-400 text-brand-700" />
+      <span>
+        <span class="block text-slate-900">{{ t('expense.stockCheck') }}</span>
+        <span class="block text-sm text-slate-600">{{ t('expense.stockHint') }}</span>
+      </span>
+    </label>
+    <SaleLines
+      v-model="buyLines"
+      mode="buy"
+      :pick-stock="kind === 'stock'"
+      :business-id="business.current?.id"
+      :currency="currency"
+      :minor-unit="minorUnit"
     />
-    <ChoiceButtons
+    <AppSelect
       v-if="categories.length > 1"
       v-model="categoryId"
-      :legend="t('expense.category')"
-      name="spend-category"
-      :options="categories.map((c) => ({ value: c.id, label: c.name }))"
+      :label="t('expense.category')"
+      :options="categoryOptions"
+      data-testid="expense-category"
     />
     <ChoiceButtons
       v-model="accountId"
@@ -249,7 +421,6 @@ function nowLocalInput(): string {
       {{ t('sale.more') }}
     </button>
     <template v-if="showMore">
-      <AppInput v-model="description" :label="t('expense.description')" />
       <AppInput v-model="when" :label="t('expense.when')" type="datetime-local" />
       <AppInput v-model="note" :label="t('sale.note')" />
     </template>
@@ -258,8 +429,15 @@ function nowLocalInput(): string {
     <div
       class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
     >
+      <div v-if="doubleAt" class="rounded-xl border border-amber-300 bg-amber-50 p-3 space-y-2" role="alert" data-testid="expense-double">
+        <p class="text-sm text-amber-950">{{ t('expense.double.question', { time: atTime(doubleAt) }) }}</p>
+        <div class="flex gap-2">
+          <AppButton type="button" variant="secondary" @click="doubleAt = null">{{ t('app.cancel') }}</AppButton>
+          <AppButton type="button" :loading="loading" data-testid="expense-double-save" @click="submit(true)">{{ t('expense.double.again') }}</AppButton>
+        </div>
+      </div>
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-      <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+      <AppButton v-if="!doubleAt" type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
       <button
         v-if="easy.active.value"
         type="button"

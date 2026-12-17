@@ -348,6 +348,7 @@ test('scan a paper: attach on spending and confirm a draft before save', async (
   })
   await expect(page.getByTestId('paper-attach').locator('img')).toBeVisible()
   await page.getByLabel('Amount paid').fill('12.50')
+  await page.getByLabel('What was it for?').fill('Transport')
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByText('Expense recorded')).toBeVisible()
 

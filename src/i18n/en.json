@@ -200,7 +200,20 @@
     "description": "What was it for?",
     "when": "Date and time",
     "saved": "Expense recorded",
-    "savedOffline": "Expense saved on this device. It will sync when you are online."
+    "savedOffline": "Expense saved on this device. It will sync when you are online.",
+    "stockCheck": "I bought stock to sell",
+    "whatForHint": "A few words, for example: Transport to market",
+    "whatForNeeded": "Write a few words about what it was for.",
+    "recent": "Used before",
+    "lines": {
+      "title": "What you bought",
+      "add": "List what you bought",
+      "cost": "Cost {price}"
+    },
+    "double": {
+      "question": "You recorded this same amount for the same thing at {time}. Save it again?",
+      "again": "Save again"
+    }
   },
   "collection": {
     "record": "Record payment",

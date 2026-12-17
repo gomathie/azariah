@@ -3,6 +3,18 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-17 — Lines on spending, and "What was it for?"
+
+- Owner's requests: "now build lines on spending" ("stock purchase lines should add to the shelf"), then "there should be at least short description", "the category should be a drop down" and "normal expense selected by default and optional". Owner away for the evening, "push all to production", "all decisions are yours based on the best standards". Design: `docs/superpowers/specs/2026-12-15-spending-lines-design.md`; plan: `docs/superpowers/plans/2026-12-15-spending-lines.md`. ADR-018 amended.
+- Migration `20261228000100_spending_lines.sql`: `expense_lines`, `stock_items.cost_minor`, movement kind `purchase_undone`, `p_lines` on both spending RPCs (8-argument versions dropped, default keeps old queued calls working), helpers `check_expense_lines` and `save_expense_lines` (closed), `rpc_expense_lines`, `rpc_recent_expense_descriptions`, `rpc_possible_double_expense`, the undo trigger and `rpc_stock_list` (adds `cost_minor`).
+- **Why `purchase_undone` and not `undone`:** "sold in the last 30 days" sums `sold` and `undone`; a purchase undone would have counted as sold.
+- **Why undo puts the old cost back only when nothing later changed it:** a typo (200.00 for 20.00) must not stick, but a real later purchase must not be overwritten.
+- **Why pharmacies are refused in the database too:** a hidden picker is not enough; an old phone or a queued entry could add stock with no batch or expiry, which FEFO would then sell last.
+- **Why the description rule is only in the app:** spending queued offline by an older app has no description; refusing it in the database would strand it. The database still names the lines when no description is sent.
+- **Agent's calls (owner away):** the form uses `novalidate` so Azaria's own message shows instead of the browser's; the double check runs only online and never blocks a save if it gets no answer; **I bought stock to sell** became a tick box (owner: normal expense by default, stock optional); the category dropdown appears when the kind has more than one category, as the choice buttons did; easy mode keeps the picture choice for the kind.
+- Checks: SQL 54 files, 1,191 tests, PASS (new `0054_spending_lines`, 34). Unit 61 files, 370 tests, PASS. Type-check PASS; lint 0 errors. Browser: new `e2e/spending-lines.spec.ts` 4 of 4 (computer and phone; double tap adds once; accessibility checked). Nearby specs 90 of 90 (four passed on a rerun: two waits under load, two needed the storage container awake); `money-and-account` and `plus-tools` now type a description.
+- Deployed on 2026-12-17 at the owner's request: the migration was pushed after a dry run that listed only it; a second dry run reports the cloud up to date; read-back found one `rpc_record_expense` and one `rpc_record_stock_purchase` (with `p_lines`) open only to signed-in people, the three new read functions the same, both helpers closed, `expense_lines` with RLS on and no API reads, and `stock_items.cost_minor`.
+
 ## 2026-12-14 — Changing a saved sale
 
 - Owner's request: "now build editing lines after saving"; choice "Any change, total too"; design approved: `docs/superpowers/specs/2026-12-14-change-sale-design.md`. ADR-018 amended.
