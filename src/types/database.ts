@@ -739,6 +739,38 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"expense_lines": {
+                  Row: {
+                    "business_id": string,"created_at": string,"id": string,"line_minor": number,"name": string,"position": number,"previous_cost_minor": number | null,"quantity": number,"stock_item_id": string | null,"transaction_id": string,"unit_price_minor": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"id"?: string,"line_minor": number,"name": string,"position": number,"previous_cost_minor"?: number | null,"quantity": number,"stock_item_id"?: string | null,"transaction_id": string,"unit_price_minor": number
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"id"?: string,"line_minor"?: number,"name"?: string,"position"?: number,"previous_cost_minor"?: number | null,"quantity"?: number,"stock_item_id"?: string | null,"transaction_id"?: string,"unit_price_minor"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "expense_lines_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expense_lines_stock_item_id_fkey"
+      columns: ["stock_item_id"]
+isOneToOne: false
+      referencedRelation: "stock_items"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "expense_lines_transaction_id_fkey"
+      columns: ["transaction_id"]
+isOneToOne: false
+      referencedRelation: "transactions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"loan_repayments": {
                   Row: {
                     "business_id": string,"created_at": string,"id": string,"loan_id": string,"principal_minor": number,"transaction_id": string
@@ -1067,14 +1099,14 @@ isOneToOne: false
                   ]
                 },"stock_items": {
                   Row: {
-                    "business_id": string,"created_at": string,"created_by": string | null,"generic_name": string | null,"id": string,"is_active": boolean,"low_at": number,"name": string,"pack_size": number,"price_minor": number | null,"unit_label": string,"updated_at": string
+                    "business_id": string,"cost_minor": number | null,"created_at": string,"created_by": string | null,"generic_name": string | null,"id": string,"is_active": boolean,"low_at": number,"name": string,"pack_size": number,"price_minor": number | null,"unit_label": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"created_at"?: string,"created_by"?: string | null,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name": string,"pack_size"?: number,"price_minor"?: number | null,"unit_label"?: string,"updated_at"?: string
+                    "business_id": string,"cost_minor"?: number | null,"created_at"?: string,"created_by"?: string | null,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name": string,"pack_size"?: number,"price_minor"?: number | null,"unit_label"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "business_id"?: string,"created_at"?: string,"created_by"?: string | null,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name"?: string,"pack_size"?: number,"price_minor"?: number | null,"unit_label"?: string,"updated_at"?: string
+                    "business_id"?: string,"cost_minor"?: number | null,"created_at"?: string,"created_by"?: string | null,"generic_name"?: string | null,"id"?: string,"is_active"?: boolean,"low_at"?: number,"name"?: string,"pack_size"?: number,"price_minor"?: number | null,"unit_label"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1407,6 +1439,9 @@ isOneToOne: true
 "business_statement":
 { Args: { "p_business_id": string,"p_months": number }; Returns: Json
                            },
+"check_expense_lines":
+{ Args: { "p_amount_minor": number,"p_description": string,"p_lines": Json }; Returns: string
+                           },
 "clean_text":
 { Args: { "p_text": string }; Returns: string
                            },
@@ -1690,6 +1725,9 @@ isOneToOne: true
 "rpc_email_confirmation":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"rpc_expense_lines":
+{ Args: { "p_business_id": string,"p_transaction_id": string }; Returns: Json
+                           },
 "rpc_export_business_data":
 { Args: { "p_business_id": string }; Returns: Json
                            },
@@ -1762,8 +1800,14 @@ isOneToOne: true
 "rpc_pharmacy_dashboard":
 { Args: { "p_business_id": string }; Returns: Json
                            },
+"rpc_possible_double_expense":
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_description": string }; Returns: Json
+                           },
 "rpc_receive_pharmacy_batch":
 { Args: { "p_batch_no": string,"p_business_id": string,"p_client_operation_id": string,"p_expiry_date": string,"p_extra_units"?: number,"p_item_id": string,"p_packs": number }; Returns: Json
+                           },
+"rpc_recent_expense_descriptions":
+{ Args: { "p_business_id": string }; Returns: Json
                            },
 "rpc_record_collection":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_contact_id": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
@@ -1772,7 +1816,7 @@ isOneToOne: true
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_contact_id": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
                            },
 "rpc_record_expense":
-{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_lines"?: Json,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
                            },
 "rpc_record_loan":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_lender_name": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
@@ -1787,7 +1831,7 @@ isOneToOne: true
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_direction": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
                            },
 "rpc_record_stock_purchase":
-{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_lines"?: Json,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
                            },
 "rpc_remove_stock_item":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_item_id": string }; Returns: Json
@@ -1893,6 +1937,9 @@ isOneToOne: true
                            },
 "sale_paid_later":
 { Args: { "p_transaction_id": string }; Returns: number
+                           },
+"save_expense_lines":
+{ Args: { "p_business_id": string,"p_kind": Database["public"]['Enums']["transaction_kind"],"p_lines": Json,"p_transaction_id": string }; Returns: undefined
                            },
 "shop_has_plus":
 { Args: { "p_business_id": string }; Returns: boolean
