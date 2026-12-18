@@ -1465,6 +1465,9 @@ isOneToOne: true
 "business_statement":
 { Args: { "p_business_id": string,"p_months": number }; Returns: Json
                            },
+"change_kind_group":
+{ Args: { "p_kind": Database["public"]['Enums']["transaction_kind"] }; Returns: string
+                           },
 "check_expense_lines":
 { Args: { "p_amount_minor": number,"p_description": string,"p_lines": Json }; Returns: string
                            },
@@ -1533,6 +1536,9 @@ isOneToOne: true
                            },
 "may_add_shop":
 { Args: { "p_user_id": string }; Returns: boolean
+                           },
+"may_change_entry":
+{ Args: { "p_business_date": string,"p_business_id": string,"p_created_by": string }; Returns: boolean
                            },
 "new_referral_code":
 { Args: Record<PropertyKey, never>; Returns: string
@@ -1733,6 +1739,9 @@ isOneToOne: true
 "rpc_collect_list":
 { Args: { "p_business_id": string }; Returns: Json
                            },
+"rpc_correct_entry":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_entry": Json,"p_reason": string,"p_transaction_id": string }; Returns: Json
+                           },
 "rpc_correct_sale":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id"?: string,"p_client_operation_id": string,"p_contact_id"?: string,"p_description"?: string,"p_discount_minor"?: number,"p_discount_percent"?: number,"p_lines"?: Json,"p_money_account_id"?: string,"p_note"?: string,"p_occurred_at": string,"p_prescription_ref"?: string,"p_reason": string,"p_received_minor": number,"p_transaction_id": string }; Returns: Json
                            },
@@ -1777,6 +1786,9 @@ isOneToOne: true
                            },
 "rpc_get_document_share":
 { Args: { "p_business_id": string,"p_document_id": string }; Returns: Json
+                           },
+"rpc_get_entry_for_change":
+{ Args: { "p_business_id": string,"p_transaction_id": string }; Returns: Json
                            },
 "rpc_get_loan":
 { Args: { "p_business_id": string,"p_loan_id": string }; Returns: Json

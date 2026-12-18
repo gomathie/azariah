@@ -85,7 +85,7 @@ async function submit() {
         money_account_id: accountId.value,
         note: note.value.trim() || null,
       })
-      await router.push({ name: 'transaction', params: { id: fixed.transaction_id } })
+      await router.push({ name: 'transaction', params: { transactionId: fixed.transaction_id } })
       return
     }
     await recordOwnerMovement({

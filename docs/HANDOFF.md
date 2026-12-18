@@ -3,6 +3,17 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-18 — Changing other entries, and staff fixing their own
+
+- Owner: "user who want to edit recording cannot, unless they reverse", then "mostly staff, yes build it as you proposed". Design: `docs/superpowers/specs/2026-12-18-change-entries-design.md`. ADR-018 amended.
+- Migration `20261230000100_change_entries.sql`: `may_change_entry`, `change_kind_group`, `rpc_get_entry_for_change`, `rpc_correct_entry`; `rpc_reverse_transaction`, `rpc_correct_sale` and `rpc_get_sale_for_change` extended in place (as `20261209000200` did), so later additions to them stay.
+- **Why a transaction-local marker and not a new reversal function:** the reversal has been extended in place twice (deposits, loans); a copy would drift. The marker names one entry, is set only after `may_change_entry`, is cleared right after, and cannot be set through PostgREST. A SQL test shows a marker set by hand opens nothing.
+- **Why staff only for their own entry of today:** most mistakes are found the same day; older entries may already be in a count or a report the owner relies on.
+- **Why money received is not refused when it paid a debt:** undoing a payment reopens the debt since 2026-12-05, so the change is safe; the new amount is checked against the reopened debt in the same step.
+- **Agent's calls:** the form keeps the entry's date when it has no date field (moving money, owner's money); Scan a paper is hidden while changing; the browser counts rows by link.
+- Found while testing: Moving money and Owner's money first pushed to the entry page with the wrong route parameter; fixed, and a browser test now covers owner's money end to end.
+- Verification: SQL `0056_change_entries` 32 of 32, full suite 56 files, 1,253 tests, PASS. Unit 386 of 386 (with two workers; the machine was too busy for more). Type-check PASS; lint 0 errors. Browser `change-entries` 3 of 3; `change-sale` and `spending-lines` 3 of 3.
+
 ## 2026-12-18 — SMS reminders for Premium
 
 - Owner's request: "now build SMS reminders for Premium"; answer: "one tap counts as one". Rules from ADR-015 (2026-12-14). Design: `docs/superpowers/specs/2026-12-18-sms-reminders-design.md`; plan: `docs/superpowers/plans/2026-12-18-sms-reminders.md`.

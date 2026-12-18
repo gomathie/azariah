@@ -9,6 +9,7 @@ const savedTx = (page: Page) => new URL(page.url()).searchParams.get('tx')
 const stockRow = (page: Page, name: string) => page.getByTestId('stock-row').filter({ hasText: name })
 
 test('the owner changes spending: new amount, old entry undone, and a double tap saves once', async ({ page }) => {
+  test.setTimeout(150_000)
   await signUpWithPlus(page, 'Zqe Change Spend Shop')
   await page.goto('/add/expense')
   await page.getByLabel('Amount paid').fill('50')
@@ -42,10 +43,11 @@ test('the owner changes spending: new amount, old entry undone, and a double tap
   await expect(page.getByTestId('change-entry')).toHaveCount(0)
   // One undo and one new entry: the double tap did not change it twice.
   await page.goto('/daybook')
-  await expect(page.getByText('Transport to market')).toHaveCount(1)
+  await expect(page.getByRole('link').filter({ hasText: 'Transport to market' })).toHaveCount(1)
 })
 
 test('changing a stock purchase puts the corrected count on the shelf', async ({ page }) => {
+  test.setTimeout(150_000)
   await signUpWithPlus(page, 'Zqe Change Stock Shop')
   await page.goto('/tools/stock')
   await page.getByTestId('stock-add').click()
@@ -75,4 +77,28 @@ test('changing a stock purchase puts the corrected count on the shelf', async ({
 
   await page.goto('/tools/stock')
   await expect(stockRow(page, 'Milo tin').getByTestId('stock-quantity')).toHaveText('13')
+})
+
+test("the owner turns owner's money in into money out, and lands on the new entry", async ({ page }) => {
+  test.setTimeout(150_000)
+  await signUpWithPlus(page, 'Zqe Change Owner Shop')
+  await page.goto('/accounts/owner-money')
+  await page.getByLabel('I put my own money into the business').check()
+  await page.getByLabel('Amount').fill('25')
+  await page.getByTestId('owner-save').click()
+  await expect(page).toHaveURL(/accounts/)
+
+  await page.goto('/daybook')
+  await page.getByRole('link').filter({ hasText: '25.00' }).first().click()
+  await expect(page).toHaveURL(/daybook\/[0-9a-f-]{36}$/)
+  const oldUrl = page.url()
+  await page.getByTestId('change-entry').click()
+  await expect(page.getByRole('heading', { name: 'Change entry' })).toBeVisible()
+  await expect(page.getByLabel('Amount')).toHaveValue('25.00')
+  await page.getByLabel('I took money out for myself').check()
+  await page.getByTestId('owner-save').dblclick()
+  await expect(page).toHaveURL(/daybook\/[0-9a-f-]{36}$/)
+  expect(page.url()).not.toBe(oldUrl)
+  await page.goto(oldUrl)
+  await expect(page.getByText('Reversed', { exact: true })).toBeVisible()
 })

@@ -84,7 +84,7 @@ async function submit() {
         from_account_id: fromId.value,
         to_account_id: toId.value,
       })
-      await router.push({ name: 'transaction', params: { id: fixed.transaction_id } })
+      await router.push({ name: 'transaction', params: { transactionId: fixed.transaction_id } })
       return
     }
     await transferBetweenAccounts({
