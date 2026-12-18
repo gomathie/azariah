@@ -25,7 +25,6 @@ const links = [
   { name: 'settings', label: 'nav.settings', icon: 'settings' },
   { name: 'accounts', label: 'nav.accounts', icon: 'cash' },
   { name: 'help', label: 'nav.help', icon: 'book' },
-  { name: 'about', label: 'about.title', icon: 'paper' },
 ] as const
 
 function close(returnFocus = false) {

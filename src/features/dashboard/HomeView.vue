@@ -7,9 +7,7 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import AppIcon, { type IconName } from '@/components/ui/AppIcon.vue'
 import SummaryCard from '@/features/dashboard/SummaryCard.vue'
 import SimpleHome from '@/features/dashboard/SimpleHome.vue'
-import ListenButton from '@/components/ui/ListenButton.vue'
 import { useEasyMode } from '@/features/easy/easyMode'
-import { moneyForSpeech } from '@/utils/moneySpeech'
 import EntryRow from '@/features/daybook/EntryRow.vue'
 import PlusPromptCard from '@/features/billing/PlusPromptCard.vue'
 import { getDaybook, type DaybookRow } from '@/features/daybook/api'
@@ -138,12 +136,11 @@ watch(
       <article class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 to-brand-900 text-white p-5 space-y-4 shadow-lg shadow-brand-900/20">
         <span aria-hidden="true" class="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-white/5"></span>
         <span aria-hidden="true" class="pointer-events-none absolute -bottom-20 -left-10 size-40 rounded-full bg-white/5"></span>
-        <div class="relative flex items-start justify-between gap-2">
+        <div class="relative">
           <div class="min-w-0">
             <h2 class="text-sm font-medium text-brand-100">{{ t('dashboard.moneyAvailable') }}</h2>
             <p class="mt-1 text-4xl font-semibold tracking-tight tabular-nums break-words">{{ formatMoney(available, currency, locale) }}</p>
           </div>
-          <ListenButton light :text="`${t('dashboard.moneyAvailable')}. ${moneyForSpeech(available, currency, minorUnit, locale)}`" />
         </div>
         <ul class="relative grid grid-cols-2 gap-2">
           <li v-for="account in summary.accounts" :key="account.id" class="min-w-0">
