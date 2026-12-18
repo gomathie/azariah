@@ -16,6 +16,7 @@ import type { IconName } from '@/components/ui/AppIcon.vue'
 import EasySaleLines from '@/features/sales/EasySaleLines.vue'
 import SaleLines from '@/features/sales/SaleLines.vue'
 import { lineIsComplete, linesTotal, type SaleLine } from '@/features/sales/lines'
+import SoldWhat from '@/features/sales/SoldWhat.vue'
 import SavedSheet from '@/features/sales/SavedSheet.vue'
 import SaleDiscount from '@/features/sales/SaleDiscount.vue'
 import { discountForSale, discountMinor, discountProblem, type DiscountEntry } from '@/features/sales/discount'
@@ -154,6 +155,7 @@ function startAgain() {
   contactId.value = null
   saleLines.value = []
   discount.value = null
+  description.value = ''
   prescriptionRef.value = ''
   payWith.value = catalog.accounts[0]?.id ?? ''
   when.value = nowLocalInput()
@@ -221,7 +223,7 @@ async function loadChange(businessId: string, transactionId: string) {
     note.value = sale.note ?? ''
     prescriptionRef.value = sale.prescription_ref ?? ''
     when.value = localInput(new Date(sale.occurred_at))
-    showMore.value = !!(sale.category_id || sale.description || sale.note)
+    showMore.value = !!(sale.category_id || sale.note)
     changeReady.value = true
   } catch (e) {
     changeBlocked.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
@@ -409,8 +411,9 @@ function localInput(date: Date): string {
         <ListenButton class="absolute top-1 right-1" :text="`${t('easy.paidNow')}. ${speakable(received)}`" />
       </div>
     </div>
-    <EasySaleLines v-model="saleLines" :business-id="business.current?.id" :currency="currency" :minor-unit="minorUnit" />
     <NumberPad v-if="!(fromItems && typing === 'amount')" v-model="padText" :minor-unit="minorUnit" />
+    <SoldWhat v-model="description" :business-id="business.current?.id" />
+    <EasySaleLines v-model="saleLines" :business-id="business.current?.id" :currency="currency" :minor-unit="minorUnit" />
     <PictureChoices v-model="paidState" :legend="t('easy.didTheyPay')" name="easy-paid" :options="paidOptions" />
     <PictureChoices
       v-if="mode !== 'none' && accountOptions.length > 1"
@@ -447,6 +450,7 @@ function localInput(date: Date): string {
   <form v-else class="p-4 space-y-5 max-w-lg" @submit.prevent="submit">
     <AppAlert v-if="notice" kind="success">{{ notice }}</AppAlert>
     <MoneyInput v-if="saleLines.length === 0" v-model="amount" :label="t('sale.amount')" :currency="currency" :minor-unit="minorUnit" />
+    <SoldWhat v-model="description" :business-id="business.current?.id" />
     <SaleLines v-model="saleLines" :business-id="business.current?.id" :currency="currency" :minor-unit="minorUnit" />
     <SaleDiscount v-if="hasPlus" v-model="discount" :subtotal="amount" :currency="currency" :minor-unit="minorUnit" />
     <ChoiceButtons v-model="payWith" :legend="t('sale.paidHow')" name="pay-with" :options="payOptions" />
@@ -482,7 +486,6 @@ function localInput(date: Date): string {
       {{ t('sale.more') }}
     </button>
     <template v-if="showMore">
-      <AppInput v-model="description" :label="t('sale.description')" />
       <AppInput v-model="when" :label="t('sale.when')" type="datetime-local" />
       <AppSelect
         v-model="categoryId"

@@ -1901,6 +1901,9 @@ isOneToOne: true
 "rpc_reverse_transaction":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_reason": string,"p_transaction_id": string }; Returns: Json
                            },
+"rpc_sale_suggestions":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
 "rpc_save_branding":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_colour": string,"p_hide_footer": boolean,"p_logo": string }; Returns: Json
                            },

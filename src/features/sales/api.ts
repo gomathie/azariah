@@ -14,6 +14,10 @@ export interface SaleResult {
 
 export type SaleOutcome = SaleResult | SavedOnDevice
 
+/** Words to tap under "What did you sell?": recent sales first, then stock; at most eight. */
+export const saleSuggestions = (businessId: string) =>
+  callRpc<string[]>('rpc_sale_suggestions', { p_business_id: businessId })
+
 export async function createSale(input: SaleInput): Promise<SaleOutcome> {
   const parsed = SaleInput.parse({
     ...input,

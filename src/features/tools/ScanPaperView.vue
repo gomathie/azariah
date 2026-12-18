@@ -8,6 +8,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
+import { defaultCategoryId } from '@/features/expenses/defaultCategory'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
@@ -163,7 +164,7 @@ async function onFile(event: Event) {
   }
   applyGuess(guess, fromCloud)
   if (!accountId.value && catalog.accounts[0]) accountId.value = catalog.accounts[0].id
-  if (categories.value[0]) categoryId.value = categories.value[0].id
+  categoryId.value = defaultCategoryId(categories.value)
   step.value = 'review'
   loading.value = false
 }
@@ -209,7 +210,7 @@ async function save() {
       }
       transactionId = result.transaction_id
     } else {
-      if (!categoryId.value && categories.value[0]) categoryId.value = categories.value[0].id
+      if (!categoryId.value) categoryId.value = defaultCategoryId(categories.value)
       if (!categoryId.value) {
         error.value = t('errors.required')
         return

@@ -31,11 +31,11 @@ Sales minus spending is not your profit. Stock you still hold, credit sales and 
 ## Record a sale
 
 1. Tap **+** at the bottom of the screen, then **Money in**.
-2. Enter the sale amount.
+2. Enter the sale amount. Under it, say **What did you sell?** if you want to. Azaria shows words you used lately and items from your stock: tap one to fill it in.
 3. Under **How did they pay?**, tap where the money went: **Cash**, **Mobile Money**, or Bank or Cheque if you turned them on. Tap **Not paid yet** if the customer will pay later.
 4. If only part was paid, tick **Only part was paid now** and enter what came in.
 5. If the customer still owes you, choose their name, or add them on the spot.
-6. Tap **Save**. To say what you sold, change the date or add a note, tap **More options** first.
+6. Tap **Save**. To change the date or add a note, tap **More options** first.
 
 To list what you sold, tap **Add items (optional)** under the amount. For each item, type its name, how many and the price of one; Azaria works out each line and the amount. Tap **Add another item** for the next one, or **Remove** to take one out. Invoices and receipts for that sale show the items.
 
@@ -48,7 +48,7 @@ The part not paid is added to what that customer owes.
 1. Tap **+** at the bottom of the screen, then **Money out**.
 2. Enter the amount.
 3. Write **What was it for?** in a few words, such as "Transport to market". Words you used before are shown under the box: tap one to use it again, with the category and account you chose last time. In easy mode this is not needed.
-4. Everyday costs such as rent, transport and airtime are chosen already. If you bought goods to sell, tick **I bought stock to sell**. Then check the **Category** and the account you paid from.
+4. Everyday costs such as rent, transport and airtime are chosen already. If you bought goods to sell, tick **I bought stock to sell**. Then check the **Category** (it is **Other expense** until you choose one) and the account you paid from.
 5. Tap **Save**. **More options** lets you change the date or add a note. If you saved the same amount for the same thing in the last hour, Azaria asks before saving it again.
 
 **List what you bought.** Tap **List what you bought** to write each thing, how many and the price of one; the amount becomes their total. If your shop has the Stock tool and you ticked **I bought stock to sell**, tap **Pick from stock**: the items go onto your shelf when you save, and the price of one is kept as what the item cost, ready for next time. Undoing that spending takes them back off. A pharmacy still adds medicines through **Receive**, because they need a batch and an expiry date.
@@ -149,7 +149,7 @@ Recording sales and spending, seeing who owes you, the daybook, reports and down
 
 Azaria Premium adds three things:
 
-- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the page title or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off. The speakers are on as soon as your shop has Premium; switch **Read aloud** off in Settings, under Azaria Premium, if you do not want them.
+- **Azaria reads to you.** Wherever you see the speaker, tap it and Azaria says the words or the amount aloud, in English or French. There is no Twi voice yet, so in Twi the speaker is shown switched off. The speakers are off until you switch **Read aloud** on in Settings, under Azaria Premium.
 - **Easy mode.** Turn it on in Settings, under **This phone**. Home becomes three large buttons (**I sold something**, **I spent money**, **Who owes me**) with what you sold today; **More** opens the full Home. A sale is typed on a number pad on the screen, with pictures for paid in full, partly paid and not paid yet, so no keyboard is needed. To list what was sold, tap **What was sold?** and **+** beside each item from your stock; its price fills in and the amount becomes the total. An item with no price asks for the price of one on the number pad, for that sale only. For something not in your stock, tap **Other item**, type what it is, and enter its price on the pad. The receipt lists the items, and stock items come off your stock. Each person chooses easy mode on their own phone.
 - **Customer links**: send a customer a private link to an invoice or receipt, which they open on any phone with no account.
 

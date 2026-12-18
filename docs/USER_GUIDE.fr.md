@@ -31,11 +31,11 @@ Ventes moins dépenses n'est pas votre bénéfice. Le stock qui vous reste, les 
 ## Enregistrer une vente
 
 1. Touchez **+** en bas de l’écran, puis **Entrée d’argent**.
-2. Saisissez le montant de la vente.
+2. Saisissez le montant de la vente. Juste en dessous, répondez à **Qu'avez-vous vendu ?** si vous le souhaitez. Azaria propose les mots utilisés récemment et les articles de votre stock : touchez-en un pour le reprendre.
 3. Sous **Comment le client a-t-il payé ?**, touchez où l’argent est allé : **Cash**, **Mobile Money**, ou Banque ou Chèque si vous les avez activés. Touchez **Pas encore payé** si le client paiera plus tard.
 4. Si seule une partie a été payée, cochez **Seule une partie a été payée** et saisissez ce qui est entré.
 5. Si le client vous doit encore, choisissez son nom, ou ajoutez-le sur place.
-6. Touchez **Enregistrer**. Pour dire ce que vous avez vendu, changer la date ou ajouter une note, touchez d’abord **Plus d’options**.
+6. Touchez **Enregistrer**. Pour changer la date ou ajouter une note, touchez d’abord **Plus d’options**.
 
 Pour détailler ce que vous avez vendu, touchez **Ajouter des articles (facultatif)** sous le montant. Pour chaque article, saisissez son nom, combien et le prix unitaire ; Azaria calcule chaque ligne et le montant. Touchez **Ajouter un autre article** pour le suivant, ou **Retirer** pour en enlever un. Les factures et reçus de cette vente montrent les articles.
 
@@ -48,7 +48,7 @@ La partie non payée s’ajoute à ce que ce client vous doit.
 1. Touchez **+** en bas de l’écran, puis **Sortie d’argent**.
 2. Saisissez le montant.
 3. Écrivez **À quoi a-t-elle servi ?** en quelques mots, par exemple « Transport au marché ». Les mots déjà utilisés s’affichent sous la case : touchez-en un pour le reprendre, avec la catégorie et le compte choisis la dernière fois. En mode simple, ce n’est pas obligatoire.
-4. Les frais courants (loyer, transport, crédit) sont choisis d’avance. Si vous avez acheté des marchandises à revendre, cochez **J'ai acheté du stock à revendre**. Vérifiez ensuite la **Catégorie** et le compte d’où l’argent est sorti.
+4. Les frais courants (loyer, transport, crédit) sont choisis d’avance. Si vous avez acheté des marchandises à revendre, cochez **J'ai acheté du stock à revendre**. Vérifiez ensuite la **Catégorie** (c’est **Other expense**, autre dépense, tant que vous n’en choisissez pas) et le compte d’où l’argent est sorti.
 5. Touchez **Enregistrer**. **Plus d’options** permet de changer la date ou d’ajouter une note. Si vous avez enregistré le même montant pour la même chose dans l’heure, Azaria demande avant de l’enregistrer encore.
 
 **Lister ce que vous avez acheté.** Touchez **Lister ce que vous avez acheté** pour écrire chaque chose, combien et le prix d’une ; le montant devient leur total. Si votre boutique a l’outil Stock et que vous avez coché l’achat de stock, touchez **Choisir dans le stock** : les articles vont sur votre étagère à l’enregistrement, et le prix d’un article est gardé comme son coût, prêt pour la prochaine fois. Annuler cette dépense les retire. Une pharmacie ajoute toujours ses médicaments par **Recevoir**, car il faut un lot et une date de péremption.
@@ -149,7 +149,7 @@ Enregistrer les ventes et les dépenses, voir qui vous doit, le journal, les rap
 
 Azaria Premium ajoute trois choses :
 
-- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit le titre de la page ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint. Les haut-parleurs sont là dès que votre boutique a Premium ; désactivez **Lecture à voix haute** dans Paramètres, sous Azaria Premium, si vous n'en voulez pas.
+- **Azaria vous fait la lecture.** Partout où vous voyez le haut-parleur, touchez-le et Azaria dit les mots ou le montant à voix haute, en anglais ou en français. Il n'y a pas encore de voix en twi : en twi, le haut-parleur est affiché mais éteint. Les haut-parleurs sont désactivés tant que vous n'activez pas **Lecture à voix haute** dans Paramètres, sous Azaria Premium.
 - **Mode facile.** Activez-le dans Paramètres, sous **Ce téléphone**. L'accueil devient trois grands boutons (**J'ai vendu quelque chose**, **J'ai dépensé de l'argent**, **Qui me doit de l'argent**) avec ce que vous avez vendu aujourd'hui ; **Plus** ouvre l'accueil complet. Une vente se tape sur un pavé de chiffres à l'écran, avec des images pour payé en entier, payé en partie et pas encore payé : pas besoin de clavier. Pour détailler la vente, touchez **Qu’avez-vous vendu ?** puis **+** à côté de chaque article de votre stock ; son prix s’affiche et le montant devient le total. Un article sans prix demande le prix unitaire sur le pavé, pour cette vente seulement. Pour un article hors de votre stock, touchez **Autre article**, écrivez ce que c’est et tapez son prix sur le pavé. Le reçu liste les articles, et les articles du stock en sont retirés. Chaque personne choisit le mode facile sur son propre téléphone.
 - **Liens clients** : envoyez à un client un lien privé vers une facture ou un reçu, qu'il ouvre sur n'importe quel téléphone, sans compte.
 

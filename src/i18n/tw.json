@@ -185,7 +185,8 @@
       "reason": "Wɔsesaa no",
       "needConnection": "Wohia intanɛt na woasesa adetɔn. San bɔ mmɔden bere a intanɛt wɔ hɔ.",
       "done": "Wɔasesa adetɔn no."
-    }
+    },
+    "suggestions": "Mia bi na ɛnhyɛ mu"
   },
   "expense": {
     "add": "Twerɛ ɛka a woatua",

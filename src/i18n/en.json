@@ -185,7 +185,8 @@
       "reason": "Edited",
       "needConnection": "Editing a sale needs a connection. Try again when you are online.",
       "done": "Sale edited."
-    }
+    },
+    "suggestions": "Tap to fill in"
   },
   "expense": {
     "add": "Add expense",

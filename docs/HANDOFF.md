@@ -3,6 +3,16 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-19 — What did you sell?, Other expense by default, and the contributor's three commits
+
+- Owner: after the amount, ask what was sold before Add items, with suggestions; spending is Other expense if nobody chose a category. ADR-018 amended. Migration `20261231000100_sale_suggestions.sql` (`rpc_sale_suggestions`, read only), local only so far. Until it is on the cloud the box shows without suggestions.
+- **Why the scan stops at 200 sales:** the form asks on every opening; a busy shop has thousands of sales in 90 days.
+- **Why a tap fills only the words:** a price or a stock link belongs to the item lines; one tap must not move stock unseen.
+- In easy mode the number pad now sits right under the amount, then the words, then the items.
+- Scan a paper had the same fault (spending went under Rent) and uses the same rule (`defaultCategory.ts`).
+- Merged `origin/fix/mobile-admin-tabs-scrollbar` (three commits by 404kernel): no speaker in page headers or on the Home balance, **Read aloud** off until switched on, About Azaria gone from the account dropdown (it stays in Menu, Settings and the welcome page). This reverses "reading aloud is on with Plus" of 2026-12-13; ADR-015 and the guides say so. People who had speakers lose them until they switch Read aloud on. `origin/receipt` has nothing new and stays unmerged.
+- Next, decided by the owner on 2026-12-19: sign in with a username or an email. For everyone, offered at sign-up and in Profile, fixed once chosen; second step, staff accounts without email, made and reset by the owner.
+
 ## 2026-12-19 — "Edit" instead of "Change"
 
 - Owner: "instead of saying change, the word edit is better for modifying an entry", then "same with expense". English copy now says **Edit this sale**, **Edit this expense** (spending and stock purchases) and **Edit this entry** for the other kinds; headings **Edit sale**, **Edit expense**, **Edit entry**; the reversal reason is "Edited". French already said *Modifier*; Twi gets matching expense lines. Code names (`change*`, `rpc_correct_*`, test ids) are unchanged. No database change.

@@ -13,7 +13,6 @@ test('record a partly paid sale and see it in the daybook', async ({ page }) => 
   await page.getByLabel('Name').fill('Kofi')
   await page.getByRole('button', { name: 'Add customer' }).click()
   await expect(page.getByRole('option', { name: 'Kofi', selected: true })).toBeAttached()
-  await page.getByRole('button', { name: 'More options' }).click()
   await page.getByLabel('What did you sell?').fill('Oil')
   await page.getByRole('button', { name: 'Save' }).click()
 

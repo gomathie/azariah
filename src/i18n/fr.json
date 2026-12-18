@@ -185,7 +185,8 @@
       "reason": "Modifiée",
       "needConnection": "Modifier une vente demande une connexion. Réessayez une fois en ligne.",
       "done": "Vente modifiée."
-    }
+    },
+    "suggestions": "Touchez pour remplir"
   },
   "expense": {
     "add": "Ajouter une dépense",

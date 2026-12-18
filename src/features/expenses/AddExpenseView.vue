@@ -22,6 +22,7 @@ import {
   recentDescriptions,
   type RecentDescription,
 } from '@/features/expenses/api'
+import { defaultCategoryId } from '@/features/expenses/defaultCategory'
 import SaleLines from '@/features/sales/SaleLines.vue'
 import EasySaleLines from '@/features/sales/EasySaleLines.vue'
 import { lineIsComplete, linesTotal, type SaleLine } from '@/features/sales/lines'
@@ -158,7 +159,7 @@ watch(
 watch(
   categories,
   (list) => {
-    if (!list.some((c) => c.id === categoryId.value)) categoryId.value = list[0]?.id ?? ''
+    if (!list.some((c) => c.id === categoryId.value)) categoryId.value = defaultCategoryId(list)
   },
   { immediate: true },
 )
