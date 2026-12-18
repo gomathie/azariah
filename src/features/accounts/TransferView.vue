@@ -8,6 +8,8 @@ import AppButton from '@/components/ui/AppButton.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import { transferBetweenAccounts } from '@/features/accounts/api'
+import { useChangeEntry } from '@/features/daybook/useChangeEntry'
+import { minorForRpc } from '@/utils/money'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
@@ -23,6 +25,12 @@ const error = ref<string | null>(null)
 const loading = ref(false)
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
+/** `?change=<entry id>`: fix a saved move in one step. */
+const { changeId, ready: changeReady, blocked: changeBlocked, save: saveChange } = useChangeEntry(['transfer'], (entry) => {
+  amount.value = BigInt(entry.amount_minor)
+  if (entry.from_account_id) fromId.value = entry.from_account_id
+  if (entry.to_account_id) toId.value = entry.to_account_id
+})
 
 /** Settles when the shop's accounts have arrived, or could not be fetched. */
 let accountsReady: Promise<void> = Promise.resolve()
@@ -70,6 +78,15 @@ async function submit() {
     return
   }
   try {
+    if (changeId) {
+      const fixed = await saveChange(current.id, {
+        amount_minor: minorForRpc(amount.value),
+        from_account_id: fromId.value,
+        to_account_id: toId.value,
+      })
+      await router.push({ name: 'transaction', params: { id: fixed.transaction_id } })
+      return
+    }
     await transferBetweenAccounts({
       businessId: current.id,
       occurredAt: new Date().toISOString(),
@@ -88,8 +105,12 @@ async function submit() {
 </script>
 
 <template>
-  <PageHeader :title="t('transfer.title')" back />
-  <form class="p-4 space-y-4 max-w-lg" @submit.prevent="submit">
+  <PageHeader :title="changeId ? t('change.title') : t('transfer.title')" back />
+  <section v-if="changeId && (!changeReady || changeBlocked)" class="p-4 max-w-lg" data-testid="change-wait">
+    <AppAlert v-if="changeBlocked" kind="warning">{{ changeBlocked }}</AppAlert>
+    <p v-else class="text-slate-600">{{ t('app.loading') }}</p>
+  </section>
+  <form v-else class="p-4 space-y-4 max-w-lg" @submit.prevent="submit">
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <AppSelect
       v-model="fromId"
@@ -102,6 +123,6 @@ async function submit() {
       :options="catalog.accounts.map((account) => ({ value: account.id, label: account.name }))"
     />
     <MoneyInput v-model="amount" :label="t('transfer.amount')" :currency="currency" :minor-unit="minorUnit" />
-    <AppButton type="submit" block :loading="loading">{{ t('app.save') }}</AppButton>
+    <AppButton type="submit" block :loading="loading" data-testid="transfer-save">{{ changeId ? t('change.save') : t('app.save') }}</AppButton>
   </form>
 </template>

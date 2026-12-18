@@ -9,10 +9,12 @@ import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import { getCustomerMoney, recordCollection, recordDeposit, splitPayment } from '@/features/customers/api'
+import { localInput } from '@/features/daybook/changeEntry'
+import { useChangeEntry } from '@/features/daybook/useChangeEntry'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
-import { formatMoney } from '@/utils/money'
+import { formatMoney, minorForRpc } from '@/utils/money'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -50,6 +52,19 @@ watch(
   },
   { immediate: true },
 )
+
+/**
+ * `?change=<entry id>`: fix a saved payment in one step. The old payment is taken back first, so what the customer
+ * owes is shown with it added back; a new amount above that is refused (no deposit is made while changing).
+ */
+const { changeId, ready: changeReady, blocked: changeBlocked, save: saveChange } = useChangeEntry(['collection'], async (entry) => {
+  await debtReady.value
+  amount.value = BigInt(entry.amount_minor)
+  if (entry.money_account_id) accountId.value = entry.money_account_id
+  note.value = entry.note ?? ''
+  when.value = localInput(new Date(entry.occurred_at))
+  outstanding.value += BigInt(entry.amount_minor)
+})
 
 /**
  * A payment above the debt is never saved as a payment; the database refuses it too (AZ_EXCEEDS_DEBT).
@@ -93,6 +108,32 @@ async function submit() {
   if (!accountId.value && catalog.accounts[0]) accountId.value = catalog.accounts[0].id
   if (!accountId.value) {
     error.value = t('errors.required')
+    return
+  }
+  if (changeId) {
+    if (amount.value <= 0n) {
+      error.value = t('errors.invalid_amount')
+      return
+    }
+    if (amount.value > outstanding.value) {
+      error.value = t('errors.AZ_EXCEEDS_DEBT')
+      return
+    }
+    loading.value = true
+    try {
+      await saveChange(current.id, {
+        occurred_at: new Date(when.value).toISOString(),
+        amount_minor: minorForRpc(amount.value),
+        money_account_id: accountId.value,
+        contact_id: contactId.value,
+        note: note.value.trim() || null,
+      })
+      await router.push({ name: 'customer-detail', params: { contactId: contactId.value }, query: { saved: 'payment' } })
+    } catch (e) {
+      error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
+    } finally {
+      loading.value = false
+    }
     return
   }
   if (amount.value > outstanding.value) {
@@ -151,8 +192,13 @@ function nowLocalInput(): string {
 </script>
 
 <template>
-  <PageHeader :title="t('collection.record')" back />
-  <form class="p-4 space-y-4 max-w-lg" @submit.prevent="submit">
+  <PageHeader :title="changeId ? t('change.title') : t('collection.record')" back />
+
+  <section v-if="changeId && (!changeReady || changeBlocked)" class="p-4 max-w-lg" data-testid="change-wait">
+    <AppAlert v-if="changeBlocked" kind="warning">{{ changeBlocked }}</AppAlert>
+    <p v-else class="text-slate-600">{{ t('app.loading') }}</p>
+  </section>
+  <form v-else class="p-4 space-y-4 max-w-lg" @submit.prevent="submit">
     <p class="text-slate-700">
       {{ t('collection.outstanding') }}: {{ formatMoney(outstanding, currency, locale) }}
     </p>
@@ -168,7 +214,7 @@ function nowLocalInput(): string {
     <AppInput v-model="when" :label="t('sale.when')" type="datetime-local" />
     <AppInput v-model="note" :label="t('collection.note')" />
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-    <AppButton type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+    <AppButton type="submit" block size="lg" :loading="loading" data-testid="payment-save">{{ changeId ? t('change.save') : t('app.save') }}</AppButton>
   </form>
 
   <div

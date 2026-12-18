@@ -1650,5 +1650,14 @@
     "numberInvalid": "Le numéro de compte doit avoir 4 à 34 lettres ou chiffres.",
     "momoNeedsNumber": "Ajoutez le numéro Mobile Money pour ce nom.",
     "momoInvalid": "Ce numéro Mobile Money ne semble pas correct. Utilisez des chiffres, par exemple 024 123 4567."
+  },
+  "change": {
+    "open": "Modifier cette opération",
+    "title": "Modifier l’opération",
+    "save": "Enregistrer les changements",
+    "reason": "Modifié",
+    "needConnection": "Modifier une opération demande une connexion. Réessayez quand vous êtes en ligne.",
+    "notYours": "Un employé ne peut modifier que ce qu’il a enregistré aujourd’hui. Demandez au propriétaire ou à un gérant.",
+    "done": "Opération modifiée."
   }
 }

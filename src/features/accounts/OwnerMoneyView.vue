@@ -9,6 +9,8 @@ import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import { recordOwnerMovement } from '@/features/accounts/api'
+import { useChangeEntry } from '@/features/daybook/useChangeEntry'
+import { minorForRpc } from '@/utils/money'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
@@ -26,6 +28,16 @@ const loading = ref(false)
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
 const accountOptions = computed(() => catalog.accounts.map((a) => ({ value: a.id, label: a.name })))
+/** `?change=<entry id>`: fix a saved owner's money entry in one step. */
+const { changeId, ready: changeReady, blocked: changeBlocked, save: saveChange } = useChangeEntry(
+  ['owner_contribution', 'owner_withdrawal'],
+  (entry) => {
+    direction.value = entry.kind === 'owner_withdrawal' ? 'withdrawal' : 'contribution'
+    amount.value = BigInt(entry.amount_minor)
+    if (entry.money_account_id) accountId.value = entry.money_account_id
+    note.value = entry.note ?? ''
+  },
+)
 
 /** Settles when the shop's accounts have arrived, or could not be fetched. */
 let accountsReady: Promise<void> = Promise.resolve()
@@ -66,6 +78,16 @@ async function submit() {
     return
   }
   try {
+    if (changeId) {
+      const fixed = await saveChange(current.id, {
+        direction: direction.value,
+        amount_minor: minorForRpc(amount.value),
+        money_account_id: accountId.value,
+        note: note.value.trim() || null,
+      })
+      await router.push({ name: 'transaction', params: { id: fixed.transaction_id } })
+      return
+    }
     await recordOwnerMovement({
       businessId: current.id,
       accountId: accountId.value,
@@ -83,8 +105,12 @@ async function submit() {
 </script>
 
 <template>
-  <PageHeader :title="t('owner.title')" back />
-  <form class="p-4 space-y-4 max-w-lg" novalidate @submit.prevent="submit">
+  <PageHeader :title="changeId ? t('change.title') : t('owner.title')" back />
+  <section v-if="changeId && (!changeReady || changeBlocked)" class="p-4 max-w-lg" data-testid="change-wait">
+    <AppAlert v-if="changeBlocked" kind="warning">{{ changeBlocked }}</AppAlert>
+    <p v-else class="text-slate-600">{{ t('app.loading') }}</p>
+  </section>
+  <form v-else class="p-4 space-y-4 max-w-lg" novalidate @submit.prevent="submit">
     <AppAlert kind="info">{{ t('owner.hint') }}</AppAlert>
     <fieldset class="space-y-2">
       <legend class="text-sm font-medium text-slate-700">{{ t('owner.what') }}</legend>
@@ -102,6 +128,6 @@ async function submit() {
     <MoneyInput v-model="amount" :label="t('owner.amount')" :currency="currency" :minor-unit="minorUnit" />
     <AppInput v-model="note" :label="t('owner.note')" />
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-    <AppButton type="submit" block :loading="loading">{{ t('app.save') }}</AppButton>
+    <AppButton type="submit" block :loading="loading" data-testid="owner-save">{{ changeId ? t('change.save') : t('app.save') }}</AppButton>
   </form>
 </template>

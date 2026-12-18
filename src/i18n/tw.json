@@ -1650,5 +1650,14 @@
     "numberInvalid": "Akawnt nɔma no nyɛ 4 kɔsi 34 nkyerɛwdeɛ anaa nɔma.",
     "momoNeedsNumber": "Fa Mobile Money nɔma ka din yi ho.",
     "momoInvalid": "Mobile Money nɔma yi nyɛ pɛ. Fa nɔma nko ara, te sɛ 024 123 4567."
+  },
+  "change": {
+    "open": "Sesa eyi",
+    "title": "Sesa nea wɔakyerɛw",
+    "save": "Kora nsakrae no",
+    "reason": "Wɔasesa",
+    "needConnection": "Sɛ wobɛsesa biribi a, ɛhia intanɛt. San hwɛ bere a wowɔ intanɛt so.",
+    "notYours": "Adwumayɛfo betumi asesa nea ɔno ara kyerɛw ɛnnɛ nkutoo. Bisa wura no anaa sohwɛfo.",
+    "done": "Wɔasesa no."
   }
 }

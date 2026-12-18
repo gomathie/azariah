@@ -1650,5 +1650,14 @@
     "numberInvalid": "The account number should be 4 to 34 letters or numbers.",
     "momoNeedsNumber": "Add the Mobile Money number for this name.",
     "momoInvalid": "This Mobile Money number does not look right. Use numbers only, like 024 123 4567."
+  },
+  "change": {
+    "open": "Change this entry",
+    "title": "Change entry",
+    "save": "Save changes",
+    "reason": "Changed",
+    "needConnection": "Changing an entry needs a connection. Try again when you are online.",
+    "notYours": "Staff can change only an entry they saved today. Ask the owner or a manager.",
+    "done": "Entry changed."
   }
 }

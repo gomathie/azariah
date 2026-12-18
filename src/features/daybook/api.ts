@@ -10,6 +10,9 @@ export interface DaybookRow {
   description: string | null
   note: string | null
   prescription_ref?: string | null
+  /** Who saved it and for which customer; read on the entry's own page. */
+  created_by?: string | null
+  contact_id?: string | null
   created_at: string
   status: string
   /** Only on daybook list rows. */
@@ -78,7 +81,7 @@ export async function listDaybook(businessId: string, limit = 50): Promise<Daybo
 export async function getTransaction(businessId: string, id: string): Promise<DaybookRow | null> {
   const { data, error } = await getSupabase()
     .from('transactions')
-    .select('id, kind, business_date, amount_minor, description, note, prescription_ref, created_at, status')
+    .select('id, kind, business_date, amount_minor, description, note, prescription_ref, created_at, status, created_by, contact_id')
     .eq('business_id', businessId)
     .eq('id', id)
     .maybeSingle()

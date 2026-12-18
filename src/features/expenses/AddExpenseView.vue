@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
@@ -26,6 +26,7 @@ import SaleLines from '@/features/sales/SaleLines.vue'
 import EasySaleLines from '@/features/sales/EasySaleLines.vue'
 import { lineIsComplete, linesTotal, type SaleLine } from '@/features/sales/lines'
 import { useEasyMode } from '@/features/easy/easyMode'
+import { blockedKey, correctEntry, getEntryForChange, localInput } from '@/features/daybook/changeEntry'
 import { browserIsOffline, isSavedOnDevice } from '@/lib/offline/save'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
@@ -34,11 +35,21 @@ import PaperAttach from '@/features/tools/PaperAttach.vue'
 import { useFeatures } from '@/features/tools/features'
 import { savePaperPhoto } from '@/features/tools/paperApi'
 import type { ShrunkPaper } from '@/features/tools/paperImage'
-import { parseMoney, toMajorString } from '@/utils/money'
+import { minorForRpc, parseMoney, toMajorString } from '@/utils/money'
 import { moneyForSpeech } from '@/utils/moneySpeech'
 
 const { t, locale } = useI18n()
 const router = useRouter()
+const route = useRoute()
+/**
+ * `?change=<entry id>`: fix a saved spending entry in one step (design 2026-12-18-change-entries-design.md). The full
+ * form opens filled in; saving undoes the old entry and records this one together. Never queued.
+ */
+const changeId = typeof route.query.change === 'string' ? route.query.change : null
+const changeReady = ref(changeId === null)
+const changeBlocked = ref<string | null>(null)
+/** One open change form keeps one operation id (rule 10). */
+const changeOpId = crypto.randomUUID()
 const business = useBusinessStore()
 const catalog = useCatalogStore()
 const features = useFeatures()
@@ -91,7 +102,7 @@ watch(
 )
 
 /** Easy mode: number pad and pictures. Same save path as the full form. */
-const simple = ref(easy.active.value)
+const simple = ref(easy.active.value && changeId === null)
 const amountText = ref('')
 const padText = computed({
   get: () => amountText.value,
@@ -148,6 +159,45 @@ watch(
   categories,
   (list) => {
     if (!list.some((c) => c.id === categoryId.value)) categoryId.value = list[0]?.id ?? ''
+  },
+  { immediate: true },
+)
+
+async function loadChange(businessId: string, transactionId: string) {
+  try {
+    const entry = await getEntryForChange(businessId, transactionId)
+    if (entry.blocked || (entry.kind !== 'expense' && entry.kind !== 'stock_purchase')) {
+      changeBlocked.value = t(entry.blocked ? blockedKey(entry.blocked) : 'errors.generic')
+      return
+    }
+    kind.value = entry.kind === 'stock_purchase' ? 'stock' : 'operating'
+    await accountsReady
+    await nextTick()
+    buyLines.value = entry.lines.map((l) => ({
+      name: l.name,
+      quantity: Number(l.quantity),
+      unitPriceMinor: BigInt(l.unit_price_minor),
+      ...(l.stock_item_id ? { stockItemId: l.stock_item_id } : {}),
+    }))
+    await nextTick()
+    amount.value = BigInt(entry.amount_minor)
+    if (entry.money_account_id) accountId.value = entry.money_account_id
+    if (entry.category_id) categoryId.value = entry.category_id
+    description.value = entry.description ?? ''
+    filledFromLines = description.value
+    note.value = entry.note ?? ''
+    when.value = localInput(new Date(entry.occurred_at))
+    showMore.value = !!entry.note
+    changeReady.value = true
+  } catch (e) {
+    changeBlocked.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
+  }
+}
+
+watch(
+  () => business.current?.id,
+  (id) => {
+    if (id && changeId && !changeReady.value && !changeBlocked.value) void loadChange(id, changeId)
   },
   { immediate: true },
 )
@@ -211,6 +261,40 @@ async function submit(again = false) {
     return
   }
   try {
+    if (changeId) {
+      // Changing is never queued: it must see the entry as the database has it now.
+      if (browserIsOffline()) {
+        error.value = t('change.needConnection')
+        return
+      }
+      const fixed = await correctEntry(
+        current.id,
+        changeId,
+        t('change.reason'),
+        {
+          kind: kind.value === 'stock' ? 'stock_purchase' : 'expense',
+          occurred_at: new Date(when.value).toISOString(),
+          amount_minor: minorForRpc(amount.value),
+          money_account_id: accountId.value,
+          category_id: categoryId.value,
+          description: words || null,
+          note: note.value.trim() || null,
+          lines: buyLines.value.map((line) => ({
+            name: line.name,
+            quantity: line.quantity,
+            unit_price_minor: minorForRpc(line.unitPriceMinor),
+            ...(kind.value === 'stock' && line.stockItemId ? { stock_item_id: line.stockItemId } : {}),
+          })),
+        },
+        changeOpId,
+      )
+      try {
+        await router.push({ name: 'daybook', query: { saved: 'expense', tx: fixed.transaction_id } })
+      } catch {
+        notice.value = t('change.done')
+      }
+      return
+    }
     // The same amount for the same thing within the hour is asked about once before it is saved again.
     if (!again && words && !browserIsOffline()) {
       try {
@@ -277,10 +361,15 @@ function nowLocalInput(): string {
 </script>
 
 <template>
-  <PageHeader :title="t('expense.add')" back />
+  <PageHeader :title="changeId ? t('change.title') : t('expense.add')" back />
+
+  <section v-if="changeId && (!changeReady || changeBlocked)" class="p-4 max-w-lg" data-testid="change-wait">
+    <AppAlert v-if="changeBlocked" kind="warning">{{ changeBlocked }}</AppAlert>
+    <p v-else class="text-slate-600">{{ t('app.loading') }}</p>
+  </section>
 
   <!-- Easy mode: number pad and pictures. No keyboard is needed for a spend paid from one account. -->
-  <form v-if="simple" class="p-4 space-y-5 max-w-lg mx-auto" data-testid="easy-expense" @submit.prevent="submit()">
+  <form v-else-if="simple" class="p-4 space-y-5 max-w-lg mx-auto" data-testid="easy-expense" @submit.prevent="submit()">
     <div class="relative">
       <button
         type="button"
@@ -424,7 +513,7 @@ function nowLocalInput(): string {
       <AppInput v-model="when" :label="t('expense.when')" type="datetime-local" />
       <AppInput v-model="note" :label="t('sale.note')" />
     </template>
-    <PaperAttach v-if="features.has('paper')" v-model="paper" />
+    <PaperAttach v-if="features.has('paper') && !changeId" v-model="paper" />
     <!-- Save stays in reach of the thumb, just above the bottom bar, however long the form gets. -->
     <div
       class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
@@ -437,9 +526,11 @@ function nowLocalInput(): string {
         </div>
       </div>
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
-      <AppButton v-if="!doubleAt" type="submit" block size="lg" :loading="loading">{{ t('app.save') }}</AppButton>
+      <AppButton v-if="!doubleAt" type="submit" block size="lg" :loading="loading" data-testid="expense-save">{{
+        changeId ? t('change.save') : t('app.save')
+      }}</AppButton>
       <button
-        v-if="easy.active.value"
+        v-if="easy.active.value && !changeId"
         type="button"
         class="w-full text-sm text-brand-800 underline min-h-11"
         @click="simple = true"

@@ -7,11 +7,13 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import { getTransaction, reverseTransaction, type DaybookRow } from '@/features/daybook/api'
+import { changeRoute, mayOfferChange } from '@/features/daybook/changeEntry'
 import { issueDocument } from '@/features/documents/api'
 import { expenseLines, type ExpenseLine } from '@/features/expenses/api'
 import { listAttachments, signedPaperUrl, type PaperAttachment } from '@/features/tools/paperApi'
 import { useFeatures } from '@/features/tools/features'
 import { RpcError } from '@/lib/supabase/rpc'
+import { useAuthStore } from '@/stores/auth'
 import { useBusinessStore } from '@/stores/business'
 import { formatMoney } from '@/utils/money'
 
@@ -19,6 +21,7 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const business = useBusinessStore()
+const auth = useAuthStore()
 const features = useFeatures()
 const row = ref<DaybookRow | null>(null)
 const reason = ref('')
@@ -31,6 +34,13 @@ const canReverse = computed(
     row.value?.status === 'posted' &&
     (business.current?.role === 'owner' || business.current?.role === 'manager'),
 )
+
+/** Change this entry: the owner or a manager, or staff for their own entry of today (design 2026-12-18). */
+const changeTo = computed(() => {
+  const r = row.value
+  if (!r || !mayOfferChange(r, business.current?.role, auth.user?.id, business.current?.timezone)) return null
+  return changeRoute(r)
+})
 
 /** What was bought, for a spending entry that listed it (ADR-018). */
 const boughtLines = ref<ExpenseLine[]>([])
@@ -178,13 +188,13 @@ async function reverse() {
           >{{ t('documents.makeReceipt') }}</AppButton
         >
       </div>
-      <!-- Owner or manager: fix a saved sale in one step (design 2026-12-14-change-sale-design.md). -->
+      <!-- Fix a saved entry in one step (designs 2026-12-14-change-sale and 2026-12-18-change-entries). -->
       <RouterLink
-        v-if="canReverse && row.kind === 'sale'"
-        :to="{ name: 'add-sale', query: { change: row.id } }"
+        v-if="changeTo"
+        :to="changeTo"
         class="btn btn-secondary w-full md:w-auto"
-        data-testid="change-sale"
-        >{{ t('sale.change.open') }}</RouterLink
+        :data-testid="row.kind === 'sale' ? 'change-sale' : 'change-entry'"
+        >{{ row.kind === 'sale' ? t('sale.change.open') : t('change.open') }}</RouterLink
       >
       <form v-if="canReverse" class="space-y-3 md:max-w-[40rem]" @submit.prevent="reverse">
         <AppInput v-model="reason" :label="t('daybook.reverseReason')" />
