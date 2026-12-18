@@ -645,7 +645,12 @@
     "AZ_ACCOUNT_HAS_RECORDS": "Ce compte ne peut pas être supprimé : il possède une boutique, a des écritures dans le cahier d’une boutique, ou est gestionnaire de comptes. Suspendez plutôt la boutique.",
     "AZ_LINES_TOTAL": "Les articles ne correspondent pas au montant. Vérifiez-les et réessayez.",
     "AZ_DISCOUNT": "La remise ne correspond pas à la vente. Vérifiez-la et enregistrez à nouveau.",
-    "AZ_SALE_HAS_PAYMENTS": "Un paiement ou un dépôt a été appliqué à cette vente. Annulez d’abord ce paiement, puis modifiez la vente."
+    "AZ_SALE_HAS_PAYMENTS": "Un paiement ou un dépôt a été appliqué à cette vente. Annulez d’abord ce paiement, puis modifiez la vente.",
+    "AZ_SMS_BAD_NUMBER": "Ce numéro ne peut pas recevoir de SMS d’Azaria. Utilisez un numéro du Ghana, par exemple 024 123 4567.",
+    "AZ_SMS_USED_UP": "Cette boutique a utilisé tous ses SMS de ce mois.",
+    "AZ_SMS_OFF": "Les rappels par SMS ne sont pas encore prêts.",
+    "AZ_SMS_FAILED": "Le SMS n’a pas pu partir. Rien n’a été compté. Réessayez dans un moment.",
+    "AZ_NOTHING_OWED": "Ce client ne doit plus rien."
   },
   "add": {
     "everyday": "Tous les jours",
@@ -1013,7 +1018,9 @@
       "hide": "Masquer",
       "keep": "Garder",
       "entries": "Aucune écriture | 1 écriture | {n} écritures"
-    }
+    },
+    "smsMonth": "SMS ce mois-ci",
+    "smsUsed": "{used} sur {limit}"
   },
   "home": {
     "quickLabel": "Actions rapides",
@@ -1443,7 +1450,17 @@
       "momoName": "Nom sur le compte mobile money",
       "everyDays": "Relancer tous les combien de jours ?",
       "everyDaysHint": "De 1 à 60. Un client revient en haut de la liste après ce nombre de jours.",
-      "sinceToday": "Doit depuis aujourd’hui"
+      "sinceToday": "Doit depuis aujourd’hui",
+      "sms": {
+        "button": "Envoyer un rappel par SMS",
+        "to": "SMS au {phone} :",
+        "send": "Envoyer le SMS",
+        "sent": "SMS envoyé.",
+        "maybe": "Le service SMS n’a pas répondu à temps. Le SMS est peut-être parti : vérifiez auprès du client avant de renvoyer.",
+        "left": "SMS restants ce mois-ci : {left} sur {limit}",
+        "noneLeft": "Plus de SMS ce mois-ci. Envoyez le rappel sur WhatsApp.",
+        "useWhatsApp": "Envoyez le rappel sur WhatsApp."
+      }
     },
     "branding": {
       "saved": "Enregistré. Vos factures et reçus portent maintenant vos couleurs.",

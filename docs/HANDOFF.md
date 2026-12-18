@@ -3,6 +3,19 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-18 — SMS reminders for Premium
+
+- Owner's request: "now build SMS reminders for Premium"; answer: "one tap counts as one". Rules from ADR-015 (2026-12-14). Design: `docs/superpowers/specs/2026-12-18-sms-reminders-design.md`; plan: `docs/superpowers/plans/2026-12-18-sms-reminders.md`.
+- Migration `20261229000100_sms_reminders.sql`; Edge Function `sms-send` with `_shared/sms.ts` (providers) and `_shared/smsText.ts` (words, also used by the app's preview); screen `SmsReminder.vue` in Get your money back; "SMS this month" in the Admin console's shop panel.
+- **Why the text is built on the server:** the sender name is the shop's (and Azaria's) good name with the networks; free text from any member would make it a spam channel.
+- **Why `sending` counts and a timeout is not retried:** an SMS cannot be called back. If a provider does not answer, it may have sent; sending again could charge the customer's patience and the shop's allowance twice. The person is told to check with the customer.
+- **Why Arkesel only on a sure refusal:** the same reason; mNotify timing out is not proof it failed.
+- **Why `failed` may retry with the same operation id:** both providers refused, so nothing went; the person's retry should not need a new tap count.
+- **Agent's calls:** owner, manager and staff may send (as for WhatsApp); English or French words, Twi falls back to English; the Mobile Money line is dropped first to stay in one SMS part; the button is hidden until the function reports the secrets are set.
+- **Not checked:** a real send. The mNotify request shape comes from public examples, not from mNotify's own reference (none found online); check it against their documentation when the account is open. Arkesel's matches its own pages. `deno` is not installed here, so the function was checked by review only.
+- Verification: SQL `0055_sms_reminders` 30 of 30, full suite 55 files, 1,221 tests, PASS. Unit 63 files, 380 tests, PASS (new `smsText.spec.ts`, `SmsReminder.spec.ts`). Type-check PASS; lint 0 errors. Browser: new SMS test (function answers played by the test) and plus-tools 12 of 12 (scan a paper passed with the storage container awake); admin console 6 of 6.
+- Rollback: drop `sms-send`; the migration only adds a table and functions.
+
 ## 2026-12-17 — Lines on spending, and "What was it for?"
 
 - Owner's requests: "now build lines on spending" ("stock purchase lines should add to the shelf"), then "there should be at least short description", "the category should be a drop down" and "normal expense selected by default and optional". Owner away for the evening, "push all to production", "all decisions are yours based on the best standards". Design: `docs/superpowers/specs/2026-12-15-spending-lines-design.md`; plan: `docs/superpowers/plans/2026-12-15-spending-lines.md`. ADR-018 amended.

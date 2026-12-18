@@ -20,6 +20,7 @@ import {
   setShopPayments,
   setShopPlus,
   setShopStatus,
+  shopSms,
   type AccountManagerRow,
   type DirectoryShopRow,
   type PaymentsMode,
@@ -157,6 +158,16 @@ const managerOptions = computed(() => [
   ...managers.value.filter((m) => m.active).map((m) => ({ value: m.user_id, label: `${m.email ?? m.name ?? '—'} (${m.code})` })),
 ])
 
+// SMS reminders this month. A database without them shows nothing.
+const sms = ref<{ used: number; limit: number } | null>(null)
+async function loadSms() {
+  try {
+    sms.value = await shopSms(props.shop.id)
+  } catch {
+    sms.value = null
+  }
+}
+
 async function loadReferral() {
   if (!business.superAdmin) return
   try {
@@ -228,6 +239,7 @@ onMounted(async () => {
   await nextTick()
   closeButton.value?.focus()
   void loadReferral()
+  void loadSms()
 })
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKey)
@@ -278,6 +290,10 @@ onBeforeUnmount(() => {
         <dd class="text-slate-900">{{ hasPlus && shop.plus_until ? t('support.plusUntil', { date: longDay(shop.plus_until) }) : t('support.noPlus') }}</dd>
         <dt class="text-slate-600">{{ t('businessSettings.country') }}</dt>
         <dd class="text-slate-900">{{ shop.country_code }} · {{ shop.currency_code }}</dd>
+        <template v-if="sms">
+          <dt class="text-slate-600">{{ t('support.smsMonth') }}</dt>
+          <dd class="text-slate-900" data-testid="shop-sms">{{ t('support.smsUsed', { used: sms.used, limit: sms.limit }) }}</dd>
+        </template>
       </dl>
 
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>

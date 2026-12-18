@@ -482,3 +482,7 @@ export const setIntegration = (
     p_api_key: apiKey,
     p_clear_key: clearKey,
   })
+
+/** SMS reminders the shop sent this month (ADR-015). */
+export const shopSms = (businessId: string) =>
+  callRpc<{ used: number; limit: number }>('rpc_admin_shop_sms', { p_business_id: businessId })

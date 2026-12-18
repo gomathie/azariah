@@ -37,6 +37,11 @@ export type AzariaErrorCode =
   | 'AZ_LINES_TOTAL'
   | 'AZ_DISCOUNT'
   | 'AZ_SALE_HAS_PAYMENTS'
+  | 'AZ_SMS_BAD_NUMBER'
+  | 'AZ_SMS_USED_UP'
+  | 'AZ_SMS_OFF'
+  | 'AZ_SMS_FAILED'
+  | 'AZ_NOTHING_OWED'
   /** Raised in the app, not the database: an entry saved on the phone was already sent, so it cannot be taken out of the queue. */
   | 'AZ_UNDO_SENT'
 

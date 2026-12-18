@@ -74,6 +74,7 @@ On a phone, open **Daybook** and tap **Customers** at the top. On a computer, **
 - A deposit is money in your account but not yet a sale. Home shows **Customers paid ahead** while you hold any.
 - To undo a sale that a deposit paid for, undo the **Paid from deposit** entry first.
 - **Send a reminder**: if the customer has a phone number, "Send reminder" opens WhatsApp with a polite message. You decide whether to send it.
+- **Send by SMS** (Azaria Premium): for a customer with a Ghana phone number, **Send reminder by SMS** shows the message, and **Send SMS** sends it from Azaria. Each shop has 50 SMS a month; the screen shows how many are left. When they are used up, send on WhatsApp until the next month. If Azaria says the SMS *may* have been sent, ask the customer before sending again.
 
 ## Move money between accounts
 

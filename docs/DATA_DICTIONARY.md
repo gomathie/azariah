@@ -95,6 +95,7 @@ All ten tables have `business_id`, RLS on and no grants; only their functions re
 | `business_features` | One early feature switched on for one shop: `feature`, `enabled_at`, `enabled_by`. |
 | `collect_settings` | How customers pay the shop: `momo_number`, `momo_name`, `remind_every_days` (1 to 60, 7 if unset). |
 | `debt_reminders` | One reminder a person sent to one customer, with who and when. |
+| `sms_messages` | One SMS reminder (ADR-015, Premium): `client_operation_id` (unique, the idempotency record), `phone` (233XXXXXXXXX), `body`, `status` (`sending`, `sent`, `failed`), `provider` (`mnotify`, `arkesel`), `provider_ref`, `month` (shop's time zone). `sending` and `sent` count against 50 a month. RLS on, no API grants; written by `rpc_sms_reserve` and `sms_finish`. |
 | `customer_statement_shares` | A customer's "what you owe" link: `token`, `revoked_at`. |
 | `business_branding` | `logo` (small PNG or JPEG as text), `colour` (`#rrggbb`), `hide_footer`. Logo and colour are open to every shop; `hide_footer` applies only with Plus. |
 | `business_pay_details` | One row per shop: `bank_name`, `account_name`, `account_number`, `bank_branch`, `momo_number`, `momo_name`. A bank needs name, account name and number together; a Mobile Money name needs a number. RLS on, no API grants: read with `rpc_get_pay_details` (any member) and in `document_payload` as `pay_to` (invoices only); written by `rpc_set_pay_details` (owner or manager, idempotent, audited without the numbers). Free for every shop. |

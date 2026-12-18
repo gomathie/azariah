@@ -645,7 +645,12 @@
     "AZ_ACCOUNT_HAS_RECORDS": "This account cannot be deleted: it owns a shop, has entries in a shop’s book, or is an account manager. Suspend the shop instead.",
     "AZ_LINES_TOTAL": "The items do not add up to the amount. Please check them and try again.",
     "AZ_DISCOUNT": "The discount does not match the sale. Check it and save again.",
-    "AZ_SALE_HAS_PAYMENTS": "A payment or a deposit was put against this sale. Undo that payment first, then change the sale."
+    "AZ_SALE_HAS_PAYMENTS": "A payment or a deposit was put against this sale. Undo that payment first, then change the sale.",
+    "AZ_SMS_BAD_NUMBER": "This phone number cannot get an SMS from Azaria. Use a Ghana number such as 024 123 4567.",
+    "AZ_SMS_USED_UP": "This shop has used all its SMS for this month.",
+    "AZ_SMS_OFF": "SMS reminders are not set up yet.",
+    "AZ_SMS_FAILED": "The SMS could not be sent. Nothing was counted. Try again in a moment.",
+    "AZ_NOTHING_OWED": "This customer owes nothing now."
   },
   "add": {
     "everyday": "Every day",
@@ -1013,7 +1018,9 @@
       "hide": "Hide",
       "keep": "Keep",
       "entries": "No entries | 1 entry | {n} entries"
-    }
+    },
+    "smsMonth": "SMS this month",
+    "smsUsed": "{used} of {limit}"
   },
   "home": {
     "quickLabel": "Quick actions",
@@ -1443,7 +1450,17 @@
       "momoName": "Name on the mobile money account",
       "everyDays": "Remind every how many days?",
       "everyDaysHint": "From 1 to 60. A customer comes back to the top of the list after this many days.",
-      "sinceToday": "Owing since today"
+      "sinceToday": "Owing since today",
+      "sms": {
+        "button": "Send reminder by SMS",
+        "to": "SMS to {phone}:",
+        "send": "Send SMS",
+        "sent": "SMS sent.",
+        "maybe": "The SMS service did not answer in time. The SMS may have been sent: check with the customer before sending again.",
+        "left": "SMS left this month: {left} of {limit}",
+        "noneLeft": "No SMS left this month. Send the reminder on WhatsApp instead.",
+        "useWhatsApp": "Send the reminder on WhatsApp instead."
+      }
     },
     "branding": {
       "saved": "Saved. Your invoices and receipts now carry your look.",

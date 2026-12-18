@@ -74,6 +74,7 @@ Sur un téléphone, ouvrez **Journal** et touchez **Clients** en haut. Sur un or
 - Un acompte est de l'argent dans votre compte, mais pas encore une vente. L'accueil affiche **Payé d'avance par les clients** tant que vous en gardez.
 - Pour annuler une vente payée avec un acompte, annulez d'abord l'entrée **Payé avec l'acompte**.
 - **Envoyer un rappel** : si le client a un numéro de téléphone, « Envoyer un rappel » ouvre WhatsApp avec un message poli. Vous décidez de l'envoyer ou non.
+- **Envoyer par SMS** (Azaria Premium) : pour un client avec un numéro du Ghana, **Envoyer un rappel par SMS** montre le message, et **Envoyer le SMS** l'envoie depuis Azaria. Chaque boutique a 50 SMS par mois ; l'écran montre combien il en reste. Quand ils sont épuisés, envoyez sur WhatsApp jusqu'au mois suivant. Si Azaria dit que le SMS est *peut-être* parti, demandez au client avant de renvoyer.
 
 ## Déplacer de l'argent entre comptes
 

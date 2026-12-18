@@ -148,6 +148,37 @@ test('get your money back: the list, where to pay, and the page the customer ope
   await customer.close()
 })
 
+test('get your money back: a reminder by SMS when the team has set SMS up', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium')
+  const { email } = await signUpWithPlus(page, 'Zqe Sms Shop')
+  switchOnLocally(email, ['collect'])
+  await creditSale(page)
+  psql(
+    `update public.contacts set phone = '024 111 2222' where name = 'Kofi' and business_id in
+     (select m.business_id from public.business_memberships m join auth.users u on u.id = m.user_id where u.email = '${email}')`,
+  )
+  // The SMS service needs mNotify and Arkesel accounts, so the function's answers are played here.
+  const sends: Record<string, unknown>[] = []
+  await page.route('**/functions/v1/sms-send', async (route) => {
+    const body = route.request().postDataJSON() as Record<string, unknown>
+    if (body.action === 'status') return route.fulfill({ json: { configured: true, used: 3, limit: 50 } })
+    sends.push(body)
+    await new Promise((r) => setTimeout(r, 300))
+    return route.fulfill({ json: { state: 'sent', used: 4, limit: 50 } })
+  })
+
+  await page.goto('/tools/collect')
+  await expect(page.getByTestId('sms-left')).toContainText('SMS left this month: 47 of 50')
+  await page.getByTestId('sms-open').click()
+  await expect(page.getByTestId('sms-preview')).toContainText('Hello Kofi, you owe Zqe Sms Shop GHS 40.00.')
+  await page.getByTestId('sms-send').dblclick()
+  await expect(page.getByTestId('sms-sent')).toContainText('SMS sent.')
+  await expect(page.getByTestId('sms-left')).toContainText('SMS left this month: 46 of 50')
+  expect(sends).toHaveLength(1)
+  expect(sends[0]).toMatchObject({ action: 'send', lang: 'en' })
+  expect(String(sends[0].client_operation_id)).toMatch(/^[0-9a-f-]{36}$/)
+})
+
 test('your name on your receipts: a logo and a colour appear on a receipt', async ({ page }) => {
   await signUpWithPlus(page, 'Zqe Brand Shop')
   await page.goto('/settings/business')

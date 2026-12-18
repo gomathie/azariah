@@ -645,7 +645,12 @@
     "AZ_ACCOUNT_HAS_RECORDS": "Wɔntumi nyi akawnt yi mfi hɔ: ɛwɔ sotɔɔ, ɛwɔ nsɛm wɔ sotɔɔ bi nwoma mu, anaa ɛyɛ akawnt sohwɛfo. Gyina sotɔɔ no mmom.",
     "AZ_LINES_TOTAL": "Nneɛma no ne sika dodoɔ no nhyia. Hwɛ bio na san bɔ mmɔden.",
     "AZ_DISCOUNT": "Deɛ wote so no ne adetɔn no nhyia. Hwɛ bio na kora.",
-    "AZ_SALE_HAS_PAYMENTS": "Wɔde sika anaa deposit aka adetɔn yi ho. Twa saa sika no mu kan, na afei sesa adetɔn no."
+    "AZ_SALE_HAS_PAYMENTS": "Wɔde sika anaa deposit aka adetɔn yi ho. Twa saa sika no mu kan, na afei sesa adetɔn no.",
+    "AZ_SMS_BAD_NUMBER": "Azaria ntumi mfa SMS nkɔ saa nɔma yi so. Fa Ghana nɔma te sɛ 024 123 4567.",
+    "AZ_SMS_USED_UP": "Adwumam yi de ne SMS nyinaa adi dwuma bosome yi.",
+    "AZ_SMS_OFF": "Wɔnsiesiee SMS nkaebɔ nwiei.",
+    "AZ_SMS_FAILED": "SMS no antumi ankɔ. Wɔankan hwee. San hwɛ bio.",
+    "AZ_NOTHING_OWED": "Adetɔfo yi nni ka biara seesei."
   },
   "add": {
     "everyday": "Da biara",
@@ -1013,7 +1018,9 @@
       "hide": "Fa sie",
       "keep": "Kora",
       "entries": "Biribiara nni mu | Nsɛm 1 | Nsɛm {n}"
-    }
+    },
+    "smsMonth": "SMS bosome yi",
+    "smsUsed": "{used} wɔ {limit} mu"
   },
   "home": {
     "quickLabel": "Ntɛm dwumadie",
@@ -1443,7 +1450,17 @@
       "momoName": "Din a ɛwɔ mobile money akawnt no so",
       "everyDays": "Kae nna ahe biara?",
       "everyDaysHint": "Firi 1 kɔsi 60. Odetɔni san ba din no atifi wɔ nna dodoɔ yi akyi.",
-      "sinceToday": "Ɔde ka firi ɛnnɛ"
+      "sinceToday": "Ɔde ka firi ɛnnɛ",
+      "sms": {
+        "button": "Fa SMS kae no",
+        "to": "SMS kɔ {phone}:",
+        "send": "Fa SMS no kɔ",
+        "sent": "SMS no akɔ.",
+        "maybe": "SMS adwuma no annye so ntɛm. Ebia SMS no akɔ: bisa adetɔfo no ansa na woasan de bi akɔ.",
+        "left": "SMS a aka bosome yi: {left} wɔ {limit} mu",
+        "noneLeft": "SMS biara nka bosome yi. Fa WhatsApp so kae no.",
+        "useWhatsApp": "Fa WhatsApp so kae no."
+      }
     },
     "branding": {
       "saved": "Wɔakora. Wo invɔɛs ne risiiti kura wo ahosuo seesei.",

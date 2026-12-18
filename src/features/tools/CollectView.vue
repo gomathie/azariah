@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import PageHeader from '@/components/ui/PageHeader.vue'
+import SmsReminder from '@/features/tools/SmsReminder.vue'
+import { canSms, smsStatus, type SmsSent, type SmsStatus } from '@/features/tools/smsApi'
 import {
   collectList,
   logReminder,
@@ -97,6 +99,17 @@ async function remind(customer: CollectCustomer) {
   await load()
 }
 
+// SMS reminders (Premium): shown only once the Azaria team has set up the SMS service.
+const sms = ref<SmsStatus | null>(null)
+onMounted(async () => {
+  const id = business.current?.id
+  if (id) sms.value = await smsStatus(id)
+})
+async function smsSent(result: SmsSent) {
+  if (sms.value) sms.value = { ...sms.value, used: result.used, limit: result.limit }
+  await load()
+}
+
 async function saveSettings() {
   saving.value = true
   saved.value = false
@@ -121,6 +134,9 @@ async function saveSettings() {
         <p class="text-sm text-brand-50">{{ t('tools.collect.total') }}</p>
         <p class="text-3xl font-semibold tabular-nums" data-testid="collect-total">{{ money(data.total_minor) }}</p>
         <p class="text-sm text-brand-50 mt-1" data-testid="collect-due">{{ t('tools.collect.dueToday', { n: data.due_count }, data.due_count) }}</p>
+        <p v-if="sms?.configured" class="text-sm text-brand-50 mt-1" data-testid="sms-left">
+          {{ t('tools.collect.sms.left', { left: Math.max(0, sms.limit - sms.used), limit: sms.limit }) }}
+        </p>
       </div>
 
       <div v-if="data.customers.length === 0" class="rounded-xl border border-slate-200 bg-white p-4 space-y-1">
@@ -159,6 +175,16 @@ async function saveSettings() {
           <AppButton block :variant="customer.due ? 'primary' : 'secondary'" :loading="busy === customer.contact_id" @click="remind(customer)">
             {{ (customer.phone ?? '').replace(/\D/g, '').length >= 9 ? t('tools.collect.sendWhatsApp') : t('tools.collect.copyMessage') }}
           </AppButton>
+          <SmsReminder
+            v-if="sms?.configured && business.current && canSms(customer.phone)"
+            :business-id="business.current.id"
+            :customer="customer"
+            :shop="business.current.name"
+            :currency="business.current.currency_code"
+            :momo-number="data.settings.momo_number"
+            :left="Math.max(0, sms.limit - sms.used)"
+            @sent="smsSent"
+          />
           <p v-if="copied === customer.contact_id" class="text-sm text-emerald-800" role="status">{{ t('tools.collect.copied') }}</p>
           <p v-else-if="!customer.phone" class="text-sm text-slate-600">{{ t('tools.collect.noPhone') }}</p>
         </li>

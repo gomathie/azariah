@@ -1071,6 +1071,32 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"sms_messages": {
+                  Row: {
+                    "body": string | null,"business_id": string,"client_operation_id": string,"contact_id": string | null,"created_at": string,"finished_at": string | null,"id": string,"month": string,"phone": string,"provider": string | null,"provider_ref": string | null,"sent_by": string | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string | null,"business_id": string,"client_operation_id": string,"contact_id"?: string | null,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"month": string,"phone": string,"provider"?: string | null,"provider_ref"?: string | null,"sent_by"?: string | null,"status"?: string
+                  }
+                  Update: {
+                    "body"?: string | null,"business_id"?: string,"client_operation_id"?: string,"contact_id"?: string | null,"created_at"?: string,"finished_at"?: string | null,"id"?: string,"month"?: string,"phone"?: string,"provider"?: string | null,"provider_ref"?: string | null,"sent_by"?: string | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sms_messages_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sms_messages_contact_id_fkey"
+      columns: ["contact_id"]
+isOneToOne: false
+      referencedRelation: "contacts"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"stock_batches": {
                   Row: {
                     "batch_no": string,"business_id": string,"created_at": string,"created_by": string | null,"expiry_date": string | null,"id": string,"is_active": boolean,"item_id": string
@@ -1677,6 +1703,9 @@ isOneToOne: true
 "rpc_admin_shop_referral":
 { Args: { "p_business_id": string }; Returns: Json
                            },
+"rpc_admin_shop_sms":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
 "rpc_admin_update_billing_product":
 { Args: { "p_active": boolean,"p_amount_minor": number,"p_code": string }; Returns: Json
                            },
@@ -1899,6 +1928,12 @@ isOneToOne: true
 "rpc_shop_allowance":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"rpc_sms_allowance":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
+"rpc_sms_reserve":
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_contact_id": string }; Returns: Json
+                           },
 "rpc_start_trial":
 { Args: { "p_business_id": string,"p_client_operation_id": string }; Returns: Json
                            },
@@ -1946,6 +1981,18 @@ isOneToOne: true
                            },
 "shop_today":
 { Args: { "p_business_id": string }; Returns: string
+                           },
+"sms_finish":
+{ Args: { "p_body": string,"p_id": string,"p_provider": string,"p_ref": string,"p_status": string }; Returns: Json
+                           },
+"sms_ghana_number":
+{ Args: { "p_phone": string }; Returns: string
+                           },
+"sms_monthly_limit":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"sms_used":
+{ Args: { "p_business_id": string }; Returns: number
                            },
 "sync_record":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_kind": string,"p_result": Json }; Returns: Json

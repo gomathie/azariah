@@ -194,6 +194,10 @@ Every business table has `business_id` and row level security. `auto_expose_new_
 
 The cloud project `azaria` has a database password and a secret API key. The owner holds both; neither is in the repository, in `.env` files, or in the browser. The browser uses only the publishable key. On 2026-11-22 an anonymous request to nine cloud tables was refused (401, code 42501).
 
+## SMS reminders
+
+The mNotify and Arkesel keys and the sender name are Edge Function secrets (`MNOTIFY_API_KEY`, `ARKESEL_API_KEY`, `SMS_SENDER_ID`); the browser never sees them. The function acts as the signed-in person to reserve a message (`rpc_sms_reserve` checks membership, Premium, a Ghana number, a debt and the 50 a month under a per-shop lock) and records the answer with the service role (`sms_finish`, closed to everyone else). The text is built on the server from the shop's own figures, so a member cannot use the shop's registered sender name to send words of their own. `sms_messages` has RLS on and no API grants.
+
 ## What a person sees when something fails
 
 The app never shows the text of an error. That text is written for developers and can name the database's address (a failed sign-in once showed "Failed to fetch" with the address in brackets). `errorKey()` in `src/utils/errorMessage.ts` turns every failure into one of our own sentences from `src/i18n`: no connection, wrong email or password, too many tries, and a general one for anything it does not recognise. A screen shows `t(errorKey(e))`, never `e.message`. Tests: `src/utils/__tests__/errorMessage.spec.ts` and `e2e/sign-in-errors.spec.ts`.
