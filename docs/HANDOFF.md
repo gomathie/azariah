@@ -15,6 +15,7 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - **Not checked:** a real send. The mNotify request shape comes from public examples, not from mNotify's own reference (none found online); check it against their documentation when the account is open. Arkesel's matches its own pages. `deno` is not installed here, so the function was checked by review only.
 - Verification: SQL `0055_sms_reminders` 30 of 30, full suite 55 files, 1,221 tests, PASS. Unit 63 files, 380 tests, PASS (new `smsText.spec.ts`, `SmsReminder.spec.ts`). Type-check PASS; lint 0 errors. Browser: new SMS test (function answers played by the test) and plus-tools 12 of 12 (scan a paper passed with the storage container awake); admin console 6 of 6.
 - Rollback: drop `sms-send`; the migration only adds a table and functions.
+- Deployed 2026-12-18 at the owner's request: migration pushed after a dry run that listed only it; second dry run up to date; read-back as in AGENTS.md. `sms-send` is not deployed until the secrets exist; until then the screen hides SMS.
 
 ## 2026-12-17 — Lines on spending, and "What was it for?"
 
