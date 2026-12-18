@@ -65,7 +65,7 @@ describe('saving spending with lines', () => {
   })
 
   it('refuses lines that do not add up to the amount', async () => {
-    await expect(createExpense({ ...base, amountMinor: 24000n, lines }, 'stock')).rejects.toThrow()
+    await expect(createExpense({ ...base, amountMinor: 24000n, lines }, 'stock')).rejects.toThrow(/lines/)
     expect(calls.rpc).toHaveLength(0)
   })
 
