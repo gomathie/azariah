@@ -291,7 +291,7 @@ async function submit(again = false) {
       try {
         await router.push({ name: 'daybook', query: { saved: 'expense', tx: fixed.transaction_id } })
       } catch {
-        notice.value = t('change.done')
+        notice.value = t('change.expenseDone')
       }
       return
     }
@@ -361,7 +361,7 @@ function nowLocalInput(): string {
 </script>
 
 <template>
-  <PageHeader :title="changeId ? t('change.title') : t('expense.add')" back />
+  <PageHeader :title="changeId ? t('change.expenseTitle') : t('expense.add')" back />
 
   <section v-if="changeId && (!changeReady || changeBlocked)" class="p-4 max-w-lg" data-testid="change-wait">
     <AppAlert v-if="changeBlocked" kind="warning">{{ changeBlocked }}</AppAlert>

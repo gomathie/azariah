@@ -37,7 +37,7 @@ test('the owner changes a saved sale: new total, old sale undone, stock right, a
 
   await page.goto(`/daybook/${oldTx}`)
   await page.getByTestId('change-sale').click()
-  await expect(page.getByRole('heading', { name: 'Change sale' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Edit sale' })).toBeVisible()
   // The form opens filled in with what the sale had.
   await expect(page.getByTestId('sale-line')).toHaveCount(1)
   await expect(page.getByTestId('sale-line-quantity')).toHaveValue('2')

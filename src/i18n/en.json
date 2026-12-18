@@ -179,12 +179,12 @@
       "percentInvalid": "Type a percent from 0.01 to 99.99."
     },
     "change": {
-      "open": "Change this sale",
-      "title": "Change sale",
+      "open": "Edit this sale",
+      "title": "Edit sale",
       "save": "Save changes",
-      "reason": "Changed",
-      "needConnection": "Changing a sale needs a connection. Try again when you are online.",
-      "done": "Sale changed."
+      "reason": "Edited",
+      "needConnection": "Editing a sale needs a connection. Try again when you are online.",
+      "done": "Sale edited."
     }
   },
   "expense": {
@@ -645,7 +645,7 @@
     "AZ_ACCOUNT_HAS_RECORDS": "This account cannot be deleted: it owns a shop, has entries in a shop’s book, or is an account manager. Suspend the shop instead.",
     "AZ_LINES_TOTAL": "The items do not add up to the amount. Please check them and try again.",
     "AZ_DISCOUNT": "The discount does not match the sale. Check it and save again.",
-    "AZ_SALE_HAS_PAYMENTS": "A payment or a deposit was put against this sale. Undo that payment first, then change the sale.",
+    "AZ_SALE_HAS_PAYMENTS": "A payment or a deposit was put against this sale. Undo that payment first, then edit the sale.",
     "AZ_SMS_BAD_NUMBER": "This phone number cannot get an SMS from Azaria. Use a Ghana number such as 024 123 4567.",
     "AZ_SMS_USED_UP": "This shop has used all its SMS for this month.",
     "AZ_SMS_OFF": "SMS reminders are not set up yet.",
@@ -1652,12 +1652,15 @@
     "momoInvalid": "This Mobile Money number does not look right. Use numbers only, like 024 123 4567."
   },
   "change": {
-    "open": "Change this entry",
-    "title": "Change entry",
+    "open": "Edit this entry",
+    "title": "Edit entry",
     "save": "Save changes",
-    "reason": "Changed",
-    "needConnection": "Changing an entry needs a connection. Try again when you are online.",
-    "notYours": "Staff can change only an entry they saved today. Ask the owner or a manager.",
-    "done": "Entry changed."
+    "reason": "Edited",
+    "needConnection": "Editing an entry needs a connection. Try again when you are online.",
+    "notYours": "Staff can edit only an entry they saved today. Ask the owner or a manager.",
+    "done": "Entry edited.",
+    "expenseOpen": "Edit this expense",
+    "expenseTitle": "Edit expense",
+    "expenseDone": "Expense edited."
   }
 }

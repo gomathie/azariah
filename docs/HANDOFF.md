@@ -3,6 +3,10 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-19 — "Edit" instead of "Change"
+
+- Owner: "instead of saying change, the word edit is better for modifying an entry", then "same with expense". English copy now says **Edit this sale**, **Edit this expense** (spending and stock purchases) and **Edit this entry** for the other kinds; headings **Edit sale**, **Edit expense**, **Edit entry**; the reversal reason is "Edited". French already said *Modifier*; Twi gets matching expense lines. Code names (`change*`, `rpc_correct_*`, test ids) are unchanged. No database change.
+
 ## 2026-12-18 — Changing other entries, and staff fixing their own
 
 - Owner: "user who want to edit recording cannot, unless they reverse", then "mostly staff, yes build it as you proposed". Design: `docs/superpowers/specs/2026-12-18-change-entries-design.md`. ADR-018 amended.

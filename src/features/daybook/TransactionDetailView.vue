@@ -42,6 +42,14 @@ const changeTo = computed(() => {
   return changeRoute(r)
 })
 
+/** Edit this sale, Edit this expense, or Edit this entry for the other kinds. */
+const changeLabel = computed(() => {
+  const kind = row.value?.kind
+  if (kind === 'sale') return t('sale.change.open')
+  if (kind === 'expense' || kind === 'stock_purchase') return t('change.expenseOpen')
+  return t('change.open')
+})
+
 /** What was bought, for a spending entry that listed it (ADR-018). */
 const boughtLines = ref<ExpenseLine[]>([])
 async function loadBought(businessId: string, transactionId: string, kind: string) {
@@ -194,7 +202,7 @@ async function reverse() {
         :to="changeTo"
         class="btn btn-secondary w-full md:w-auto"
         :data-testid="row.kind === 'sale' ? 'change-sale' : 'change-entry'"
-        >{{ row.kind === 'sale' ? t('sale.change.open') : t('change.open') }}</RouterLink
+        >{{ changeLabel }}</RouterLink
       >
       <form v-if="canReverse" class="space-y-3 md:max-w-[40rem]" @submit.prevent="reverse">
         <AppInput v-model="reason" :label="t('daybook.reverseReason')" />
