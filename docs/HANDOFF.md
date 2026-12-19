@@ -5,7 +5,7 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 
 ## 2026-12-19 — What did you sell?, Other expense by default, and the contributor's three commits
 
-- Owner: after the amount, ask what was sold before Add items, with suggestions; spending is Other expense if nobody chose a category. ADR-018 amended. Migration `20261231000100_sale_suggestions.sql` (`rpc_sale_suggestions`, read only), local only so far. Until it is on the cloud the box shows without suggestions.
+- Owner: after the amount, ask what was sold before Add items, with suggestions; spending is Other expense if nobody chose a category. ADR-018 amended. Migration `20261231000100_sale_suggestions.sql` (`rpc_sale_suggestions`, read only), on the cloud since 2026-12-19.
 - **Why the scan stops at 200 sales:** the form asks on every opening; a busy shop has thousands of sales in 90 days.
 - **Why a tap fills only the words:** a price or a stock link belongs to the item lines; one tap must not move stock unseen.
 - In easy mode the number pad now sits right under the amount, then the words, then the items.
