@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { i18n } from '@/i18n'
 import SoldWhat from '../SoldWhat.vue'
 
-const saleSuggestions = vi.hoisted(() => vi.fn())
+const saleSuggestions = vi.hoisted(() => vi.fn<(businessId: string) => Promise<string[]>>())
 vi.mock('@/features/sales/api', () => ({ saleSuggestions }))
 
 const open = () => mount(SoldWhat, { props: { businessId: 'b1', modelValue: '' }, global: { plugins: [i18n] } })
