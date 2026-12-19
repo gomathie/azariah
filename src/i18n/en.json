@@ -263,7 +263,8 @@
     "profitNote": "Sales minus spending is not your profit. Stock on hand, credit sales and owner money change the picture.",
     "periodLabel": "Period",
     "loansOwed": "You owe on loans",
-    "customerDeposits": "Customers paid ahead"
+    "customerDeposits": "Customers paid ahead",
+    "belowZero": "Below zero"
   },
   "daybook": {
     "title": "Daybook",

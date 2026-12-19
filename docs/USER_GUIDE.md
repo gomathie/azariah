@@ -17,7 +17,7 @@ Home answers the questions you ask every day.
 
 On a phone the bar at the bottom has **Home**, **Daybook**, **+**, **Reports** and **Menu**. **Menu** holds the rest: Reports, Money accounts, Loans, Premium tools when you have them, Settings, Profile, Help and About Azaria.
 
-- **Money available** is the money in your accounts right now: Cash, Mobile Money, and Bank if you use it. Tap an account to see what went in and out.
+- **Money available** is the money in your accounts right now: Cash, Mobile Money, and Bank if you use it. Tap an account to see what went in and out. A balance below zero is red with a warning sign: more went out than came in, so look for a missing sale, money received or opening balance.
 - **Quick actions** take you straight to a sale, an expense, a customer payment, or moving money.
 - **Today, This week, This month** change the period for the six figures below them.
 - **Sales** is the value of what you sold. **Money received** is what actually came in. They differ when a customer buys on credit.

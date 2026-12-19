@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 import AppIcon, { type IconName } from '@/components/ui/AppIcon.vue'
 import ListenButton from '@/components/ui/ListenButton.vue'
 import { formatMoney } from '@/utils/money'
+import BalanceAmount from '@/features/dashboard/BalanceAmount.vue'
 import { moneyForSpeech } from '@/utils/moneySpeech'
 
 const props = defineProps<{
@@ -56,7 +57,7 @@ const actions = computed<{ to: { name: string }; label: string; icon: IconName; 
       <div class="flex items-center justify-between gap-2 rounded-xl bg-brand-800 px-3 py-2">
         <p>
           <span class="block text-sm text-brand-100">{{ t('dashboard.moneyAvailable') }}</span>
-          <span class="block text-xl font-semibold tabular-nums break-words">{{ formatMoney(availableMinor, currency, locale) }}</span>
+          <BalanceAmount class="text-xl font-semibold tabular-nums break-words" :minor="availableMinor" :currency="currency" />
         </p>
         <ListenButton light :text="`${t('dashboard.moneyAvailable')}. ${words(availableMinor)}`" />
       </div>

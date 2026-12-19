@@ -263,7 +263,8 @@
     "profitNote": "Sɛ woyi ɛka firi adetɔn mu a, deɛ aka no nyɛ wo mfasoɔ. Nneɛma a aka, adetɔn a wɔntuaa ho ka ɛ ne wura no sika nyinaa sesa no.",
     "periodLabel": "Berɛ",
     "loansOwed": "Bosea a ɛda wo so",
-    "customerDeposits": "Sika a adetɔfoɔ atua ato hɔ"
+    "customerDeposits": "Sika a adetɔfoɔ atua ato hɔ",
+    "belowZero": "Ɛwɔ hwee ase"
   },
   "daybook": {
     "title": "Da biara nwoma",

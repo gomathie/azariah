@@ -263,7 +263,8 @@
     "profitNote": "Ventes moins dépenses n'est pas votre bénéfice. Le stock, les ventes à crédit et l'argent du propriétaire changent le tableau.",
     "periodLabel": "Période",
     "loansOwed": "Vous devez sur vos prêts",
-    "customerDeposits": "Payé d’avance par les clients"
+    "customerDeposits": "Payé d’avance par les clients",
+    "belowZero": "En dessous de zéro"
   },
   "daybook": {
     "title": "Journal",

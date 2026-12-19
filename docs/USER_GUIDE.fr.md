@@ -17,7 +17,7 @@ L'accueil répond aux questions que vous vous posez chaque jour.
 
 Sur un téléphone, la barre du bas contient **Accueil**, **Journal**, **+**, **Rapports** et **Menu**. **Menu** regroupe le reste : Rapports, Comptes d’argent, Prêts, Outils Premium si vous les avez, Paramètres, Profil, Aide et À propos d’Azaria.
 
-- **Argent disponible** est l'argent dans vos comptes en ce moment : Espèces, Mobile Money, et Banque si vous l'utilisez. Touchez un compte pour voir les entrées et les sorties.
+- **Argent disponible** est l'argent dans vos comptes en ce moment : Espèces, Mobile Money, et Banque si vous l'utilisez. Touchez un compte pour voir les entrées et les sorties. Un solde en dessous de zéro est en rouge avec un signe d’alerte : il est sorti plus d’argent qu’il n’en est entré ; cherchez une vente, un encaissement ou un solde de départ oublié.
 - **Les actions rapides** vous mènent directement à une vente, une dépense, un paiement de client ou un déplacement d'argent.
 - **Aujourd'hui, Cette semaine, Ce mois** changent la période des six chiffres affichés en dessous.
 - **Ventes** est la valeur de ce que vous avez vendu. **Argent reçu** est ce qui est réellement entré. Les deux diffèrent quand un client achète à crédit.

@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppIcon, { type IconName } from '@/components/ui/AppIcon.vue'
+import BalanceAmount from '@/features/dashboard/BalanceAmount.vue'
 import SummaryCard from '@/features/dashboard/SummaryCard.vue'
 import SimpleHome from '@/features/dashboard/SimpleHome.vue'
 import { useEasyMode } from '@/features/easy/easyMode'
@@ -15,7 +16,6 @@ import { getDashboard, type DashboardSummary } from '@/features/dashboard/api'
 import { useBusinessStore } from '@/stores/business'
 import { useFeatures } from '@/features/tools/features'
 import { usePlusTools } from '@/features/tools/plusTools'
-import { formatMoney } from '@/utils/money'
 import { dateLocale, localDate, startOfMonth, startOfWeek } from '@/utils/dates'
 
 const { t, locale } = useI18n()
@@ -139,7 +139,7 @@ watch(
         <div class="relative">
           <div class="min-w-0">
             <h2 class="text-sm font-medium text-brand-100">{{ t('dashboard.moneyAvailable') }}</h2>
-            <p class="mt-1 text-4xl font-semibold tracking-tight tabular-nums break-words">{{ formatMoney(available, currency, locale) }}</p>
+            <p class="mt-1 text-4xl font-semibold tracking-tight tabular-nums break-words"><BalanceAmount :minor="available" :currency="currency" /></p>
           </div>
         </div>
         <ul class="relative grid grid-cols-2 gap-2">
@@ -149,7 +149,7 @@ watch(
               class="flex h-full flex-col justify-center rounded-2xl bg-brand-900/60 hover:bg-brand-900 px-3 py-2 min-h-14"
             >
               <span class="text-sm text-brand-100 truncate">{{ account.name }}</span>
-              <span class="font-semibold tabular-nums break-words">{{ formatMoney(BigInt(account.balance_minor), currency, locale) }}</span>
+              <BalanceAmount class="self-start font-semibold tabular-nums break-words" :minor="BigInt(account.balance_minor)" :currency="currency" />
             </RouterLink>
           </li>
         </ul>

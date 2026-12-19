@@ -40,7 +40,7 @@ const TONES = {
       <ListenButton class="-my-2 -mr-2 shrink-0" :text="`${label}. ${moneyForSpeech(minor, currency, minorUnitFor(currency), locale)}`" />
     </div>
     <p class="mt-2 flex items-baseline justify-between gap-2 text-lg font-semibold text-slate-900 tabular-nums break-words">
-      <span class="min-w-0">{{ signed ? formatSignedMoney(BigInt(minor), currency, locale) : formatMoney(BigInt(minor), currency, locale) }}</span>
+      <span class="min-w-0" :class="minor < 0 ? 'text-red-700' : ''">{{ signed ? formatSignedMoney(BigInt(minor), currency, locale) : formatMoney(BigInt(minor), currency, locale) }}</span>
       <span v-if="opens" aria-hidden="true" class="text-slate-400 font-normal">›</span>
     </p>
   </article>

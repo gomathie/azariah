@@ -3,6 +3,10 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-19 — Balances below zero are red on Home
+
+- Owner: "when balances are negative, they should be red in the dashboard", "or something to indicate a warning"; picked "Red label only" from four options. `BalanceAmount.vue`: red figure on a white label with a warning sign, on the total and on each account, full and easy Home; summary figures below zero (net cash movement) are red text. **Why a white label:** red straight on the green card cannot be read. No database change.
+
 ## 2026-12-19 — What did you sell?, Other expense by default, and the contributor's three commits
 
 - Owner: after the amount, ask what was sold before Add items, with suggestions; spending is Other expense if nobody chose a category. ADR-018 amended. Migration `20261231000100_sale_suggestions.sql` (`rpc_sale_suggestions`, read only), on the cloud since 2026-12-19.

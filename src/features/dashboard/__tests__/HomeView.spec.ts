@@ -7,6 +7,7 @@ import HomeView from '../HomeView.vue'
 
 // Extra keys a test wants on the dashboard answer, such as what is owed on loans.
 const extra = vi.hoisted(() => ({ value: {} as Record<string, number> }))
+const balance = vi.hoisted(() => ({ cash: 15500 }))
 
 vi.mock('@/features/dashboard/api', () => ({
   getDashboard: async () => ({
@@ -17,7 +18,7 @@ vi.mock('@/features/dashboard/api', () => ({
     stock_purchases_minor: 8000,
     net_cash_movement_minor: 26500,
     customer_debts_minor: 0,
-    accounts: [{ id: 'cash', name: 'Cash', type: 'cash', balance_minor: 15500 }],
+    accounts: [{ id: 'cash', name: 'Cash', type: 'cash', balance_minor: balance.cash }],
   }),
 }))
 
@@ -30,6 +31,7 @@ describe('HomeView', () => {
 
   beforeEach(() => {
     extra.value = {}
+    balance.cash = 15500
     pinia = createPinia()
     setActivePinia(pinia)
     i18n.global.locale.value = 'en'
@@ -93,5 +95,21 @@ describe('HomeView', () => {
     const older = mountHome()
     await flushPromises()
     expect(older.find('[data-testid="home-loans"]').exists()).toBe(false)
+  })
+
+  it('marks a balance below zero in red with words for a screen reader, and leaves other balances alone', async () => {
+    const fine = mountHome()
+    await flushPromises()
+    expect(fine.find('[data-testid="balance-below-zero"]').exists()).toBe(false)
+
+    balance.cash = -7500
+    const short = mountHome()
+    await flushPromises()
+    // The total and the account it comes from.
+    const marks = short.findAll('[data-testid="balance-below-zero"]')
+    expect(marks).toHaveLength(2)
+    expect(marks[0]!.classes()).toContain('text-red-700')
+    expect(marks[0]!.text()).toContain('Below zero')
+    expect(marks[0]!.text()).toContain('75.00')
   })
 })
