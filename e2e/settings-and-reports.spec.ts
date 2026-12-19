@@ -55,7 +55,7 @@ test('switching to French changes the core screens', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('navigation').getByText('Accueil', { exact: true }).first()).toBeVisible()
   await page.goto('/add')
-  await expect(page.getByRole('link', { name: /Entrée d’argent/ }).first()).toBeVisible()
+  await expect(page.getByTestId('add-sale')).toContainText('Vente')
 })
 
 test('a sale shows in the sales report, which downloads as PDF and Excel', async ({ page }) => {
