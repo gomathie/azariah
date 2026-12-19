@@ -26,6 +26,10 @@ begin
   perform set_config('request.jwt.claims', '', true);
   perform set_config('request.jwt.claim.sub', '', true);
 end $$;
+create or replace function tests.numbers(p_list jsonb) returns text language sql as $$
+  select coalesce(string_agg(r ->> 'display_number', ',' order by n), '')
+  from jsonb_array_elements(p_list -> 'rows') with ordinality as x(r, n);
+$$;
 grant execute on all functions in schema tests to anon, authenticated;
 
 -- 20270101000100: the Invoices and Receipts lists beside Reports.
@@ -48,11 +52,6 @@ select public.rpc_issue_document(gen_random_uuid(), :'biz', :'t4', 'invoice');
 select public.rpc_issue_document(gen_random_uuid(), :'biz', :'t2', 'receipt');
 select public.rpc_reverse_transaction(gen_random_uuid(), :'biz', :'t4', 'Mistake');
 
-create or replace function tests.numbers(p_list jsonb) returns text language sql as $$
-  select coalesce(string_agg(r ->> 'display_number', ',' order by n), '')
-  from jsonb_array_elements(p_list -> 'rows') with ordinality as x(r, n);
-$$;
-
 select is(has_function_privilege('anon', 'public.rpc_list_documents(uuid, text, text, text, jsonb, integer)', 'execute'), false, 'visitors cannot ask');
 select is(tests.numbers(public.rpc_list_documents(:'biz', 'invoice')), 'INV-0004,INV-0003,INV-0002,INV-0001', 'every invoice, newest first');
 select is(public.rpc_list_documents(:'biz', 'invoice') ->> 'more', 'false', 'nothing more to show');
@@ -62,7 +61,7 @@ select is(tests.numbers(public.rpc_list_documents(:'biz', 'invoice', 'paid')), '
 select is(public.rpc_list_documents(:'biz', 'invoice') #>> '{rows,2,left_minor}', '5000', 'what is left on a part-paid one');
 select is(public.rpc_list_documents(:'biz', 'invoice') #>> '{rows,0,status}', 'void', 'a cancelled one says so');
 
-select public.rpc_record_collection(gen_random_uuid(), :'biz', now(), 10000, :'cash', :'kofi', null);
+select public.rpc_record_collection(gen_random_uuid(), :'biz', now(), :'kofi', 10000, :'cash', null);
 select is(tests.numbers(public.rpc_list_documents(:'biz', 'invoice', 'unpaid')), 'INV-0002', 'an invoice paid later leaves Not paid');
 select is(tests.numbers(public.rpc_list_documents(:'biz', 'invoice', 'paid')), 'INV-0003,INV-0001', 'and is under Paid');
 
