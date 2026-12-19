@@ -41,6 +41,7 @@ test('invoices have their own tab: found by customer, not paid, and opened', asy
   await page.getByRole('searchbox', { name: 'Customer or number' }).fill('kofi')
   await expect(list.getByRole('listitem')).toHaveCount(1)
   await list.getByRole('link').click()
+  await expect(page).toHaveURL(/\/documents\//)
   await expect(page.getByText('INV-0001').first()).toBeVisible()
 
   // Back returns to the Invoices tab, not to Reports.

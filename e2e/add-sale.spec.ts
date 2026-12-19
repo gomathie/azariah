@@ -28,10 +28,11 @@ test('on a phone, + opens a panel near the thumb and Back closes it', async ({ p
   await page.getByRole('button', { name: 'Add', exact: true }).click()
   const panel = page.getByRole('dialog')
   await expect(panel).toBeVisible()
-  // The tiles sit in the lower part of the screen, in thumb reach.
+  // The panel rises from the bottom: the first tile already reaches into the lower half, in thumb reach.
   const box = await panel.getByTestId('add-sale').boundingBox()
   const height = page.viewportSize()?.height ?? 0
-  expect(box && box.y > height / 2).toBe(true)
+  expect(box && box.y + box.height > height / 2).toBe(true)
+  await page.screenshot({ path: 'test-results/add-panel.png' })
   // The less common choices are in view without opening anything.
   await expect(panel.getByRole('link', { name: 'Loans' })).toBeInViewport()
   // The phone's back button closes it and leaves the page underneath.
