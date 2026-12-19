@@ -29,7 +29,7 @@ import {
 import ChangeShopType from '@/features/support/ChangeShopType.vue'
 import DeleteShop from '@/features/support/DeleteShop.vue'
 import ShopFeatures from '@/features/support/ShopFeatures.vue'
-import StatusPill from '@/features/support/ui/StatusPill.vue'
+import StatusPill from '@/components/ui/StatusPill.vue'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
 import { dateLocale, friendlyDate } from '@/utils/dates'

@@ -61,7 +61,7 @@ test('switching to French changes the core screens', async ({ page }) => {
 test('a sale shows in the sales report, which downloads as PDF and Excel', async ({ page }) => {
   await signUpAndCreateBusiness(page)
   await openAdd(page)
-  await page.getByRole('link', { name: /Money in/ }).first().click()
+  await page.getByTestId('add-sale').click()
   await page.getByLabel('Sale amount').fill('125')
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByRole('status')).toContainText('Sale recorded')

@@ -30,7 +30,7 @@ Ventes moins dépenses n'est pas votre bénéfice. Le stock qui vous reste, les 
 
 ## Enregistrer une vente
 
-1. Touchez **+** en bas de l’écran, puis **Entrée d’argent**.
+1. Touchez **+** en bas de l’écran, puis **Vente**.
 2. Saisissez le montant de la vente. Juste en dessous, répondez à **Qu'avez-vous vendu ?** si vous le souhaitez. Azaria propose les mots utilisés récemment et les articles de votre stock : touchez-en un pour le reprendre.
 3. Sous **Comment le client a-t-il payé ?**, touchez où l’argent est allé : **Cash**, **Mobile Money**, ou Banque ou Chèque si vous les avez activés. Touchez **Pas encore payé** si le client paiera plus tard.
 4. Si seule une partie a été payée, cochez **Seule une partie a été payée** et saisissez ce qui est entré.
@@ -45,7 +45,7 @@ La partie non payée s’ajoute à ce que ce client vous doit.
 
 ## Enregistrer une dépense
 
-1. Touchez **+** en bas de l’écran, puis **Sortie d’argent**.
+1. Touchez **+** en bas de l’écran, puis **Dépense**.
 2. Saisissez le montant.
 3. Écrivez **À quoi a-t-elle servi ?** en quelques mots, par exemple « Transport au marché ». Les mots déjà utilisés s’affichent sous la case : touchez-en un pour le reprendre, avec la catégorie et le compte choisis la dernière fois. En mode simple, ce n’est pas obligatoire.
 4. Les frais courants (loyer, transport, crédit) sont choisis d’avance. Si vous avez acheté des marchandises à revendre, cochez **J'ai acheté du stock à revendre**. Vérifiez ensuite la **Catégorie** (c’est **Other expense**, autre dépense, tant que vous n’en choisissez pas) et le compte d’où l’argent est sorti.
@@ -102,6 +102,7 @@ Le journal liste tout, du plus récent au plus ancien, regroupé par jour.
 - **Comment vos clients vous paient** : dans Détails de la boutique, indiquez votre banque (nom de la banque, titulaire, numéro de compte, agence si vous voulez) et votre numéro Mobile Money, puis touchez **Enregistrer comment vos clients vous paient**. Chaque facture où il reste de l’argent dû les montre sous **Payer à**, à l’écran, dans le PDF et sur WhatsApp. Les reçus non, car ils sont payés. Gratuit pour toutes les boutiques ; seuls le propriétaire et le gérant peuvent le changer.
 - **L’envoyer** : sur une facture ou un reçu, **Télécharger le PDF** l’enregistre et **WhatsApp** l’envoie. Sur un téléphone, WhatsApp envoie le PDF lui-même : votre téléphone affiche sa liste d’applications, vous choisissez WhatsApp, puis le client. Sur un ordinateur, qui ne peut pas donner un fichier à WhatsApp, il envoie le lien client ou le document écrit en message.
 - **Lien client** (Azaria Premium) : crée un lien privé que votre client ouvre sur n’importe quel téléphone pour voir le document et le télécharger, sans compte. Avec Premium, sur un ordinateur, **WhatsApp** envoie ce lien ; sur un téléphone il envoie le PDF, et vous pouvez toujours copier le lien. Touchez **Arrêter le partage** pour le désactiver définitivement ; partager à nouveau crée un nouveau lien. Seules les personnes ayant le lien voient le document, et seulement celui-là.
+- **En retrouver une** : ouvrez **Rapports** et touchez **Factures** ou **Reçus**. Les plus récents sont en haut ; tapez le nom d’un client ou un numéro pour chercher, puis touchez la ligne pour l’ouvrir. Pour les factures, **Non payées** montre celles où il reste de l’argent dû et **Payées** celles payées en entier. L’étiquette montre la situation d’aujourd’hui : si le client a payé depuis, elle dit Payé, même si la facture garde les chiffres du jour où elle a été faite.
 
 ## Rapports
 

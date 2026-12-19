@@ -30,7 +30,7 @@ Sales minus spending is not your profit. Stock you still hold, credit sales and 
 
 ## Record a sale
 
-1. Tap **+** at the bottom of the screen, then **Money in**.
+1. Tap **+** at the bottom of the screen, then **Sale**.
 2. Enter the sale amount. Under it, say **What did you sell?** if you want to. Azaria shows words you used lately and items from your stock: tap one to fill it in.
 3. Under **How did they pay?**, tap where the money went: **Cash**, **Mobile Money**, or Bank or Cheque if you turned them on. Tap **Not paid yet** if the customer will pay later.
 4. If only part was paid, tick **Only part was paid now** and enter what came in.
@@ -45,7 +45,7 @@ The part not paid is added to what that customer owes.
 
 ## Record an expense
 
-1. Tap **+** at the bottom of the screen, then **Money out**.
+1. Tap **+** at the bottom of the screen, then **Expense**.
 2. Enter the amount.
 3. Write **What was it for?** in a few words, such as "Transport to market". Words you used before are shown under the box: tap one to use it again, with the category and account you chose last time. In easy mode this is not needed.
 4. Everyday costs such as rent, transport and airtime are chosen already. If you bought goods to sell, tick **I bought stock to sell**. Then check the **Category** (it is **Other expense** until you choose one) and the account you paid from.
@@ -102,10 +102,11 @@ The daybook lists everything, newest first, grouped by day.
 - **How customers pay you**: in Shop details, fill in your bank (bank name, account name, account number, branch if you like) and your Mobile Money number, then tap **Save how customers pay you**. Every invoice with money still owed shows them under **Pay to**, on the screen, in the PDF and in WhatsApp. Receipts do not, because they are paid. Free for every shop; only the owner and manager can change it.
 - **Send it**: on any invoice or receipt, **Download PDF** saves it and **WhatsApp** sends it. On a phone, WhatsApp sends the PDF itself: your phone shows its list of apps, you choose WhatsApp, then the customer. On a computer, which cannot hand a file to WhatsApp, it sends the customer link or the document written out as a message.
 - **Customer link** (Azaria Premium): makes a private link your customer can open on any phone to see the document and download it, with no account. With Premium, on a computer, **WhatsApp** sends this link; on a phone it sends the PDF, and you can still copy the link. Tap **Stop sharing** to turn a link off for good; sharing again makes a new link. Only people with the link can see the document, and only that one document.
+- **Find one again**: open **Reports** and tap **Invoices** or **Receipts**. The newest is first; type a customer's name or a number to find one, and tap it to open it. For invoices, **Not paid** shows those with money still owed and **Paid** those paid in full. The label shows how the invoice stands today: if the customer has paid since, it says Paid, although the invoice itself keeps the figures of the day it was made.
 
 ## Reports
 
-Open Reports and choose one:
+Open **Reports** and choose one:
 
 - **Sales summary**: sales for each day, with a total.
 - **Money received**: by account.

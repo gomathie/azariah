@@ -43,7 +43,7 @@
     "more": "Plus",
     "accountMenu": "Menu du compte",
     "menu": "Menu",
-    "reportsHint": "Ventes, dépenses et ce que les clients doivent",
+    "reportsHint": "Ventes, dépenses, factures et reçus",
     "loansHint": "L’argent emprunté et remboursé",
     "customersHint": "Qui vous doit, et les paiements"
   },
@@ -607,7 +607,18 @@
     "payAccountNumber": "Numéro de compte",
     "payMomo": "Mobile Money",
     "subtotal": "Sous-total",
-    "discount": "Remise"
+    "discount": "Remise",
+    "invoices": "Factures",
+    "receipts": "Reçus",
+    "findOne": "Client ou numéro",
+    "filterAll": "Toutes",
+    "filterUnpaid": "Non payées",
+    "filterPaid": "Payées",
+    "noInvoices": "Aucune facture pour l’instant.",
+    "noReceipts": "Aucun reçu pour l’instant.",
+    "noMatch": "Rien trouvé.",
+    "noCustomer": "Sans nom de client",
+    "more": "Afficher plus"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
@@ -658,19 +669,16 @@
     "everyday": "Tous les jours",
     "money": "Argent",
     "papers": "Documents",
-    "saleHint": "Espèces, Mobile Money ou à crédit",
-    "expenseHint": "Frais courants, ou marchandises achetées pour la revente",
+    "saleHint": "Payée maintenant ou plus tard",
+    "expenseHint": "Une dépense, ou du stock à revendre",
     "paymentHint": "Un client paie ce qu'il doit",
     "transferHint": "Entre espèces, Mobile Money et banque",
     "ownerHint": "Votre propre argent, entré ou sorti de l'entreprise",
     "invoiceHint": "Une facture pour un client, en PDF",
     "receiptHint": "Une preuve d'argent reçu, en PDF",
-    "moneyIn": "Entrée d’argent",
-    "moneyInHint": "Une vente, payée maintenant ou plus tard",
-    "moneyOut": "Sortie d’argent",
-    "moneyOutHint": "Une dépense, ou du stock à revendre",
     "other": "Autres opérations",
-    "loanHint": "L’argent emprunté et son remboursement"
+    "loanHint": "L’argent emprunté et son remboursement",
+    "title": "Enregistrer une opération"
   },
   "owner": {
     "title": "Argent du propriétaire",
@@ -1323,11 +1331,11 @@
     "turnOnEasy": "Activer le mode facile",
     "sale": {
       "title": "Noter une vente",
-      "body": "Touchez Ajouter, puis Entrée d’argent. Tapez le montant et touchez Enregistrer."
+      "body": "Touchez Ajouter, puis Vente. Tapez le montant et touchez Enregistrer."
     },
     "spend": {
       "title": "Noter l’argent dépensé",
-      "body": "Touchez Ajouter, puis Sortie d’argent. Tapez ce que vous avez payé et touchez Enregistrer."
+      "body": "Touchez Ajouter, puis Dépense. Tapez ce que vous avez payé et touchez Enregistrer."
     },
     "owes": {
       "title": "Voir qui vous doit de l’argent",

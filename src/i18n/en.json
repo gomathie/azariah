@@ -43,7 +43,7 @@
     "more": "More",
     "accountMenu": "Account menu",
     "menu": "Menu",
-    "reportsHint": "Sales, spending and what customers owe",
+    "reportsHint": "Sales, spending, invoices and receipts",
     "loansHint": "Money you borrowed and paid back",
     "customersHint": "Who owes you, and payments"
   },
@@ -607,7 +607,18 @@
     "payAccountNumber": "Account number",
     "payMomo": "Mobile Money",
     "subtotal": "Subtotal",
-    "discount": "Discount"
+    "discount": "Discount",
+    "invoices": "Invoices",
+    "receipts": "Receipts",
+    "findOne": "Customer or number",
+    "filterAll": "All",
+    "filterUnpaid": "Not paid",
+    "filterPaid": "Paid",
+    "noInvoices": "No invoices yet.",
+    "noReceipts": "No receipts yet.",
+    "noMatch": "Nothing found.",
+    "noCustomer": "No customer name",
+    "more": "Show more"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -658,19 +669,16 @@
     "everyday": "Every day",
     "money": "Money",
     "papers": "Papers",
-    "saleHint": "Cash, Mobile Money or on credit",
-    "expenseHint": "Running costs, or goods you bought to sell",
+    "saleHint": "Paid now or later",
+    "expenseHint": "Spending, or stock to sell",
     "paymentHint": "A customer pays what they owe",
     "transferHint": "Between cash, Mobile Money and bank",
     "ownerHint": "Your own money in or out of the business",
     "invoiceHint": "A bill for a customer, as a PDF",
     "receiptHint": "Proof of money received, as a PDF",
-    "moneyIn": "Money in",
-    "moneyInHint": "A sale, paid now or later",
-    "moneyOut": "Money out",
-    "moneyOutHint": "Spending, or stock to sell",
     "other": "Other things",
-    "loanHint": "Money you borrowed, and paying it back"
+    "loanHint": "Money you borrowed, and paying it back",
+    "title": "Record something"
   },
   "owner": {
     "title": "Owner money",
@@ -1323,11 +1331,11 @@
     "turnOnEasy": "Turn on easy mode",
     "sale": {
       "title": "Record a sale",
-      "body": "Tap Add, then Money in. Type the amount and tap Save."
+      "body": "Tap Add, then Sale. Type the amount and tap Save."
     },
     "spend": {
       "title": "Record money you spend",
-      "body": "Tap Add, then Money out. Type what you paid and tap Save."
+      "body": "Tap Add, then Expense. Type what you paid and tap Save."
     },
     "owes": {
       "title": "See who owes you",

@@ -1811,6 +1811,9 @@ isOneToOne: true
 "rpc_list_attachments":
 { Args: { "p_business_id": string,"p_transaction_id": string }; Returns: Json
                            },
+"rpc_list_documents":
+{ Args: { "p_business_id": string,"p_cursor"?: Json,"p_filter"?: string,"p_kind": string,"p_limit"?: number,"p_search"?: string }; Returns: Json
+                           },
 "rpc_list_loans":
 { Args: { "p_business_id": string }; Returns: Json
                            },

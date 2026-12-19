@@ -65,6 +65,39 @@ export async function getDocument(businessId: string, documentId: string): Promi
   })
 }
 
+export type DocumentFilter = 'all' | 'unpaid' | 'paid'
+
+/** One line of the Invoices or Receipts list. */
+export interface DocumentRow {
+  id: string
+  status: 'issued' | 'void'
+  display_number: string
+  contact_name: string | null
+  total_minor: number
+  /** Still owed on the sale today; the document itself keeps the figures it was made with. */
+  left_minor: number
+  business_date: string
+  created_at: string
+}
+
+/** Newest first. Pass the last row of a page as `after` to get the next one. */
+export async function listDocuments(opts: {
+  businessId: string
+  kind: 'invoice' | 'receipt'
+  filter?: DocumentFilter
+  search?: string
+  after?: DocumentRow
+}): Promise<{ rows: DocumentRow[]; more: boolean }> {
+  const { businessId, kind, filter = 'all', search = '', after } = opts
+  return callRpc<{ rows: DocumentRow[]; more: boolean }>('rpc_list_documents', {
+    p_business_id: businessId,
+    p_kind: kind,
+    p_filter: filter,
+    p_search: search.trim() || null,
+    p_cursor: after ? { business_date: after.business_date, created_at: after.created_at, id: after.id } : null,
+  })
+}
+
 /** The active share link code of a document, or null when it is not shared. */
 export async function getDocumentShare(businessId: string, documentId: string): Promise<string | null> {
   const data = await callRpc<{ token: string | null }>('rpc_get_document_share', {

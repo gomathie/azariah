@@ -10,7 +10,7 @@ import {
   setIntegration,
   type AdminIntegration,
 } from '@/features/support/api'
-import StatusPill from '@/features/support/ui/StatusPill.vue'
+import StatusPill from '@/components/ui/StatusPill.vue'
 import { RpcError } from '@/lib/supabase/rpc'
 
 /**

@@ -2,37 +2,28 @@
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
+import AppIcon from '@/components/ui/AppIcon.vue'
+import AddTiles from '@/features/daybook/AddTiles.vue'
 import { useAddChoices } from '@/features/daybook/addChoices'
 
 const { t } = useI18n()
-const { main, other } = useAddChoices()
+const { other } = useAddChoices()
 </script>
 
 <template>
   <PageHeader :title="t('nav.add')" />
   <section class="p-4 md:p-6 space-y-6 max-w-4xl mx-auto">
-    <div class="grid grid-cols-2 gap-3">
-      <RouterLink
-        v-for="item in main"
-        :key="item.label"
-        :to="item.to"
-        class="rounded-2xl px-4 py-5 min-h-32 flex flex-col justify-between text-white shadow-sm"
-        :class="item.tone === 'in' ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-rose-700 hover:bg-rose-800'"
-      >
-        <span class="text-3xl font-bold leading-none" aria-hidden="true">{{ item.tone === 'in' ? '+' : '−' }}</span>
-        <span>
-          <span class="block text-lg font-bold">{{ item.label }}</span>
-          <span class="block text-sm text-white">{{ item.hint }}</span>
-        </span>
-      </RouterLink>
-    </div>
+    <AddTiles />
     <div class="space-y-2">
       <h2 class="text-sm font-semibold text-slate-600 px-1">{{ t('add.other') }}</h2>
       <ul class="divide-y divide-slate-200 bg-white rounded-xl border border-slate-200">
         <li v-for="item in other" :key="item.label">
-          <RouterLink :to="item.to" class="block px-4 py-3 min-h-14 hover:bg-slate-50">
-            <span class="block font-semibold text-slate-900">{{ item.label }}</span>
-            <span class="block text-sm text-slate-600">{{ item.hint }}</span>
+          <RouterLink :to="item.to" class="flex items-center gap-3 px-4 py-3 min-h-14 hover:bg-slate-50">
+            <AppIcon :name="item.icon" class="size-5 shrink-0 text-slate-600" />
+            <span class="min-w-0">
+              <span class="block font-semibold text-slate-900">{{ item.label }}</span>
+              <span class="block text-sm text-slate-600">{{ item.hint }}</span>
+            </span>
           </RouterLink>
         </li>
       </ul>

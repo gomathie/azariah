@@ -43,7 +43,7 @@
     "more": "Pii",
     "accountMenu": "Me menu",
     "menu": "Nneɛma a ɛwɔ mu",
-    "reportsHint": "Adetɔn, sika a wosɛe ne deɛ adetɔfoɔ de wo ka",
+    "reportsHint": "Adetɔn, sika a wosɛe, invoice ne risiti",
     "loansHint": "Sika a wofɛmeeɛ ne deɛ wotuaeɛ",
     "customersHint": "Wɔn a wɔde wo ka, ne akatua"
   },
@@ -607,7 +607,18 @@
     "payAccountNumber": "Akawnt nɔma",
     "payMomo": "Mobile Money",
     "subtotal": "Ne nyinaa ansa na wɔate so",
-    "discount": "Deɛ wɔte so"
+    "discount": "Deɛ wɔte so",
+    "invoices": "Invoice ahodoɔ",
+    "receipts": "Risiti ahodoɔ",
+    "findOne": "Odetɔni anaa nɔma",
+    "filterAll": "Ne nyinaa",
+    "filterUnpaid": "Wɔntuaa ɛ",
+    "filterPaid": "Wɔatua",
+    "noInvoices": "Invoice biara nni hɔ ɛ.",
+    "noReceipts": "Risiti biara nni hɔ ɛ.",
+    "noMatch": "Yɛanhu hwee.",
+    "noCustomer": "Odetɔni din nni hɔ",
+    "more": "Kyerɛ pii"
   },
   "errors": {
     "generic": "Biribi ankɔ yie. Yɛsrɛ wo san sɔ hwɛ.",
@@ -658,19 +669,16 @@
     "everyday": "Da biara",
     "money": "Sika",
     "papers": "Nkrataa",
-    "saleHint": "Sika a ɛwɔ nsam, Mobile Money anaa ka",
-    "expenseHint": "Adwuma no ka, anaa nneɛma a wotɔeɛ sɛ wobɛtɔn",
+    "saleHint": "Wɔatua seesei anaa akyire yi",
+    "expenseHint": "Sika a woasɛe, anaa nneɛma a wobɛtɔn",
     "paymentHint": "Odetɔni tua ka a ɔde",
     "transferHint": "Sika a ɛwɔ nsam, Mobile Money ne sikakorabea ntam",
     "ownerHint": "Wo ankasa sika a ɛba adwuma no mu anaa ɛfiri mu",
     "invoiceHint": "Ka krataa ma odetɔni, sɛ PDF",
     "receiptHint": "Adanse sɛ woanya sika, sɛ PDF",
-    "moneyIn": "Sika a ɛba mu",
-    "moneyInHint": "Adetɔn, wɔatua seesei anaa akyire yi",
-    "moneyOut": "Sika a ɛfiri mu",
-    "moneyOutHint": "Sika a woasɛe, anaa nneɛma a wobɛtɔn",
     "other": "Nneɛma foforo",
-    "loanHint": "Sika a wobɔɔ bosea, ne sɛdeɛ woretua"
+    "loanHint": "Sika a wobɔɔ bosea, ne sɛdeɛ woretua",
+    "title": "Twerɛ biribi"
   },
   "owner": {
     "title": "Wura no sika",
@@ -1323,11 +1331,11 @@
     "turnOnEasy": "Sɔ kwan a ɛnyɛ den no",
     "sale": {
       "title": "Twerɛ adetɔn",
-      "body": "Mia Fa ka ho, afei Sika a ɛba mu. Twerɛ sika no na mia Kora."
+      "body": "Mia Fa ka ho, afei Adetɔn. Twerɛ sika no na mia Kora."
     },
     "spend": {
       "title": "Twerɛ sika a wosɛe",
-      "body": "Mia Fa ka ho, afei Sika a ɛfiri mu. Twerɛ deɛ wotuaeɛ na mia Kora."
+      "body": "Mia Fa ka ho, afei Ɛka. Twerɛ deɛ wotuaeɛ na mia Kora."
     },
     "owes": {
       "title": "Hwɛ wɔn a wɔde wo ka",

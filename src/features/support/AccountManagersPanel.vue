@@ -26,7 +26,7 @@ import {
   type PayoutGroup,
   type UnassignedShop,
 } from '@/features/support/api'
-import StatusPill from '@/features/support/ui/StatusPill.vue'
+import StatusPill from '@/components/ui/StatusPill.vue'
 import { RpcError } from '@/lib/supabase/rpc'
 import { dateLocale } from '@/utils/dates'
 import { formatMoney, parseMoney, toMajorString } from '@/utils/money'

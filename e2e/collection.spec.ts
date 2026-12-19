@@ -4,7 +4,7 @@ import { openAdd, signUpAndCreateBusiness } from './helpers'
 test('a later payment clears what the customer owes and is not a new sale', async ({ page }) => {
   await signUpAndCreateBusiness(page)
   await openAdd(page)
-  await page.getByRole('link', { name: /Money in/ }).click()
+  await page.getByTestId('add-sale').click()
   await page.getByLabel('Sale amount').fill('100')
   await page.getByRole('radio', { name: 'Mobile Money' }).check()
   await page.getByRole('checkbox', { name: 'Only part was paid now' }).check()

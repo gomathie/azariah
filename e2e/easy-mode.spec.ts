@@ -133,7 +133,7 @@ test('a partly paid sale in easy mode records what the customer still owes', asy
 test('on the full form, the saved note in the daybook offers Undo', async ({ page }) => {
   await signUpWithPlus(page)
   await openAdd(page)
-  await page.getByRole('link', { name: /Money in/ }).click()
+  await page.getByTestId('add-sale').click()
   await page.getByLabel('Sale amount').fill('75')
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByRole('status')).toContainText('Sale recorded')

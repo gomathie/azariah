@@ -4,7 +4,7 @@ import { openAdd, signUpAndCreateBusiness } from './helpers'
 test('a sale saved offline syncs once and stays a single daybook row', async ({ page }) => {
   await signUpAndCreateBusiness(page)
   await openAdd(page)
-  await page.getByRole('link', { name: /Money in/ }).click()
+  await page.getByTestId('add-sale').click()
   await expect(page.getByRole('radio', { name: 'Cash' })).toBeAttached()
 
   await page.context().setOffline(true)
@@ -28,7 +28,7 @@ test('a sale saved offline syncs once and stays a single daybook row', async ({ 
 test('signing out with an unsent entry asks first', async ({ page }) => {
   await signUpAndCreateBusiness(page)
   await openAdd(page)
-  await page.getByRole('link', { name: /Money in/ }).click()
+  await page.getByTestId('add-sale').click()
   await expect(page.getByRole('radio', { name: 'Cash' })).toBeAttached()
   await page.context().setOffline(true)
   await page.getByLabel('Sale amount').fill('15')

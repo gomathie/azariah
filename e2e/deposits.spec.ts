@@ -26,7 +26,7 @@ test('money paid ahead is kept as a deposit and pays for the next sale', async (
 
   // Kofi buys for 30 and does not pay now: the deposit pays it.
   await openAdd(page)
-  await page.getByRole('link', { name: /Money in/ }).click()
+  await page.getByTestId('add-sale').click()
   await page.getByLabel('Sale amount').fill('30')
   await page.getByRole('radio', { name: /Not paid yet/ }).check()
   await page.getByLabel('Customer', { exact: true }).selectOption({ label: 'Kofi' })

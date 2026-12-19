@@ -1,0 +1,47 @@
+<script setup lang="ts">
+/** Reports, and beside it the shop's invoices and receipts. The open tab is in the address, so Back returns to it. */
+import { computed } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import PageHeader from '@/components/ui/PageHeader.vue'
+import DocumentList from '@/features/documents/DocumentList.vue'
+import ReportPanel from '@/features/reports/ReportPanel.vue'
+import { useBusinessStore } from '@/stores/business'
+
+const { t } = useI18n()
+const route = useRoute()
+const business = useBusinessStore()
+
+// A viewer may read reports but the database does not open documents for them.
+const canSeeDocuments = computed(() => !!business.current && business.current.role !== 'viewer')
+const tab = computed(() => {
+  const asked = route.query.tab
+  return canSeeDocuments.value && (asked === 'invoices' || asked === 'receipts') ? asked : 'reports'
+})
+const tabs = computed(() => [
+  { id: 'reports', label: t('reports.title'), to: { name: 'reports' } },
+  { id: 'invoices', label: t('documents.invoices'), to: { name: 'reports', query: { tab: 'invoices' } } },
+  { id: 'receipts', label: t('documents.receipts'), to: { name: 'reports', query: { tab: 'receipts' } } },
+])
+</script>
+
+<template>
+  <PageHeader :title="t('reports.title')" />
+  <section class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
+    <nav v-if="canSeeDocuments" class="no-print grid grid-cols-3 gap-1 rounded-2xl bg-slate-200/70 p-1 md:max-w-md" :aria-label="t('reports.title')">
+      <RouterLink
+        v-for="item in tabs"
+        :key="item.id"
+        :to="item.to"
+        replace
+        :aria-current="tab === item.id ? 'page' : undefined"
+        class="min-h-11 min-w-0 rounded-xl px-1 flex items-center justify-center text-center text-sm font-semibold leading-tight"
+        :class="tab === item.id ? 'bg-white text-brand-800 shadow-sm' : 'text-slate-700 hover:text-slate-900'"
+        :data-testid="`tab-${item.id}`"
+        >{{ item.label }}</RouterLink
+      >
+    </nav>
+    <ReportPanel v-if="tab === 'reports'" />
+    <DocumentList v-else :key="tab" :kind="tab === 'invoices' ? 'invoice' : 'receipt'" />
+  </section>
+</template>

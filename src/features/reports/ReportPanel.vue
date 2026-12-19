@@ -1,7 +1,7 @@
 <script setup lang="ts">
+/** The Reports tab: one report over a period, with PDF and Excel. */
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
@@ -165,8 +165,7 @@ watch([() => business.current?.id, name, from, to, accountId], () => void load()
 </script>
 
 <template>
-  <PageHeader :title="t('reports.title')" />
-  <section class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
+  <div class="space-y-4">
     <AppSelect v-model="name" :label="t('reports.choose')" :options="reportOptions" />
     <AppSelect
       v-if="name === 'account_statement'"
@@ -191,5 +190,5 @@ watch([() => business.current?.id, name, from, to, accountId], () => void load()
         </AppButton>
       </div>
     </template>
-  </section>
+  </div>
 </template>

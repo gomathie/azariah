@@ -4,7 +4,7 @@ import { openAdd, signUpAndCreateBusiness } from './helpers'
 test('record a partly paid sale and see it in the daybook', async ({ page }) => {
   await signUpAndCreateBusiness(page)
   await openAdd(page)
-  await page.getByRole('link', { name: /Money in/ }).click()
+  await page.getByTestId('add-sale').click()
 
   await page.getByLabel('Sale amount').fill('100')
   await page.getByRole('radio', { name: 'Mobile Money' }).check()
@@ -28,21 +28,27 @@ test('on a phone, + opens a panel near the thumb and Back closes it', async ({ p
   await page.getByRole('button', { name: 'Add', exact: true }).click()
   const panel = page.getByRole('dialog')
   await expect(panel).toBeVisible()
-  // The two big buttons sit in the lower part of the screen, in thumb reach.
-  const box = await panel.getByRole('link', { name: /Money in/ }).boundingBox()
+  // The tiles sit in the lower part of the screen, in thumb reach.
+  const box = await panel.getByTestId('add-sale').boundingBox()
   const height = page.viewportSize()?.height ?? 0
   expect(box && box.y > height / 2).toBe(true)
+  // The less common choices are in view without opening anything.
+  await expect(panel.getByRole('link', { name: 'Loans' })).toBeInViewport()
   // The phone's back button closes it and leaves the page underneath.
   await page.goBack()
   await expect(panel).toBeHidden()
   await expect(page).not.toHaveURL(/add=1/)
   // Close from the + button, now labelled Close.
   await page.getByRole('button', { name: 'Add', exact: true }).click()
-  await page.getByRole('button', { name: 'Close', exact: true }).click()
+  await page.getByRole('navigation').getByRole('button', { name: 'Close', exact: true }).click()
   await expect(panel).toBeHidden()
-  // Choosing Money out goes straight to the form, with Save in view without scrolling.
+  // The × in the panel closes it too.
   await page.getByRole('button', { name: 'Add', exact: true }).click()
-  await panel.getByRole('link', { name: /Money out/ }).click()
+  await panel.getByTestId('add-sheet-close').click()
+  await expect(panel).toBeHidden()
+  // Choosing Expense goes straight to the form, with Save in view without scrolling.
+  await page.getByRole('button', { name: 'Add', exact: true }).click()
+  await panel.getByTestId('add-expense').click()
   await expect(page.getByRole('button', { name: 'Save' })).toBeInViewport()
 })
 

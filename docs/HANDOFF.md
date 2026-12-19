@@ -3,6 +3,14 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-19 — Four coloured tiles under +, and Invoices and Receipts beside Reports
+
+- Owner sent two example pictures. For **+**: "Four tiles + short row" and the names "Sale and Expense". `AddTiles.vue` (Sale, Expense, Payment, Invoice) on the phone panel and the Add page; Receipt, Move money, Owner money and Loans in a short row below, always in view. "Money in / Money out" and "Other things" are gone.
+- For Reports: tabs **Reports · Invoices · Receipts** (`?tab=` in the address, so Back returns to the tab), each list with a search, initials and a status label; invoices also have **All / Not paid / Paid**. Migration `20270101000100_document_list.sql` (`rpc_list_documents`, read only, keyset pages). Until now there was no way to find an old invoice except through its sale.
+- **Why the list shows what is owed today, not the stamp on the document:** a document keeps the figures it was made with, so a customer who paid later would stay under "Not paid" and be chased. The list and an old invoice can therefore differ; the guide says so.
+- **Why no "Overdue":** the example had it, but invoices have no due date. It needs a date on the invoice form first; owner's decision.
+- A viewer does not see the two tabs, because the database does not open documents for a viewer. `StatusPill.vue` moved to `components/ui`.
+
 ## 2026-12-19 — Balances below zero are red on Home
 
 - Owner: "when balances are negative, they should be red in the dashboard", "or something to indicate a warning"; picked "Red label only" from four options. `BalanceAmount.vue`: red figure on a white label with a warning sign, on the total and on each account, full and easy Home; summary figures below zero (net cash movement) are red text. **Why a white label:** red straight on the green card cannot be read. No database change.
