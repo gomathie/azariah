@@ -24,10 +24,18 @@ const loading = ref(false)
 const recoveryMode = auth.isSignedIn
 
 async function requestEmail() {
+  if (loading.value) return
   error.value = null
+  const typed = email.value.trim()
+  // A username cannot receive a reset link. Say so plainly without asking the server, so the
+  // sentence reveals nothing about whether an account with that name exists.
+  if (!typed.includes('@')) {
+    error.value = t('auth.resetUseEmail')
+    return
+  }
   loading.value = true
   try {
-    await auth.resetPassword(email.value.trim())
+    await auth.resetPassword(typed)
     info.value = t('auth.resetSent')
   } catch (e) {
     error.value = t(errorKey(e))

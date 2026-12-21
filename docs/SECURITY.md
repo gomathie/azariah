@@ -32,7 +32,7 @@ Whatever a person types is stored as text and shown as text. It is never run as 
 
 Rules for new code: never build SQL from text; never use `v-html`; put any new free-text column in a cleaning trigger with a length limit; validate a value before placing it in a filter string; add the hostile-input case to `0017_text_safety.test.sql`.
 
-Not covered: rate limiting and sign-in abuse controls are Supabase's defaults; two-step sign-in is not built; uploaded files do not exist yet.
+Not covered: email sign-in abuse controls are Supabase's defaults (username sign-in has its own locks; see "Usernames and username sign-in" below); two-step sign-in is not built; uploaded files do not exist yet.
 
 ## Sign-up without waiting for an email
 
@@ -200,7 +200,7 @@ The mNotify and Arkesel keys and the sender name are Edge Function secrets (`MNO
 
 ## What a person sees when something fails
 
-The app never shows the text of an error. That text is written for developers and can name the database's address (a failed sign-in once showed "Failed to fetch" with the address in brackets). `errorKey()` in `src/utils/errorMessage.ts` turns every failure into one of our own sentences from `src/i18n`: no connection, wrong email or password, too many tries, and a general one for anything it does not recognise. A screen shows `t(errorKey(e))`, never `e.message`. Tests: `src/utils/__tests__/errorMessage.spec.ts` and `e2e/sign-in-errors.spec.ts`.
+The app never shows the text of an error. That text is written for developers and can name the database's address (a failed sign-in once showed "Failed to fetch" with the address in brackets). `errorKey()` in `src/utils/errorMessage.ts` turns every failure into one of our own sentences from `src/i18n`: no connection, wrong email, username or password, sign-in unavailable, too many tries, and a general one for anything it does not recognise. A screen shows `t(errorKey(e))`, never `e.message`. Tests: `src/utils/__tests__/errorMessage.spec.ts` and `e2e/sign-in-errors.spec.ts`.
 
 The database's address and its public key are in every copy of the app by design; what protects the data is sign-in and the row rules, not hiding the address. Showing it in an error was still wrong: it confuses people and tells them nothing they can act on.
 
@@ -215,6 +215,20 @@ The listen button uses the phone's own voice (the browser's speech engine); the 
 - **From a reset email**, no current password is asked: the person proved who they are by opening the link sent to their address. This is the way back in for someone who forgot it.
 - New passwords are at least 8 characters, in the app and on the auth server.
 - These are settings of the auth server. `supabase/config.toml` sets them for the local stack; on the cloud project they are switched on in the Supabase dashboard (Authentication), not by a migration.
+
+## Usernames and username sign-in
+
+ADR-019. A person with an email may choose a username and sign in with it or with their email.
+
+- **Storage.** `usernames` (one row per person, unique lowercase name), `reserved_usernames` (names nobody may take) and `username_sign_in_failures` (tries at signing in). All three have RLS on and no grants to anon or authenticated; only SECURITY DEFINER functions reach them. Signed-in people record and read their own name through `rpc_set_username` and `rpc_my_username`. A username is fixed once saved (`AZ_USERNAME_FIXED`).
+- **No lookup or listing by the API.** There is no public lookup, search or list of usernames. `username_find`, `username_sign_in_gate` and `username_sign_in_ok` are open to the service role only; `username_find` returns a user id or null and never an email.
+- **The Edge Function `username-sign-in`** receives a username and password, looks up the account with the service role, reads its email on the server, signs in and returns `{ session }` only. The browser never receives an email through it. It runs with `verify_jwt = false` because the caller has no session yet.
+- **The same answer and about the same time** for a wrong username, a wrong password and a locked name or connection: HTTP 401 `AZ_BAD_LOGIN`, after at least 500 ms plus 0–120 ms jitter. An unknown name makes one dummy sign-in against a fixed non-existent address so the work looks alike. A name that breaks the username rules is treated as an unknown name.
+- **Never logged or returned:** usernames, emails, passwords, sessions and tokens. The function logs nothing. No response on failure carries an email or the reason. The connection key stored in `username_sign_in_failures.key` is a SHA-256 hash of the service-role key and the client address, never the raw address.
+- **Where the counts live:** `username_sign_in_failures`, one row per try in scopes `username`, `connection` and `global`. A provisional `username` and `connection` row is written before the password is checked and counts as a failure unless `username_sign_in_ok` removes it; the `global` row always stays. Locks: 5 tries per username in 15 minutes, 20 per connection in 15 minutes, 100 in total in 5 minutes (`busy`, HTTP 503). Rows older than 24 hours are pruned on the next try. One username is checked under an advisory lock so two tries cannot both pass the last slot.
+- **Email sign-in is untouched by the locks.** They cover `username-sign-in` only; Supabase's own limits still apply to email sign-in and password resets.
+- **Per-end-user IP limits (optional).** Create a new-style secret API key (`sb_secret_…`) in the Supabase dashboard, turn on IP address forwarding for Auth, and set the function secret `USERNAME_SIGN_IN_SECRET_KEY` to that key (with the owner's go-ahead). The function then signs in with that key and sends `sb-forwarded-for` with the end-user address, so Supabase Auth counts tries per phone or computer. The gates above stay active in both cases. Without the secret the function signs in with the anon key as before.
+- **Forgot password stays email-only.** Text without an at sign shows a fixed sentence telling the person to use the email address on the account, without calling the server, so it reveals nothing about whether an account exists.
 
 ## Review of 2026-12-05
 

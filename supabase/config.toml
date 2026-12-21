@@ -436,6 +436,10 @@ deno_version = 2
 [functions.paystack-webhook]
 verify_jwt = false
 
+# The caller has no session yet: the function checks the password itself and returns a session.
+[functions.username-sign-in]
+verify_jwt = false
+
 [analytics]
 # Off: the app does not use analytics, and Windows reserves its old port 54327.
 enabled = false

@@ -58,4 +58,15 @@ describe('errorKey', () => {
     expect(errorKey({ code: 'current_password_required' })).toBe('profile.currentWrong')
     expect(errorKey({ code: 'current_password_mismatch' })).toBe('profile.currentWrong')
   })
+
+  it('tells a username sign-in failure apart from the service being unavailable', () => {
+    const wrong = Object.assign(new Error('sign-in failed'), { name: 'SignInError', code: 'AZ_BAD_LOGIN' })
+    const unavailable = Object.assign(new Error('sign-in failed'), { name: 'SignInError', code: 'AZ_SIGN_IN_UNAVAILABLE' })
+    const offline = Object.assign(new Error('Failed to send a request to the Edge Function'), {
+      name: 'FunctionsFetchError',
+    })
+    expect(errorKey(wrong)).toBe('auth.wrongLogin')
+    expect(errorKey(unavailable)).toBe('auth.signInUnavailable')
+    expect(errorKey(offline)).toBe('errors.network')
+  })
 })

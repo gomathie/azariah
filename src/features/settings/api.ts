@@ -133,6 +133,20 @@ export async function updateBusinessName(businessId: string, name: string) {
   })
 }
 
+/** The signed-in person's username, or null when they have not chosen one (ADR-019). */
+export async function getMyUsername(): Promise<string | null> {
+  const data = await callRpc<string | null>('rpc_my_username', {})
+  return data ?? null
+}
+
+/** Chosen once and fixed after that. The database checks the rules and the name again. */
+export async function setMyUsername(username: string, operationId: string): Promise<{ username: string }> {
+  return callRpc<{ username: string }>('rpc_set_username', {
+    p_username: username,
+    p_client_operation_id: operationId,
+  })
+}
+
 /** The signed-in person's own name. Row security lets a person read and change only their own row. */
 export async function getMyName(userId: string): Promise<string> {
   const { data, error } = await getSupabase().from('profiles').select('display_name').eq('id', userId).single()

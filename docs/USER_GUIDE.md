@@ -4,9 +4,10 @@ Everything you can do in Azaria day to day. Read it in the app under Profile, Gu
 
 ## Getting started
 
-- **Create an account** with your email and a password of at least 8 characters.
-- **Sign in** on any phone or computer with the same email and password.
-- **Forgot your password?** Tap "Forgot password?" on the sign-in screen. A link is sent to your email.
+- **Create an account** with your email and a password of at least 8 characters. You can also choose a username.
+- **Choose a username** if you like, at sign-up or later in Profile. It is 3 to 20 letters, numbers, dots or underscores, starting with a letter. Once saved it cannot be changed.
+- **Sign in** on any phone or computer with the same email or username and password.
+- **Forgot your password?** Tap "Forgot password?" on the sign-in screen. A link is sent to your email. Reset works by email only: if you sign in with a username, type the email that belongs to it.
 - **Confirm your email.** After you sign in, Azaria asks you to confirm your email. Tap "Send me the code", open the email, and type the code. You can tap "Later" and keep working; Azaria asks again after three days.
 - **Change language** in Profile or Settings. Azaria is in English, French and Twi.
 - **Install the app**: on Home, a small box offers it if Azaria is not installed yet. Tap **Install app** and it then opens like an app. On an iPhone the box tells you where to tap instead. **Later** puts the box away for a day; in the meantime **Settings** has an **Install app** line.
@@ -131,7 +132,7 @@ Choose the dates, then tap **Download PDF** or **Download Excel** to keep or sha
 
 The round button at the top right opens your menu: your shop, another shop if you belong to more than one, Profile, Settings, Money accounts, Help and Sign out.
 
-**Profile** is about you: your name, your email, your language, **Change password** (type your current password, then the new one twice; your other phones are signed out) and Sign out.
+**Profile** is about you: your name, your email, your username (chosen once; it cannot be changed later), your language, **Change password** (type your current password, then the new one twice; your other phones are signed out) and Sign out.
 
 ## Settings
 

@@ -111,6 +111,18 @@ All ten tables have `business_id`, RLS on and no grants; only their functions re
 
 Functions: `rpc_my_features`; `rpc_admin_business_features`, `rpc_admin_set_business_feature`; `rpc_collect_list`, `rpc_save_collect_settings`, `rpc_log_reminder`, `rpc_share_customer_statement`, `rpc_stop_customer_statement`, `rpc_get_customer_statement_share`, `public_get_customer_statement`; `rpc_get_branding`, `rpc_save_branding`; `rpc_close_day`, `rpc_day_summary`; `rpc_week_summary`; `rpc_stock_list`, `rpc_save_stock_item`, `rpc_stock_move`, `rpc_remove_stock_item`; `rpc_pharmacy_dashboard`, `rpc_save_pharmacy_item`, `rpc_receive_pharmacy_batch`, `rpc_write_off_expired`; `rpc_business_statement`, `rpc_share_business_statement`, `rpc_stop_business_statement`, `public_get_business_statement`; `rpc_my_shops_summary`; `rpc_tax_summary`, `rpc_save_tax_rate`; `rpc_create_attachment`, `rpc_link_attachment`, `rpc_list_attachments` (early feature `paper`; private Storage bucket `papers`). Errors: `AZ_FEATURE_OFF`, `AZ_NAME_TAKEN`, `AZ_NOT_ENOUGH_STOCK`. `document_payload` now also returns `branding`, and `transactions` carries optional `prescription_ref` for pharmacy sales. Early features include `paper` (Scan a paper) and `pharmacy` (Pharmacy & expiry).
 
+### Usernames (2026-12-21, ADR-019)
+
+All three tables have RLS on and no grants to anon or authenticated; only SECURITY DEFINER functions reach them.
+
+| Table | What it holds |
+|---|---|
+| `usernames` | One row per person who chose a username: `user_id` (primary key, `auth.users`, cascade on delete), `username` (unique, lowercase, 3 to 20 characters, letter first, then `a-z`, `0-9`, `.` and `_`), `created_at`. Fixed once saved. |
+| `reserved_usernames` | Names nobody may take: `name` (primary key). Seeded with admin, administrator, support, azaria, azariabooks, help, root, system, official, staff, owner, moderator. |
+| `username_sign_in_failures` | Tries at signing in with a username: `id` (identity), `scope` (`username`, `connection`, `global`), `key` (the name, a hashed connection key, or `all`), `failed_at`. A provisional `username` and `connection` row counts as a failure unless `username_sign_in_ok` removes it; the `global` row stays. |
+
+Functions: `rpc_set_username(p_username, p_client_operation_id)` and `rpc_my_username()` (signed-in people, ADR-019; replay recorded in `sync_operations` with `business_id` null); `username_find(p_username)`, `username_sign_in_gate(p_username, p_connection_key)` and `username_sign_in_ok(p_attempt, p_connection)` (service role only). Error codes: `AZ_USERNAME_INVALID`, `AZ_USERNAME_RESERVED`, `AZ_USERNAME_TAKEN`, `AZ_USERNAME_FIXED`.
+
 ## Status
 
 - Transaction status: `posted` or `reversed`. A reversal is a new posted transaction of kind `reversal`. The original becomes `reversed`.

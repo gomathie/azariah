@@ -61,7 +61,7 @@ npx supabase secrets set PAYSTACK_SECRET_KEY=sk_test_... APP_URL=https://your-ap
 ```
 
    `APP_URL` is the app's public address with no slash at the end. It is the only origin allowed to call the functions and the place Paystack sends the owner back to.
-4. **Functions.** `npx supabase functions deploy billing-checkout billing-verify paystack-webhook paper-read --project-ref <ref>`. `supabase/config.toml` turns sign-in checking off for `paystack-webhook` only.
+4. **Functions.** `npx supabase functions deploy billing-checkout billing-verify paystack-webhook paper-read username-sign-in --project-ref <ref>`. `supabase/config.toml` turns sign-in checking off for `paystack-webhook` and `username-sign-in` only.
 5. **Webhook.** In the Paystack dashboard, Settings, API Keys and Webhooks, set the webhook address to `https://<ref>.supabase.co/functions/v1/paystack-webhook`.
 6. **Try it.** With the test key, pay with Paystack's test Mobile Money number and test card. Plus must turn on through the webhook alone (close the browser tab before returning) and through the return screen alone.
 7. **Go live.** Swap in the live secret key with `supabase secrets set` and make one real payment of the shortest period.
@@ -79,6 +79,15 @@ Handwriting reading needs a Google Cloud Vision API key. It is an Edge Function 
 Local: put `GOOGLE_VISION_API_KEY` in gitignored `.env` and serve with `npx supabase functions serve --env-file .env`. The local stack often starts without the edge runtime; without it, Scan a paper still opens the draft from on-phone reading.
 
 If an owner says they paid and Plus is off: ask them to open Settings, Azaria Plus and tap **Check my payment**. If that fails, find the reference in the Paystack dashboard and compare it with `billing_payments`. Refunds are made in the Paystack dashboard; the app does not shorten Plus by itself.
+
+## Sign in with a username (ADR-019)
+
+1. **Migration.** `20270101000200_usernames.sql` goes to the cloud like any other: `npx supabase db push --remote --dry-run`, read the list, then `--yes` with the owner's go-ahead.
+2. **Function.** Deploy `username-sign-in` with the other functions (step 4 under Azaria Plus payments). `supabase/config.toml` turns sign-in checking off for it because the caller has no session yet. It needs `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and `APP_URL`; Supabase sets the first three for a deployed function, and `APP_URL` is already set as a function secret. Until the function is deployed, signing in with a username answers "Sign-in is not available right now."; email sign-in keeps working.
+3. **Optional per-end-user IP limits.** In the Supabase dashboard, Authentication, turn on IP address forwarding; create a new-style secret API key (`sb_secret_…`) and set it as a function secret: `npx supabase secrets set USERNAME_SIGN_IN_SECRET_KEY=sb_secret_... --project-ref <ref>`, then redeploy `username-sign-in` if needed. Leave it unset and the function signs in with the anon key as before; the username gates in the database work either way. See `docs/SECURITY.md`, "Usernames and username sign-in".
+4. **Try it.** Choose a username in Profile, sign out, sign in with it, then try a wrong username and check the same sentence appears about as quickly as a wrong password.
+
+Local: `username-sign-in` is not served by `supabase start` on this machine (Deno is not installed), so a local browser test plays its answer with `page.route`; the SQL gates are tested by `0059_usernames.test.sql`.
 
 ## Cloudflare Pages
 

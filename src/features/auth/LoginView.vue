@@ -15,16 +15,17 @@ const auth = useAuthStore()
 const router = useRouter()
 const route = useRoute()
 
-const email = ref('')
+const identifier = ref('')
 const password = ref('')
 const error = ref<string | null>(null)
 const loading = ref(false)
 
 async function submit() {
+  if (loading.value) return
   error.value = null
   loading.value = true
   try {
-    await auth.signIn(email.value.trim(), password.value)
+    await auth.signIn(identifier.value.trim(), password.value)
     const redirect = safeInternalPath(route.query.redirect)
     await router.replace(redirect)
   } catch (e) {
@@ -39,7 +40,7 @@ async function submit() {
   <AuthLayout>
     <h1 class="text-xl font-semibold text-slate-900">{{ t('auth.signIn') }}</h1>
     <form class="space-y-4" novalidate @submit.prevent="submit">
-      <AppInput v-model="email" :label="t('auth.email')" type="email" autocomplete="email" inputmode="email" required />
+      <AppInput v-model="identifier" :label="t('auth.emailOrUsername')" autocomplete="username" inputmode="text" required />
       <AppInput v-model="password" :label="t('auth.password')" type="password" autocomplete="current-password" required />
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
       <AppButton type="submit" block :loading="loading">{{ t('auth.signIn') }}</AppButton>

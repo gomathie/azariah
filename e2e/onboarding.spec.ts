@@ -20,7 +20,7 @@ test.describe('onboarding', () => {
     await page.evaluate(() => localStorage.clear())
     await page.context().clearCookies()
     await page.goto('/login')
-    await page.getByLabel('Email').fill(email)
+    await page.getByLabel('Email or username').fill(email)
     await page.getByLabel('Password', { exact: true }).fill(PASSWORD)
     await page.getByRole('button', { name: 'Sign in' }).click()
     await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible()

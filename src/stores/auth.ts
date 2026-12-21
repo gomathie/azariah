@@ -36,9 +36,48 @@ export const useAuthStore = defineStore('auth', () => {
     return initPromise
   }
 
-  async function signIn(email: string, password: string) {
-    const { error } = await getSupabase().auth.signInWithPassword({ email, password })
-    if (error) throw error
+  function signInFailure(code: 'AZ_BAD_LOGIN' | 'AZ_SIGN_IN_UNAVAILABLE') {
+    return Object.assign(new Error('sign-in failed'), { name: 'SignInError', code })
+  }
+
+  /**
+   * An identifier with an @ is an email and signs in exactly as before. Anything else is a username:
+   * the `username-sign-in` function finds the account and returns only a session (ADR-019).
+   */
+  async function signIn(identifier: string, password: string) {
+    const text = identifier.trim()
+    const supabase = getSupabase()
+    if (text.includes('@')) {
+      const { error } = await supabase.auth.signInWithPassword({ email: text, password })
+      if (error) throw error
+      return
+    }
+    const { data, error } = await supabase.functions.invoke('username-sign-in', {
+      body: { username: text, password },
+    })
+    if (error) {
+      const context = (error as { context?: Response }).context
+      let code: unknown
+      try {
+        const body = (await context?.json()) as { error?: string } | null
+        code = body?.error
+      } catch {
+        // No readable body: an unknown answer, told like a wrong password below.
+      }
+      if (context?.status === 503 || code === 'AZ_SIGN_IN_UNAVAILABLE') throw signInFailure('AZ_SIGN_IN_UNAVAILABLE')
+      // A fetch failure keeps its own name, which errorKey turns into the no-connection sentence.
+      if ((error as { name?: string }).name === 'FunctionsFetchError') throw error
+      if ((error as { name?: string }).name === 'FunctionsRelayError') throw signInFailure('AZ_SIGN_IN_UNAVAILABLE')
+      if (context?.status !== undefined || code === 'AZ_BAD_LOGIN') throw signInFailure('AZ_BAD_LOGIN')
+      throw error
+    }
+    const session = (data as { session?: { access_token?: string; refresh_token?: string } } | null)?.session
+    if (!session?.access_token || !session?.refresh_token) throw signInFailure('AZ_SIGN_IN_UNAVAILABLE')
+    const { error: sessionError } = await supabase.auth.setSession({
+      access_token: session.access_token,
+      refresh_token: session.refresh_token,
+    })
+    if (sessionError) throw sessionError
   }
 
   async function signUp(email: string, password: string) {

@@ -9,8 +9,9 @@ import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
-import { getMyName, setMyName } from '@/features/settings/api'
+import { getMyName, getMyUsername, setMyName, setMyUsername } from '@/features/settings/api'
 import { passwordProblem } from '@/features/settings/password'
+import { normalizeUsername, usernameLooksValid } from '@/features/auth/username'
 import { LOCALE_NAMES, persistLocale, SUPPORTED_LOCALES, type Locale } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 import { useSyncStore } from '@/stores/sync'
@@ -36,6 +37,16 @@ const nameSaving = ref(false)
 const nameSaved = ref(false)
 const nameError = ref<string | null>(null)
 
+// Username (ADR-019): chosen once and fixed after that.
+const username = ref<string | null>(null)
+const usernameInput = ref('')
+const usernameLoaded = ref(false)
+const usernameSaving = ref(false)
+const usernameSaved = ref(false)
+const usernameError = ref<string | null>(null)
+/** One operation id for this open form, so a retry cannot save a second name. */
+const usernameOperationId = crypto.randomUUID()
+
 onMounted(async () => {
   const id = auth.user?.id
   if (!id) return
@@ -44,6 +55,12 @@ onMounted(async () => {
     nameLoaded.value = true
   } catch {
     // Without the name the rest of the page still works; the field stays hidden.
+  }
+  try {
+    username.value = await getMyUsername()
+    usernameLoaded.value = true
+  } catch {
+    // Without the username the rest of the page still works; the form stays hidden.
   }
 })
 
@@ -60,6 +77,27 @@ async function saveName() {
     nameError.value = offlineOr('errors.generic')
   } finally {
     nameSaving.value = false
+  }
+}
+
+async function saveUsername() {
+  if (usernameSaving.value) return
+  usernameError.value = null
+  usernameSaved.value = false
+  const wanted = normalizeUsername(usernameInput.value)
+  if (!wanted || !usernameLooksValid(wanted)) {
+    usernameError.value = t('errors.AZ_USERNAME_INVALID')
+    return
+  }
+  usernameSaving.value = true
+  try {
+    const saved = await setMyUsername(wanted, usernameOperationId)
+    username.value = saved.username
+    usernameSaved.value = true
+  } catch (e) {
+    usernameError.value = t(errorKey(e))
+  } finally {
+    usernameSaving.value = false
   }
 }
 
@@ -116,6 +154,22 @@ async function signOut() {
         <AppAlert v-if="nameError" kind="error">{{ nameError }}</AppAlert>
         <AppButton type="submit" :loading="nameSaving">{{ t('profile.saveName') }}</AppButton>
       </form>
+      <template v-if="usernameLoaded">
+        <p v-if="username"><span class="text-slate-600">{{ t('profile.username') }}</span><br />{{ username }}</p>
+        <p v-else class="text-slate-600">{{ t('profile.usernameOnce') }}</p>
+        <form v-if="!username" class="space-y-3" novalidate @submit.prevent="saveUsername">
+          <AppInput
+            v-model="usernameInput"
+            :label="t('profile.username')"
+            autocomplete="username"
+            inputmode="text"
+            :maxlength="20"
+          />
+          <AppAlert v-if="usernameError" kind="error">{{ usernameError }}</AppAlert>
+          <AppButton type="submit" :loading="usernameSaving">{{ t('profile.saveUsername') }}</AppButton>
+        </form>
+        <AppAlert v-else-if="usernameSaved" kind="success">{{ t('profile.usernameSaved') }}</AppAlert>
+      </template>
     </section>
 
     <section>

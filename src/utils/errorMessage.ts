@@ -13,7 +13,9 @@ export function errorKey(err: unknown): string {
   const e = err as Thrown
   const text = `${e?.code ?? ''} ${e?.name ?? ''} ${e?.message ?? ''}`
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'errors.network'
-  if (/fetch|network|load failed|ECONN|ETIMEDOUT|timeout|AuthRetryableFetchError/i.test(text)) return 'errors.network'
+  if (/fetch|network|load failed|ECONN|ETIMEDOUT|timeout|AuthRetryableFetchError|FunctionsFetchError/i.test(text)) return 'errors.network'
+  if (/AZ_SIGN_IN_UNAVAILABLE/.test(text)) return 'auth.signInUnavailable'
+  if (/AZ_BAD_LOGIN/.test(text)) return 'auth.wrongLogin'
   if (e?.status === 429 || /rate.?limit|security purposes|over_(email|request|sms)/i.test(text)) return 'emailConfirm.wait'
   if (/current_password|current password/i.test(text)) return 'profile.currentWrong'
   if (/invalid_credentials|invalid login credentials/i.test(text)) return 'auth.wrongLogin'

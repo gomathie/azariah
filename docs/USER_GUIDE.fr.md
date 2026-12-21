@@ -4,9 +4,10 @@ Tout ce que vous pouvez faire dans Azaria au quotidien. Lisez-le dans l'applicat
 
 ## Pour commencer
 
-- **Créez un compte** avec votre e-mail et un mot de passe d'au moins 8 caractères.
-- **Connectez-vous** sur n'importe quel téléphone ou ordinateur avec le même e-mail et le même mot de passe.
-- **Mot de passe oublié ?** Touchez « Mot de passe oublié ? » sur l'écran de connexion. Un lien est envoyé à votre e-mail.
+- **Créez un compte** avec votre e-mail et un mot de passe d'au moins 8 caractères. Vous pouvez aussi choisir un nom d'utilisateur.
+- **Choisissez un nom d'utilisateur** si vous voulez, à l'inscription ou plus tard dans Profil. Il fait 3 à 20 lettres, chiffres, points ou traits de soulignement, et commence par une lettre. Une fois enregistré, il ne peut plus être changé.
+- **Connectez-vous** sur n'importe quel téléphone ou ordinateur avec le même e-mail ou nom d'utilisateur et le même mot de passe.
+- **Mot de passe oublié ?** Touchez « Mot de passe oublié ? » sur l'écran de connexion. Un lien est envoyé à votre e-mail. La réinitialisation se fait seulement par e-mail : si vous vous connectez avec un nom d'utilisateur, tapez l'e-mail qui lui est associé.
 - **Confirmez votre e-mail.** Après la connexion, Azaria vous demande de confirmer votre e-mail. Touchez « Envoyez-moi le code », ouvrez l'e-mail et tapez le code. Vous pouvez toucher « Plus tard » et continuer ; Azaria redemande après trois jours.
 - **Changez de langue** dans Profil. Azaria existe en anglais et en français.
 - **Installez l'application** : sur l'Accueil, une petite fenêtre le propose si Azaria n'est pas encore installée. Touchez **Installer l'application** : Azaria s'ouvre alors comme une application. Sur un iPhone, la fenêtre indique où toucher. **Plus tard** la range pour un jour ; en attendant, **Réglages** propose une ligne **Installer l'application**.
@@ -131,7 +132,7 @@ Choisissez les dates, puis touchez **Télécharger PDF** ou **Télécharger Exce
 
 Le bouton rond en haut à droite ouvre votre menu : votre boutique, une autre boutique si vous en avez plusieurs, Profil, Paramètres, Comptes d'argent, Aide et Se déconnecter.
 
-**Profil** vous concerne : votre nom, votre e-mail, votre langue, **Changer le mot de passe** (tapez votre mot de passe actuel, puis le nouveau deux fois ; vos autres téléphones sont déconnectés) et Se déconnecter.
+**Profil** vous concerne : votre nom, votre e-mail, votre nom d'utilisateur (choisi une seule fois ; il ne peut plus être changé ensuite), votre langue, **Changer le mot de passe** (tapez votre mot de passe actuel, puis le nouveau deux fois ; vos autres téléphones sont déconnectés) et Se déconnecter.
 
 ## Paramètres
 
