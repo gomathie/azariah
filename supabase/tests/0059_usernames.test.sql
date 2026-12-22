@@ -156,7 +156,7 @@ select ok(not exists (select 1 from public.username_sign_in_failures where key =
 select bool_and((x.r ->> 'allowed')::boolean)::text as all_cap_allowed
 from generate_series(1, 20) g
 cross join lateral (select public.username_sign_in_gate('zcap' || g, 'zconn-cap') as r) x \gset
-select is(:'all_cap_allowed', 'true', 'gate: twenty tries from one connection are allowed');
+select is(:'all_cap_allowed'::text, 'true', 'gate: twenty tries from one connection are allowed');
 select is(public.username_sign_in_gate('zcap-extra', 'zconn-cap') ->> 'reason', 'connection', 'gate: the twenty-first try from one connection is locked by connection');
 
 insert into public.username_sign_in_failures (scope, key) select 'global', 'zcapfill' from generate_series(1, 100);

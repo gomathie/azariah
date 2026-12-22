@@ -55,7 +55,7 @@ describe('ProfileView username', () => {
 
   it('warns that the username cannot be changed and saves it once on a double tap', async () => {
     apiMock.getMyUsername.mockResolvedValue(null)
-    let release: (value: unknown) => void = () => {}
+    let release: (value: { username: string }) => void = () => {}
     apiMock.setMyUsername.mockImplementation(() => new Promise((resolve) => (release = resolve)))
     const wrapper = open()
     await flushPromises()

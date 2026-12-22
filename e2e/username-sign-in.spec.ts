@@ -31,7 +31,7 @@ test('choose a username in Profile, then sign in with it through the function', 
   const { email } = await signUpAndCreateBusiness(page)
   const username = `e2e.${Date.now().toString(36)}${Math.floor(Math.random() * 1000)}`.slice(0, 20)
 
-  await page.goto('/profile')
+  await page.goto('/settings/profile')
   await expect(page.getByRole('heading', { name: 'Profile' })).toBeVisible()
   await expect(page.getByText('You can choose your username once. It cannot be changed later.')).toBeVisible()
   await page.getByLabel('Username').fill(username)

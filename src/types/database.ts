@@ -2,8 +2,26 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
-  
-  "public": {
+
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
           Tables: {
             "account_manager_settings": {
                   Row: {
@@ -17,7 +35,6 @@ export type Database = {
                     "default_percent"?: number,"earning_months"?: number | null,"hold_days"?: number,"id"?: boolean,"min_payout_minor"?: number,"updated_at"?: string
                   }
                   Relationships: [
-                    
                   ]
                 },"account_managers": {
                   Row: {
@@ -31,7 +48,7 @@ export type Database = {
                     "active"?: boolean,"added_by"?: string | null,"code"?: string,"created_at"?: string,"note"?: string | null,"percent"?: number | null,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
-                    
+
                   ]
                 },"attachments": {
                   Row: {
@@ -91,7 +108,7 @@ isOneToOne: false
                     "event_key"?: string,"event_type"?: string,"id"?: string,"payload"?: NonNullable<Json>,"processed_at"?: string | null,"received_at"?: string,"reference"?: string | null
                   }
                   Relationships: [
-                    
+
                   ]
                 },"billing_payments": {
                   Row: {
@@ -137,7 +154,7 @@ isOneToOne: false
                     "active"?: boolean,"amount_minor"?: number,"code"?: string,"currency_code"?: string,"months"?: number,"sort_order"?: number
                   }
                   Relationships: [
-                    
+
                   ]
                 },"billing_settings": {
                   Row: {
@@ -151,7 +168,7 @@ isOneToOne: false
                     "id"?: boolean,"payments_on"?: boolean,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
-                    
+
                   ]
                 },"business_branding": {
                   Row: {
@@ -365,7 +382,7 @@ isOneToOne: false
                     "business_type"?: string,"country_code"?: string,"created_at"?: string,"created_by"?: string,"currency_code"?: string,"id"?: string,"minor_unit"?: number,"name"?: string,"phone"?: string | null,"status"?: string,"timezone"?: string,"updated_at"?: string
                   }
                   Relationships: [
-                    
+
                   ]
                 },"categories": {
                   Row: {
@@ -651,7 +668,7 @@ isOneToOne: false
                     "active"?: boolean,"code"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"max_uses"?: number | null,"note"?: string | null,"percent_off"?: number,"valid_until"?: string | null
                   }
                   Relationships: [
-                    
+
                   ]
                 },"document_counters": {
                   Row: {
@@ -737,7 +754,7 @@ isOneToOne: false
                     "confirmed_at"?: string,"email"?: string,"user_id"?: string
                   }
                   Relationships: [
-                    
+
                   ]
                 },"expense_lines": {
                   Row: {
@@ -905,7 +922,7 @@ isOneToOne: false
                     "added_by"?: string | null,"created_at"?: string,"is_super"?: boolean,"note"?: string | null,"rights"?: (string)[],"user_id"?: string
                   }
                   Relationships: [
-                    
+
                   ]
                 },"platform_integrations": {
                   Row: {
@@ -919,7 +936,7 @@ isOneToOne: false
                     "api_key"?: string | null,"enabled"?: boolean,"provider"?: string,"updated_at"?: string,"updated_by"?: string | null
                   }
                   Relationships: [
-                    
+
                   ]
                 },"profiles": {
                   Row: {
@@ -933,7 +950,7 @@ isOneToOne: false
                     "created_at"?: string,"display_name"?: string | null,"id"?: string,"locale"?: string,"updated_at"?: string
                   }
                   Relationships: [
-                    
+
                   ]
                 },"receivables": {
                   Row: {
@@ -966,6 +983,20 @@ isOneToOne: true
       referencedRelation: "transactions"
       referencedColumns: ["id"]
     }
+                  ]
+                },"reserved_usernames": {
+                  Row: {
+                    "name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "name": string
+                  }
+                  Update: {
+                    "name"?: string
+                  }
+                  Relationships: [
+
                   ]
                 },"sale_discounts": {
                   Row: {
@@ -1304,6 +1335,34 @@ isOneToOne: false
       referencedRelation: "transactions"
       referencedColumns: ["id"]
     }
+                  ]
+                },"username_sign_in_failures": {
+                  Row: {
+                    "failed_at": string,"id": number,"key": string,"scope": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "failed_at"?: string,"id"?: never,"key": string,"scope": string
+                  }
+                  Update: {
+                    "failed_at"?: string,"id"?: never,"key"?: string,"scope"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"usernames": {
+                  Row: {
+                    "created_at": string,"user_id": string,"username": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string,"username": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string,"username"?: string
+                  }
+                  Relationships: [
+
                   ]
                 }
           }
@@ -1841,6 +1900,9 @@ isOneToOne: true
 "rpc_my_shops_summary":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"rpc_my_username":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "rpc_pharmacy_dashboard":
 { Args: { "p_business_id": string }; Returns: Json
                            },
@@ -1934,6 +1996,9 @@ isOneToOne: true
 "rpc_set_stock_price":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_item_id": string,"p_price_minor": number }; Returns: Json
                            },
+"rpc_set_username":
+{ Args: { "p_client_operation_id": string,"p_username": string }; Returns: Json
+                           },
 "rpc_share_business_statement":
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_months": number }; Returns: Json
                            },
@@ -2017,6 +2082,15 @@ isOneToOne: true
                            },
 "sync_replay":
 { Args: { "p_client_operation_id": string }; Returns: Json
+                           },
+"username_find":
+{ Args: { "p_username": string }; Returns: string
+                           },
+"username_sign_in_gate":
+{ Args: { "p_connection_key": string,"p_username": string }; Returns: Json
+                           },
+"username_sign_in_ok":
+{ Args: { "p_attempt": number,"p_connection": number }; Returns: undefined
                            }
           }
           Enums: {
@@ -2134,7 +2208,11 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "public": {
+  "graphql_public": {
+          Enums: {
+
+          }
+        },"public": {
           Enums: {
             "account_type": ["cash", "mobile_money", "bank", "other", "cheque"],"business_role": ["owner", "manager", "staff", "viewer"],"category_kind": ["sale", "operating_expense", "stock_purchase"],"membership_status": ["active", "invited", "removed"],"transaction_kind": ["sale", "collection", "expense", "stock_purchase", "transfer", "owner_contribution", "owner_withdrawal", "opening_balance", "reversal", "loan_received", "loan_repayment", "deposit_received", "deposit_used"],"transaction_status": ["posted", "reversed"]
           }
