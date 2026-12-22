@@ -12,28 +12,30 @@ be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rol
 - **Why one Edge Function:** usernames must map to a private email for Supabase password sign-in. The
   lookup and password check must stay on the server; only the resulting session is handed to the app.
   The database tables remain closed to `anon` and `authenticated`.
-- **Files left to verify or finish:** `e2e/username-sign-in.spec.ts` now opens Profile at
+- Follow-up fixes in the merged commit: `e2e/username-sign-in.spec.ts` opens Profile at
   `/settings/profile`; `ProfileView.spec.ts` has a typed retry value for the double-tap test;
-  `supabase/tests/0059_usernames.test.sql` has one psql result type fix;
-  `src/types/database.ts` includes the generated username tables and functions.
-- **Verified before the Docker retry stalled:** targeted auth, username utility and Profile unit tests
-  passed (12 tests); `npm run type-check` passed; `npm run lint` passed with 0 errors; `npm run build`
-  passed. The generated database types also passed the build.
-- **Full unit run:** 54 test files and 314 tests passed, but 18 Vitest fork workers timed out during
-  startup under the full parallel run. This is a worker-load result, not a reported test failure.
-- **Not verified:** SQL migration/test `0059_usernames.test.sql`, the username Playwright spec, and an
-  actual Edge Function sign-in. The local Supabase container was stopped after image download stalled
-  and could not be brought to a ready state. No cloud migration, Edge Function deployment, or remote
-  database change was made.
-- **Continue from here:** retry `npx supabase start`, then `npx supabase migration up`,
-  `npx supabase test db`, and `npx playwright test e2e/username-sign-in.spec.ts --project=chromium`
-  with the dev server and local stack running. After the SQL suite passes, regenerate database types
-  from the local database rather than keeping the manually regenerated file. Review
-  `supabase/functions/username-sign-in/index.ts` against the deployed Edge Function runtime before
-  deployment; it has not been deployed or sent a real credential in this work.
-- **Rollback:** on `feat/username-sign-in`, leave the feature commit and uncommitted follow-ups
-  separate. Do not merge or deploy until SQL and browser checks pass. The migration is
-  `20270101000200_usernames.sql`; it can be left unapplied locally by stopping without running it.
+  `supabase/tests/0059_usernames.test.sql` has a psql result type fix; and
+  `src/types/database.ts` includes the username tables and functions.
+- **Local verification:** targeted auth, username utility and Profile unit tests passed (12 tests);
+  type-check, lint (0 errors) and production build passed. The first full local unit run had 314
+  passing tests and 18 worker startup timeouts under load; hosted CI later passed the complete unit
+  suite. The first local Supabase startup stalled on Docker image downloads; hosted CI subsequently
+  ran the SQL suite and Chromium browser suite successfully on the exact feature commit.
+- **Production rollout (owner approved, 2026-12-22):** the dry run listed only
+  `20270101000200_usernames.sql`; it was applied, and a second dry run reports the production
+  database up to date. The required Supabase function secrets were present. `username-sign-in`
+  deployed successfully and Supabase reports it `ACTIVE`, version 2, `verify_jwt=false`. Both
+  `develop` and `main` now point to `3ac490cf62393a5fb531f8cbaba10dc75000f253`. GitHub CI passed
+  on both branches (develop run `51098230802`, main run `51106886719`).
+- **Still not verified:** no real credential was used to sign in through the live username function;
+  the browser spec stubs the function response and verifies the app's `setSession` path. Cloudflare
+  Pages deployment was not independently checked in this handoff.
+- **Continue from here:** verify the Cloudflare Pages build for `main` completed. If the owner wants
+  an end-to-end live sign-in, arrange an explicitly authorized test account and verify sign-in using
+  its username without exposing credentials in logs or documentation. No further migration or
+  function deployment is pending.
+- **Rollback:** the SQL migration and function are now live; do not remove or reverse them without
+  the owner's explicit direction. Branch commits contain the full implementation and handoff.
 
 ## 2026-12-19 — Four coloured tiles under +, and Invoices and Receipts beside Reports
 

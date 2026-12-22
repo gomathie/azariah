@@ -4,6 +4,9 @@ Date: 2026-11-16. This file records runs that actually happened. A file existing
 
 ## Username sign-in follow-up (2026-12-22)
 
+Initial local verification (the SQL and E2E blockers below were later resolved by hosted CI and
+production rollout; see the follow-up section):
+
 | ID | Command or check | Result |
 |---|---|---|
 | USERNAME-UNIT | `npm run test:unit -- --run src/stores/__tests__/auth.spec.ts src/features/settings/__tests__/ProfileView.spec.ts src/features/auth/__tests__/username.spec.ts` | PASS. 3 files, 12 tests. |
@@ -14,6 +17,21 @@ Date: 2026-11-16. This file records runs that actually happened. A file existing
 | USERNAME-SQL | `npx supabase test db`, then the username migration test | BLOCKED. Local Docker image download stalled and the local database never became ready. |
 | USERNAME-E2E | `npx playwright test e2e/username-sign-in.spec.ts --project=chromium` | BLOCKED. Local Supabase and the Edge Function runtime were not running. |
 | USERNAME-CLOUD | Migration push or Edge Function deployment | NOT RUN. No remote or cloud change was made. |
+
+### Follow-up and production rollout (2026-12-22)
+
+The local SQL/E2E blockers above were resolved by hosted CI and owner-approved production rollout:
+
+| ID | Command or evidence | Result |
+|---|---|---|
+| USERNAME-CI-DEV | GitHub Actions run `51098230802`, commit `3ac490cf62393a5fb531f8cbaba10dc75000f253` | PASS. Lint, type-check, full unit tests, local Supabase SQL tests, build, and Chromium Playwright suite. |
+| USERNAME-CI-MAIN | GitHub Actions run `51106886719`, same commit | PASS. |
+| USERNAME-DB-DRYRUN | `npx supabase db push --remote --dry-run` | PASS: listed only `20270101000200_usernames.sql`; no other migration was included. |
+| USERNAME-DB-PUSH | `npx supabase db push --remote --yes` | PASS: applied `20270101000200_usernames.sql`. |
+| USERNAME-DB-READBACK | `npx supabase db push --remote --dry-run` after apply | PASS: production database is up to date. |
+| USERNAME-FUNCTION | `npx supabase functions deploy username-sign-in ... --yes`; `npx supabase functions list ...` | PASS: deployed and active, version 2, `verify_jwt=false`. |
+| USERNAME-BRANCHES | `git ls-remote origin refs/heads/main refs/heads/develop` | PASS: both refs point to `3ac490cf62393a5fb531f8cbaba10dc75000f253`. |
+| USERNAME-LIVE-AUTH | Real credential sign-in through the production Edge Function | NOT RUN. The Playwright test stubs the function response; no live account credentials were used. |
 
 ## Passed
 
