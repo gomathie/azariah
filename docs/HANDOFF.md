@@ -3,6 +3,38 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-22 — Username sign-in follow-up work
+
+- Branch `feat/username-sign-in`, implementation commit `3fcb5f8`. ADR-019 is implemented in the branch:
+  the sign-in field accepts an email or username, usernames are fixed once chosen in Profile, email
+  reset remains email-only, and `username-sign-in` is the Edge Function that resolves a username and
+  returns a session without returning the person's email.
+- **Why one Edge Function:** usernames must map to a private email for Supabase password sign-in. The
+  lookup and password check must stay on the server; only the resulting session is handed to the app.
+  The database tables remain closed to `anon` and `authenticated`.
+- **Files left to verify or finish:** `e2e/username-sign-in.spec.ts` now opens Profile at
+  `/settings/profile`; `ProfileView.spec.ts` has a typed retry value for the double-tap test;
+  `supabase/tests/0059_usernames.test.sql` has one psql result type fix;
+  `src/types/database.ts` includes the generated username tables and functions.
+- **Verified before the Docker retry stalled:** targeted auth, username utility and Profile unit tests
+  passed (12 tests); `npm run type-check` passed; `npm run lint` passed with 0 errors; `npm run build`
+  passed. The generated database types also passed the build.
+- **Full unit run:** 54 test files and 314 tests passed, but 18 Vitest fork workers timed out during
+  startup under the full parallel run. This is a worker-load result, not a reported test failure.
+- **Not verified:** SQL migration/test `0059_usernames.test.sql`, the username Playwright spec, and an
+  actual Edge Function sign-in. The local Supabase container was stopped after image download stalled
+  and could not be brought to a ready state. No cloud migration, Edge Function deployment, or remote
+  database change was made.
+- **Continue from here:** retry `npx supabase start`, then `npx supabase migration up`,
+  `npx supabase test db`, and `npx playwright test e2e/username-sign-in.spec.ts --project=chromium`
+  with the dev server and local stack running. After the SQL suite passes, regenerate database types
+  from the local database rather than keeping the manually regenerated file. Review
+  `supabase/functions/username-sign-in/index.ts` against the deployed Edge Function runtime before
+  deployment; it has not been deployed or sent a real credential in this work.
+- **Rollback:** on `feat/username-sign-in`, leave the feature commit and uncommitted follow-ups
+  separate. Do not merge or deploy until SQL and browser checks pass. The migration is
+  `20270101000200_usernames.sql`; it can be left unapplied locally by stopping without running it.
+
 ## 2026-12-19 — Four coloured tiles under +, and Invoices and Receipts beside Reports
 
 - Owner sent two example pictures. For **+**: "Four tiles + short row" and the names "Sale and Expense". `AddTiles.vue` (Sale, Expense, Payment, Invoice) on the phone panel and the Add page; Receipt, Move money, Owner money and Loans in a short row below, always in view. "Money in / Money out" and "Other things" are gone.

@@ -2,6 +2,19 @@
 
 Date: 2026-11-16. This file records runs that actually happened. A file existing is not a pass.
 
+## Username sign-in follow-up (2026-12-22)
+
+| ID | Command or check | Result |
+|---|---|---|
+| USERNAME-UNIT | `npm run test:unit -- --run src/stores/__tests__/auth.spec.ts src/features/settings/__tests__/ProfileView.spec.ts src/features/auth/__tests__/username.spec.ts` | PASS. 3 files, 12 tests. |
+| USERNAME-TYPES | `npm run type-check` | PASS. |
+| USERNAME-LINT | `npm run lint` | PASS. 0 errors; 11 existing Playwright warnings. |
+| USERNAME-BUILD | `npm run build` | PASS. Vite and PWA build completed. |
+| USERNAME-FULL-UNIT | `npm run test:unit -- --run` | PARTIAL. 54 files and 314 tests passed; 18 Vitest fork workers timed out during startup. No test assertion failure was reported. |
+| USERNAME-SQL | `npx supabase test db`, then the username migration test | BLOCKED. Local Docker image download stalled and the local database never became ready. |
+| USERNAME-E2E | `npx playwright test e2e/username-sign-in.spec.ts --project=chromium` | BLOCKED. Local Supabase and the Edge Function runtime were not running. |
+| USERNAME-CLOUD | Migration push or Edge Function deployment | NOT RUN. No remote or cloud change was made. |
+
 ## Passed
 
 | ID | Command | Result |
