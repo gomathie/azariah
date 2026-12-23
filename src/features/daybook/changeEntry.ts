@@ -64,6 +64,7 @@ export function changeRoute(row: ChangeableRow): RouteLocationRaw | null {
     case 'stock_purchase':
       return { name: 'add-expense', query }
     case 'collection':
+    case 'deposit_received':
       return row.contact_id ? { name: 'record-payment', params: { contactId: row.contact_id }, query } : null
     case 'transfer':
       return { name: 'transfer', query }
