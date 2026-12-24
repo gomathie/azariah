@@ -8,8 +8,9 @@
 
 ### Added
 
-- **Suppliers you owe.** When you record spending, choose **Pay later** or **Paid part** and type the supplier's name. **Suppliers** shows what you owe each one and its history, and **Pay supplier** records a payment. Home shows **You owe suppliers** while you owe something. Needs a connection.
-- **Close the books.** The owner can close every day up to a chosen date in **Settings**. Nothing on or before that day can be added, undone or edited until the owner opens it again.
+- **Suppliers you owe.** When you record spending, choose **Pay later** or **Paid part** and type the supplier's name. **Suppliers** shows what you owe each one and its history, and **Pay supplier** records a payment. Home shows **You owe suppliers** while you owe something. Needs a connection. You can also pay a supplier ahead; the extra pays your next purchase on credit.
+- **Count the money** is free for every shop, under Menu.
+- **Close the books.** The owner can close every day up to a chosen date in **Settings**. Nothing new can be added there. Only the owner, and people the owner allows, can edit or undo what is there.
 - **Charges.** Add a Mobile Money fee or bank charge to a payment, a money move or spending. It is saved as spending under **Charges**, and undoing the entry undoes the charge.
 - **Write down a cash difference.** After a count that does not match, the owner or manager can tap **Write it down** and say why, so the book agrees with the money.
 - **Day totals in the daybook.** Each day shows money in, money out and the money at close.

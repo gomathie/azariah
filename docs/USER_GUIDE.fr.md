@@ -79,7 +79,7 @@ Sur un téléphone, ouvrez **Journal** et touchez **Clients** en haut. Sur un or
 
 ## Les fournisseurs que vous devez
 
-Quand vous notez une dépense, choisissez **Payer plus tard** ou **Payé en partie** et tapez le nom du fournisseur. **Fournisseurs** montre ce que vous devez à chacun. Touchez un fournisseur, tapez le montant puis **Payer le fournisseur**. Il faut une connexion. Pour corriger un tel achat, annulez-le et saisissez-le de nouveau.
+Quand vous notez une dépense, choisissez **Payer plus tard** ou **Payé en partie** et tapez le nom du fournisseur. **Fournisseurs** montre ce que vous devez à chacun. Touchez un fournisseur, tapez le montant puis **Payer le fournisseur**. Il faut une connexion. Pour corriger un tel achat, annulez-le et saisissez-le de nouveau. Vous pouvez payer plus que vous ne devez, ou toucher **Payer un nouveau fournisseur** ; le reste est gardé pour votre prochain achat à crédit.
 
 ## Déplacer de l'argent entre comptes
 
@@ -153,7 +153,9 @@ Les paramètres sont rangés par groupes :
 - **Aide** : les guides, Aide et À propos d'Azaria. **Confidentialité** s'ouvre en bas de la page À propos.
 - **Vos données** (propriétaire seulement) : Télécharger toutes mes données.
 
-**Clôturer les comptes** (propriétaire seulement) : choisissez une date ; rien à cette date ou avant ne peut être ajouté, annulé ou modifié. Vous pouvez rouvrir tous les jours.
+**Clôturer les comptes** (propriétaire seulement) : choisissez une date ; rien de nouveau ne peut être ajouté à cette date ou avant. Vous, et les personnes activées sous **Qui d’autre peut corriger les jours clos ?**, pouvez encore modifier ou annuler. Vous pouvez rouvrir tous les jours.
+
+**Compter l’argent** (sous **Menu**) est gratuit : tapez ce que vous avez compté. Le propriétaire ou un gérant peut toucher **L’inscrire** en cas d’écart.
 
 ## Azaria Premium
 

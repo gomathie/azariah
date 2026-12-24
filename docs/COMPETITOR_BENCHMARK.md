@@ -24,4 +24,4 @@ From web search summaries, store listings and third-party pages. Not checked in 
 | Kippa | Debts, reminders, supplier records, cashbook, free core | Same records; SMS reminders are Premium |
 | Cashbook apps | Cash in and out, running and daily balance, PDF export | Day totals, running balance, PDF and Excel |
 | Khatabook, Vyapar | Customer and supplier ledgers with running balance; Vyapar has a day book | Customer and supplier history |
-| Zoho Books | Day book, account transactions, detailed general ledger, transaction locking | Day totals, account history, close the books; no general ledger, on purpose |
+| Zoho Books | Day book, account transactions, detailed general ledger, transaction locking | Day totals, account history, close the books with rights per person; no general ledger, on purpose |

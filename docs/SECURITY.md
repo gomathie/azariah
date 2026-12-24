@@ -186,7 +186,7 @@ Money a customer pays ahead (ADR-014).
 
 ## Supplier debts and closed books
 
-`payables` and `payable_allocations` have RLS on, member select only, and no write grants. `rpc_close_books` is owner only and audited (`books.closed`). The closed-day rule is a trigger on `transactions`, so it holds on every write path. `rpc_adjust_count` needs owner or manager and the `oversight` tool.
+`payables` and `payable_allocations` have RLS on, member select only, and no write grants. `rpc_close_books` is owner only and audited (`books.closed`). The closed-day rule is a trigger on `transactions`, so it holds on every write path. The right to correct closed days is set only by the owner (`rpc_set_closed_right`, audited) and cannot be written directly; the edit functions name the day being corrected in a transaction-local setting the app cannot set. `rpc_adjust_count` and `rpc_list_counts` need owner or manager; counting is open to owner, manager and staff.
 
 ## Isolation
 

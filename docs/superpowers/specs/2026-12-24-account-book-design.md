@@ -256,3 +256,12 @@ affected implementation steps are considered complete.
 - Update English and French user guides for closed books, supplier payments, charges, account/customer
   histories, and count adjustments. Explain that closing a book blocks old-date entries; it does not mean
   cash was counted or statements reconciled.
+
+## Owner decisions after the first build (2026-12-24)
+
+These replace the earlier text where they differ.
+
+- Counting the money and writing down a difference are free for every shop.
+- A closed entry may be edited or undone by the owner and by people the owner allows. The correction stays on its own day. New entries stay blocked.
+- Charges and buying on credit stay online only for now.
+- A shop may pay a supplier ahead; the extra pays the next purchase on credit.

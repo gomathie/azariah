@@ -8,14 +8,14 @@ Local stack, branch `feat/edit-deposits`, uncommitted.
 
 | Check | Result |
 |---|---|
-| `supabase test db` (new `0060` to `0065`) | PASS, 65 files, 1,392 tests |
+| `supabase test db` (new `0060` to `0065`) | PASS, 65 files, 1,402 tests |
 | `vitest run --maxWorkers=4` | PASS, 72 files, 415 tests |
 | `vue-tsc --build`, `npm run build` | PASS |
 | `npm run lint` | PASS, 0 errors, 11 warnings (skips and conditionals in older specs) |
-| Playwright, both profiles | 212 of 214 on the full run; the 2 failures were a selector that also matched the new **Today** choice, and passed after the fix |
+| Playwright, both profiles | 212 of 214 on the last full run; the 2 failures were the sign-up page not loading within 60 s under load, and both passed alone |
 | Screens | Phone screenshots of the new screens looked at |
 
-Not checked: a real phone, the Twi words (unreviewed), French screens in a browser, the cloud database.
+Not checked: the closed-day rights switches in a browser (covered by SQL tests only), a real phone, the Twi words (unreviewed), French screens in a browser, the cloud database.
 
 ## Username sign-in follow-up (2026-12-22)
 

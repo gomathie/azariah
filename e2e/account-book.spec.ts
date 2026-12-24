@@ -61,7 +61,7 @@ test('buying on credit, paying the supplier, day totals and closing the books', 
   await page.getByRole('link', { name: /Kofi Wholesale/ }).click()
   await page.getByRole('link', { name: /Rice bags/ }).click()
   await expect(page.getByTestId('closed-day')).toContainText('This day is closed')
-  await expect(page.getByRole('button', { name: 'Undo this entry' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Reverse this entry' })).toBeVisible()
 
   // Paying a new supplier ahead.
   await page.goto('/suppliers')

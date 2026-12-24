@@ -57,5 +57,6 @@ This replaces the cash-movement row in the first table.
 - **Account history:** each line carries the balance after it; newest 500 lines, with a note when there are more.
 - **Daybook day totals** (`rpc_daybook_days`): money in, money out, and the money across all accounts at the end of that day. Transfers are in neither in nor out.
 - **Credit purchase:** the full amount is in Operating expenses or Stock purchases on the day of purchase; only the paid part is in Cash movement. A `supplier_payment` is in Cash movement and in no spending total.
+- **Paid ahead to a supplier:** posted supplier payments minus what was put against debts; it is in Cash movement on the day paid and in no spending total.
 - **You owe suppliers:** `suppliers_owed_minor`, the current total from `v_payables`, not limited by the date range.
 - **Charges** are in Operating expenses, category "Charges". A **count adjustment** moves money and is in Cash movement only.

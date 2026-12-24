@@ -143,7 +143,9 @@ Functions: `rpc_set_username(p_username, p_client_operation_id)` and `rpc_my_use
 
 ## Added 2026-12-24
 
-- `businesses.books_closed_on` (date, null = all open): nothing dated on or before it can be added, undone or edited.
+- `businesses.books_closed_on` (date, null = all open): nothing new can be dated on or before it.
+- `business_memberships.may_change_closed`: a manager or staff member who may also undo or edit entries in closed days.
+- `v_supplier_advances`: per posted supplier payment, what is not yet used on a debt (not readable through the API).
 - `transactions.charge_for_id`: on a charge, the entry it was paid for.
 - Entry kinds `supplier_payment` and `count_adjustment`.
 - `day_closes.adjustment_transaction_id`: the entry that wrote a count difference into the books.

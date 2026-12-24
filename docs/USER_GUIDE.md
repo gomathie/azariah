@@ -79,7 +79,7 @@ On a phone, open **Daybook** and tap **Customers** at the top. On a computer, **
 
 ## Suppliers you owe
 
-When you record spending, choose **Pay later** or **Paid part** and type the supplier's name. **Suppliers** shows what you owe each one. Tap a supplier, type the amount and tap **Pay supplier**. This needs a connection. To correct a purchase bought this way, undo it and enter it again.
+When you record spending, choose **Pay later** or **Paid part** and type the supplier's name. **Suppliers** shows what you owe each one. Tap a supplier, type the amount and tap **Pay supplier**. This needs a connection. To correct a purchase bought this way, undo it and enter it again. You can pay more than you owe, or tap **Pay a new supplier**; the extra is kept for your next purchase on credit.
 
 ## Move money between accounts
 
@@ -153,7 +153,9 @@ Settings is arranged in groups:
 - **Help**: the guides, Help and About Azaria. **Privacy and data** opens from the bottom of About.
 - **Your records** (owner only): Download all my data.
 
-**Close the books** (owner only): pick a date and nothing on or before it can be added, undone or edited. **Open all days again** lifts it.
+**Close the books** (owner only): pick a date and nothing new can be added on or before it. You, and people you switch on under **Who else may correct closed days?**, can still edit or undo what is there. **Open all days again** lifts it.
+
+**Count the money** (under **Menu**) is free: type what you counted. The owner or manager can tap **Write it down** when it differs.
 
 ## Azaria Premium
 
