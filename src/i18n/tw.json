@@ -388,8 +388,10 @@
       "moneyOut": "Sika a akɔ",
       "entry": "Deɛ wɔtwerɛeɛ",
       "note": "Ntwerɛeɛ",
-      "owes": "Ɔde ka"
+      "owes": "Ɔde ka",
+      "balance": "Deɛ aka"
     },
+    "newestOnly": "Ntwerɛdeɛ foforɔ 500 pɛ na wɔkyerɛ. Paw berɛ tiawa na hunu nkaeɛ no.",
     "discountsGiven": "Deɛ wɔate so"
   },
   "sync": {

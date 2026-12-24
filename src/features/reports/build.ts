@@ -42,6 +42,39 @@ const num = (value: unknown): number => {
 const list = (value: unknown): Json[] => (Array.isArray(value) ? (value as Json[]) : [])
 const text = (value: string): ReportCell => ({ text: value })
 
+/** What one line of an account or a customer was: the words typed for it, or its kind, and who it was with. */
+export function entryLabel(line: Record<string, unknown>, t: (key: string) => string): string {
+  const kind = line.kind === 'deposit' ? 'deposit_received' : String(line.kind ?? 'sale')
+  const what = line.description ? String(line.description) : t(`daybook.kinds.${kind}`)
+  return line.contact ? `${what} · ${String(line.contact)}` : what
+}
+
+/** A customer's history as a table, for the PDF and Excel downloads. The balance comes from the database. */
+export function buildCustomerHistory(lines: unknown, ctx: ReportContext): ReportTableData {
+  const amount = (minor: number): ReportCell => ({ text: ctx.money(minor), num: ctx.major(minor) })
+  const rows = list(lines)
+  const last = rows.at(-1)
+  return {
+    columns: [
+      { key: 'date', label: ctx.t('reports.col.date') },
+      { key: 'entry', label: ctx.t('reports.col.entry') },
+      { key: 'added', label: ctx.t('customers.added'), numeric: true },
+      { key: 'paid', label: ctx.t('customers.paid'), numeric: true },
+      { key: 'balance', label: ctx.t('reports.col.balance'), numeric: true },
+    ],
+    rows: rows.map((line) => ({
+      date: text(ctx.day(String(line.date ?? ''))),
+      entry: text(entryLabel(line, ctx.t)),
+      added: num(line.debit_minor) > 0 ? amount(num(line.debit_minor)) : text(''),
+      paid: num(line.credit_minor) > 0 ? amount(num(line.credit_minor)) : text(''),
+      balance: amount(num(line.balance_minor)),
+    })),
+    footer: last
+      ? { date: text(ctx.t('reports.closing')), entry: text(''), added: text(''), paid: text(''), balance: amount(num(last.balance_minor)) }
+      : null,
+  }
+}
+
 /**
  * Turn a report payload from the database into a table. Totals come from the database
  * (`total_minor`, `net_minor`, `closing_minor`); this function only arranges them.
@@ -86,15 +119,17 @@ export function buildReport(name: ReportName, payload: unknown, ctx: ReportConte
       moneyOut: minor < 0 ? amount(-minor) : text(''),
     })
     return {
-      columns: [col('date'), col('moneyIn', true), col('moneyOut', true)],
+      columns: [col('date'), col('entry'), col('moneyIn', true), col('moneyOut', true), col('balance', true)],
       rows: [
-        { date: text(ctx.t('reports.opening')), ...split(0), moneyIn: amount(num(data.opening_minor)) },
+        { date: text(ctx.t('reports.opening')), entry: text(''), ...split(0), balance: amount(num(data.opening_minor)) },
         ...list(data.lines).map((line) => ({
           date: text(ctx.day(String(line.date ?? ''))),
+          entry: text(entryLabel(line, ctx.t)),
           ...split(num(line.amount_minor)),
+          balance: amount(num(line.balance_minor)),
         })),
       ],
-      footer: { date: text(ctx.t('reports.closing')), moneyIn: amount(num(data.closing_minor)), moneyOut: text('') },
+      footer: { date: text(ctx.t('reports.closing')), entry: text(''), moneyIn: text(''), moneyOut: text(''), balance: amount(num(data.closing_minor)) },
     }
   }
 

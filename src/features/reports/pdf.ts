@@ -37,9 +37,10 @@ export async function buildReportPdf(input: ReportPdfInput): Promise<Uint8Array>
 
   const { columns, rows, footer } = input.table
   // The first column is a name or date and gets twice the room of an amount column.
-  const units = columns.length + 1
-  const unit = (RIGHT - LEFT) / units
-  const widths = columns.map((_, i) => (i === 0 ? unit * 2 : unit))
+  // What an entry was is words too, so it gets the same room.
+  const weights = columns.map((column, i) => (i === 0 || (column.key === 'entry' && columns.length > 3) ? 2 : 1))
+  const unit = (RIGHT - LEFT) / weights.reduce((a, b) => a + b, 0)
+  const widths = weights.map((weight) => unit * weight)
   const starts = widths.map((_, i) => LEFT + widths.slice(0, i).reduce((a, b) => a + b, 0))
   const number = new Intl.NumberFormat('en-US', {
     minimumFractionDigits: input.decimals,

@@ -8,6 +8,9 @@ import AppButton from '@/components/ui/AppButton.vue'
 import { getCustomerMoney, getCustomerStatement, payFromDeposit, type StatementRow } from '@/features/customers/api'
 import { errorKey } from '@/utils/errorMessage'
 import { getSupabase } from '@/lib/supabase/client'
+import { buildCustomerHistory } from '@/features/reports/build'
+import { downloadTableExcel, downloadTablePdf } from '@/features/reports/download'
+import { dateLocale, localDate } from '@/utils/dates'
 import { useBusinessStore } from '@/stores/business'
 import { formatMoney } from '@/utils/money'
 
@@ -56,6 +59,43 @@ async function useDeposit() {
     using.value = false
   }
 }
+/** A date with its year, for a file read long after today. */
+function plainDay(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number)
+  if (!y || !m || !d) return iso
+  return new Intl.DateTimeFormat(dateLocale(locale.value), { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(y, m - 1, d))
+}
+
+const exporting = ref<'pdf' | 'excel' | null>(null)
+async function download(kind: 'pdf' | 'excel') {
+  exporting.value = kind
+  error.value = null
+  const minorUnit = business.current?.minor_unit ?? 2
+  const today = localDate(new Date(), business.current?.timezone)
+  try {
+    await (kind === 'pdf' ? downloadTablePdf : downloadTableExcel)({
+      fileName: `azaria-customer-history-${today}`,
+      businessName: business.current?.name ?? '',
+      title: `${t('customers.statement')}: ${name.value}`,
+      period: plainDay(today),
+      amountsNote: t('reports.amountsIn', { currency: currency.value }),
+      decimals: minorUnit,
+      table: buildCustomerHistory(rows.value, {
+        t,
+        money,
+        major: (minor) => minor / 10 ** minorUnit,
+        day: plainDay,
+        contactName: () => '',
+      }),
+      emptyText: t('reports.empty'),
+    })
+  } catch {
+    error.value = t(navigator.onLine ? 'errors.generic' : 'errors.network')
+  } finally {
+    exporting.value = null
+  }
+}
+
 const reminder = computed(() =>
   t('customers.reminderText', {
     name: name.value,
@@ -120,15 +160,26 @@ watch(
     >
     <h2 class="text-base font-semibold text-slate-900">{{ t('customers.statement') }}</h2>
     <ul class="divide-y divide-slate-200 bg-white rounded-xl border border-slate-200">
-      <li v-for="(row, index) in rows" :key="index" class="px-4 py-3 text-sm">
-        <span class="block text-slate-500">{{ row.date }}</span>
-        <span class="block text-slate-900">{{ row.description || kindLabel(row.kind) }}</span>
-        <span v-if="row.debit_minor > 0" class="block">{{ t('customers.added') }}: {{ formatMoney(BigInt(row.debit_minor), currency, locale) }}</span>
-        <span v-if="row.credit_minor > 0" class="block">{{ t('customers.paid') }}: {{ formatMoney(BigInt(row.credit_minor), currency, locale) }}</span>
-        <span v-if="row.balance_minor < 0" class="block">{{ t('customers.paidAhead') }}: {{ money(-row.balance_minor) }}</span>
-        <span v-else class="block">{{ t('customers.stillOwes') }}: {{ money(row.balance_minor) }}</span>
+      <li v-for="(row, index) in rows" :key="index">
+        <component
+          :is="row.transaction_id ? RouterLink : 'div'"
+          v-bind="row.transaction_id ? { to: { name: 'transaction', params: { transactionId: row.transaction_id } } } : {}"
+          class="block px-4 py-3 text-sm"
+          :class="row.transaction_id ? 'hover:bg-slate-50' : ''"
+        >
+          <span class="block text-slate-500">{{ row.date }}</span>
+          <span class="block text-slate-900">{{ row.description || kindLabel(row.kind) }}</span>
+          <span v-if="row.debit_minor > 0" class="block">{{ t('customers.added') }}: {{ money(row.debit_minor) }}</span>
+          <span v-if="row.credit_minor > 0" class="block">{{ t('customers.paid') }}: {{ money(row.credit_minor) }}</span>
+          <span v-if="row.balance_minor < 0" class="block">{{ t('customers.paidAhead') }}: {{ money(-row.balance_minor) }}</span>
+          <span v-else class="block">{{ t('customers.stillOwes') }}: {{ money(row.balance_minor) }}</span>
+        </component>
       </li>
     </ul>
+    <div v-if="rows.length" class="grid grid-cols-2 gap-3">
+      <AppButton type="button" variant="secondary" :loading="exporting === 'pdf'" @click="download('pdf')">{{ t('reports.pdf') }}</AppButton>
+      <AppButton type="button" variant="secondary" :loading="exporting === 'excel'" @click="download('excel')">{{ t('reports.excel') }}</AppButton>
+    </div>
     <p v-if="outstanding > 0n" class="text-sm text-slate-600">{{ reminder }}</p>
     <a v-if="whatsAppHref && outstanding > 0n" :href="whatsAppHref" class="inline-block py-3 text-brand-800 underline" target="_blank" rel="noopener">{{
       t('customers.remind')

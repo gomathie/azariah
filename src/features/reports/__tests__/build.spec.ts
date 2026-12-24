@@ -40,17 +40,27 @@ describe('buildReport', () => {
     expect(table.rows[0]?.category?.text).toBe('reports.noCategory')
   })
 
-  it('splits an account statement into money in and money out with opening and closing', () => {
+  it('splits an account statement into money in and money out, with what it was and the balance', () => {
     const table = buildReport(
       'account_statement',
-      { opening_minor: 1000, closing_minor: 3500, lines: [{ date: '2026-01-05', amount_minor: 5000 }, { date: '2026-01-06', amount_minor: -2500 }] },
+      {
+        opening_minor: 1000,
+        closing_minor: 3500,
+        lines: [
+          { date: '2026-01-05', amount_minor: 5000, balance_minor: 6000, kind: 'sale', description: 'Rice', contact: 'Kofi' },
+          { date: '2026-01-06', amount_minor: -2500, balance_minor: 3500, kind: 'expense' },
+        ],
+      },
       ctx,
     )
     expect(table.rows[0]?.date?.text).toBe('reports.opening')
+    expect(table.rows[0]?.balance?.num).toBe(10)
+    expect(table.rows[1]?.entry?.text).toBe('Rice · Kofi')
     expect(table.rows[1]?.moneyIn?.num).toBe(50)
-    expect(table.rows[1]?.moneyOut?.text).toBe('')
+    expect(table.rows[1]?.balance?.num).toBe(60)
+    expect(table.rows[2]?.entry?.text).toBe('daybook.kinds.expense')
     expect(table.rows[2]?.moneyOut?.num).toBe(25)
-    expect(table.footer?.moneyIn?.num).toBe(35)
+    expect(table.footer?.balance?.num).toBe(35)
   })
 
   it('marks a transfer as not counted in cash movement', () => {

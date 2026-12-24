@@ -8,12 +8,12 @@ import AppSelect from '@/components/ui/AppSelect.vue'
 import DateRangePicker from '@/features/reports/DateRangePicker.vue'
 import ReportTable from '@/features/reports/ReportTable.vue'
 import { runReport, type ReportName } from '@/features/reports/api'
-import { buildReport, reportToSheet } from '@/features/reports/build'
+import { buildReport } from '@/features/reports/build'
+import { downloadTableExcel, downloadTablePdf } from '@/features/reports/download'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
 import { dateLocale, friendlyDate, localDate, startOfMonth } from '@/utils/dates'
 import { formatMoney } from '@/utils/money'
-import { buildXlsx, XLSX_MIME } from '@/utils/xlsx'
 
 const { t, locale } = useI18n()
 const business = useBusinessStore()
@@ -64,6 +64,7 @@ function tableFor(dayLabel: (iso: string) => string) {
 }
 
 const table = computed(() => tableFor(day))
+const truncated = computed(() => name.value === 'account_statement' && !!(payload.value as { more?: boolean } | null)?.more)
 const title = computed(() => t(options.find((o) => o.id === name.value)?.label ?? 'reports.title'))
 const accountName = computed(() => catalog.accounts.find((a) => a.id === accountId.value)?.name ?? '')
 const fullTitle = computed(() =>
@@ -105,57 +106,26 @@ async function load() {
   }
 }
 
-function save(bytes: Uint8Array, type: string, extension: string) {
-  const blob = new Blob([bytes.slice()], { type })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = `azaria-${name.value.replaceAll('_', '-')}-${from.value}-to-${to.value}.${extension}`
-  link.click()
-  URL.revokeObjectURL(url)
-}
-
-async function downloadPdf() {
-  exporting.value = 'pdf'
-  error.value = null
-  try {
-    // The PDF library is large, so it is fetched only when someone asks for a PDF.
-    const { buildReportPdf } = await import('@/features/reports/pdf')
-    const bytes = await buildReportPdf({
-      businessName: business.current?.name ?? '',
-      title: fullTitle.value,
-      period: period.value,
-      amountsNote: t('reports.amountsIn', { currency: currency.value }),
-      decimals: minorUnit.value,
-      table: tableFor(plainDay),
-      emptyText: t('reports.empty'),
-    })
-    save(bytes, 'application/pdf', 'pdf')
-  } catch {
-    error.value = navigator.onLine ? t('errors.generic') : t('errors.network')
-  } finally {
-    exporting.value = null
+function downloadInput() {
+  return {
+    fileName: `azaria-${name.value.replaceAll('_', '-')}-${from.value}-to-${to.value}`,
+    businessName: business.current?.name ?? '',
+    title: fullTitle.value,
+    period: period.value,
+    amountsNote: t('reports.amountsIn', { currency: currency.value }),
+    decimals: minorUnit.value,
+    table: tableFor(plainDay),
+    emptyText: t('reports.empty'),
   }
 }
 
-function downloadExcel() {
-  exporting.value = 'excel'
+async function download(kind: 'pdf' | 'excel') {
+  exporting.value = kind
   error.value = null
   try {
-    const data = tableFor(plainDay)
-    const body = reportToSheet(data)
-    const rows = [
-      [business.current?.name ?? 'Azaria'],
-      [fullTitle.value],
-      [`${period.value} · ${t('reports.amountsIn', { currency: currency.value })}`],
-      [],
-      ...body,
-    ]
-    const bold = [0, 1, 4, ...(data.footer ? [rows.length - 1 - (data.after?.length ?? 0)] : [])]
-    const widths = data.columns.map((_, i) => (i === 0 ? 30 : 18))
-    save(buildXlsx(title.value, rows, { boldRows: bold, decimals: minorUnit.value, widths }), XLSX_MIME, 'xlsx')
+    await (kind === 'pdf' ? downloadTablePdf : downloadTableExcel)(downloadInput())
   } catch {
-    error.value = t('errors.generic')
+    error.value = navigator.onLine ? t('errors.generic') : t('errors.network')
   } finally {
     exporting.value = null
   }
@@ -180,12 +150,13 @@ watch([() => business.current?.id, name, from, to, accountId], () => void load()
     </AppAlert>
     <p v-if="loading && !loaded" class="text-slate-600">{{ t('app.loading') }}</p>
     <template v-if="loaded">
+      <p v-if="truncated" class="text-sm text-slate-600">{{ t('reports.newestOnly') }}</p>
       <ReportTable :table="table" :empty-text="t('reports.empty')" :aria-busy="loading || undefined" />
       <div class="no-print grid grid-cols-2 gap-3">
-        <AppButton type="button" variant="secondary" :loading="exporting === 'pdf'" @click="downloadPdf">
+        <AppButton type="button" variant="secondary" :loading="exporting === 'pdf'" @click="download('pdf')">
           {{ t('reports.pdf') }}
         </AppButton>
-        <AppButton type="button" variant="secondary" :loading="exporting === 'excel'" @click="downloadExcel">
+        <AppButton type="button" variant="secondary" :loading="exporting === 'excel'" @click="download('excel')">
           {{ t('reports.excel') }}
         </AppButton>
       </div>

@@ -46,7 +46,17 @@ export async function transferBetweenAccounts(input: {
 export interface AccountStatement {
   opening_minor: number
   closing_minor: number
-  lines: { date: string; amount_minor: number; transaction_id: string }[]
+  lines: {
+    date: string
+    kind: string
+    description: string | null
+    contact: string | null
+    amount_minor: number
+    balance_minor: number
+    transaction_id: string
+  }[]
+  /** True when the period holds more lines than the database sends. */
+  more?: boolean
 }
 
 export async function getAccountStatement(

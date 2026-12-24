@@ -388,8 +388,10 @@
       "moneyOut": "Sorties",
       "entry": "Entrée",
       "note": "Note",
-      "owes": "Doit"
+      "owes": "Doit",
+      "balance": "Solde"
     },
+    "newestOnly": "Seules les 500 lignes les plus récentes sont affichées. Choisissez une période plus courte pour voir le reste.",
     "discountsGiven": "Remises accordées"
   },
   "sync": {

@@ -388,8 +388,10 @@
       "moneyOut": "Money out",
       "entry": "Entry",
       "note": "Note",
-      "owes": "Owes"
+      "owes": "Owes",
+      "balance": "Balance"
     },
+    "newestOnly": "Only the newest 500 lines are shown. Choose a shorter period to see the rest.",
     "discountsGiven": "Discounts given"
   },
   "sync": {

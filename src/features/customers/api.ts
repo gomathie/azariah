@@ -12,6 +12,8 @@ export interface CollectionResult {
 }
 
 export interface StatementRow {
+  /** Missing on a database without the account book. */
+  transaction_id?: string
   date: string
   kind: string
   description: string
