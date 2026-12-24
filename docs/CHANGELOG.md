@@ -6,6 +6,20 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Suppliers you owe.** When you record spending, choose **Pay later** or **Paid part** and type the supplier's name. **Suppliers** shows what you owe each one and its history, and **Pay supplier** records a payment. Home shows **You owe suppliers** while you owe something. Needs a connection.
+- **Close the books.** The owner can close every day up to a chosen date in **Settings**. Nothing on or before that day can be added, undone or edited until the owner opens it again.
+- **Charges.** Add a Mobile Money fee or bank charge to a payment, a money move or spending. It is saved as spending under **Charges**, and undoing the entry undoes the charge.
+- **Write down a cash difference.** After a count that does not match, the owner or manager can tap **Write it down** and say why, so the book agrees with the money.
+- **Day totals in the daybook.** Each day shows money in, money out and the money at close.
+- **Choose the day.** Every entry form asks **When did it happen?**: Today, Yesterday or Another day.
+- **Account and customer history with a running balance**, newest first, with PDF and Excel downloads. Each line opens its entry.
+
+### Fixed
+
+- Undoing an old entry no longer changes the money for the days before today. Cash movement no longer counts an undone entry as money lost.
+
 ### Security
 
 - If the connection drops while you save and you tap Save again, the entry is saved once, not twice.

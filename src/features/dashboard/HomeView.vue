@@ -200,6 +200,10 @@ watch(
         <RouterLink v-if="(summary.customer_deposits_minor ?? 0) > 0" :to="{ name: 'customers' }" class="block rounded-2xl" data-testid="home-deposits">
           <SummaryCard :label="t('dashboard.customerDeposits')" :minor="summary.customer_deposits_minor ?? 0" :currency="currency" :locale="locale" icon="cash" tone="owed" opens />
         </RouterLink>
+        <!-- Spending bought on credit and not yet paid for. -->
+        <RouterLink v-if="(summary.suppliers_owed_minor ?? 0) > 0" :to="{ name: 'suppliers' }" class="block rounded-2xl" data-testid="home-suppliers">
+          <SummaryCard :label="t('dashboard.suppliersOwed')" :minor="summary.suppliers_owed_minor ?? 0" :currency="currency" :locale="locale" icon="stock" tone="owed" opens />
+        </RouterLink>
         <!-- Shown only when the shop owes something, so shops without loans see nothing new. -->
         <RouterLink v-if="(summary.loans_owed_minor ?? 0) > 0" :to="{ name: 'loans' }" class="block rounded-2xl" data-testid="home-loans">
           <SummaryCard :label="t('dashboard.loansOwed')" :minor="summary.loans_owed_minor ?? 0" :currency="currency" :locale="locale" icon="clock" tone="out" opens />

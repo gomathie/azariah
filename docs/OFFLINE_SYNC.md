@@ -34,3 +34,5 @@ Signing out with unsent entries first tries to send them, then asks before leavi
 ## Limits
 
 Collections, transfers, reversals, and invites are not queued. They need a connection. Clearing the browser data deletes anything still marked saved on this device. The Sync screen says so, and the reminder bar is there so entries do not stay on the phone longer than they must.
+
+Charges and buying on credit are not queued either. A queued entry dated on or before a closed day is refused when it is sent, and shows on the Sync screen with the reason.

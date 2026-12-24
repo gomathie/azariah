@@ -4,12 +4,14 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
+import EntryDate from '@/components/ui/EntryDate.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import { recordOwnerMovement } from '@/features/accounts/api'
 import { useChangeEntry } from '@/features/daybook/useChangeEntry'
+import { localInput } from '@/features/daybook/changeEntry'
 import { minorForRpc } from '@/utils/money'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
@@ -23,6 +25,8 @@ const direction = ref<'contribution' | 'withdrawal'>('contribution')
 const accountId = ref('')
 const amount = ref<bigint | null>(null)
 const note = ref('')
+/** The day this happened; today unless another is picked. */
+const when = ref(localInput(new Date()))
 const error = ref<string | null>(null)
 const loading = ref(false)
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
@@ -36,6 +40,7 @@ const { changeId, ready: changeReady, blocked: changeBlocked, save: saveChange }
     amount.value = BigInt(entry.amount_minor)
     if (entry.money_account_id) accountId.value = entry.money_account_id
     note.value = entry.note ?? ''
+    when.value = localInput(new Date(entry.occurred_at))
   },
 )
 
@@ -84,6 +89,7 @@ async function submit() {
         amount_minor: minorForRpc(amount.value),
         money_account_id: accountId.value,
         note: note.value.trim() || null,
+        occurred_at: new Date(when.value).toISOString(),
       })
       await router.push({ name: 'transaction', params: { transactionId: fixed.transaction_id } })
       return
@@ -94,6 +100,7 @@ async function submit() {
       amountMinor: amount.value,
       direction: direction.value,
       note: note.value.trim() || null,
+      occurredAt: new Date(when.value).toISOString(),
     })
     await router.push({ name: 'accounts', query: { saved: 'owner' } })
   } catch (e) {
@@ -128,6 +135,7 @@ async function submit() {
     <MoneyInput v-model="amount" :label="t('owner.amount')" :currency="currency" :minor-unit="minorUnit" />
     <AppInput v-model="note" :label="t('owner.note')" />
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
+    <EntryDate v-model="when" />
     <AppButton type="submit" block :loading="loading" data-testid="owner-save">{{ changeId ? t('change.save') : t('app.save') }}</AppButton>
   </form>
 </template>

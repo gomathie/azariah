@@ -118,3 +118,21 @@ export async function cashForTransactions(
   }
   return totals
 }
+
+export interface DaybookDay {
+  date: string
+  in_minor: number
+  out_minor: number
+  /** Money in all accounts at the end of that day. */
+  close_minor: number
+}
+
+/** Each day's totals, worked out by the database. Empty on a database that does not have them yet. */
+export async function getDaybookDays(businessId: string, from: string, to: string): Promise<Record<string, DaybookDay>> {
+  try {
+    const days = await callRpc<DaybookDay[]>('rpc_daybook_days', { p_business_id: businessId, p_from: from, p_to: to })
+    return Object.fromEntries((days ?? []).map((day) => [day.date, day]))
+  } catch {
+    return {}
+  }
+}

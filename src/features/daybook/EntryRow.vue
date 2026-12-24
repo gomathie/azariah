@@ -24,6 +24,8 @@ const ICONS: Record<string, IconName> = {
   deposit_used: 'check',
   opening_balance: 'flag',
   reversal: 'undo',
+  supplier_payment: 'payment',
+  count_adjustment: 'check',
 }
 
 /** Money that actually moved for this entry. Zero for a transfer and for a sale fully on credit. */
@@ -66,6 +68,11 @@ const detail = computed(() => {
     if (unpaid > 0) {
       parts.push(t('daybook.notPaid', { amount: formatMoney(BigInt(unpaid), props.currency, locale.value) }))
     }
+  }
+  // Spending with a supplier's name on it was bought on credit; what left the account is less than its amount.
+  if ((props.row.kind === 'expense' || props.row.kind === 'stock_purchase') && props.row.contact?.name && !reversed.value) {
+    const unpaid = props.row.amount_minor + cash.value
+    if (unpaid > 0) parts.push(t('daybook.notPaid', { amount: formatMoney(BigInt(unpaid), props.currency, locale.value) }))
   }
   return parts.join(' · ')
 })

@@ -41,11 +41,12 @@ export function recordLoan(input: {
   accountId: string | null
   lenderName: string
   note: string | null
+  occurredAt?: string
 }) {
   return callRpc<{ loan_id: string; transaction_id: string }>('rpc_record_loan', {
     p_client_operation_id: crypto.randomUUID(),
     p_business_id: input.businessId,
-    p_occurred_at: new Date().toISOString(),
+    p_occurred_at: input.occurredAt ?? new Date().toISOString(),
     p_amount_minor: minorForRpc(input.amountMinor),
     p_money_account_id: input.accountId,
     p_lender_name: input.lenderName,
@@ -61,12 +62,13 @@ export function recordLoanRepayment(input: {
   interestMinor: bigint
   accountId: string
   note: string | null
+  occurredAt?: string
 }) {
   return callRpc<{ loan_id: string; outstanding_minor: number }>('rpc_record_loan_repayment', {
     p_client_operation_id: crypto.randomUUID(),
     p_business_id: input.businessId,
     p_loan_id: input.loanId,
-    p_occurred_at: new Date().toISOString(),
+    p_occurred_at: input.occurredAt ?? new Date().toISOString(),
     p_amount_minor: minorForRpc(input.amountMinor),
     p_interest_minor: minorForRpc(input.interestMinor),
     p_money_account_id: input.accountId,

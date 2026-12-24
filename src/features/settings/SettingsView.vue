@@ -115,6 +115,7 @@ const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
       <div :class="group">
         <SettingsRow icon="home" :title="t('settings.shopDetails')" :hint="t('settings.shopDetailsHint')" :to="{ name: 'business-settings' }" />
         <SettingsRow icon="payment" :title="t('nav.accounts')" :hint="t('settings.accountsHint')" :to="{ name: 'accounts' }" />
+        <SettingsRow v-if="isOwner" icon="check" :title="t('closeBooks.title')" :hint="t('closeBooks.settingsHint')" :to="{ name: 'close-books' }" data-testid="settings-close-books" />
       </div>
     </section>
 

@@ -12,7 +12,9 @@ Amounts are minor units (`bigint`). GHS uses 2, so 100.00 is stored as 10000. A 
 | `business_preferences` | Extra settings for one business |
 | `money_accounts` | Cash, Mobile Money, bank, or other |
 | `categories` | Sale, everyday expense, or stock purchase |
-| `contacts` | A customer |
+| `contacts` | A customer or, with `kind` = `supplier`, a supplier |
+| `payables` | The unpaid part of spending bought on credit: supplier, amount, the purchase entry. Members read; written only by `rpc_record_spend_on_credit` (ADR-021) |
+| `payable_allocations` | How a supplier payment was applied to a payable |
 | `transactions` | One business event |
 | `money_movements` | The signed change to one account |
 | `receivables` | What a credit sale added to a customer's debt |
@@ -136,6 +138,15 @@ Functions: `rpc_set_username(p_username, p_client_operation_id)` and `rpc_my_use
 - `v_customer_balances`: receivable amount minus allocations, ignoring reversed receivables.
 - `v_customer_deposits`: per customer, deposits minus what was used from them, counting only entries that still stand. A customer with nothing paid ahead has no row. The dashboard key `customer_deposits_minor` is its sum.
 - `v_loan_balances`: one row per loan whose entry still stands, with `repaid_minor` (posted payments only) and `outstanding_minor`. An undone loan is absent.
+
+- `v_payables`: each payable's amount, paid (posted payments only) and outstanding, for purchases that still stand.
+
+## Added 2026-12-24
+
+- `businesses.books_closed_on` (date, null = all open): nothing dated on or before it can be added, undone or edited.
+- `transactions.charge_for_id`: on a charge, the entry it was paid for.
+- Entry kinds `supplier_payment` and `count_adjustment`.
+- `day_closes.adjustment_transaction_id`: the entry that wrote a count difference into the books.
 
 ## Dates
 

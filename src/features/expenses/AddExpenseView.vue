@@ -4,6 +4,10 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
+import EntryDate from '@/components/ui/EntryDate.vue'
+import { boughtOnCredit, listSuppliers, recordSpendOnCredit } from '@/features/suppliers/api'
+import ChargeField from '@/features/daybook/ChargeField.vue'
+import { getCharge, recordWithCharge } from '@/features/daybook/charges'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
@@ -64,6 +68,22 @@ const description = ref('')
 const note = ref('')
 const when = ref(nowLocalInput())
 const showMore = ref(false)
+/** A fee paid on top; saved as spending with the same step. */
+const charge = ref<bigint | null>(null)
+/** Bought now and paid later, or partly: the rest is kept as owed to the supplier. */
+const payWhen = ref<'now' | 'later' | 'part'>('now')
+const paidPart = ref<bigint | null>(null)
+const supplierName = ref('')
+const supplierNames = ref<string[]>([])
+watch(payWhen, async (value) => {
+  const id = business.current?.id
+  if (value === 'now' || !id || supplierNames.value.length > 0) return
+  try {
+    supplierNames.value = (await listSuppliers(id)).suppliers.map((s) => s.name)
+  } catch {
+    // Offline: the name can still be typed.
+  }
+})
 const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const loading = ref(false)
@@ -188,6 +208,11 @@ async function loadChange(businessId: string, transactionId: string) {
     filledFromLines = description.value
     note.value = entry.note ?? ''
     when.value = localInput(new Date(entry.occurred_at))
+    charge.value = await getCharge(businessId, transactionId)
+    if (await boughtOnCredit(businessId, transactionId)) {
+      changeBlocked.value = t('errors.AZ_CREDIT_PURCHASE')
+      return
+    }
     showMore.value = !!entry.note
     changeReady.value = true
   } catch (e) {
@@ -280,6 +305,7 @@ async function submit(again = false) {
           category_id: categoryId.value,
           description: words || null,
           note: note.value.trim() || null,
+          charge_minor: minorForRpc(charge.value ?? 0n),
           lines: buyLines.value.map((line) => ({
             name: line.name,
             quantity: line.quantity,
@@ -315,7 +341,74 @@ async function submit(again = false) {
       loading.value = false
       return
     }
-    const result = await createExpense(
+    const lines = buyLines.value.map((line) => ({
+      name: line.name,
+      quantity: line.quantity,
+      unit_price_minor: minorForRpc(line.unitPriceMinor),
+      ...(kind.value === 'stock' && line.stockItemId ? { stock_item_id: line.stockItemId } : {}),
+    }))
+    if (!simple.value && payWhen.value !== 'now') {
+      const paid = payWhen.value === 'part' ? (paidPart.value ?? 0n) : 0n
+      const missing = !supplierName.value.trim()
+        ? t('errors.AZ_CONTACT_REQUIRED')
+        : paid >= amount.value || (payWhen.value === 'part' && paid <= 0n)
+          ? t('errors.invalid_amount')
+          : browserIsOffline()
+            ? t('suppliers.needConnection')
+            : null
+      if (missing) {
+        error.value = missing
+        loading.value = false
+        return
+      }
+      const bought = await recordSpendOnCredit(current.id, kind.value === 'stock' ? 'stock_purchase' : 'expense', {
+        occurred_at: new Date(when.value).toISOString(),
+        amount_minor: minorForRpc(amount.value),
+        paid_minor: minorForRpc(paid),
+        supplier_name: supplierName.value.trim(),
+        money_account_id: accountId.value,
+        category_id: categoryId.value,
+        description: words || null,
+        note: note.value.trim() || null,
+        lines,
+      })
+      if (paper.value) {
+        try {
+          await savePaperPhoto(current.id, paper.value.blob, paper.value.mimeType, bought.transaction_id)
+        } catch {
+          notice.value = t('tools.paper.attachFailed')
+        }
+      }
+      await router.push({ name: 'daybook', query: { saved: 'expense', tx: bought.transaction_id } })
+      return
+    }
+    const fee = simple.value ? 0n : (charge.value ?? 0n)
+    if (fee > 0n && browserIsOffline()) {
+      error.value = t('charges.needConnection')
+      loading.value = false
+      return
+    }
+    const result = fee > 0n
+      ? await recordWithCharge(
+          current.id,
+          kind.value === 'stock' ? 'stock_purchase' : 'expense',
+          {
+            occurred_at: new Date(when.value).toISOString(),
+            amount_minor: minorForRpc(amount.value),
+            money_account_id: accountId.value,
+            category_id: categoryId.value,
+            description: words || null,
+            note: note.value.trim() || null,
+            lines: buyLines.value.map((line) => ({
+              name: line.name,
+              quantity: line.quantity,
+              unit_price_minor: minorForRpc(line.unitPriceMinor),
+              ...(kind.value === 'stock' && line.stockItemId ? { stock_item_id: line.stockItemId } : {}),
+            })),
+          },
+          fee,
+        )
+      : await createExpense(
       {
         clientOperationId: crypto.randomUUID(),
         businessId: current.id,
@@ -496,12 +589,34 @@ function nowLocalInput(): string {
       :options="categoryOptions"
       data-testid="expense-category"
     />
+    <template v-if="!changeId">
+      <ChoiceButtons
+        v-model="payWhen"
+        :legend="t('suppliers.payWhen')"
+        name="pay-when"
+        :options="[
+          { value: 'now', label: t('suppliers.now') },
+          { value: 'later', label: t('suppliers.later') },
+          { value: 'part', label: t('suppliers.part') },
+        ]"
+      />
+      <template v-if="payWhen !== 'now'">
+        <AppInput v-model="supplierName" :label="t('suppliers.name')" :maxlength="120" list="supplier-names" data-testid="supplier-name" />
+        <MoneyInput v-if="payWhen === 'part'" v-model="paidPart" :label="t('suppliers.paidNow')" :currency="currency" :minor-unit="minorUnit" />
+      </template>
+    </template>
+    <datalist id="supplier-names">
+      <option v-for="supplier in supplierNames" :key="supplier" :value="supplier" />
+    </datalist>
     <ChoiceButtons
+      v-if="payWhen !== 'later'"
       v-model="accountId"
       :legend="t('expense.account')"
       name="paid-from"
       :options="catalog.accounts.map((a) => ({ value: a.id, label: a.name }))"
     />
+    <ChargeField v-if="payWhen === 'now'" v-model="charge" :currency="currency" :minor-unit="minorUnit" />
+    <EntryDate v-model="when" />
     <button
       type="button"
       class="text-sm text-brand-800 underline min-h-10"
@@ -511,7 +626,6 @@ function nowLocalInput(): string {
       {{ t('sale.more') }}
     </button>
     <template v-if="showMore">
-      <AppInput v-model="when" :label="t('expense.when')" type="datetime-local" />
       <AppInput v-model="note" :label="t('sale.note')" />
     </template>
     <PaperAttach v-if="features.has('paper') && !changeId" v-model="paper" />

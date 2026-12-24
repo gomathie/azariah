@@ -46,6 +46,8 @@ export type AzariaErrorCode =
   | 'AZ_USERNAME_RESERVED'
   | 'AZ_USERNAME_TAKEN'
   | 'AZ_USERNAME_FIXED'
+  | 'AZ_BOOKS_CLOSED'
+  | 'AZ_CREDIT_PURCHASE'
   /** Raised in the app, not the database: an entry saved on the phone was already sent, so it cannot be taken out of the queue. */
   | 'AZ_UNDO_SENT'
 

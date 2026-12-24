@@ -77,9 +77,15 @@ On a phone, open **Daybook** and tap **Customers** at the top. On a computer, **
 - **Send a reminder**: if the customer has a phone number, "Send reminder" opens WhatsApp with a polite message. You decide whether to send it.
 - **Send by SMS** (Azaria Premium): for a customer with a Ghana phone number, **Send reminder by SMS** shows the message, and **Send SMS** sends it from Azaria. Each shop has 50 SMS a month; the screen shows how many are left. When they are used up, send on WhatsApp until the next month. If Azaria says the SMS *may* have been sent, ask the customer before sending again.
 
+## Suppliers you owe
+
+When you record spending, choose **Pay later** or **Paid part** and type the supplier's name. **Suppliers** shows what you owe each one. Tap a supplier, type the amount and tap **Pay supplier**. This needs a connection. To correct a purchase bought this way, undo it and enter it again.
+
 ## Move money between accounts
 
 When you pay cash into Mobile Money or the bank, tap **Add**, then **Move money**. Choose the two accounts and the amount. Your sales and expenses do not change; only the two balances do.
+
+**Charges** is for a Mobile Money fee or bank charge. It is saved as spending, and undoing the entry undoes it too.
 
 ## Loans
 
@@ -95,6 +101,8 @@ The daybook lists everything, newest first, grouped by day.
 - Each entry shows the customer and the account. A credit sale shows what is not yet paid.
 - Tap an entry to see its details.
 - **Sync** at the top sends anything saved on this phone.
+
+Under each day you see money in, money out and the money at close. Entry forms ask **When did it happen?**, so you can record Yesterday or Another day. Undoing an entry corrects the day it happened.
 
 ## Invoices and receipts
 
@@ -144,6 +152,8 @@ Settings is arranged in groups:
 - **You**: your profile, and Sign out.
 - **Help**: the guides, Help and About Azaria. **Privacy and data** opens from the bottom of About.
 - **Your records** (owner only): Download all my data.
+
+**Close the books** (owner only): pick a date and nothing on or before it can be added, undone or edited. **Open all days again** lifts it.
 
 ## Azaria Premium
 

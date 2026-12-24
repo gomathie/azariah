@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
+import EntryDate from '@/components/ui/EntryDate.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
@@ -426,6 +427,7 @@ function localInput(date: Date): string {
       {{ t('sale.onCredit') }}: {{ formatMoney(credit, currency, locale) }}
     </p>
     <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
+    <EntryDate v-model="when" />
     <div
       class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
     >
@@ -477,6 +479,7 @@ function localInput(date: Date): string {
       :maxlength="60"
       data-testid="sale-rx-ref"
     />
+    <EntryDate v-model="when" />
     <button
       type="button"
       class="text-sm text-brand-800 underline min-h-10"
@@ -486,7 +489,6 @@ function localInput(date: Date): string {
       {{ t('sale.more') }}
     </button>
     <template v-if="showMore">
-      <AppInput v-model="when" :label="t('sale.when')" type="datetime-local" />
       <AppSelect
         v-model="categoryId"
         :label="t('sale.category')"

@@ -195,6 +195,24 @@ const router = createRouter({
           meta: { titleKey: 'collection.record' },
         },
         {
+          path: 'count-money',
+          name: 'count-money',
+          component: () => import('@/features/accounts/CountMoneyView.vue'),
+          meta: { titleKey: 'tools.day.countTitle' },
+        },
+        {
+          path: 'suppliers',
+          name: 'suppliers',
+          component: () => import('@/features/suppliers/SuppliersView.vue'),
+          meta: { titleKey: 'suppliers.title' },
+        },
+        {
+          path: 'suppliers/:supplierId',
+          name: 'supplier',
+          component: () => import('@/features/suppliers/SupplierView.vue'),
+          meta: { titleKey: 'suppliers.title' },
+        },
+        {
           path: 'reports',
           name: 'reports',
           component: () => import('@/features/reports/ReportsView.vue'),
@@ -325,6 +343,12 @@ const router = createRouter({
           name: 'business-settings',
           component: () => import('@/features/settings/BusinessSettingsView.vue'),
           meta: { titleKey: 'businessSettings.title' },
+        },
+        {
+          path: 'settings/close-books',
+          name: 'close-books',
+          component: () => import('@/features/settings/CloseBooksView.vue'),
+          meta: { titleKey: 'closeBooks.title' },
         },
         {
           path: 'settings/members',

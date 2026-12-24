@@ -12,6 +12,7 @@ import { issueDocument } from '@/features/documents/api'
 import { expenseLines, type ExpenseLine } from '@/features/expenses/api'
 import { listAttachments, signedPaperUrl, type PaperAttachment } from '@/features/tools/paperApi'
 import { useFeatures } from '@/features/tools/features'
+import { getClosedBooks, type ClosedBooks } from '@/features/settings/closedBooks'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useAuthStore } from '@/stores/auth'
 import { useBusinessStore } from '@/stores/business'
@@ -29,16 +30,35 @@ const error = ref<string | null>(null)
 const loading = ref(false)
 const paperLoading = ref(false)
 const papers = ref<{ meta: PaperAttachment; url: string }[]>([])
-const canReverse = computed(
-  () =>
-    row.value?.status === 'posted' &&
-    (business.current?.role === 'owner' || business.current?.role === 'manager'),
+/** Closed days. Unknown (offline, or an older database) behaves as open: the database refuses anyway. */
+const books = ref<ClosedBooks | null>(null)
+watch(
+  () => business.current?.id,
+  async (id) => {
+    books.value = null
+    if (!id) return
+    try {
+      books.value = await getClosedBooks(id)
+    } catch {
+      books.value = null
+    }
+  },
+  { immediate: true },
 )
+const closed = computed(() => !!books.value?.closed_on && !!row.value && row.value.business_date <= books.value.closed_on)
+
+const canReverse = computed(() => {
+  if (row.value?.status !== 'posted') return false
+  if (closed.value) return books.value?.may_change === true
+  return business.current?.role === 'owner' || business.current?.role === 'manager'
+})
 
 /** Change this entry: the owner or a manager, or staff for their own entry of today (design 2026-12-18). */
 const changeTo = computed(() => {
   const r = row.value
-  if (!r || !mayOfferChange(r, business.current?.role, auth.user?.id, business.current?.timezone)) return null
+  if (!r || r.status !== 'posted') return null
+  if (closed.value) return books.value?.may_change ? changeRoute(r) : null
+  if (!mayOfferChange(r, business.current?.role, auth.user?.id, business.current?.timezone)) return null
   return changeRoute(r)
 })
 
@@ -197,6 +217,9 @@ async function reverse() {
         >
       </div>
       <!-- Fix a saved entry in one step (designs 2026-12-14-change-sale and 2026-12-18-change-entries). -->
+      <p v-if="closed && row.status === 'posted'" class="text-sm text-slate-600" data-testid="closed-day">
+        {{ t(books?.may_change ? 'closeBooks.entryYours' : 'closeBooks.entryClosed') }}
+      </p>
       <RouterLink
         v-if="changeTo"
         :to="changeTo"

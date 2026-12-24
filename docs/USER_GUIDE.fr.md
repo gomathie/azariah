@@ -77,9 +77,15 @@ Sur un téléphone, ouvrez **Journal** et touchez **Clients** en haut. Sur un or
 - **Envoyer un rappel** : si le client a un numéro de téléphone, « Envoyer un rappel » ouvre WhatsApp avec un message poli. Vous décidez de l'envoyer ou non.
 - **Envoyer par SMS** (Azaria Premium) : pour un client avec un numéro du Ghana, **Envoyer un rappel par SMS** montre le message, et **Envoyer le SMS** l'envoie depuis Azaria. Chaque boutique a 50 SMS par mois ; l'écran montre combien il en reste. Quand ils sont épuisés, envoyez sur WhatsApp jusqu'au mois suivant. Si Azaria dit que le SMS est *peut-être* parti, demandez au client avant de renvoyer.
 
+## Les fournisseurs que vous devez
+
+Quand vous notez une dépense, choisissez **Payer plus tard** ou **Payé en partie** et tapez le nom du fournisseur. **Fournisseurs** montre ce que vous devez à chacun. Touchez un fournisseur, tapez le montant puis **Payer le fournisseur**. Il faut une connexion. Pour corriger un tel achat, annulez-le et saisissez-le de nouveau.
+
 ## Déplacer de l'argent entre comptes
 
 Quand vous déposez des espèces sur Mobile Money ou à la banque, touchez **Ajouter**, puis **Déplacer de l'argent**. Choisissez les deux comptes et le montant. Vos ventes et vos dépenses ne changent pas ; seuls les deux soldes changent.
+
+**Frais** sert aux frais Mobile Money ou bancaires. Ils sont notés comme dépense, et annuler l'écriture les annule aussi.
 
 ## Prêts
 
@@ -95,6 +101,8 @@ Le journal liste tout, du plus récent au plus ancien, regroupé par jour.
 - Chaque entrée montre le client et le compte. Une vente à crédit montre ce qui n'est pas encore payé.
 - Touchez une entrée pour voir ses détails.
 - **Synchronisation**, en haut, envoie tout ce qui est enregistré sur ce téléphone.
+
+Sous chaque jour figurent les entrées, les sorties et l'argent à la clôture. Les formulaires demandent quand cela s'est passé : vous pouvez noter Hier ou Un autre jour. Annuler une écriture corrige le jour où elle a eu lieu.
 
 ## Factures et reçus
 
@@ -144,6 +152,8 @@ Les paramètres sont rangés par groupes :
 - **Vous** : votre profil, et Se déconnecter.
 - **Aide** : les guides, Aide et À propos d'Azaria. **Confidentialité** s'ouvre en bas de la page À propos.
 - **Vos données** (propriétaire seulement) : Télécharger toutes mes données.
+
+**Clôturer les comptes** (propriétaire seulement) : choisissez une date ; rien à cette date ou avant ne peut être ajouté, annulé ou modifié. Vous pouvez rouvrir tous les jours.
 
 ## Azaria Premium
 

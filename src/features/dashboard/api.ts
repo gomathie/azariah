@@ -18,6 +18,8 @@ export interface DashboardSummary {
   loans_owed_minor?: number
   /** What customers have paid ahead. Absent on a database older than deposits. */
   customer_deposits_minor?: number
+  /** What the shop still owes suppliers. Absent on a database older than supplier debts. */
+  suppliers_owed_minor?: number
   accounts: DashboardAccount[]
 }
 

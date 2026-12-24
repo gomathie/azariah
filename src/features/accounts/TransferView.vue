@@ -4,11 +4,15 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
+import EntryDate from '@/components/ui/EntryDate.vue'
+import ChargeField from '@/features/daybook/ChargeField.vue'
+import { getCharge, recordWithCharge } from '@/features/daybook/charges'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import { transferBetweenAccounts } from '@/features/accounts/api'
 import { useChangeEntry } from '@/features/daybook/useChangeEntry'
+import { localInput } from '@/features/daybook/changeEntry'
 import { minorForRpc } from '@/utils/money'
 import { RpcError } from '@/lib/supabase/rpc'
 import { useBusinessStore } from '@/stores/business'
@@ -21,6 +25,10 @@ const catalog = useCatalogStore()
 const amount = ref<bigint | null>(null)
 const fromId = ref('')
 const toId = ref('')
+/** The day this happened; today unless another is picked. */
+const when = ref(localInput(new Date()))
+/** A fee paid on top; saved as spending with the same step. */
+const charge = ref<bigint | null>(null)
 const error = ref<string | null>(null)
 const loading = ref(false)
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
@@ -30,6 +38,8 @@ const { changeId, ready: changeReady, blocked: changeBlocked, save: saveChange }
   amount.value = BigInt(entry.amount_minor)
   if (entry.from_account_id) fromId.value = entry.from_account_id
   if (entry.to_account_id) toId.value = entry.to_account_id
+  when.value = localInput(new Date(entry.occurred_at))
+  if (business.current && changeId) void getCharge(business.current.id, changeId).then((found) => (charge.value = found))
 })
 
 /** Settles when the shop's accounts have arrived, or could not be fetched. */
@@ -83,13 +93,30 @@ async function submit() {
         amount_minor: minorForRpc(amount.value),
         from_account_id: fromId.value,
         to_account_id: toId.value,
+        occurred_at: new Date(when.value).toISOString(),
+        charge_minor: minorForRpc(charge.value ?? 0n),
       })
       await router.push({ name: 'transaction', params: { transactionId: fixed.transaction_id } })
       return
     }
+    if (charge.value !== null && charge.value > 0n) {
+      await recordWithCharge(
+        current.id,
+        'transfer',
+        {
+          occurred_at: new Date(when.value).toISOString(),
+          amount_minor: minorForRpc(amount.value),
+          from_account_id: fromId.value,
+          to_account_id: toId.value,
+        },
+        charge.value,
+      )
+      await router.push({ name: 'accounts' })
+      return
+    }
     await transferBetweenAccounts({
       businessId: current.id,
-      occurredAt: new Date().toISOString(),
+      occurredAt: new Date(when.value).toISOString(),
       fromAccountId: fromId.value,
       toAccountId: toId.value,
       amountMinor: amount.value,
@@ -123,6 +150,8 @@ async function submit() {
       :options="catalog.accounts.map((account) => ({ value: account.id, label: account.name }))"
     />
     <MoneyInput v-model="amount" :label="t('transfer.amount')" :currency="currency" :minor-unit="minorUnit" />
+    <ChargeField v-model="charge" :currency="currency" :minor-unit="minorUnit" />
+    <EntryDate v-model="when" />
     <AppButton type="submit" block :loading="loading" data-testid="transfer-save">{{ changeId ? t('change.save') : t('app.save') }}</AppButton>
   </form>
 </template>

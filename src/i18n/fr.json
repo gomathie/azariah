@@ -254,6 +254,7 @@
     "saved": "Argent déplacé"
   },
   "dashboard": {
+    "suppliersOwed": "Vous devez aux fournisseurs",
     "sales": "Ventes",
     "moneyReceived": "Argent reçu",
     "operatingExpenses": "Dépenses payées",
@@ -274,6 +275,56 @@
     "customerDeposits": "Payé d’avance par les clients",
     "belowZero": "En dessous de zéro"
   },
+  "entryDate": {
+    "legend": "Quand est-ce arrivé ?",
+    "other": "Un autre jour",
+    "pick": "Choisissez le jour"
+  },
+  "closeBooks": {
+    "title": "Clôturer les comptes",
+    "hint": "Rien de nouveau ne peut être ajouté à la date de clôture ou avant. Seuls vous et les personnes autorisées pouvez modifier ou annuler.",
+    "closedThrough": "Clos jusqu’au {date} inclus",
+    "open": "Tous les jours sont ouverts",
+    "pick": "Clôturer tout jusqu’au (inclus)",
+    "save": "Clôturer les comptes",
+    "reopen": "Rouvrir tous les jours",
+    "saved": "Enregistré",
+    "confirm": "Clôturer tous les jours jusqu’au {date} ?",
+    "settingsHint": "Empêcher les anciens chiffres de changer",
+    "who": "Qui d’autre peut corriger les jours clos ?",
+    "whoHint": "Vous le pouvez toujours. Activez une personne pour qu’elle puisse modifier ou annuler des écritures des jours clos.",
+    "allow": "Autoriser {name} à corriger les jours clos",
+    "entryClosed": "Ce jour est clos. Seul le propriétaire, ou une personne autorisée, peut le changer.",
+    "entryYours": "Ce jour est clos. Un changement ici modifie ses chiffres."
+  },
+  "charges": {
+    "label": "Frais (facultatif)",
+    "hint": "Frais Mobile Money ou bancaires. Enregistrés comme dépense.",
+    "needConnection": "Les frais exigent une connexion. Laissez vide pour enregistrer maintenant."
+  },
+  "suppliers": {
+    "added": "Ajouté à ce que vous devez",
+    "paidLine": "Vous avez payé",
+    "title": "Fournisseurs",
+    "hint": "Ce que vous devez",
+    "youOwe": "Vous devez",
+    "empty": "Personne pour l’instant. Choisissez « Payer plus tard » en notant une dépense.",
+    "pay": "Payer le fournisseur",
+    "amount": "Montant que vous payez",
+    "paidFrom": "Payé depuis",
+    "paid": "Paiement enregistré",
+    "history": "Historique",
+    "payWhen": "Quand payez-vous ?",
+    "now": "Payé maintenant",
+    "later": "Payer plus tard",
+    "part": "Payé en partie",
+    "name": "Nom du fournisseur",
+    "paidNow": "Montant payé maintenant",
+    "needConnection": "Un achat à crédit exige une connexion.",
+    "ahead": "Payé d’avance : {amount}",
+    "aheadHint": "Si vous payez plus que vous ne devez, le reste est gardé pour votre prochain achat à crédit.",
+    "payNew": "Payer un nouveau fournisseur"
+  },
   "daybook": {
     "title": "Journal",
     "empty": "Rien d'enregistré pour cette période.",
@@ -282,6 +333,7 @@
     "reverseReason": "Pourquoi l'annuler ?",
     "reversed": "Annulée",
     "more": "Plus d'entrées",
+    "cashAtClose": "Argent en fin de jour",
     "moneyIn": "Entrées",
     "moneyOut": "Sorties",
     "cashLeft": "Reste en caisse",
@@ -291,6 +343,8 @@
     "allDays": "Tous les jours",
     "owesOnSale": "Le client doit {amount}",
     "kinds": {
+      "supplier_payment": "Paiement à un fournisseur",
+      "count_adjustment": "Écart de caisse",
       "sale": "Vente",
       "collection": "Argent reçu",
       "expense": "Dépense",
@@ -635,6 +689,8 @@
     "more": "Afficher plus"
   },
   "errors": {
+    "AZ_CREDIT_PURCHASE": "Ceci a été acheté à crédit. Annulez et saisissez de nouveau au lieu de modifier.",
+    "AZ_BOOKS_CLOSED": "Les comptes sont clos pour ce jour. Le propriétaire peut les rouvrir dans les réglages.",
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
     "network": "Pas de connexion. Vérifiez votre réseau et réessayez.",
     "invalid_amount": "Entrez un montant valide.",
@@ -696,7 +752,8 @@
     "receiptHint": "Une preuve d'argent reçu, en PDF",
     "other": "Autres opérations",
     "loanHint": "L’argent emprunté et son remboursement",
-    "title": "Enregistrer une opération"
+    "title": "Enregistrer une opération",
+    "countHint": "Vérifiez l'argent par rapport au livre"
   },
   "owner": {
     "title": "Argent du propriétaire",
@@ -1514,6 +1571,9 @@
       "save": "Enregistrer le logo et la couleur"
     },
     "day": {
+      "writeDown": "L’inscrire",
+      "writtenDown": "Inscrit dans les comptes",
+      "reason": "Pourquoi la somme est-elle différente ?",
       "countTitle": "Compter l’argent",
       "countHint": "À la fermeture, comptez l’argent et écrivez ce que vous avez compté.",
       "account": "Quel argent ?",

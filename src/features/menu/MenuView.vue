@@ -20,6 +20,8 @@ onMounted(() => void features.ensure())
     <nav class="rounded-2xl border border-slate-200 bg-white divide-y divide-slate-200 overflow-hidden" :aria-label="t('nav.menu')" data-testid="menu-main">
       <SettingsRow icon="report" :title="t('nav.reports')" :hint="t('nav.reportsHint')" :to="{ name: 'reports' }" />
       <SettingsRow icon="payment" :title="t('nav.accounts')" :hint="t('settings.accountsHint')" :to="{ name: 'accounts' }" />
+      <SettingsRow icon="cash" :title="t('tools.day.countTitle')" :hint="t('add.countHint')" :to="{ name: 'count-money' }" data-testid="menu-count" />
+      <SettingsRow icon="stock" :title="t('suppliers.title')" :hint="t('suppliers.hint')" :to="{ name: 'suppliers' }" data-testid="menu-suppliers" />
       <SettingsRow icon="transfer" :title="t('loans.title')" :hint="t('nav.loansHint')" :to="{ name: 'loans' }" />
       <SettingsRow
         v-if="features.features.value.length > 0"

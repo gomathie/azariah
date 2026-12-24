@@ -6,7 +6,8 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import { getDaybook, type DaybookCursor, type DaybookRow } from '@/features/daybook/api'
+import { getDaybook, getDaybookDays, type DaybookCursor, type DaybookDay, type DaybookRow } from '@/features/daybook/api'
+import { formatMoney } from '@/utils/money'
 import { useBusinessStore } from '@/stores/business'
 import { useSyncStore } from '@/stores/sync'
 import { friendlyDate } from '@/utils/dates'
@@ -20,6 +21,7 @@ const business = useBusinessStore()
 const sync = useSyncStore()
 const rows = ref<DaybookRow[]>([])
 const cursor = ref<DaybookCursor | null>(null)
+const days = ref<Record<string, DaybookDay>>({})
 const error = ref<string | null>(null)
 const banner = ref('')
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
@@ -71,6 +73,17 @@ const groups = computed(() => {
   return out
 })
 
+/** The totals for the days these rows fall on. They arrive after the list, so the list never waits for them. */
+async function loadDays(businessId: string, list: DaybookRow[]) {
+  const newest = list[0]?.business_date
+  const oldest = list.at(-1)?.business_date
+  if (!newest || !oldest) return
+  const found = await getDaybookDays(businessId, oldest, newest)
+  if (business.current?.id === businessId) days.value = { ...days.value, ...found }
+}
+
+const money = (minor: number) => formatMoney(BigInt(minor), currency.value, locale.value)
+
 async function loadFirst() {
   const id = business.current?.id
   if (!id) return
@@ -79,6 +92,7 @@ async function loadFirst() {
     const page = await getDaybook({ businessId: id })
     rows.value = page.rows
     cursor.value = page.nextCursor
+    void loadDays(id, page.rows)
   } catch {
     error.value = navigator.onLine ? t('errors.generic') : t('errors.network')
   }
@@ -91,6 +105,7 @@ async function loadMore() {
     const page = await getDaybook({ businessId: id, cursor: cursor.value })
     rows.value = [...rows.value, ...page.rows]
     cursor.value = page.nextCursor
+    void loadDays(id, page.rows)
   } catch {
     error.value = navigator.onLine ? t('errors.generic') : t('errors.network')
   }
@@ -157,6 +172,20 @@ const dayLabel = (iso: string) =>
     <p v-if="!error && rows.length === 0" class="text-slate-600">{{ t('daybook.empty') }}</p>
     <div v-for="group in groups" :key="group.date" class="space-y-2">
       <h2 class="text-sm font-semibold text-slate-600 px-1 pt-1">{{ dayLabel(group.date) }}</h2>
+      <dl v-if="days[group.date]" class="grid grid-cols-3 gap-2 rounded-xl bg-slate-100 px-3 py-2 text-xs" data-testid="day-totals">
+        <div>
+          <dt class="text-slate-600">{{ t('daybook.moneyIn') }}</dt>
+          <dd class="text-sm font-semibold tabular-nums text-emerald-800 break-words">{{ money(days[group.date]!.in_minor) }}</dd>
+        </div>
+        <div>
+          <dt class="text-slate-600">{{ t('daybook.moneyOut') }}</dt>
+          <dd class="text-sm font-semibold tabular-nums text-slate-900 break-words">{{ money(days[group.date]!.out_minor) }}</dd>
+        </div>
+        <div class="text-right">
+          <dt class="text-slate-600">{{ t('daybook.cashAtClose') }}</dt>
+          <dd class="text-sm font-semibold tabular-nums text-slate-900 break-words">{{ money(days[group.date]!.close_minor) }}</dd>
+        </div>
+      </dl>
       <ul class="divide-y divide-slate-200 bg-white rounded-xl border border-slate-200">
         <li v-for="row in group.rows" :key="row.id">
           <EntryRow :row="row" :currency="currency" />

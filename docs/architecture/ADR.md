@@ -219,3 +219,15 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
 - **Email sign-in is unchanged.** "Forgot password?" stays email-only; typed text without an at sign shows a fixed sentence telling the person to use their email, without calling the server.
 - **Free for every shop**, with no Premium word anywhere in the feature. Ruled out: putting usernames on `profiles` (it is readable by row security); returning an email from the function; weakening email sign-in or password reset.
 
+## ADR-020 Undo keeps the original day; the owner can close past days
+
+- **Decision (2026-12-24):** a reversal carries the business date of the entry it undoes. A day's "undone" list uses the day the undo was made. Cash movement net counts every movement except transfers, so an entry and its reversal cancel.
+- **Why:** a reversal dated today left the old day's totals and balances wrong and moved the correction into a day where nothing happened.
+- **Closing:** `businesses.books_closed_on`, set only by the owner through `rpc_close_books`. A trigger on `transactions` refuses an insert, or a change of status, date or amount, dated on or before it (`AZ_BOOKS_CLOSED`). Undo is refused too, because it would change the closed period's sales and spending totals. The owner reopens by moving the date. Reversals recorded before this decision keep the date they had.
+
+## ADR-021 Supplier debts
+
+- **Decision (2026-12-24):** spending bought on credit is an `expense` or `stock_purchase` of the full amount on the day of purchase. Only the part paid moves money. `payables` holds the unpaid part and `payable_allocations` the payments (`supplier_payment`, oldest debt first). Balances are derived (`v_payables`, ADR-003). Writes are RPC only (ADR-002).
+- **Limits:** no paying a supplier ahead; a purchase with payments on it cannot be undone until those payments are undone; a credit purchase is undone and entered again rather than edited; recording needs a connection.
+- **Charges and count differences** are ordinary entries with their own day: a charge is an `expense` linked by `charge_for_id` and undone with its parent; a count difference is a `count_adjustment` movement with a reason, made by the owner or a manager, once per count.
+- Every tool in ADR-020 and ADR-021 is free. The cash count itself stays in the Premium tool "Your shop's day".

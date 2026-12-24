@@ -254,6 +254,7 @@
     "saved": "Money moved"
   },
   "dashboard": {
+    "suppliersOwed": "You owe suppliers",
     "sales": "Sales",
     "moneyReceived": "Money received",
     "operatingExpenses": "Operating expenses paid",
@@ -274,6 +275,56 @@
     "customerDeposits": "Customers paid ahead",
     "belowZero": "Below zero"
   },
+  "entryDate": {
+    "legend": "When did it happen?",
+    "other": "Another day",
+    "pick": "Pick the day"
+  },
+  "closeBooks": {
+    "title": "Close the books",
+    "hint": "Nothing new can be added on or before the closed day. Only you, and people you allow, can edit or undo what is there.",
+    "closedThrough": "Closed up to and including {date}",
+    "open": "All days are open",
+    "pick": "Close everything up to and including",
+    "save": "Close the books",
+    "reopen": "Open all days again",
+    "saved": "Saved",
+    "confirm": "Close all days up to {date}?",
+    "settingsHint": "Stop old figures from changing",
+    "who": "Who else may correct closed days?",
+    "whoHint": "You always can. Turn it on for someone to let them edit or undo entries in closed days.",
+    "allow": "Let {name} correct closed days",
+    "entryClosed": "This day is closed. Only the owner, or someone the owner allows, can change it.",
+    "entryYours": "This day is closed. A change here alters its figures."
+  },
+  "charges": {
+    "label": "Charges (optional)",
+    "hint": "Mobile Money fee or bank charge. Saved as spending.",
+    "needConnection": "Charges need a connection. Leave them empty to save now."
+  },
+  "suppliers": {
+    "added": "Added to what you owe",
+    "paidLine": "You paid",
+    "title": "Suppliers",
+    "hint": "Who you owe",
+    "youOwe": "You owe",
+    "empty": "Nobody yet. Choose \"Pay later\" when you record spending.",
+    "pay": "Pay supplier",
+    "amount": "Amount you are paying",
+    "paidFrom": "Paid from",
+    "paid": "Payment recorded",
+    "history": "History",
+    "payWhen": "When do you pay?",
+    "now": "Paid now",
+    "later": "Pay later",
+    "part": "Paid part",
+    "name": "Supplier name",
+    "paidNow": "Amount paid now",
+    "needConnection": "Buying on credit needs a connection.",
+    "ahead": "Paid ahead: {amount}",
+    "aheadHint": "Pay more than you owe and the rest is kept for your next purchase on credit.",
+    "payNew": "Pay a new supplier"
+  },
   "daybook": {
     "title": "Daybook",
     "empty": "Nothing recorded for this period.",
@@ -282,6 +333,7 @@
     "reverseReason": "Why are you reversing it?",
     "reversed": "Reversed",
     "more": "More entries",
+    "cashAtClose": "Money at close",
     "moneyIn": "Money in",
     "moneyOut": "Money out",
     "cashLeft": "Cash left",
@@ -291,6 +343,8 @@
     "allDays": "All days",
     "owesOnSale": "Customer owes {amount}",
     "kinds": {
+      "supplier_payment": "Paid a supplier",
+      "count_adjustment": "Cash count difference",
       "sale": "Sale",
       "collection": "Money received",
       "expense": "Expense",
@@ -635,6 +689,8 @@
     "more": "Show more"
   },
   "errors": {
+    "AZ_CREDIT_PURCHASE": "This was bought on credit. Undo it and enter it again instead of editing.",
+    "AZ_BOOKS_CLOSED": "The books are closed for that day. The owner can reopen them in Settings.",
     "generic": "Something went wrong. Please try again.",
     "network": "No connection. Check your network and try again.",
     "invalid_amount": "Enter a valid amount.",
@@ -696,7 +752,8 @@
     "receiptHint": "Proof of money received, as a PDF",
     "other": "Other things",
     "loanHint": "Money you borrowed, and paying it back",
-    "title": "Record something"
+    "title": "Record something",
+    "countHint": "Check the money against the book"
   },
   "owner": {
     "title": "Owner money",
@@ -1514,6 +1571,9 @@
       "save": "Save logo and colour"
     },
     "day": {
+      "writeDown": "Write it down",
+      "writtenDown": "Written into the books",
+      "reason": "Why is the money different?",
       "countTitle": "Count the money",
       "countHint": "At closing, count the money and type what you counted.",
       "account": "Which money?",

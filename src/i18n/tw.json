@@ -254,6 +254,7 @@
     "saved": "Wɔayi sika no"
   },
   "dashboard": {
+    "suppliersOwed": "Wode wɔn a wɔde nnoɔma brɛ wo ka",
     "sales": "Adetɔn",
     "moneyReceived": "Sika a woanya",
     "operatingExpenses": "Ɛka a woatua",
@@ -274,6 +275,56 @@
     "customerDeposits": "Sika a adetɔfoɔ atua ato hɔ",
     "belowZero": "Ɛwɔ hwee ase"
   },
+  "entryDate": {
+    "legend": "Ɛberɛ bɛn na ɛsiiɛ?",
+    "other": "Da foforɔ",
+    "pick": "Paw da no"
+  },
+  "closeBooks": {
+    "title": "To nkontaabuo no mu",
+    "hint": "Wɔrentumi mfa foforɔ nka da a wɔato mu no anaa ansa na ɛreba ho. Wo ne wɔn a woama wɔn kwan nko na mobɛtumi asesa.",
+    "closedThrough": "Wɔato mu kɔsi {date}",
+    "open": "Nna no nyinaa da hɔ",
+    "pick": "To biribiara mu kɔsi",
+    "save": "To nkontaabuo no mu",
+    "reopen": "Bue nna no nyinaa bio",
+    "saved": "Wɔakora so",
+    "confirm": "To nna nyinaa mu kɔsi {date}?",
+    "settingsHint": "Mma akontabuo dada nsesa",
+    "who": "Hwan bio na ɔbɛtumi asiesie nna a wɔato mu?",
+    "whoHint": "Wo de, wobɛtumi daa. Sɔ ma obi sɛdeɛ ɔbɛsesa anaa watwa nsɛm a ɛwɔ nna a wɔato mu no mu.",
+    "allow": "Ma {name} nsiesie nna a wɔato mu",
+    "entryClosed": "Wɔato da yi mu. Owura no anaa obi a wama no kwan nko na ɔbɛtumi asesa.",
+    "entryYours": "Wɔato da yi mu. Nsesaeɛ biara bɛsesa ne nkontaa."
+  },
+  "charges": {
+    "label": "Ka a wɔgyeɛ (sɛ wopɛ a)",
+    "hint": "Mobile Money anaa sikakorabea ka. Wɔkora so sɛ sika a wɔasɛe.",
+    "needConnection": "Ka no hia intanɛt. Gya no hunu na kora so seesei."
+  },
+  "suppliers": {
+    "added": "Ɛde kaa wo ka ho",
+    "paidLine": "Woatua",
+    "title": "Wɔn a wɔde nnoɔma brɛ wo",
+    "hint": "Wɔn a wode wɔn ka",
+    "youOwe": "Wode ka",
+    "empty": "Obiara nni hɔ. Paw \"Tua akyire\" berɛ a woretwerɛ sika a woasɛe.",
+    "pay": "Tua ka",
+    "amount": "Sika a woretua",
+    "paidFrom": "Wɔtua firi",
+    "paid": "Wɔatwerɛ akatua no",
+    "history": "Abakɔsɛm",
+    "payWhen": "Ɛberɛ bɛn na wobɛtua?",
+    "now": "Matua seesei",
+    "later": "Metua akyire",
+    "part": "Matua fa",
+    "name": "Onii no din",
+    "paidNow": "Sika a woatua seesei",
+    "needConnection": "Bosea tɔ hia intanɛt.",
+    "ahead": "Woatua adi kan: {amount}",
+    "aheadHint": "Sɛ wotua boro deɛ wode ka so a, wɔkora nkaeɛ no ma adeɛ a wobɛtɔ no bosea.",
+    "payNew": "Tua obi foforɔ a ɔde nnoɔma brɛ wo"
+  },
   "daybook": {
     "title": "Da biara nwoma",
     "empty": "Wɔantwerɛ biribiara berɛ yi mu.",
@@ -282,6 +333,7 @@
     "reverseReason": "Adɛn nti na woretwa mu?",
     "reversed": "Wɔatwa mu",
     "more": "Pii",
+    "cashAtClose": "Sika a aka awieeɛ",
     "moneyIn": "Sika a aba",
     "moneyOut": "Sika a akɔ",
     "cashLeft": "Sika a aka",
@@ -291,6 +343,8 @@
     "allDays": "Nna nyinaa",
     "owesOnSale": "Odetɔni no de {amount}",
     "kinds": {
+      "supplier_payment": "Wɔatua nnoɔma ma obi",
+      "count_adjustment": "Sika kan mu nsonsonoeɛ",
       "sale": "Adetɔn",
       "collection": "Sika a woanya",
       "expense": "Ɛka a woatua",
@@ -635,6 +689,8 @@
     "more": "Kyerɛ pii"
   },
   "errors": {
+    "AZ_CREDIT_PURCHASE": "Wɔtɔɔ yei bosea. Twa mu na hyɛ bio, nsesa.",
+    "AZ_BOOKS_CLOSED": "Wɔato nkontaabuo no mu ama saa da no. Wura no bɛtumi abue bio wɔ Nhyehyɛeɛ mu.",
     "generic": "Biribi ankɔ yie. Yɛsrɛ wo san sɔ hwɛ.",
     "network": "Intanɛt nni hɔ. Hwɛ wo intanɛt na san sɔ hwɛ.",
     "invalid_amount": "Twerɛ sika dodoɔ a ɛteɛ.",
@@ -696,7 +752,8 @@
     "receiptHint": "Adanse sɛ woanya sika, sɛ PDF",
     "other": "Nneɛma foforo",
     "loanHint": "Sika a wobɔɔ bosea, ne sɛdeɛ woretua",
-    "title": "Twerɛ biribi"
+    "title": "Twerɛ biribi",
+    "countHint": "Fa sika no toto nkontaabuo no ho"
   },
   "owner": {
     "title": "Wura no sika",
@@ -1514,6 +1571,9 @@
       "save": "Kora ahyɛnsodeɛ ne ahosuo"
     },
     "day": {
+      "writeDown": "Twerɛ hyɛ nkontaabuo mu",
+      "writtenDown": "Wɔatwerɛ ahyɛ nkontaabuo mu",
+      "reason": "Adɛn nti na sika no nhyia?",
       "countTitle": "Kan sika no",
       "countHint": "Wɔ ɛtoɔ mu berɛ no, kan sika no na twerɛ deɛ wokanee.",
       "account": "Sika bɛn?",

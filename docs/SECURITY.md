@@ -184,6 +184,10 @@ Money a customer pays ahead (ADR-014).
 - A shop opened by a support admin to look takes no deposit (tested in `0016_support_access`).
 - Each deposit and each use is in the audit trail (`deposit.received`, `deposit.used`).
 
+## Supplier debts and closed books
+
+`payables` and `payable_allocations` have RLS on, member select only, and no write grants. `rpc_close_books` is owner only and audited (`books.closed`). The closed-day rule is a trigger on `transactions`, so it holds on every write path. `rpc_adjust_count` needs owner or manager and the `oversight` tool.
+
 ## Isolation
 
 Every business table has `business_id` and row level security. `auto_expose_new_tables` is false, so a new table stays hidden until its grant and policy are written. Tests for the earlier tables are in `supabase/tests/0003_rls.test.sql`.

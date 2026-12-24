@@ -80,11 +80,12 @@ export async function recordOwnerMovement(input: {
   amountMinor: bigint
   direction: 'contribution' | 'withdrawal'
   note: string | null
+  occurredAt?: string
 }) {
   return callRpc('rpc_record_owner_movement', {
     p_client_operation_id: crypto.randomUUID(),
     p_business_id: input.businessId,
-    p_occurred_at: new Date().toISOString(),
+    p_occurred_at: input.occurredAt ?? new Date().toISOString(),
     p_amount_minor: minorForRpc(input.amountMinor),
     p_money_account_id: input.accountId,
     p_direction: input.direction,

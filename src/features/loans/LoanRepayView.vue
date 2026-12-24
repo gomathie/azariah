@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
+import EntryDate from '@/components/ui/EntryDate.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
@@ -11,6 +12,7 @@ import MoneyInput from '@/components/ui/MoneyInput.vue'
 import { getLoan, recordLoanRepayment, type LoanDetail } from '@/features/loans/api'
 import { splitPayment } from '@/features/loans/loanMath'
 import { RpcError } from '@/lib/supabase/rpc'
+import { localInput } from '@/features/daybook/changeEntry'
 import { useBusinessStore } from '@/stores/business'
 import { useCatalogStore } from '@/stores/catalog'
 import { formatMoney } from '@/utils/money'
@@ -26,6 +28,8 @@ const amount = ref<bigint | null>(null)
 const interest = ref<bigint | null>(null)
 const accountId = ref('')
 const note = ref('')
+/** The day this happened; today unless another is picked. */
+const when = ref(localInput(new Date()))
 const error = ref<string | null>(null)
 const loading = ref(false)
 
@@ -98,6 +102,7 @@ async function submit() {
       interestMinor: split.value.interest,
       accountId: accountId.value,
       note: note.value.trim() || null,
+      occurredAt: new Date(when.value).toISOString(),
     })
     await router.replace({ name: 'loan', params: { loanId: loan.value.id }, query: { saved: 'payment' } })
   } catch (e) {
@@ -125,6 +130,7 @@ async function submit() {
     />
     <AppSelect v-model="accountId" :label="t('loans.paidFrom')" :options="accountOptions" />
     <AppInput v-model="note" :label="t('loans.note')" :maxlength="240" />
+    <EntryDate v-model="when" />
 
     <div v-if="amount !== null && amount > 0n && !splitError" class="rounded-xl bg-slate-100 px-4 py-3 text-slate-800 space-y-1" data-testid="loan-split">
       <p>{{ t('loans.splitLoan', { amount: money(split.reduces) }) }}</p>

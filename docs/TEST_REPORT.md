@@ -2,6 +2,21 @@
 
 Date: 2026-11-16. This file records runs that actually happened. A file existing is not a pass.
 
+## 2026-12-24: account book (ADR-020, ADR-021)
+
+Local stack, branch `feat/edit-deposits`, uncommitted.
+
+| Check | Result |
+|---|---|
+| `supabase test db` (new `0060` to `0065`) | PASS, 65 files, 1,392 tests |
+| `vitest run --maxWorkers=4` | PASS, 72 files, 415 tests |
+| `vue-tsc --build`, `npm run build` | PASS |
+| `npm run lint` | PASS, 0 errors, 11 warnings (skips and conditionals in older specs) |
+| Playwright, both profiles | 212 of 214 on the full run; the 2 failures were a selector that also matched the new **Today** choice, and passed after the fix |
+| Screens | Phone screenshots of the new screens looked at |
+
+Not checked: a real phone, the Twi words (unreviewed), French screens in a browser, the cloud database.
+
 ## Username sign-in follow-up (2026-12-22)
 
 Initial local verification (the SQL and E2E blockers below were later resolved by hosted CI and

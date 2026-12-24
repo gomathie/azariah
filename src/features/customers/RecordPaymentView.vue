@@ -4,6 +4,9 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
+import EntryDate from '@/components/ui/EntryDate.vue'
+import ChargeField from '@/features/daybook/ChargeField.vue'
+import { getCharge, recordWithCharge } from '@/features/daybook/charges'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
@@ -27,6 +30,8 @@ const amount = ref<bigint | null>(null)
 const accountId = ref('')
 const note = ref('')
 const when = ref(nowLocalInput())
+/** A fee paid on top; saved as spending with the same step. */
+const charge = ref<bigint | null>(null)
 const outstanding = ref(0n)
 /** What this customer has already paid ahead. */
 const deposit = ref(0n)
@@ -58,6 +63,7 @@ watch(
  * owes is shown with it added back; a new amount above that is refused (no deposit is made while changing).
  */
 const { changeId, ready: changeReady, blocked: changeBlocked, save: saveChange } = useChangeEntry(['collection'], async (entry) => {
+  if (business.current && changeId) void getCharge(business.current.id, changeId).then((found) => (charge.value = found))
   await debtReady.value
   amount.value = BigInt(entry.amount_minor)
   if (entry.money_account_id) accountId.value = entry.money_account_id
@@ -127,6 +133,7 @@ async function submit() {
         money_account_id: accountId.value,
         contact_id: contactId.value,
         note: note.value.trim() || null,
+        charge_minor: minorForRpc(charge.value ?? 0n),
       })
       await router.push({ name: 'customer-detail', params: { contactId: contactId.value }, query: { saved: 'payment' } })
     } catch (e) {
@@ -165,7 +172,24 @@ async function save(amountMinor: bigint, keepExtra = false) {
     : { payMinor: amountMinor, depositMinor: 0n }
   try {
     if (payMinor > 0n) {
-      await recordCollection({ ...entry, clientOperationId: crypto.randomUUID(), amountMinor: payMinor })
+      if (charge.value !== null && charge.value > 0n) {
+        await recordWithCharge(
+          current.id,
+          'collection',
+          {
+            occurred_at: entry.occurredAt,
+            amount_minor: minorForRpc(payMinor),
+            contact_id: entry.contactId,
+            money_account_id: entry.moneyAccountId,
+            note: entry.note,
+          },
+          charge.value,
+        )
+        // Saved with this payment; a second try for the rest must not add it again.
+        charge.value = null
+      } else {
+        await recordCollection({ ...entry, clientOperationId: crypto.randomUUID(), amountMinor: payMinor })
+      }
       outstanding.value -= payMinor
       amount.value = depositMinor > 0n ? depositMinor : amount.value
     }
@@ -211,7 +235,8 @@ function nowLocalInput(): string {
       :label="t('collection.account')"
       :options="catalog.accounts.map((a) => ({ value: a.id, label: a.name }))"
     />
-    <AppInput v-model="when" :label="t('sale.when')" type="datetime-local" />
+    <ChargeField v-if="changeId || outstanding > 0n" v-model="charge" :currency="currency" :minor-unit="minorUnit" />
+    <EntryDate v-model="when" />
     <AppInput v-model="note" :label="t('collection.note')" />
     <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
     <AppButton type="submit" block size="lg" :loading="loading" data-testid="payment-save">{{ changeId ? t('change.save') : t('app.save') }}</AppButton>

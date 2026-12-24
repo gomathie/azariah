@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
+import EntryDate from '@/components/ui/EntryDate.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import AppInput from '@/components/ui/AppInput.vue'
 import AppSelect from '@/components/ui/AppSelect.vue'
@@ -239,7 +240,7 @@ function nowLocalInput(): string {
       />
       <CustomerPicker v-model="contactId" />
       <AppInput v-model="description" :label="t('sale.description')" />
-      <AppInput v-model="when" :label="t('sale.when')" type="datetime-local" />
+      <EntryDate v-model="when" />
       <AppAlert v-if="error" kind="error">{{ error }}</AppAlert>
       <AppButton type="submit" block size="lg" :loading="loading">{{ t('documents.makeReceipt') }}</AppButton>
     </form>

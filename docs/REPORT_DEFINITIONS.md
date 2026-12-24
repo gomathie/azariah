@@ -47,3 +47,15 @@ Each total above is unchanged. Four reports now also return `lines`, grouped in 
 - A deposit (`deposit_received`) is money from a customer, so it counts in **Money received** on Home and in the money-received report, on the day it was paid. It is not a sale and never counts in sales.
 - A "Paid from deposit" entry (`deposit_used`) moves no money and counts in neither sales nor money received; the sale it pays was counted as a sale on its own day.
 - The dashboard key `customer_deposits_minor` is the sum of `v_customer_deposits`: what the shop holds for customers today. Like customer debts, it is the current position, not a figure for the chosen dates.
+
+## Undo, day totals, supplier debts (2026-12-24)
+
+This replaces the cash-movement row in the first table.
+
+- A reversal has the business date of the entry it undoes (ADR-020).
+- **Cash movement:** `net_minor` is every movement in the range except transfers. A cancelled entry and its reversal on the same date are left out of the lines.
+- **Account history:** each line carries the balance after it; newest 500 lines, with a note when there are more.
+- **Daybook day totals** (`rpc_daybook_days`): money in, money out, and the money across all accounts at the end of that day. Transfers are in neither in nor out.
+- **Credit purchase:** the full amount is in Operating expenses or Stock purchases on the day of purchase; only the paid part is in Cash movement. A `supplier_payment` is in Cash movement and in no spending total.
+- **You owe suppliers:** `suppliers_owed_minor`, the current total from `v_payables`, not limited by the date range.
+- **Charges** are in Operating expenses, category "Charges". A **count adjustment** moves money and is in Cash movement only.

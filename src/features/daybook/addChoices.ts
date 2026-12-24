@@ -38,6 +38,8 @@ export function useAddChoices() {
   const other = computed<AddChoice[]>(() => [
     { to: { name: 'add-receipt' }, label: t('documents.receipt'), hint: t('add.receiptHint'), icon: 'check' },
     { to: { name: 'transfer' }, label: t('transfer.title'), hint: t('add.transferHint'), icon: 'transfer' },
+    { to: { name: 'count-money' }, label: t('tools.day.countTitle'), hint: t('add.countHint'), icon: 'cash' },
+    { to: { name: 'suppliers' }, label: t('suppliers.title'), hint: t('suppliers.hint'), icon: 'stock' },
     // The database lets only an owner or manager record owner money, so staff are not offered it.
     ...(role.value === 'owner' || role.value === 'manager'
       ? [

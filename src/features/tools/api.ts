@@ -121,6 +121,9 @@ export interface DaySummary {
   people: { name: string | null; entries: number }[]
   undone: { kind: string; amount_minor: number; entry_date: string; by: string | null; at: string }[]
   counts: {
+    id?: string
+    /** True once the difference has been written down. */
+    adjusted?: boolean
     account: string
     expected_minor: number
     counted_minor: number
@@ -293,3 +296,22 @@ export const taxSummary = (businessId: string, year: number | null) =>
 
 export const saveTaxRate = (businessId: string, ratePercent: number) =>
   callRpc('rpc_save_tax_rate', { p_client_operation_id: op(), p_business_id: businessId, p_rate_percent: ratePercent })
+
+/** Writes a count difference into the books, with a reason. */
+export const adjustCount = (businessId: string, countId: string, reason: string) =>
+  callRpc('rpc_adjust_count', { p_client_operation_id: crypto.randomUUID(), p_business_id: businessId, p_count_id: countId, p_reason: reason })
+
+export interface CountRow {
+  id: string
+  date: string
+  account: string
+  expected_minor: number
+  counted_minor: number
+  difference_minor: number
+  note: string | null
+  by: string
+  adjusted: boolean
+}
+
+/** The latest counts, for the owner or a manager. */
+export const listCounts = (businessId: string) => callRpc<CountRow[]>('rpc_list_counts', { p_business_id: businessId })

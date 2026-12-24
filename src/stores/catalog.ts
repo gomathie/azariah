@@ -36,7 +36,7 @@ export const useCatalogStore = defineStore('catalog', () => {
       const [accountRes, categoryRes, contactRes] = await Promise.all([
         supabase.from('money_accounts').select('id, name, type').eq('business_id', id).eq('is_active', true).order('sort_order'),
         supabase.from('categories').select('id, name, kind').eq('business_id', id).eq('is_active', true).order('sort_order'),
-        supabase.from('contacts').select('id, name, phone').eq('business_id', id).eq('is_active', true).order('name'),
+        supabase.from('contacts').select('id, name, phone').eq('business_id', id).eq('is_active', true).neq('kind', 'supplier').order('name'),
       ])
       if (accountRes.error) throw accountRes.error
       if (categoryRes.error) throw categoryRes.error

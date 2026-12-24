@@ -8,7 +8,7 @@ import AppSelect from '@/components/ui/AppSelect.vue'
 import MoneyInput from '@/components/ui/MoneyInput.vue'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import { listAccountBalances, type AccountBalance } from '@/features/accounts/api'
-import { closeDay, daySummary, type DaySummary } from '@/features/tools/api'
+import { adjustCount, closeDay, daySummary, type DaySummary } from '@/features/tools/api'
 import { dayName, useToolData } from '@/features/tools/useToolData'
 import { useBusinessStore } from '@/stores/business'
 import { addDays } from '@/utils/dates'
@@ -81,6 +81,16 @@ async function saveCount() {
   counted.value = null
   note.value = ''
   if (manages.value) await load()
+}
+
+const adjusting = ref(false)
+async function writeDown(countId: string) {
+  const reason = window.prompt(t('tools.day.reason'))?.trim()
+  if (!reason || adjusting.value) return
+  adjusting.value = true
+  const ok = await run((id) => adjustCount(id, countId, reason.slice(0, 200)))
+  adjusting.value = false
+  if (ok) await load()
 }
 
 /** A short message the person closing can send to the owner. */
@@ -157,6 +167,10 @@ const shareHref = computed(() => `https://wa.me/?text=${encodeURIComponent(share
             <p v-else-if="c.difference_minor > 0" class="font-semibold text-amber-900">{{ t('tools.day.over', { amount: money(c.difference_minor) }) }}</p>
             <p v-else class="font-semibold text-emerald-800">{{ t('tools.day.matches') }}</p>
             <p v-if="c.note" class="text-slate-600 break-words">{{ c.note }}</p>
+            <p v-if="c.adjusted" class="text-slate-600">{{ t('tools.day.writtenDown') }}</p>
+            <AppButton v-else-if="c.id && c.difference_minor !== 0" type="button" variant="secondary" :disabled="adjusting" data-testid="write-down" @click="writeDown(c.id)">
+              {{ t('tools.day.writeDown') }}
+            </AppButton>
           </li>
         </ul>
       </div>

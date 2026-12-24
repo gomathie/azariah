@@ -3,6 +3,18 @@
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 
+## 2026-12-24 — Account book: dated corrections, closing, charges, supplier debts
+
+Design: `docs/superpowers/specs/2026-12-24-account-book-design.md`. ADR-020 and ADR-021. Branch `feat/edit-deposits`, not committed or deployed.
+
+- **Why:** undoing an old entry rewrote nothing on its own day but shifted money into today, so past totals were wrong. Shops also had no day totals, no running balance, no record of what they owe suppliers, and no way to stop old figures changing.
+- **How:** migrations `20270102000100` to `20270102000800` (reversal dates, account history, day totals, close books, charges, two entry kinds, supplier debts, count adjustment). Later ones patch live functions in place with `pg_get_functiondef` and `replace`. Screens: day totals, `EntryDate` on every entry form, account history, Close the books, Charges field, Suppliers, Write it down.
+- **Benefit:** a past day keeps its figures; the owner can lock it; debts to suppliers and fees are visible.
+- **Trade-off:** an entry saved offline and dated in a closed day is refused when it syncs and shows on the Sync screen. A closed entry cannot be undone or edited until the owner reopens. Charges and buying on credit need a connection. No paying suppliers ahead. Reversals made before this change keep their old dates.
+- **Choices made by the agent, for the owner to confirm:** the four points above on offline entries, connection, closed entries and paying ahead.
+- **Verification:** see `docs/TEST_REPORT.md`, 2026-12-24.
+- **Rollback:** revert the frontend. The migrations only add columns, tables, triggers and functions and change three function bodies; `update businesses set books_closed_on = null` lifts every closing. Enum values cannot be removed.
+
 ## 2026-12-22 — Username sign-in follow-up work
 
 - Branch `feat/username-sign-in`, implementation commit `3fcb5f8`. ADR-019 is implemented in the branch:

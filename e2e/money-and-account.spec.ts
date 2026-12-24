@@ -15,7 +15,7 @@ test('owner money and moving money change only the account balances', async ({ p
 
   await page.goto('/accounts/transfer')
   await page.getByLabel('From').selectOption({ label: 'Cash' })
-  await page.getByLabel('To').selectOption({ label: 'Mobile Money' })
+  await page.getByLabel('To', { exact: true }).selectOption({ label: 'Mobile Money' })
   await page.getByLabel('Amount').fill('200')
   await page.getByRole('button', { name: 'Save' }).click()
   // Saving a transfer leaves the form; wait for that before reading balances.
