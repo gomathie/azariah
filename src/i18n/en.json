@@ -63,7 +63,22 @@
     "square": "Row {row}, column {column}: {mark}",
     "empty": "empty",
     "youMark": "your X",
-    "deviceMark": "device O"
+    "deviceMark": "device O",
+    "ludo": {
+      "title": "Ludo",
+      "hint": "Roll the dice and race your pieces home.",
+      "board": "Ludo board with four colored teams",
+      "yourTurn": "Your turn. Roll the dice.",
+      "choosePiece": "You rolled {roll}. Choose a piece to move.",
+      "noMove": "No piece can move. Next turn.",
+      "computerTurn": "{player} is taking a turn.",
+      "winner": "{player} wins!",
+      "diceValue": "Dice: {value}",
+      "movePiece": "Move piece {piece}",
+      "roll": "Roll dice",
+      "playAgain": "Start a new game",
+      "players": { "red": "Red", "green": "Green", "yellow": "Yellow", "blue": "Blue" }
+    }
   },
   "auth": {
     "welcome": "Welcome to Azaria",

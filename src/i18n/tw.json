@@ -63,7 +63,22 @@
     "square": "Beaɛ {row}, {column}: {mark}",
     "empty": "hwee nni mu",
     "youMark": "wo X",
-    "deviceMark": "fon no O"
+    "deviceMark": "fon no O",
+    "ludo": {
+      "title": "Ludo",
+      "hint": "To dice no na fa wo pawn kɔ fie.",
+      "board": "Ludo board a teams anan a wɔn color yɛ soronko",
+      "yourTurn": "Wo na woredi. To dice no.",
+      "choosePiece": "Wo too {roll}. Paw wo pawn baako.",
+      "noMove": "Pawn biara ntumi nkɔ. Next turn.",
+      "computerTurn": "{player} na ɔredi seesei.",
+      "winner": "{player} adi nkonim!",
+      "diceValue": "Dice: {value}",
+      "movePiece": "Fa pawn {piece} kɔ",
+      "roll": "To dice",
+      "playAgain": "Fi ase bio",
+      "players": { "red": "Kɔkɔɔ", "green": "Ahahanmono", "yellow": "Akokɔsradeɛ", "blue": "Brɛuu" }
+    }
   },
   "auth": {
     "welcome": "Akwaaba Azaria",

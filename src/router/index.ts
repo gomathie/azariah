@@ -225,6 +225,18 @@ const router = createRouter({
           meta: { titleKey: 'nav.games' },
         },
         {
+          path: 'games/ludo',
+          name: 'game-ludo',
+          component: () => import('@/features/games/LudoView.vue'),
+          meta: { titleKey: 'games.ludo.title' },
+        },
+        {
+          path: 'games/tic-tac-toe',
+          name: 'game-tic-tac-toe',
+          component: () => import('@/features/games/TicTacToeView.vue'),
+          meta: { titleKey: 'games.gameTitle' },
+        },
+        {
           path: 'accounts',
           name: 'accounts',
           component: () => import('@/features/accounts/AccountsView.vue'),

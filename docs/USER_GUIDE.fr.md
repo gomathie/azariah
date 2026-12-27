@@ -107,7 +107,7 @@ Sous chaque jour figurent les entrées, les sorties et l'argent à la clôture. 
 
 ## Jeux
 
-Ouvrez le **Menu**, puis touchez **Jeux** pour jouer au morpion contre l'appareil. Le jeu fonctionne hors connexion et ne modifie pas les comptes de votre boutique.
+Ouvrez le **Menu**, puis touchez **Jeux**. Jouez au morpion ou au Ludo contre trois joueurs contrôlés par l'appareil. Les deux jeux fonctionnent hors connexion et ne modifient pas les comptes de votre boutique.
 
 Si votre boutique a **Azaria Premium**, les outils disponibles s'affichent directement dans le **Menu**. Sinon, ces options sont masquées.
 

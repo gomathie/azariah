@@ -8,7 +8,7 @@
 
 ### Added
 
-- **Games.** Open Games from Menu to play Tic-Tac-Toe against the device. It works offline and does not change shop records.
+- **Games.** Open Games from Menu to play Tic-Tac-Toe or Ludo against the device. Both work offline and do not change shop records.
 - **Premium tools in Menu.** Shops with Premium see their available tools as direct Menu options; shops without Premium see none of them.
 - **Who bought and where you bought.** Sales can name a customer even when paid in full, with Walk-in customer as the default. Expenses can name an optional supplier, and recent customers and the five latest expense descriptions are suggested.
 - **Suppliers you owe.** When you record spending, choose **Pay later** or **Paid part** and type the supplier's name. **Suppliers** shows what you owe each one and its history, and **Pay supplier** records a payment. Home shows **You owe suppliers** while you owe something. Needs a connection. You can also pay a supplier ahead; the extra pays your next purchase on credit.

@@ -107,7 +107,7 @@ Under each day you see money in, money out and the money at close. Entry forms a
 
 ## Games
 
-Open **Menu**, then tap **Games** to play Tic-Tac-Toe against the device. It works offline and does not affect your shop's records.
+Open **Menu**, then tap **Games**. Play Tic-Tac-Toe or a game of Ludo against three computer players. Both games work offline and do not affect your shop's records.
 
 If your shop has **Azaria Premium**, its available tools appear directly in **Menu**. If the shop does not have Premium, these options are hidden.
 
