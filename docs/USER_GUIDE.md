@@ -105,6 +105,12 @@ The daybook lists everything, newest first, grouped by day.
 
 Under each day you see money in, money out and the money at close. Entry forms ask **When did it happen?**, so you can record Yesterday or Another day. Undoing an entry corrects the day it happened.
 
+## Games
+
+Open **Menu**, then tap **Games** to play Tic-Tac-Toe against the device. It works offline and does not affect your shop's records.
+
+If your shop has **Azaria Premium**, its available tools appear directly in **Menu**. If the shop does not have Premium, these options are hidden.
+
 ## Invoices and receipts
 
 - **Invoice**: tap **Add**, then **Invoice**. It records the sale and makes a bill with the customer's name that you can download as a PDF. It is not a second sale. Tap **Add items (optional)** to list each item with its price; the invoice shows them line by line.

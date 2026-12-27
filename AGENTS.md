@@ -63,6 +63,7 @@ Azaria Plus is never granted by the shop's own browser (ADR-010): only `billing_
 
 ## Status checkpoint
 
+- 2026-12-28: Added Games under Menu with an offline Tic-Tac-Toe game against the device, translated in English, French and Twi. Premium shops now see their available tools directly in Menu, and non-Premium shops see none. Type check passed after the navigation change; unit tests/build were not rerun. No database or cloud changes.
 - 2026-12-27: Entry attribution code is in progress on `feat/edit-deposits`: customer selection for paid sales with Walk-in default, recent customer ordering, optional supplier attribution on expenses, and five recent expense descriptions. Migration `20270102001200_entry_attribution.sql` is local code only. Checks have not been run yet; run them after the implementation review. No cloud change.
 
 - 2026-11-22: Tasks 1–18 keep their passing checks. SQL suite: 17 files, 236 tests, PASS. Unit: 15 files, 67 tests, PASS. Lint and type-check PASS. `npm run build` PASS.

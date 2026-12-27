@@ -34,6 +34,7 @@
     "add": "Fa ka ho",
     "customers": "Adetɔfoɔ",
     "reports": "Amanneɛbɔ",
+    "games": "Agodie",
     "accounts": "Sika akorae",
     "settings": "Nhyehyɛeɛ",
     "sync": "Soma kɔ",
@@ -46,6 +47,23 @@
     "reportsHint": "Adetɔn, sika a wosɛe, invoice ne risiti",
     "loansHint": "Sika a wofɛmeeɛ ne deɛ wotuaeɛ",
     "customersHint": "Wɔn a wɔde wo ka, ne akatua"
+  },
+  "games": {
+    "title": "Agodie",
+    "intro": "Gye ahome kakra na di agoru wɔ ha. Agodie yi renhyehyɛ wo sikasɛm nhoma no mu.",
+    "menuHint": "Di agoru kakra bere a wugye ahome",
+    "gameTitle": "Tic-Tac-Toe",
+    "gameHint": "Wo ne X. Mia ahwehwɛde baako. Yɛ nsɛnkyerɛnne abiɛsa wɔ line baako mu ansa na fon no ayɛ.",
+    "yourTurn": "Wo na woredi. Wo ne X.",
+    "youWon": "Wo adi nkonim!",
+    "deviceWon": "Fon no adi nkonim. Bɔ bio?",
+    "draw": "Mo nyinaa nni nkonim. Bɔ bio?",
+    "playAgain": "Bɔ bio",
+    "board": "Tic-Tac-Toe agodie",
+    "square": "Beaɛ {row}, {column}: {mark}",
+    "empty": "hwee nni mu",
+    "youMark": "wo X",
+    "deviceMark": "fon no O"
   },
   "auth": {
     "welcome": "Akwaaba Azaria",

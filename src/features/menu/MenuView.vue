@@ -7,29 +7,31 @@ import { onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import SettingsRow from '@/components/ui/SettingsRow.vue'
-import { useFeatures } from '@/features/tools/features'
+import { usePlusTools } from '@/features/tools/plusTools'
 
 const { t } = useI18n()
-const features = useFeatures()
-onMounted(() => void features.ensure())
+const plusTools = usePlusTools()
+onMounted(() => void plusTools.ensure())
 </script>
 
 <template>
   <PageHeader :title="t('nav.menu')" />
   <section class="p-4 md:p-6 space-y-4 max-w-2xl mx-auto">
     <nav class="rounded-2xl border border-slate-200 bg-white divide-y divide-slate-200 overflow-hidden" :aria-label="t('nav.menu')" data-testid="menu-main">
+      <SettingsRow icon="games" :title="t('nav.games')" :hint="t('games.menuHint')" :to="{ name: 'games' }" data-testid="menu-games" />
       <SettingsRow icon="report" :title="t('nav.reports')" :hint="t('nav.reportsHint')" :to="{ name: 'reports' }" />
       <SettingsRow icon="payment" :title="t('nav.accounts')" :hint="t('settings.accountsHint')" :to="{ name: 'accounts' }" />
       <SettingsRow icon="cash" :title="t('tools.day.countTitle')" :hint="t('add.countHint')" :to="{ name: 'count-money' }" data-testid="menu-count" />
       <SettingsRow icon="stock" :title="t('suppliers.title')" :hint="t('suppliers.hint')" :to="{ name: 'suppliers' }" data-testid="menu-suppliers" />
       <SettingsRow icon="transfer" :title="t('loans.title')" :hint="t('nav.loansHint')" :to="{ name: 'loans' }" />
       <SettingsRow
-        v-if="features.features.value.length > 0"
+        v-for="tool in plusTools.tools.value"
+        :key="tool.feature"
         icon="flag"
-        :title="t('tools.title')"
-        :hint="t('tools.settingsHint')"
-        :to="{ name: 'tools' }"
-        data-testid="menu-tools"
+        :title="t(`tools.names.${tool.feature}`)"
+        :hint="t(`tools.about.${tool.feature}`)"
+        :to="{ name: tool.route }"
+        :data-testid="`menu-tool-${tool.feature}`"
       />
     </nav>
     <nav class="rounded-2xl border border-slate-200 bg-white divide-y divide-slate-200 overflow-hidden" :aria-label="t('nav.settings')" data-testid="menu-more">

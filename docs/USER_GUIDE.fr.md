@@ -105,6 +105,12 @@ Le journal liste tout, du plus récent au plus ancien, regroupé par jour.
 
 Sous chaque jour figurent les entrées, les sorties et l'argent à la clôture. Les formulaires demandent quand cela s'est passé : vous pouvez noter Hier ou Un autre jour. Annuler une écriture corrige le jour où elle a eu lieu.
 
+## Jeux
+
+Ouvrez le **Menu**, puis touchez **Jeux** pour jouer au morpion contre l'appareil. Le jeu fonctionne hors connexion et ne modifie pas les comptes de votre boutique.
+
+Si votre boutique a **Azaria Premium**, les outils disponibles s'affichent directement dans le **Menu**. Sinon, ces options sont masquées.
+
 ## Factures et reçus
 
 - **Facture** : touchez **Ajouter**, puis **Facture**. Elle enregistre la vente et crée une facture au nom du client, à télécharger en PDF. Ce n'est pas une deuxième vente.

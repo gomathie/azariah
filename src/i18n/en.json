@@ -34,6 +34,7 @@
     "add": "Add",
     "customers": "Customers",
     "reports": "Reports",
+    "games": "Games",
     "accounts": "Money accounts",
     "settings": "Settings",
     "sync": "Sync",
@@ -46,6 +47,23 @@
     "reportsHint": "Sales, spending, invoices and receipts",
     "loansHint": "Money you borrowed and paid back",
     "customersHint": "Who owes you, and payments"
+  },
+  "games": {
+    "title": "Games",
+    "intro": "Take a short break and play right here. Your books stay as they are.",
+    "menuHint": "Play a quick game while you take a break",
+    "gameTitle": "Tic-Tac-Toe",
+    "gameHint": "You are X. Tap a square. Make a line before the device does.",
+    "yourTurn": "Your move. You are X.",
+    "youWon": "You won!",
+    "deviceWon": "The device won. Try again?",
+    "draw": "It's a draw. Play again?",
+    "playAgain": "Play again",
+    "board": "Tic-Tac-Toe board",
+    "square": "Row {row}, column {column}: {mark}",
+    "empty": "empty",
+    "youMark": "your X",
+    "deviceMark": "device O"
   },
   "auth": {
     "welcome": "Welcome to Azaria",

@@ -34,6 +34,7 @@
     "add": "Ajouter",
     "customers": "Clients",
     "reports": "Rapports",
+    "games": "Jeux",
     "accounts": "Comptes d'argent",
     "settings": "Paramètres",
     "sync": "Synchronisation",
@@ -46,6 +47,23 @@
     "reportsHint": "Ventes, dépenses, factures et reçus",
     "loansHint": "L’argent emprunté et remboursé",
     "customersHint": "Qui vous doit, et les paiements"
+  },
+  "games": {
+    "title": "Jeux",
+    "intro": "Faites une petite pause et jouez ici. Vos comptes ne changent pas.",
+    "menuHint": "Jouez un peu pendant votre pause",
+    "gameTitle": "Morpion",
+    "gameHint": "Vous êtes X. Touchez une case. Alignez trois symboles avant l'appareil.",
+    "yourTurn": "À vous. Vous êtes X.",
+    "youWon": "Vous avez gagné !",
+    "deviceWon": "L'appareil a gagné. Une autre partie ?",
+    "draw": "Match nul. Rejouer ?",
+    "playAgain": "Rejouer",
+    "board": "Grille de morpion",
+    "square": "Ligne {row}, colonne {column} : {mark}",
+    "empty": "vide",
+    "youMark": "votre X",
+    "deviceMark": "O de l'appareil"
   },
   "auth": {
     "welcome": "Bienvenue sur Azaria",

@@ -35,8 +35,7 @@ const tabs = [
   { name: 'reports', labelKey: 'nav.reports', icon: 'report', primary: false },
 ] as const
 
-// The phone's bar (owner, 2026-12-14): Customers moved to a button on the Daybook, and Menu holds
-// everything without a tab. Computers keep the side menu above.
+// The phone's bar keeps its five primary destinations; Menu holds Games and other secondary pages.
 const phoneTabs = [
   { name: 'home', labelKey: 'nav.home', icon: 'home', primary: false },
   { name: 'daybook', labelKey: 'nav.daybook', icon: 'book', primary: false },
@@ -48,7 +47,7 @@ const phoneTabs = [
 /** Screens reached from a phone tab keep that tab marked: customers from the Daybook, the rest from Menu. */
 const UNDER: Record<string, string[]> = {
   daybook: ['customers'],
-  menu: ['accounts', 'loans', 'tools', 'settings', 'profile', 'help', 'sync'],
+  menu: ['accounts', 'loans', 'tools', 'settings', 'profile', 'help', 'sync', 'games'],
 }
 function phoneIsOn(name: string): boolean {
   return isOn(name) || (UNDER[name] ?? []).some(isOn)
@@ -79,6 +78,15 @@ function phoneIsOn(name: string): boolean {
         exact-active-class=""
       >
         <AppIcon :name="tab.icon" class="size-5 shrink-0" />{{ t(tab.labelKey) }}
+      </RouterLink>
+      <RouterLink
+        :to="{ name: 'menu' }"
+        class="rounded-xl px-3 py-2 min-h-11 flex items-center gap-2 hover:bg-slate-100"
+        :class="isOn('menu') || isOn('games') ? 'bg-brand-50 text-brand-800 font-semibold' : 'text-slate-700'"
+        active-class=""
+        exact-active-class=""
+      >
+        <AppIcon name="menu" class="size-5 shrink-0" />{{ t('nav.menu') }}
       </RouterLink>
       <RouterLink
         :to="{ name: 'settings' }"
