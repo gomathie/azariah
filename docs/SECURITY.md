@@ -234,6 +234,12 @@ ADR-019. A person with an email may choose a username and sign in with it or wit
 - **Per-end-user IP limits (optional).** Create a new-style secret API key (`sb_secret_…`) in the Supabase dashboard, turn on IP address forwarding for Auth, and set the function secret `USERNAME_SIGN_IN_SECRET_KEY` to that key (with the owner's go-ahead). The function then signs in with that key and sends `sb-forwarded-for` with the end-user address, so Supabase Auth counts tries per phone or computer. The gates above stay active in both cases. Without the secret the function signs in with the anon key as before.
 - **Forgot password stays email-only.** Text without an at sign shows a fixed sentence telling the person to use the email address on the account, without calling the server, so it reveals nothing about whether an account exists.
 
+## Customer and supplier names on entries
+
+- `rpc_recent_customers` checks shop membership and returns only the contact IDs of the five most recently used active customers in that shop. The app still lets the person choose any active customer.
+- Paid-now expenses and stock purchases accept an optional supplier ID. The database checks that it belongs to an active supplier contact in the current shop, then stores it on the transaction. Supplier contacts may be added by shop staff through the existing contacts insert policy; amounts and money movements still go through the expense RPC.
+- The supplier-aware RPC records its original operation answer and uses a derived operation ID for the underlying expense. Replaying the same operation cannot change the supplier. Expense descriptions remain plain text and the existing safe text rules apply.
+
 ## Review of 2026-12-05
 
 A pass over the database, the app and the payment functions, asked for by the owner. What was looked at, and what was found.

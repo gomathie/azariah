@@ -148,7 +148,7 @@ async function submit() {
       }
       transactionId.value = result.transaction_id
     }
-    const paper = await issueDocument(current.id, transactionId.value, 'invoice')
+    const paper = await issueDocument(current.id, transactionId.value, 'invoice', contactId.value)
     await router.push({ name: 'document', params: { documentId: paper.document_id } })
   } catch (e) {
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')

@@ -1,5 +1,23 @@
 # Handoff log
 
+## 2026-12-27 — Customer names on invoices and receipts
+
+- **Why:** the owner asked for customer names to appear on receipts and invoices.
+- **How:** document cards and PDFs already render the saved customer name. Invoice and new-sale receipt creation now pass the selected customer into the document RPC. Receipt creation from a daybook entry passes its linked customer too. The database validates the customer belongs to the shop and snapshots the name on the document; an already issued nameless paper can gain the name when reissued from an entry linked to a customer.
+- **Benefit:** the paper identifies its customer on screen and in its PDF.
+- **Trade-off:** an entry with no linked or selected customer still has no name to print.
+- **Verification:** not run; code implementation only.
+- **Rollback:** revert this change and migration `20270102001300_document_customer_snapshot.sql` before applying it anywhere.
+
+## 2026-12-27 — Customer and supplier names on entries
+
+- **Why:** the owner asked to know who paid or bought, and where an expense came from, including informal purchases without receipts.
+- **How:** paid-in-full sales show the customer picker, whose empty value is **Walk-in customer**. The picker orders the five most recently used customers first and keeps all active customers available. Expense forms, including easy mode, accept an optional supplier name; an existing supplier can be chosen, or a typed name creates a supplier contact. Paid-now expense and stock purchase RPCs save `contact_id`; credit spending keeps its existing supplier/payable path. The five latest distinct expense descriptions are suggested.
+- **Benefit:** attribution is kept with the entry without requiring a receipt or changing the money amount.
+- **Trade-off:** if a new supplier is added and the expense save later fails, the supplier contact remains available for next time. A retry cannot switch its supplier.
+- **Verification:** not run yet; implementation requested before tests.
+- **Rollback:** revert this change, including migration `20270102001200_entry_attribution.sql`, before applying it anywhere. Do not drop supplier contacts created by the app.
+
 Change-rationale entries for guards, constraints, refusals and defaults that a later agent might
 be tempted to undo. Format: Why / How / Benefit / Trade-off / Verification / Rollback. Newest first.
 

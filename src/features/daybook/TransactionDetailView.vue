@@ -124,7 +124,7 @@ async function makePaper(kind: 'invoice' | 'receipt') {
   paperLoading.value = true
   error.value = null
   try {
-    const paper = await issueDocument(current.id, transactionId, kind)
+    const paper = await issueDocument(current.id, transactionId, kind, row.value?.contact_id ?? null)
     await router.push({ name: 'document', params: { documentId: paper.document_id } })
   } catch (e) {
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')

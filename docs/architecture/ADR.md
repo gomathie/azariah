@@ -233,3 +233,11 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
 - **Limits:** a credit purchase is undone and entered again rather than edited; recording needs a connection.
 - **Charges and count differences** are ordinary entries with their own day: a charge is an `expense` linked by `charge_for_id` and undone with its parent; a count difference is a `count_adjustment` movement with a reason, made by the owner or a manager, once per count.
 - Every tool in ADR-020 and ADR-021 is free, including counting the money and writing down a difference (owner, 2026-12-24). The rest of "Your shop's day" stays Premium.
+
+## ADR-022 Customer and supplier attribution on entries
+
+- A sale may name a customer even when paid in full; an empty customer means **Walk-in customer**. Payments stay linked to the customer whose debt they pay. Sales start as walk-in and can be edited later to add or correct a known customer.
+- An expense or stock purchase may optionally name a supplier, whether paid now or bought on credit. The supplier is a shop contact (`supplier` / `both`) stored in `transactions.contact_id`. Credit purchases still create or use their supplier and payable in the same RPC.
+- Customer choices put the five most recently used customers first while leaving other active customers selectable. Spending shows the five latest distinct descriptions.
+- Supplier IDs are validated against active contacts in the shop. The paid-spending wrapper derives an internal operation ID and records the original answer, so retries cannot change supplier attribution.
+- Shops need to remember who bought or where an informal purchase came from, even when there is no receipt. Attribution is optional and does not change the money entry.

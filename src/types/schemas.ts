@@ -69,6 +69,8 @@ export const ExpenseInput = z
     amountMinor: positiveMinor,
     moneyAccountId: z.uuid(),
     categoryId: z.uuid(),
+    /** Optional supplier/payee connected to this spending entry. */
+    supplierId: z.uuid().nullable().optional(),
     description,
     note,
     /** What was bought, line by line (ADR-018). When present the lines add up to amountMinor. */

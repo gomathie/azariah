@@ -49,12 +49,14 @@ export async function issueDocument(
   businessId: string,
   transactionId: string,
   kind: 'invoice' | 'receipt',
+  contactId: string | null = null,
 ): Promise<ShopDocument> {
   return callRpc<ShopDocument>('rpc_issue_document', {
     p_client_operation_id: crypto.randomUUID(),
     p_business_id: businessId,
     p_transaction_id: transactionId,
     p_kind: kind,
+    p_contact_id: contactId,
   })
 }
 

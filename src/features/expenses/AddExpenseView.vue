@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AppAlert from '@/components/ui/AppAlert.vue'
 import EntryDate from '@/components/ui/EntryDate.vue'
-import { boughtOnCredit, listSuppliers, recordSpendOnCredit } from '@/features/suppliers/api'
+import { addSupplier, boughtOnCredit, getSupplier, listSuppliers, recordSpendOnCredit, type SupplierRow } from '@/features/suppliers/api'
 import ChargeField from '@/features/daybook/ChargeField.vue'
 import { getCharge, recordWithCharge } from '@/features/daybook/charges'
 import AppButton from '@/components/ui/AppButton.vue'
@@ -75,15 +75,18 @@ const payWhen = ref<'now' | 'later' | 'part'>('now')
 const paidPart = ref<bigint | null>(null)
 const supplierName = ref('')
 const supplierNames = ref<string[]>([])
-watch(payWhen, async (value) => {
-  const id = business.current?.id
-  if (value === 'now' || !id || supplierNames.value.length > 0) return
-  try {
-    supplierNames.value = (await listSuppliers(id)).suppliers.map((s) => s.name)
-  } catch {
-    // Offline: the name can still be typed.
-  }
-})
+const suppliers = ref<SupplierRow[]>([])
+let suppliersReady: Promise<void> = Promise.resolve()
+watch(() => business.current?.id, async (id) => {
+  if (!id) return
+  suppliersReady = listSuppliers(id).then((result) => {
+    if (business.current?.id !== id) return
+    suppliers.value = result.suppliers
+    supplierNames.value = suppliers.value.map((s) => s.name)
+  }).catch(() => {
+    // Offline: a payee can still be typed; saving needs a connection.
+  })
+}, { immediate: true })
 const error = ref<string | null>(null)
 const notice = ref<string | null>(null)
 const loading = ref(false)
@@ -186,6 +189,7 @@ watch(
 
 async function loadChange(businessId: string, transactionId: string) {
   try {
+    await suppliersReady
     const entry = await getEntryForChange(businessId, transactionId)
     if (entry.blocked || (entry.kind !== 'expense' && entry.kind !== 'stock_purchase')) {
       changeBlocked.value = t(entry.blocked ? blockedKey(entry.blocked) : 'errors.generic')
@@ -203,6 +207,17 @@ async function loadChange(businessId: string, transactionId: string) {
     await nextTick()
     amount.value = BigInt(entry.amount_minor)
     if (entry.money_account_id) accountId.value = entry.money_account_id
+    if (entry.contact_id) {
+      const known = suppliers.value.find((supplier) => supplier.id === entry.contact_id)
+      if (known) supplierName.value = known.name
+      else {
+        try {
+          supplierName.value = (await getSupplier(businessId, entry.contact_id)).name
+        } catch {
+          supplierName.value = ''
+        }
+      }
+    } else supplierName.value = ''
     if (entry.category_id) categoryId.value = entry.category_id
     description.value = entry.description ?? ''
     filledFromLines = description.value
@@ -287,6 +302,18 @@ async function submit(again = false) {
     return
   }
   try {
+    await suppliersReady
+    let supplierId = suppliers.value.find((supplier) => supplier.name.trim().toLocaleLowerCase() === supplierName.value.trim().toLocaleLowerCase())?.id ?? null
+    if (supplierName.value.trim() && !supplierId && (payWhen.value === 'now' || changeId)) {
+      if (browserIsOffline()) {
+        error.value = t('suppliers.needConnection')
+        return
+      }
+      const created = await addSupplier(current.id, supplierName.value)
+      suppliers.value = [...suppliers.value, created]
+      supplierNames.value = suppliers.value.map((supplier) => supplier.name)
+      supplierId = created.id
+    }
     if (changeId) {
       // Changing is never queued: it must see the entry as the database has it now.
       if (browserIsOffline()) {
@@ -305,6 +332,7 @@ async function submit(again = false) {
           category_id: categoryId.value,
           description: words || null,
           note: note.value.trim() || null,
+          supplier_id: supplierId,
           charge_minor: minorForRpc(charge.value ?? 0n),
           lines: buyLines.value.map((line) => ({
             name: line.name,
@@ -399,6 +427,7 @@ async function submit(again = false) {
             category_id: categoryId.value,
             description: words || null,
             note: note.value.trim() || null,
+            supplier_id: supplierId,
             lines: buyLines.value.map((line) => ({
               name: line.name,
               quantity: line.quantity,
@@ -419,6 +448,7 @@ async function submit(again = false) {
         description: words || null,
         note: note.value.trim() || null,
         lines: buyLines.value.length > 0 ? buyLines.value : undefined,
+        supplierId,
       },
       kind.value,
     )
@@ -496,6 +526,10 @@ function nowLocalInput(): string {
       :currency="currency"
       :minor-unit="minorUnit"
     />
+    <AppInput v-model="supplierName" :label="t('suppliers.name')" :hint="t('suppliers.optional')" :maxlength="120" list="supplier-names-easy" data-testid="supplier-name" />
+    <datalist id="supplier-names-easy">
+      <option v-for="supplier in supplierNames" :key="supplier" :value="supplier" />
+    </datalist>
     <div v-if="recent.length > 0" class="space-y-2">
       <p class="text-sm font-medium text-slate-700">{{ t('expense.recent') }}</p>
       <div class="flex flex-wrap gap-2">
@@ -589,6 +623,10 @@ function nowLocalInput(): string {
       :options="categoryOptions"
       data-testid="expense-category"
     />
+    <AppInput v-model="supplierName" :label="t('suppliers.name')" :hint="t('suppliers.optional')" :maxlength="120" list="supplier-names" data-testid="supplier-name" />
+    <datalist id="supplier-names">
+      <option v-for="supplier in supplierNames" :key="supplier" :value="supplier" />
+    </datalist>
     <template v-if="!changeId">
       <ChoiceButtons
         v-model="payWhen"
@@ -601,13 +639,9 @@ function nowLocalInput(): string {
         ]"
       />
       <template v-if="payWhen !== 'now'">
-        <AppInput v-model="supplierName" :label="t('suppliers.name')" :maxlength="120" list="supplier-names" data-testid="supplier-name" />
         <MoneyInput v-if="payWhen === 'part'" v-model="paidPart" :label="t('suppliers.paidNow')" :currency="currency" :minor-unit="minorUnit" />
       </template>
     </template>
-    <datalist id="supplier-names">
-      <option v-for="supplier in supplierNames" :key="supplier" :value="supplier" />
-    </datalist>
     <ChoiceButtons
       v-if="payWhen !== 'later'"
       v-model="accountId"

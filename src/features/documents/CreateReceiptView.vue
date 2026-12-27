@@ -182,7 +182,7 @@ async function submitNow() {
       await dropProvisionalReceipt(saleId)
       transactionId.value = result.transaction_id
     }
-    const paper = await issueDocument(current.id, transactionId.value, 'receipt')
+    const paper = await issueDocument(current.id, transactionId.value, 'receipt', contactId.value)
     await router.push({ name: 'document', params: { documentId: paper.document_id } })
   } catch (e) {
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')
@@ -197,7 +197,7 @@ async function fromEntry(row: DaybookRow) {
   error.value = null
   loading.value = true
   try {
-    const paper = await issueDocument(current.id, row.id, 'receipt')
+    const paper = await issueDocument(current.id, row.id, 'receipt', row.contact_id ?? null)
     await router.push({ name: 'document', params: { documentId: paper.document_id } })
   } catch (e) {
     error.value = e instanceof RpcError ? t(e.i18nKey) : t('errors.generic')

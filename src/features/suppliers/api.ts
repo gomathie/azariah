@@ -1,6 +1,7 @@
 import { callRpc } from '@/lib/supabase/rpc'
 import { getSupabase } from '@/lib/supabase/client'
 import { minorForRpc } from '@/utils/money'
+import { cleanLine } from '@/utils/safe'
 
 /** Supplier debts. Owed amounts and balances are worked out by the database (ADR-003). Needs a connection. */
 export interface SupplierRow {
@@ -23,6 +24,21 @@ export interface SupplierLine {
 
 export const listSuppliers = (businessId: string) =>
   callRpc<{ total_minor: number; ahead_minor?: number; suppliers: SupplierRow[] }>('rpc_list_suppliers', { p_business_id: businessId })
+
+/** Add a supplier name without recording a bill or a payment. */
+export async function addSupplier(businessId: string, name: string): Promise<SupplierRow> {
+  const cleaned = cleanLine(name, 120)
+  if (!cleaned) throw new Error('Supplier name is required')
+  const existing = (await listSuppliers(businessId)).suppliers.find((supplier) => supplier.name.toLocaleLowerCase() === cleaned.toLocaleLowerCase())
+  if (existing) return existing
+  const { data, error } = await getSupabase()
+    .from('contacts')
+    .insert({ business_id: businessId, name: cleaned, kind: 'supplier' })
+    .select('id, name')
+    .single()
+  if (error) throw error
+  return { id: data.id, name: data.name, owed_minor: 0, ahead_minor: 0 }
+}
 
 export const getSupplier = (businessId: string, supplierId: string) =>
   callRpc<{ name: string; owed_minor: number; ahead_minor?: number; lines: SupplierLine[] }>('rpc_get_supplier', {

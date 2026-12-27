@@ -426,7 +426,7 @@ function localInput(date: Date): string {
     <p v-if="credit !== null && credit > 0n" class="text-lg font-semibold text-slate-900">
       {{ t('sale.onCredit') }}: {{ formatMoney(credit, currency, locale) }}
     </p>
-    <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
+    <CustomerPicker v-model="contactId" />
     <EntryDate v-model="when" />
     <div
       class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 px-4 py-3 bg-slate-50/95 backdrop-blur border-t border-slate-200 space-y-2"
@@ -470,7 +470,7 @@ function localInput(date: Date): string {
     <p v-if="credit !== null && credit > 0n" class="text-sm text-slate-700">
       {{ t('sale.onCredit') }}: {{ formatMoney(credit, currency, locale) }}
     </p>
-    <CustomerPicker v-if="mode !== 'all'" v-model="contactId" />
+    <CustomerPicker v-model="contactId" />
     <AppInput
       v-if="features.has('pharmacy')"
       v-model="prescriptionRef"

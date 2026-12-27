@@ -33,6 +33,7 @@ export async function createExpense(input: ExpenseInput, kind: ExpenseKind): Pro
       p_amount_minor: minorForRpc(parsed.amountMinor),
       p_money_account_id: parsed.moneyAccountId,
       p_category_id: parsed.categoryId,
+      p_supplier_id: parsed.supplierId ?? null,
       p_description: parsed.description,
       p_note: parsed.note,
     }

@@ -15,7 +15,7 @@ Amounts are minor units (`bigint`). GHS uses 2, so 100.00 is stored as 10000. A 
 | `contacts` | A customer or, with `kind` = `supplier`, a supplier |
 | `payables` | The unpaid part of spending bought on credit: supplier, amount, the purchase entry. Members read; written only by `rpc_record_spend_on_credit` (ADR-021) |
 | `payable_allocations` | How a supplier payment was applied to a payable |
-| `transactions` | One business event |
+| `transactions` | One business event. `contact_id` can name the customer on a sale/payment or supplier on spending; empty on a walk-in sale or spending with no known supplier. |
 | `money_movements` | The signed change to one account |
 | `receivables` | What a credit sale added to a customer's debt |
 | `customer_deposits` | Money a customer paid ahead (ADR-014): `business_id`, `contact_id`, `amount_minor`, `currency_code`, `transaction_id` (the `deposit_received` entry, unique), `created_by`. Members read; only `rpc_record_deposit` writes. |
@@ -25,7 +25,7 @@ Amounts are minor units (`bigint`). GHS uses 2, so 100.00 is stored as 10000. A 
 | `audit_events` | Who did what, including reversals and exports |
 | `sync_operations` | The client operation id and the stored result, so a retry does not post twice |
 | `shop_people` | A person, the phone they use, and their role: `staff` or `manager` (shown as Admin). Staff is the default. Signing in still uses `business_memberships` |
-| `documents` | One invoice or receipt for a sale or a payment. Amounts are copied from that entry. Issuing a paper does not post money |
+| `documents` | One invoice or receipt for a sale or a payment. Amounts and the customer name are copied from that entry (or a validated customer selected when issuing the paper). Issuing a paper does not post money |
 | `document_counters` | The last invoice number and the last receipt number for a business. Not readable from the app |
 
 ### Support access tables (2026-11-22)
@@ -124,6 +124,8 @@ All three tables have RLS on and no grants to anon or authenticated; only SECURI
 | `username_sign_in_failures` | Tries at signing in with a username: `id` (identity), `scope` (`username`, `connection`, `global`), `key` (the name, a hashed connection key, or `all`), `failed_at`. A provisional `username` and `connection` row counts as a failure unless `username_sign_in_ok` removes it; the `global` row stays. |
 
 Functions: `rpc_set_username(p_username, p_client_operation_id)` and `rpc_my_username()` (signed-in people, ADR-019; replay recorded in `sync_operations` with `business_id` null); `username_find(p_username)`, `username_sign_in_gate(p_username, p_connection_key)` and `username_sign_in_ok(p_attempt, p_connection)` (service role only). Error codes: `AZ_USERNAME_INVALID`, `AZ_USERNAME_RESERVED`, `AZ_USERNAME_TAKEN`, `AZ_USERNAME_FIXED`.
+
+`rpc_recent_customers(p_business_id)` returns up to five recently used active customer IDs for that shop; it does not expose a cross-shop list.
 
 ## Status
 

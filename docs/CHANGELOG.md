@@ -8,6 +8,7 @@
 
 ### Added
 
+- **Who bought and where you bought.** Sales can name a customer even when paid in full, with Walk-in customer as the default. Expenses can name an optional supplier, and recent customers and the five latest expense descriptions are suggested.
 - **Suppliers you owe.** When you record spending, choose **Pay later** or **Paid part** and type the supplier's name. **Suppliers** shows what you owe each one and its history, and **Pay supplier** records a payment. Home shows **You owe suppliers** while you owe something. Needs a connection. You can also pay a supplier ahead; the extra pays your next purchase on credit.
 - **Count the money** is free for every shop, under Menu.
 - **Close the books.** The owner can close every day up to a chosen date in **Settings**. Nothing new can be added there. Only the owner, and people the owner allows, can edit or undo what is there.

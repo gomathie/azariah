@@ -35,7 +35,7 @@ Sales minus spending is not your profit. Stock you still hold, credit sales and 
 2. Enter the sale amount. Under it, say **What did you sell?** if you want to. Azaria shows words you used lately and items from your stock: tap one to fill it in.
 3. Under **How did they pay?**, tap where the money went: **Cash**, **Mobile Money**, or Bank or Cheque if you turned them on. Tap **Not paid yet** if the customer will pay later.
 4. If only part was paid, tick **Only part was paid now** and enter what came in.
-5. If the customer still owes you, choose their name, or add them on the spot.
+5. **Customer** starts as **Walk-in customer**. Choose or add a name whenever you know who bought, even when they paid in full. You can edit the sale later to add or correct the name.
 6. Tap **Save**. To change the date or add a note, tap **More options** first.
 
 To list what you sold, tap **Add items (optional)** under the amount. For each item, type its name, how many and the price of one; Azaria works out each line and the amount. Tap **Add another item** for the next one, or **Remove** to take one out. Invoices and receipts for that sale show the items.
@@ -50,7 +50,8 @@ The part not paid is added to what that customer owes.
 2. Enter the amount.
 3. Write **What was it for?** in a few words, such as "Transport to market". Words you used before are shown under the box: tap one to use it again, with the category and account you chose last time. In easy mode this is not needed.
 4. Everyday costs such as rent, transport and airtime are chosen already. If you bought goods to sell, tick **I bought stock to sell**. Then check the **Category** (it is **Other expense** until you choose one) and the account you paid from.
-5. Tap **Save**. **More options** lets you change the date or add a note. If you saved the same amount for the same thing in the last hour, Azaria asks before saving it again.
+5. **Supplier name** is optional. Choose a supplier you used before or type a shop or seller's name. No receipt is needed. The five latest expense descriptions are offered under **What was it for?**
+6. Tap **Save**. **More options** lets you change the date or add a note. If you saved the same amount for the same thing in the last hour, Azaria asks before saving it again.
 
 **List what you bought.** Tap **List what you bought** to write each thing, how many and the price of one; the amount becomes their total. If your shop has the Stock tool and you ticked **I bought stock to sell**, tap **Pick from stock**: the items go onto your shelf when you save, and the price of one is kept as what the item cost, ready for next time. Undoing that spending takes them back off. A pharmacy still adds medicines through **Receive**, because they need a batch and an expiry date.
 
@@ -107,7 +108,7 @@ Under each day you see money in, money out and the money at close. Entry forms a
 ## Invoices and receipts
 
 - **Invoice**: tap **Add**, then **Invoice**. It records the sale and makes a bill with the customer's name that you can download as a PDF. It is not a second sale. Tap **Add items (optional)** to list each item with its price; the invoice shows them line by line.
-- **Receipt**: tap **Add**, then **Receipt**. Use it for a sale paid now, or pick a sale or payment already in the daybook. Download it as a PDF.
+- **Receipt**: tap **Add**, then **Receipt**. Use it for a sale paid now, or pick a sale or payment already in the daybook. The receipt shows the customer's name when the entry has one. Download it as a PDF.
 - **How customers pay you**: in Shop details, fill in your bank (bank name, account name, account number, branch if you like) and your Mobile Money number, then tap **Save how customers pay you**. Every invoice with money still owed shows them under **Pay to**, on the screen, in the PDF and in WhatsApp. Receipts do not, because they are paid. Free for every shop; only the owner and manager can change it.
 - **Send it**: on any invoice or receipt, **Download PDF** saves it and **WhatsApp** sends it. On a phone, WhatsApp sends the PDF itself: your phone shows its list of apps, you choose WhatsApp, then the customer. On a computer, which cannot hand a file to WhatsApp, it sends the customer link or the document written out as a message.
 - **Customer link** (Azaria Premium): makes a private link your customer can open on any phone to see the document and download it, with no account. With Premium, on a computer, **WhatsApp** sends this link; on a phone it sends the PDF, and you can still copy the link. Tap **Stop sharing** to turn a link off for good; sharing again makes a new link. Only people with the link can see the document, and only that one document.

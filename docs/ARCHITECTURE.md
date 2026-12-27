@@ -18,12 +18,13 @@ The browser does not insert into `transactions`, `money_movements`, `receivables
 |---|---|
 | `rpc_create_business_and_owner` | Business, owner membership, Cash, Mobile Money, starter categories |
 | `rpc_create_sale` | Sale, money received, and the amount still owed |
-| `rpc_record_expense` | Everyday spending, cash down |
-| `rpc_record_stock_purchase` | Goods bought to resell, cash down, not an everyday expense |
+| `rpc_record_expense` | Everyday spending, cash down, optional supplier contact |
+| `rpc_record_stock_purchase` | Goods bought to resell, cash down, not an everyday expense; optional supplier contact |
 | `rpc_record_owner_movement` | Owner putting money in or taking money out |
 | `rpc_record_opening_balance` | Starting cash, not a sale |
 | `rpc_record_collection` | A later customer payment. Oldest debt is settled first. Not a sale |
 | `rpc_get_customer_statement` | What the customer was charged, what they paid, and what they still owe |
+| `rpc_recent_customers` | The five most recently used active customers in this shop |
 | `rpc_transfer_between_accounts` | Money moved between two accounts. The two movements sum to zero |
 | `rpc_reverse_transaction` | Owner or manager undoes a posted entry. The original stays, marked reversed |
 | `rpc_get_dashboard_summary` | Sales, money received, spending, stock purchases, net cash, debts, and current account balances |

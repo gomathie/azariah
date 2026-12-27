@@ -63,6 +63,8 @@ Azaria Plus is never granted by the shop's own browser (ADR-010): only `billing_
 
 ## Status checkpoint
 
+- 2026-12-27: Entry attribution code is in progress on `feat/edit-deposits`: customer selection for paid sales with Walk-in default, recent customer ordering, optional supplier attribution on expenses, and five recent expense descriptions. Migration `20270102001200_entry_attribution.sql` is local code only. Checks have not been run yet; run them after the implementation review. No cloud change.
+
 - 2026-11-22: Tasks 1–18 keep their passing checks. SQL suite: 17 files, 236 tests, PASS. Unit: 15 files, 67 tests, PASS. Lint and type-check PASS. `npm run build` PASS.
 - Done on 2026-11-22, checked in a browser but with no spec file yet: Home redesign (money available, quick actions, recent entries), daybook with direction and day groups, Add menu with payment, transfer and owner money, customer add and edit, account menu, reports with breakdowns and PDF or Excel downloads, consent-based support access (ADR-009) with a console at `/support`.
 - Cloud: Supabase project `azaria` (ref `zqxmlgeqvrmbczjsurtj`, London) has migrations up to `20261116001500`. Migrations `20261122000100` (report breakdowns) and `20261122000200` (support access) are local only. The app tolerates their absence: reports show totals without lines and nobody is a platform admin. Push them only with a dry run and the owner's go-ahead.

@@ -1989,7 +1989,7 @@ isOneToOne: true
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_email": string,"p_role": string }; Returns: Json
                            },
 "rpc_issue_document":
-{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_kind": string,"p_transaction_id": string }; Returns: Json
+{ Args: { "p_business_id": string,"p_client_operation_id": string,"p_contact_id"?: string | null,"p_kind": string,"p_transaction_id": string }; Returns: Json
                            },
 "rpc_link_attachment":
 { Args: { "p_attachment_id": string,"p_business_id": string,"p_client_operation_id": string,"p_transaction_id": string }; Returns: Json
@@ -2045,6 +2045,9 @@ isOneToOne: true
 "rpc_receive_pharmacy_batch":
 { Args: { "p_batch_no": string,"p_business_id": string,"p_client_operation_id": string,"p_expiry_date": string,"p_extra_units"?: number,"p_item_id": string,"p_packs": number }; Returns: Json
                            },
+"rpc_recent_customers":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
 "rpc_recent_expense_descriptions":
 { Args: { "p_business_id": string }; Returns: Json
                            },
@@ -2055,7 +2058,7 @@ isOneToOne: true
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_contact_id": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
                            },
 "rpc_record_expense":
-{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_lines"?: Json,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_lines"?: Json,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string,"p_supplier_id"?: string | null }; Returns: Json
                            },
 "rpc_record_loan":
 { Args: { "p_amount_minor": number,"p_business_id": string,"p_client_operation_id": string,"p_lender_name": string,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
@@ -2073,7 +2076,7 @@ isOneToOne: true
 { Args: { "p_business_id": string,"p_client_operation_id": string,"p_entry": Json,"p_kind": string }; Returns: Json
                            },
 "rpc_record_stock_purchase":
-{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_lines"?: Json,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string }; Returns: Json
+{ Args: { "p_amount_minor": number,"p_business_id": string,"p_category_id": string,"p_client_operation_id": string,"p_description"?: string,"p_lines"?: Json,"p_money_account_id": string,"p_note"?: string,"p_occurred_at": string,"p_supplier_id"?: string | null }; Returns: Json
                            },
 "rpc_record_with_charge":
 { Args: { "p_business_id": string,"p_charge_minor": number,"p_client_operation_id": string,"p_entry": Json,"p_kind": string }; Returns: Json

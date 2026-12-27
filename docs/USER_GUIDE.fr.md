@@ -35,7 +35,7 @@ Ventes moins dépenses n'est pas votre bénéfice. Le stock qui vous reste, les 
 2. Saisissez le montant de la vente. Juste en dessous, répondez à **Qu'avez-vous vendu ?** si vous le souhaitez. Azaria propose les mots utilisés récemment et les articles de votre stock : touchez-en un pour le reprendre.
 3. Sous **Comment le client a-t-il payé ?**, touchez où l’argent est allé : **Cash**, **Mobile Money**, ou Banque ou Chèque si vous les avez activés. Touchez **Pas encore payé** si le client paiera plus tard.
 4. Si seule une partie a été payée, cochez **Seule une partie a été payée** et saisissez ce qui est entré.
-5. Si le client vous doit encore, choisissez son nom, ou ajoutez-le sur place.
+5. Le **Client** est d'abord **Client de passage**. Choisissez ou ajoutez un nom si vous savez qui a acheté, même si la vente est payée. Vous pouvez modifier la vente plus tard pour ajouter ou corriger le nom.
 6. Touchez **Enregistrer**. Pour changer la date ou ajouter une note, touchez d’abord **Plus d’options**.
 
 Pour détailler ce que vous avez vendu, touchez **Ajouter des articles (facultatif)** sous le montant. Pour chaque article, saisissez son nom, combien et le prix unitaire ; Azaria calcule chaque ligne et le montant. Touchez **Ajouter un autre article** pour le suivant, ou **Retirer** pour en enlever un. Les factures et reçus de cette vente montrent les articles.
@@ -50,7 +50,8 @@ La partie non payée s’ajoute à ce que ce client vous doit.
 2. Saisissez le montant.
 3. Écrivez **À quoi a-t-elle servi ?** en quelques mots, par exemple « Transport au marché ». Les mots déjà utilisés s’affichent sous la case : touchez-en un pour le reprendre, avec la catégorie et le compte choisis la dernière fois. En mode simple, ce n’est pas obligatoire.
 4. Les frais courants (loyer, transport, crédit) sont choisis d’avance. Si vous avez acheté des marchandises à revendre, cochez **J'ai acheté du stock à revendre**. Vérifiez ensuite la **Catégorie** (c’est **Other expense**, autre dépense, tant que vous n’en choisissez pas) et le compte d’où l’argent est sorti.
-5. Touchez **Enregistrer**. **Plus d’options** permet de changer la date ou d’ajouter une note. Si vous avez enregistré le même montant pour la même chose dans l’heure, Azaria demande avant de l’enregistrer encore.
+5. Le **Nom du fournisseur** est facultatif. Choisissez un fournisseur déjà utilisé ou saisissez le nom d’un magasin ou vendeur. Aucun reçu n’est nécessaire. Les cinq descriptions de dépenses les plus récentes sont proposées sous **À quoi a-t-elle servi ?**
+6. Touchez **Enregistrer**. **Plus d’options** permet de changer la date ou d’ajouter une note. Si vous avez enregistré le même montant pour la même chose dans l’heure, Azaria demande avant de l’enregistrer encore.
 
 **Lister ce que vous avez acheté.** Touchez **Lister ce que vous avez acheté** pour écrire chaque chose, combien et le prix d’une ; le montant devient leur total. Si votre boutique a l’outil Stock et que vous avez coché l’achat de stock, touchez **Choisir dans le stock** : les articles vont sur votre étagère à l’enregistrement, et le prix d’un article est gardé comme son coût, prêt pour la prochaine fois. Annuler cette dépense les retire. Une pharmacie ajoute toujours ses médicaments par **Recevoir**, car il faut un lot et une date de péremption.
 
@@ -107,7 +108,7 @@ Sous chaque jour figurent les entrées, les sorties et l'argent à la clôture. 
 ## Factures et reçus
 
 - **Facture** : touchez **Ajouter**, puis **Facture**. Elle enregistre la vente et crée une facture au nom du client, à télécharger en PDF. Ce n'est pas une deuxième vente.
-- **Reçu** : touchez **Ajouter**, puis **Reçu**. Utilisez-le pour une vente payée maintenant, ou choisissez une vente ou un paiement déjà dans le journal. Téléchargez-le en PDF.
+- **Reçu** : touchez **Ajouter**, puis **Reçu**. Utilisez-le pour une vente payée maintenant, ou choisissez une vente ou un paiement déjà dans le journal. Le reçu affiche le nom du client si l’écriture en comporte un. Téléchargez-le en PDF.
 - **Comment vos clients vous paient** : dans Détails de la boutique, indiquez votre banque (nom de la banque, titulaire, numéro de compte, agence si vous voulez) et votre numéro Mobile Money, puis touchez **Enregistrer comment vos clients vous paient**. Chaque facture où il reste de l’argent dû les montre sous **Payer à**, à l’écran, dans le PDF et sur WhatsApp. Les reçus non, car ils sont payés. Gratuit pour toutes les boutiques ; seuls le propriétaire et le gérant peuvent le changer.
 - **L’envoyer** : sur une facture ou un reçu, **Télécharger le PDF** l’enregistre et **WhatsApp** l’envoie. Sur un téléphone, WhatsApp envoie le PDF lui-même : votre téléphone affiche sa liste d’applications, vous choisissez WhatsApp, puis le client. Sur un ordinateur, qui ne peut pas donner un fichier à WhatsApp, il envoie le lien client ou le document écrit en message.
 - **Lien client** (Azaria Premium) : crée un lien privé que votre client ouvre sur n’importe quel téléphone pour voir le document et le télécharger, sans compte. Avec Premium, sur un ordinateur, **WhatsApp** envoie ce lien ; sur un téléphone il envoie le PDF, et vous pouvez toujours copier le lien. Touchez **Arrêter le partage** pour le désactiver définitivement ; partager à nouveau crée un nouveau lien. Seules les personnes ayant le lien voient le document, et seulement celui-là.
