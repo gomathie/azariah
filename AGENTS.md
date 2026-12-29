@@ -67,8 +67,9 @@ Azaria Plus is never granted by the shop's own browser (ADR-010): only `billing_
 
 ## Status checkpoint
 
+- 2026-12-29: Removed the board game from the Games menu, route, translations, analytics allow-list, and local migration before it was applied. Tic-Tac-Toe and Block Drop remain. No database change.
 - 2026-12-29: Added Block Drop to the Games page: offline falling blocks with touch and keyboard controls, score, next-piece preview, line clearing, and new-game control. English, French and Twi copy added. Type check, production build, oxlint, and changed-file ESLint pass; full ESLint has 0 errors and 11 warnings in existing E2E specs. Unit tests were not run. No database or cloud changes.
-- 2026-12-28: Added Games under Menu with offline Tic-Tac-Toe and Ludo against computer players, translated in English, French and Twi. Premium shops see their available tools directly in Menu, and non-Premium shops see none. Type check, production build and oxlint pass; ESLint has 0 errors and 11 existing test-file warnings. Unit tests were not run. No database or cloud changes.
+- 2026-12-28: Added Games under Menu with offline Tic-Tac-Toe and another board game, translated in English, French and Twi. Premium shops see their available tools directly in Menu, and non-Premium shops see none. Type check, production build and oxlint pass; ESLint has 0 errors and 11 existing test-file warnings. Unit tests were not run. No database or cloud changes.
 - 2026-12-27: Entry attribution code is in progress on `feat/edit-deposits`: customer selection for paid sales with Walk-in default, recent customer ordering, optional supplier attribution on expenses, and five recent expense descriptions. Migration `20270102001200_entry_attribution.sql` is local code only. Checks have not been run yet; run them after the implementation review. No cloud change.
 
 - 2026-11-22: Tasks 1–18 keep their passing checks. SQL suite: 17 files, 236 tests, PASS. Unit: 15 files, 67 tests, PASS. Lint and type-check PASS. `npm run build` PASS.

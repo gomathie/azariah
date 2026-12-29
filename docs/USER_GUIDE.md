@@ -107,7 +107,7 @@ Under each day you see money in, money out and the money at close. Entry forms a
 
 ## Games
 
-Open **Menu**, then tap **Games**. Play Tic-Tac-Toe, Ludo against three computer players, or Block Drop. All three games work offline and do not affect your shop's records. In Block Drop, use the on-screen buttons or arrow keys to move and turn blocks; **Drop** sends the current block down.
+Open **Menu**, then tap **Games**. Play Tic-Tac-Toe or Block Drop. Both games work offline and do not affect your shop's records. In Block Drop, use the on-screen buttons or arrow keys to move and turn blocks; **Drop** sends the current block down.
 
 If your shop has **Azaria Premium**, its available tools appear directly in **Menu**. If the shop does not have Premium, these options are hidden.
 

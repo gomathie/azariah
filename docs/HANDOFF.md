@@ -1,5 +1,11 @@
 # Handoff log
 
+## 2026-12-29 — Board game removed completely
+
+- Removed the board game from the Games menu and route and deleted its game view. Tic-Tac-Toe and Block Drop stay available.
+- Removed its copy from English, French and Twi and updated both user guides.
+- Removed its key from the product usage client and migration allow-list. The metrics migration had not been applied, so it has no historical counts to preserve. No database change.
+
 ## 2026-12-29 — Admin product usage metrics
 
 - **Built locally:** allow-listed feature visit and game-start counters, stored as daily per-shop aggregates, and a global Admin Overview summary with the top feature, top game, active shops, and ranked totals for the last 30 days.

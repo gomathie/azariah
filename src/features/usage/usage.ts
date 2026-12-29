@@ -6,7 +6,7 @@ export type FeatureUsageKey =
   | 'home' | 'daybook' | 'sale' | 'expense' | 'invoice' | 'receipt' | 'customers' | 'reports'
   | 'accounts' | 'suppliers' | 'loans' | 'settings' | 'games' | 'collect' | 'oversight'
   | 'weekly_summary' | 'stock' | 'loan_record' | 'branches' | 'tax' | 'paper' | 'pharmacy'
-export type GameUsageKey = 'ludo' | 'block_drop' | 'tic_tac_toe'
+export type GameUsageKey = 'block_drop' | 'tic_tac_toe'
 
 /** Best effort only: product metrics must never block a screen or a game. */
 export async function trackUsage(kind: 'feature' | 'game', key: FeatureUsageKey | GameUsageKey, businessId: string) {

@@ -12,7 +12,7 @@ create table public.product_usage_daily (
       'suppliers', 'loans', 'settings', 'games', 'collect', 'oversight', 'weekly_summary', 'stock',
       'loan_record', 'branches', 'tax', 'paper', 'pharmacy'
     )) or
-    (usage_kind = 'game' and usage_key in ('ludo', 'block_drop', 'tic_tac_toe'))
+    (usage_kind = 'game' and usage_key in ('block_drop', 'tic_tac_toe'))
   )
 );
 
@@ -46,7 +46,7 @@ begin
       ('feature', 'games'), ('feature', 'collect'), ('feature', 'oversight'),
       ('feature', 'weekly_summary'), ('feature', 'stock'), ('feature', 'loan_record'),
       ('feature', 'branches'), ('feature', 'tax'), ('feature', 'paper'), ('feature', 'pharmacy'),
-      ('game', 'ludo'), ('game', 'block_drop'), ('game', 'tic_tac_toe')
+      ('game', 'block_drop'), ('game', 'tic_tac_toe')
     )) then
     raise exception 'AZ_INVALID_INPUT' using errcode = '22023';
   end if;

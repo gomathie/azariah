@@ -7,7 +7,6 @@ import PageHeader from '@/components/ui/PageHeader.vue'
 
 const { t } = useI18n()
 const games = [
-  { id: 'ludo', route: 'game-ludo', icon: 'dice', title: 'games.ludo.title', hint: 'games.ludo.hint' },
   { id: 'blockDrop', route: 'game-block-drop', icon: 'blocks', title: 'games.blockDrop.title', hint: 'games.blockDrop.hint' },
   { id: 'ticTacToe', route: 'game-tic-tac-toe', icon: 'games', title: 'games.gameTitle', hint: 'games.gameHint' },
 ] as const

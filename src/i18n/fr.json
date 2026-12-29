@@ -64,21 +64,6 @@
     "empty": "vide",
     "youMark": "votre X",
     "deviceMark": "O de l'appareil",
-    "ludo": {
-      "title": "Ludo",
-      "hint": "Lancez le dé et faites rentrer vos pions.",
-      "board": "Plateau de Ludo avec quatre équipes colorées",
-      "yourTurn": "À vous. Lancez le dé.",
-      "choosePiece": "Vous avez obtenu {roll}. Choisissez un pion.",
-      "noMove": "Aucun pion ne peut avancer. Au tour suivant.",
-      "computerTurn": "C'est au tour de {player}.",
-      "winner": "{player} a gagné !",
-      "diceValue": "Dé : {value}",
-      "movePiece": "Déplacer le pion {piece}",
-      "roll": "Lancer le dé",
-      "playAgain": "Nouvelle partie",
-      "players": { "red": "Rouge", "green": "Vert", "yellow": "Jaune", "blue": "Bleu" }
-    },
     "blockDrop": {
       "title": "Blocs en chute",
       "hint": "Placez les blocs qui tombent et complétez une ligne.",
