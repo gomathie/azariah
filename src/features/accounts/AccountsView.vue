@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -29,6 +30,7 @@ watch(
   },
   { immediate: true },
 )
+useFeatureUsage('accounts')
 </script>
 
 <template>

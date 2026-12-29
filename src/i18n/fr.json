@@ -78,6 +78,23 @@
       "roll": "Lancer le dé",
       "playAgain": "Nouvelle partie",
       "players": { "red": "Rouge", "green": "Vert", "yellow": "Jaune", "blue": "Bleu" }
+    },
+    "blockDrop": {
+      "title": "Blocs en chute",
+      "hint": "Placez les blocs qui tombent et complétez une ligne.",
+      "board": "Plateau de blocs. Score : {score}. Lignes complétées : {lines}.",
+      "next": "Pièce suivante",
+      "nextPiece": "Forme suivante",
+      "score": "Score",
+      "lines": "Lignes : {count}",
+      "rotate": "Tourner",
+      "left": "Gauche",
+      "right": "Droite",
+      "drop": "Descendre",
+      "playing": "Les blocs tombent. Utilisez les boutons ou les flèches du clavier.",
+      "gameOver": "Partie terminée. Recommencer ?",
+      "newGame": "Nouvelle partie",
+      "controlsHint": "Clavier : gauche et droite déplacent, haut tourne, bas descend, Espace fait tomber."
     }
   },
   "auth": {
@@ -1012,6 +1029,20 @@
       "newShops30": "Nouvelles boutiques, 30 derniers jours",
       "newest": "Boutiques les plus récentes",
       "small": "{suspended} suspendues · {quiet} calmes · {never} pas commencé · {team} dans l’équipe"
+    },
+    "usage": {
+      "title": "Utilisation du produit",
+      "period": "{days} derniers jours",
+      "topFeature": "Fonction la plus utilisée",
+      "topGame": "Jeu le plus joué",
+      "featureUses": "ouvertures",
+      "gamePlays": "parties commencées",
+      "activeShops": "Boutiques qui utilisent Azaria",
+      "activeShopsHint": "Au moins une visite d’une fonction ou d’un jeu",
+      "features": "Fonctions les plus utilisées",
+      "games": "Parties commencées",
+      "shops": "boutiques",
+      "noData": "Aucune utilisation enregistrée pour le moment."
     },
     "managers": "Chargés de comptes",
     "am": {

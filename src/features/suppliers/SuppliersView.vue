@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 /** Who the shop owes. A debt is made by choosing "Pay later" when recording spending. */
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
@@ -90,6 +91,7 @@ watch(
   },
   { immediate: true },
 )
+useFeatureUsage('suppliers')
 </script>
 
 <template>

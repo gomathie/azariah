@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useGameUsage } from '@/features/usage/usage'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -176,6 +177,7 @@ watch(turn, () => {
 })
 
 function restart() {
+  recordGameStart()
   clearTimeout(computerTimer)
   pieces.value = newGame()
   turn.value = 0
@@ -185,6 +187,7 @@ function restart() {
 }
 
 onBeforeUnmount(() => clearTimeout(computerTimer))
+const recordGameStart = useGameUsage('ludo')
 </script>
 
 <template>

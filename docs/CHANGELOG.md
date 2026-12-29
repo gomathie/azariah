@@ -8,7 +8,7 @@
 
 ### Added
 
-- **Games.** Open Games from Menu to play Tic-Tac-Toe or Ludo against the device. Both work offline and do not change shop records.
+- **Games.** Open Games from Menu to play Tic-Tac-Toe, Ludo against three computer players, or Block Drop. They work offline and do not change shop records.
 - **Premium tools in Menu.** Shops with Premium see their available tools as direct Menu options; shops without Premium see none of them.
 - **Who bought and where you bought.** Sales can name a customer even when paid in full, with Walk-in customer as the default. Expenses can name an optional supplier, and recent customers and the five latest expense descriptions are suggested.
 - **Suppliers you owe.** When you record spending, choose **Pay later** or **Paid part** and type the supplier's name. **Suppliers** shows what you owe each one and its history, and **Pay supplier** records a payment. Home shows **You owe suppliers** while you owe something. Needs a connection. You can also pay a supplier ahead; the extra pays your next purchase on credit.
@@ -37,6 +37,8 @@
 - **Home looks tidier.** The money you have sits on one card with each account beside it. Today, This week and This month are one control. Each figure has a small picture: green for money coming in, amber for money going out. The + button is larger, the open tab is marked, and the account menu has pictures beside each line. Nothing moved to a different screen and no figure changed.
 
 ### Added
+
+- **Admin product usage metrics.** The Overview now shows the most used feature, most played game, and aggregate ranked counts. It records allow-listed daily totals only, not user or shop names; offline visits are not included.
 
 - **Sign in with a username or an email.** At sign-up, or later in Profile, you can choose a username of 3 to 20 letters, numbers, dots or underscores, starting with a letter. Once saved it cannot be changed. Sign in on any phone with that username or with your email. Forgot password still works by email only.
 - **Plus tools are ready when you have Plus.** Stock, Get your money back, Your shop's day, Your week in words, Record for a lender, All your shops, Tax helper and Scan a paper now sit in one row on Home as soon as your shop has Azaria Plus. Nothing to switch on, no trip to the Plus screen. A pharmacy also gets Pharmacy & expiry. Read aloud is on with Plus; switch it off in Settings if you prefer.

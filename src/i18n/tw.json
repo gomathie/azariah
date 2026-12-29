@@ -78,6 +78,23 @@
       "roll": "To dice",
       "playAgain": "Fi ase bio",
       "players": { "red": "Kɔkɔɔ", "green": "Ahahanmono", "yellow": "Akokɔsradeɛ", "blue": "Brɛuu" }
+    },
+    "blockDrop": {
+      "title": "Blok a ɛhwe fam",
+      "hint": "Fa blok a ɛhwe fam no to hɔ na hyɛ line ma.",
+      "board": "Blok agodie. Wo score yɛ {score}. Lines a ahyɛ ma: {lines}.",
+      "next": "Blok a ɛdi hɔ",
+      "nextPiece": "Blok nsɛso a ɛdi hɔ",
+      "score": "Score",
+      "lines": "Lines: {count}",
+      "rotate": "Dannan",
+      "left": "Benkum",
+      "right": "Nifa",
+      "drop": "Ma ɛnhwe",
+      "playing": "Blok no rehwe. Fa buttons anaa keyboard arrows no yɛ adwuma.",
+      "gameOver": "Agodie no aba awiei. Fi ase bio?",
+      "newGame": "Agodie foforo",
+      "controlsHint": "Keyboard: ← → kɔ nkyɛn, ↑ dannan, ↓ kɔ fam, Space ma ɛnhwe ntɛm."
     }
   },
   "auth": {
@@ -1012,6 +1029,20 @@
       "newShops30": "Sotɔɔ foforo, nnafua 30 a atwam",
       "newest": "Sotɔɔ a ɛyɛ foforo koraa",
       "small": "{suspended} wɔagyina so · {quiet} ayɛ dinn · {never} nhyɛɛ aseɛ · {team} wɔ kuo no mu"
+    },
+    "usage": {
+      "title": "Azaria dwumadie",
+      "period": "Nna {days} a atwam",
+      "topFeature": "Adeɛ a wɔde di dwuma paa",
+      "topGame": "Agodie a wɔdii paa",
+      "featureUses": "mprenpren a wɔbuee",
+      "gamePlays": "agodie a wɔhyɛɛ aseɛ",
+      "activeShops": "Sotɔɔ a wɔde Azaria di dwuma",
+      "activeShopsHint": "Wɔbuee adeɛ anaa agodie baako",
+      "features": "Adeɛ a wɔde di dwuma paa",
+      "games": "Agodie a wɔhyɛɛ aseɛ",
+      "shops": "sotɔɔ",
+      "noData": "Wɔnnya nkyerɛɛ dwumadie biara."
     },
     "managers": "Akawnt sohwɛfoɔ",
     "am": {

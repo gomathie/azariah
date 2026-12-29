@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -162,6 +163,7 @@ function nowLocalInput(): string {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
 }
+useFeatureUsage('invoice')
 </script>
 
 <template>

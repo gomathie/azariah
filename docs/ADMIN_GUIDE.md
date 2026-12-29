@@ -76,6 +76,7 @@ This part is for platform support staff.
 
 - Open the round button at the top right and choose **Admin console**.
 - **Overview** opens first. **Needs attention** lists what a person should follow up: shops that signed up and have not started, accounts with no shop, and, if you may see payments, payments stuck for more than a day and shops whose Premium ends this week. Each line opens the list already filtered. Below are the headline figures against the week before, a 30-day line, and the newest shops.
+- The Overview also shows the most opened feature, most started game, and the top five features for the last 30 days. Counts are visits or game starts, not unique people. They begin after the feature is installed and do not include visits made offline. A support admin who is also an account manager cannot see this platform-wide summary.
 - One meaning of activity everywhere: **Active** is an entry in the last 7 days, **Quiet** has entries but none in the last 7 days, **Not started** has no entry at all.
 - **Shops**: search by shop name or owner email, and filter by activity, Premium and status. Tap a shop to open its panel; everything you can do to a shop is there, and nothing in the list changes a shop by a stray tap.
 - **Open to look** shows the shop as the owner sees it, with a banner. You cannot record or change anything.

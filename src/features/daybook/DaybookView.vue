@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -129,6 +130,7 @@ async function syncNow() {
 
 const dayLabel = (iso: string) =>
   friendlyDate(iso, locale.value, { today: t('app.today'), yesterday: t('app.yesterday') }, business.current?.timezone)
+useFeatureUsage('daybook')
 </script>
 
 <template>

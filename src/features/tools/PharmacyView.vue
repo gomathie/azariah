@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -160,6 +161,7 @@ const badgeClass = (state: ExpiryState) => {
   if (state === 'soon_90') return 'bg-yellow-50 text-yellow-900 border-yellow-200'
   return 'bg-emerald-50 text-emerald-800 border-emerald-200'
 }
+useFeatureUsage('pharmacy')
 </script>
 
 <template>

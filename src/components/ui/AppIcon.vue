@@ -31,6 +31,7 @@ export type IconName =
   | 'menu'
   | 'games'
   | 'dice'
+  | 'blocks'
 
 defineProps<{ name: IconName }>()
 
@@ -64,6 +65,7 @@ const PATHS: Record<IconName, string[]> = {
   menu: ['M4 7h16', 'M4 12h16', 'M4 17h16'],
   games: ['M5 5h14v14H5z', 'M9.7 5v14', 'M14.3 5v14', 'M5 9.7h14', 'M5 14.3h14'],
   dice: ['M7 3.5h10a3.5 3.5 0 0 1 3.5 3.5v10a3.5 3.5 0 0 1-3.5 3.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5z', 'M8 8h.01', 'M16 8h.01', 'M12 12h.01', 'M8 16h.01', 'M16 16h.01'],
+  blocks: ['M4 5h7v6H4z', 'M13 5h7v6h-7z', 'M8.5 13h7v6h-7z'],
   backspace: ['M8.5 5H20v14H8.5L3 12z', 'M12 9.5l5 5', 'M17 9.5l-5 5'],
 }
 </script>

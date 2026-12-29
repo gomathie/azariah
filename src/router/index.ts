@@ -231,6 +231,12 @@ const router = createRouter({
           meta: { titleKey: 'games.ludo.title' },
         },
         {
+          path: 'games/block-drop',
+          name: 'game-block-drop',
+          component: () => import('@/features/games/BlockDropView.vue'),
+          meta: { titleKey: 'games.blockDrop.title' },
+        },
+        {
           path: 'games/tic-tac-toe',
           name: 'game-tic-tac-toe',
           component: () => import('@/features/games/TicTacToeView.vue'),

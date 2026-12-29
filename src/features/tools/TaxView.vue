@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppAlert from '@/components/ui/AppAlert.vue'
@@ -40,6 +41,7 @@ async function go(change: number) {
   await load()
 }
 const thisYear = new Date().getFullYear()
+useFeatureUsage('tax')
 </script>
 
 <template>

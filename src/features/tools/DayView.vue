@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppAlert from '@/components/ui/AppAlert.vue'
@@ -106,6 +107,7 @@ const shareText = computed(() => {
   ].join('\n')
 })
 const shareHref = computed(() => `https://wa.me/?text=${encodeURIComponent(shareText.value)}`)
+useFeatureUsage('oversight')
 </script>
 
 <template>

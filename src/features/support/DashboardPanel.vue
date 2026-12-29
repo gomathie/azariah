@@ -7,7 +7,7 @@ import { computed, onMounted, ref } from 'vue'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import AppAlert from '@/components/ui/AppAlert.vue'
-import { getDashboard, type AdminDashboard } from '@/features/support/api'
+import { getDashboard, getUsageSummary, type AdminDashboard, type UsageSummary } from '@/features/support/api'
 import Sparkline from '@/features/support/ui/SparkLine.vue'
 import StatTile from '@/features/support/ui/StatTile.vue'
 import StatusPill from '@/components/ui/StatusPill.vue'
@@ -18,6 +18,7 @@ import { formatMoney } from '@/utils/money'
 const { t, locale } = useI18n()
 const data = ref<AdminDashboard | null>(null)
 const error = ref<string | null>(null)
+const usage = ref<UsageSummary | null>(null)
 
 const number = (n: number) => new Intl.NumberFormat(locale.value).format(n)
 const day = (iso: string) => new Intl.DateTimeFormat(dateLocale(locale.value), { day: 'numeric', month: 'short' }).format(new Date(iso))
@@ -58,6 +59,7 @@ const collected = computed(() => {
 })
 
 onMounted(async () => {
+  void getUsageSummary(30).then((summary) => { usage.value = summary }).catch(() => {})
   try {
     data.value = await getDashboard()
   } catch (e) {
@@ -126,6 +128,50 @@ onMounted(async () => {
           :hint="data.payments_on ? t('support.dash.paymentsOnHint') : t('support.dash.paymentsOffHint')"
         />
       </div>
+
+      <section v-if="usage" class="rounded-2xl border border-slate-200 bg-white p-4 space-y-4" aria-labelledby="usage-title">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 id="usage-title" class="font-semibold text-slate-900">{{ t('support.usage.title') }}</h3>
+          <p class="text-sm text-slate-600">{{ t('support.usage.period', { days: usage.days }) }}</p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-sm text-slate-600">{{ t('support.usage.topFeature') }}</p>
+            <p class="mt-1 font-semibold text-slate-900">{{ usage.top_feature ? usage.top_feature.key.replaceAll('_', ' ') : t('support.usage.noData') }}</p>
+            <p class="text-sm text-slate-600">{{ number(usage.top_feature?.uses ?? 0) }} {{ t('support.usage.featureUses') }}</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-sm text-slate-600">{{ t('support.usage.topGame') }}</p>
+            <p class="mt-1 font-semibold text-slate-900">{{ usage.top_game ? usage.top_game.key.replaceAll('_', ' ') : t('support.usage.noData') }}</p>
+            <p class="text-sm text-slate-600">{{ number(usage.top_game?.plays ?? 0) }} {{ t('support.usage.gamePlays') }}</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-3">
+            <p class="text-sm text-slate-600">{{ t('support.usage.activeShops') }}</p>
+            <p class="mt-1 text-2xl font-semibold tabular-nums text-slate-900">{{ number(usage.active_shops) }}</p>
+            <p class="text-sm text-slate-600">{{ t('support.usage.activeShopsHint') }}</p>
+          </div>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div>
+            <h4 class="mb-2 text-sm font-semibold text-slate-900">{{ t('support.usage.features') }}</h4>
+            <p v-if="!usage.features.length" class="text-sm text-slate-600">{{ t('support.usage.noData') }}</p>
+            <ol v-else class="space-y-1 text-sm">
+              <li v-for="item in usage.features.slice(0, 5)" :key="item.key" class="flex justify-between gap-3">
+                <span class="capitalize">{{ item.key.replaceAll('_', ' ') }}</span><span class="tabular-nums">{{ number(item.uses ?? 0) }} · {{ number(item.shops) }} {{ t('support.usage.shops') }}</span>
+              </li>
+            </ol>
+          </div>
+          <div>
+            <h4 class="mb-2 text-sm font-semibold text-slate-900">{{ t('support.usage.games') }}</h4>
+            <p v-if="!usage.games.length" class="text-sm text-slate-600">{{ t('support.usage.noData') }}</p>
+            <ol v-else class="space-y-1 text-sm">
+              <li v-for="item in usage.games" :key="item.key" class="flex justify-between gap-3">
+                <span class="capitalize">{{ item.key.replaceAll('_', ' ') }}</span><span class="tabular-nums">{{ number(item.plays ?? 0) }} · {{ number(item.shops) }} {{ t('support.usage.shops') }}</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
 
       <div class="grid lg:grid-cols-2 gap-4">
         <section class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">

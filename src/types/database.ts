@@ -1788,6 +1788,9 @@ isOneToOne: true
 "rpc_admin_dashboard":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"rpc_admin_usage_summary":
+{ Args: { "p_days"?: number }; Returns: Json
+                           },
 "rpc_admin_delete_account":
 { Args: { "p_client_operation_id"?: string,"p_email": string,"p_reason": string,"p_user_id": string }; Returns: Json
                            },

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppAlert from '@/components/ui/AppAlert.vue'
@@ -55,6 +56,7 @@ async function copy() {
 }
 
 const whatsApp = computed(() => `https://wa.me/?text=${encodeURIComponent(t('tools.statement.shareText', { link: link.value }))}`)
+useFeatureUsage('loan_record')
 </script>
 
 <template>

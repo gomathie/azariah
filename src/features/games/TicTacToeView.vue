@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useGameUsage } from '@/features/usage/usage'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppIcon from '@/components/ui/AppIcon.vue'
@@ -78,8 +79,10 @@ function squareLabel(index: number): string {
 }
 
 function restart() {
+  recordGameStart()
   board.value = Array(9).fill(null)
 }
+const recordGameStart = useGameUsage('tic_tac_toe')
 </script>
 
 <template>

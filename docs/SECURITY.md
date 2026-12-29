@@ -2,6 +2,10 @@
 
 The browser uses the publishable Supabase key. It cannot bypass membership checks. Financial tables have no insert or update grant for the signed-in role. Writes go through `rpc_*` functions that call `assert_member` and record `p_client_operation_id`.
 
+## Product usage metrics
+
+The app records an allow-listed feature visit or game start as a daily count for the current shop. It does not store the person, shop name, customer, transaction, or a raw event. `product_usage_daily` has RLS enabled and no direct API grants; a signed-in shop member can increment an allowed key through the idempotent `rpc_track_product_usage` function. The Admin Overview summary is available only to a platform admin who can see the whole platform. An admin limited to assigned shops cannot read it. Metrics are best effort, require a connection, and are not unique-person counts; a shop member can influence the totals. Rows older than 180 days are pruned during subsequent tracking writes.
+
 ## Who can do what
 
 | Action | Owner | Manager | Staff | Viewer |

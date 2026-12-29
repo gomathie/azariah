@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 /**
  * Scan a paper (early feature `paper`): take or choose a photo, read it on this phone, and if no
  * amount is found ask the cloud reader (handwriting). Show a draft. Post only when the person
@@ -242,6 +243,7 @@ async function save() {
     loading.value = false
   }
 }
+useFeatureUsage('paper')
 </script>
 
 <template>

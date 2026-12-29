@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppAlert from '@/components/ui/AppAlert.vue'
@@ -46,6 +47,7 @@ function sentences(say: Say): string[] {
 
 const shown = computed(() => sentences((minor) => money(minor)))
 const spoken = computed(() => sentences((minor) => moneyForSpeech(minor, currency.value, minorUnit.value, locale.value)).join(' '))
+useFeatureUsage('weekly_summary')
 </script>
 
 <template>

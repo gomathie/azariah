@@ -241,3 +241,10 @@ Scaffolded with `create-vue` so the Vite/Vue/Vitest/Playwright versions are mutu
 - Customer choices put the five most recently used customers first while leaving other active customers selectable. Spending shows the five latest distinct descriptions.
 - Supplier IDs are validated against active contacts in the shop. The paid-spending wrapper derives an internal operation ID and records the original answer, so retries cannot change supplier attribution.
 - Shops need to remember who bought or where an informal purchase came from, even when there is no receipt. Attribution is optional and does not change the money entry.
+
+## ADR-023 Product usage metrics
+
+- The Admin Overview may show the most opened feature, most started game, and shops with a recorded product visit for the last 30 days. The query can cover 1–90 days.
+- Record only an allow-listed feature or game key, the shop, UTC date, and a daily count. Keep no user id, shop name, customer, entry, or raw event. The table has RLS enabled and no API grants; members can only increment via an idempotent RPC, and only an unrestricted platform admin can read aggregate summaries.
+- Tracking is best effort and online only. It begins when the migration and app are installed; it is not a measure of unique people, and a signed-in shop member can influence counts. Keep it for 180 days, pruning older rows during later writes.
+- Purpose: understand which parts of Azaria are being used and which games attract play, then decide what to improve. Do not use these counts for billing, staff decisions, or shop-level profiling.

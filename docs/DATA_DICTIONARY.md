@@ -88,6 +88,15 @@ All four are closed to the API. Audit actions added: `account_manager.saved`, `.
 - `rpc_admin_dashboard()`, `rpc_admin_search_businesses(...)`, `rpc_admin_search_accounts(...)`: reads for the Admin console. Index `transactions_day_business_idx (business_date, business_id)`. The older `rpc_admin_overview`, `rpc_admin_list_businesses` and `rpc_admin_list_accounts` are still there and can be dropped once the new console is live.
 - A shop's activity, everywhere: **active** = an entry in the last 7 days; **quiet** = has entries, none in the last 7 days; **never** = no entry.
 
+### Product usage metrics (2026-12-29)
+
+| Table | What it holds |
+|---|---|
+| `product_usage_daily` | One aggregate per shop, UTC day, and allow-listed feature or game key. Only `event_count` is retained; no person or raw event. RLS is enabled and API roles have no direct grants. Rows older than 180 days are pruned by later tracking writes. |
+
+- `rpc_track_product_usage(p_client_operation_id, p_business_id, p_usage_kind, p_usage_key)`: signed-in shop member only; increments one allow-listed feature visit or game start and records the operation for replay.
+- `rpc_admin_usage_summary(p_days)`: unrestricted platform admin only; returns global totals, top feature and game, and ranked counts for 1–90 days (30 by default). No shop identifiers or names are returned.
+
 ### Early features (2026-12-05, ADR-015)
 
 All ten tables have `business_id`, RLS on and no grants; only their functions read and write them.

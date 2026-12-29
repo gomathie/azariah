@@ -78,6 +78,23 @@
       "roll": "Roll dice",
       "playAgain": "Start a new game",
       "players": { "red": "Red", "green": "Green", "yellow": "Yellow", "blue": "Blue" }
+    },
+    "blockDrop": {
+      "title": "Block Drop",
+      "hint": "Fit the falling blocks and clear a line.",
+      "board": "Falling-block board. Score {score}. Lines cleared: {lines}.",
+      "next": "Next piece",
+      "nextPiece": "Next block shape",
+      "score": "Score",
+      "lines": "Lines: {count}",
+      "rotate": "Rotate",
+      "left": "Left",
+      "right": "Right",
+      "drop": "Drop",
+      "playing": "Blocks are falling. Use the buttons or keyboard arrows.",
+      "gameOver": "Game over. Start a new game?",
+      "newGame": "New game",
+      "controlsHint": "Keyboard: left and right move, up rotates, down steps, Space drops."
     }
   },
   "auth": {
@@ -1012,6 +1029,20 @@
       "newShops30": "New shops, last 30 days",
       "newest": "Newest shops",
       "small": "{suspended} suspended · {quiet} quiet · {never} not started · {team} on the team"
+    },
+    "usage": {
+      "title": "Product use",
+      "period": "Last {days} days",
+      "topFeature": "Most used feature",
+      "topGame": "Most played game",
+      "featureUses": "opens",
+      "gamePlays": "plays started",
+      "activeShops": "Shops using Azaria",
+      "activeShopsHint": "At least one feature or game visit",
+      "features": "Top features",
+      "games": "Game starts",
+      "shops": "shops",
+      "noData": "No usage recorded yet."
     },
     "managers": "Account managers",
     "am": {

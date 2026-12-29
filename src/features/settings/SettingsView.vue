@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -103,6 +104,7 @@ async function signOut() {
 
 const group = 'divide-y divide-slate-200 bg-white rounded-xl border border-slate-200 overflow-hidden'
 const heading = 'text-sm font-semibold text-slate-600 px-1 pb-2'
+useFeatureUsage('settings')
 </script>
 
 <template>

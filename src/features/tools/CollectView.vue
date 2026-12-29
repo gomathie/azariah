@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppAlert from '@/components/ui/AppAlert.vue'
@@ -120,6 +121,7 @@ async function saveSettings() {
   saved.value = true
   await load()
 }
+useFeatureUsage('collect')
 </script>
 
 <template>

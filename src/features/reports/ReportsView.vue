@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 /** Reports, and beside it the shop's invoices and receipts. The open tab is in the address, so Back returns to it. */
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
@@ -23,6 +24,7 @@ const tabs = computed(() => [
   { id: 'invoices', label: t('documents.invoices'), to: { name: 'reports', query: { tab: 'invoices' } } },
   { id: 'receipts', label: t('documents.receipts'), to: { name: 'reports', query: { tab: 'receipts' } } },
 ])
+useFeatureUsage('reports')
 </script>
 
 <template>

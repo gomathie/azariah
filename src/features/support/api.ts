@@ -201,6 +201,22 @@ export interface AdminDashboard {
 /** What changed and what needs a person. Counts, dates and names only; never a shop's books. */
 export const getDashboard = () => callRpc<AdminDashboard>('rpc_admin_dashboard', {})
 
+export interface UsageMetric { key: string; uses?: number; plays?: number; shops: number }
+export interface UsageSummary {
+  days: number
+  active_shops: number
+  feature_uses: number
+  game_plays: number
+  top_feature: UsageMetric | null
+  top_game: UsageMetric | null
+  features: UsageMetric[]
+  games: UsageMetric[]
+}
+
+/** Aggregated visits only. The server limits this to an unrestricted platform admin. */
+export const getUsageSummary = (days = 30) =>
+  callRpc<UsageSummary>('rpc_admin_usage_summary', { p_days: days })
+
 export interface ShopFilters {
   status?: 'active' | 'suspended'
   plan?: 'plus' | 'free'

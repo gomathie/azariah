@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -119,6 +120,7 @@ async function remove(item: StockItem) {
   removing.value = null
   if (ok) await load()
 }
+useFeatureUsage('stock')
 </script>
 
 <template>

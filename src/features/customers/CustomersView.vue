@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFeatureUsage } from '@/features/usage/usage'
 import { computed, nextTick, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -120,6 +121,7 @@ async function save() {
     saving.value = false
   }
 }
+useFeatureUsage('customers')
 </script>
 
 <template>

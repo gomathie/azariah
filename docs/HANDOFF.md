@@ -1,5 +1,12 @@
 # Handoff log
 
+## 2026-12-29 — Admin product usage metrics
+
+- **Built locally:** allow-listed feature visit and game-start counters, stored as daily per-shop aggregates, and a global Admin Overview summary with the top feature, top game, active shops, and ranked totals for the last 30 days.
+- **Privacy and access:** no actor id, raw event, shop name, customer, or transaction is retained in the metric. Table direct grants are revoked. Only an unrestricted platform admin can read the summary; shop-limited account managers are rejected. Offline visits are not counted. Rows older than 180 days are pruned during later writes.
+- **Migration:** `supabase/migrations/20270102001400_product_usage_metrics.sql`. Local code only; no database changes were made. Counts begin once migration and app code are installed.
+- **Validation:** type-check and production build passed. Build reported the existing `INEFFECTIVE_DYNAMIC_IMPORT` warning for `src/features/reports/build.ts`. No tests or local Supabase commands have been run for this change.
+
 ## 2026-12-27 — Customer names on invoices and receipts
 
 - **Why:** the owner asked for customer names to appear on receipts and invoices.
