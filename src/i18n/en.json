@@ -483,6 +483,7 @@
     "noCategory": "No category",
     "amountsIn": "Amounts in {currency}",
     "period": "{from} to {to}",
+    "allOpenDebts": "All unpaid customer balances",
     "col": {
       "date": "Date",
       "count": "Sales",

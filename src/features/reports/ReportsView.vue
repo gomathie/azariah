@@ -28,17 +28,17 @@ useFeatureUsage('reports')
 </script>
 
 <template>
-  <PageHeader :title="t('reports.title')" />
-  <section class="p-4 md:p-6 space-y-4 max-w-4xl mx-auto">
-    <nav v-if="canSeeDocuments" class="no-print grid grid-cols-3 gap-1 rounded-2xl bg-slate-200/70 p-1 md:max-w-md" :aria-label="t('reports.title')">
+  <PageHeader :title="t('reports.title')" wide />
+  <section class="mx-auto max-w-6xl space-y-5 px-4 py-5 md:max-w-[70rem] md:px-6 md:py-7">
+    <nav v-if="canSeeDocuments" class="no-print grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1 md:max-w-lg" :aria-label="t('reports.title')">
       <RouterLink
         v-for="item in tabs"
         :key="item.id"
         :to="item.to"
         replace
         :aria-current="tab === item.id ? 'page' : undefined"
-        class="min-h-11 min-w-0 rounded-xl px-1 flex items-center justify-center text-center text-sm font-semibold leading-tight"
-        :class="tab === item.id ? 'bg-white text-brand-800 shadow-sm' : 'text-slate-700 hover:text-slate-900'"
+        class="flex min-h-11 min-w-0 items-center justify-center rounded-xl px-1 text-center text-xs font-semibold leading-tight transition-colors sm:text-sm"
+        :class="tab === item.id ? 'bg-white text-brand-800 shadow-sm' : 'text-slate-700 hover:bg-white/60 hover:text-slate-900'"
         :data-testid="`tab-${item.id}`"
         >{{ item.label }}</RouterLink
       >

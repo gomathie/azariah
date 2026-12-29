@@ -483,6 +483,7 @@
     "noCategory": "Sans catégorie",
     "amountsIn": "Montants en {currency}",
     "period": "{from} au {to}",
+    "allOpenDebts": "Tous les soldes clients impayés",
     "col": {
       "date": "Date",
       "count": "Ventes",

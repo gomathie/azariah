@@ -483,6 +483,7 @@
     "noCategory": "Nkyekyɛmu biara nni ho",
     "amountsIn": "Sika no wɔ {currency} mu",
     "period": "{from} kɔsi {to}",
+    "allOpenDebts": "Ka a adetɔfoɔ ntuaa no nyinaa",
     "col": {
       "date": "Da",
       "count": "Adetɔn",

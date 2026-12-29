@@ -40,6 +40,7 @@ const loaded = ref(false)
 const error = ref<string | null>(null)
 const loading = ref(false)
 const exporting = ref<'pdf' | 'excel' | null>(null)
+let reportRequest = 0
 const currency = computed(() => business.current?.currency_code ?? 'GHS')
 const minorUnit = computed(() => business.current?.minor_unit ?? 2)
 
@@ -71,38 +72,48 @@ const fullTitle = computed(() =>
   name.value === 'account_statement' && accountName.value ? `${title.value}: ${accountName.value}` : title.value,
 )
 const period = computed(() => t('reports.period', { from: plainDay(from.value), to: plainDay(to.value) }))
+const reportPeriod = computed(() => name.value === 'customer_debts' ? t('reports.allOpenDebts') : period.value)
 
 watch(
   () => business.current?.id,
   (id) => {
+    accountId.value = ''
+    payload.value = null
+    loaded.value = false
     if (id) void catalog.load(id)
   },
   { immediate: true },
 )
 
 watch(
-  () => catalog.accounts,
-  (accounts) => {
-    if (!accountId.value && accounts[0]) accountId.value = accounts[0].id
+  [() => business.current?.id, () => catalog.businessId, () => catalog.accounts, () => catalog.loading],
+  ([businessId, catalogBusinessId, accounts, catalogLoading]) => {
+    if (!businessId || catalogBusinessId !== businessId || catalogLoading) return
+    if (!accounts.some((account) => account.id === accountId.value)) accountId.value = accounts[0]?.id ?? ''
   },
   { immediate: true },
 )
 
 async function load() {
+  const request = ++reportRequest
   const id = business.current?.id
-  if (!id) return
-  if (name.value === 'account_statement' && !accountId.value) return
   error.value = null
+  payload.value = null
+  loaded.value = false
+  loading.value = false
+  if (!id || (name.value === 'account_statement' && !accountId.value)) return
   loading.value = true
   try {
     const filters: Record<string, string> = name.value === 'account_statement' ? { money_account_id: accountId.value } : {}
-    payload.value = await runReport(name.value, id, from.value, to.value, filters)
+    const result = await runReport(name.value, id, from.value, to.value, filters)
+    if (request !== reportRequest) return
+    payload.value = result
     loaded.value = true
   } catch {
+    if (request !== reportRequest) return
     error.value = navigator.onLine ? t('errors.generic') : t('errors.network')
-    loaded.value = false
   } finally {
-    loading.value = false
+    if (request === reportRequest) loading.value = false
   }
 }
 
@@ -111,7 +122,7 @@ function downloadInput() {
     fileName: `azaria-${name.value.replaceAll('_', '-')}-${from.value}-to-${to.value}`,
     businessName: business.current?.name ?? '',
     title: fullTitle.value,
-    period: period.value,
+    period: reportPeriod.value,
     amountsNote: t('reports.amountsIn', { currency: currency.value }),
     decimals: minorUnit.value,
     table: tableFor(plainDay),
@@ -135,31 +146,47 @@ watch([() => business.current?.id, name, from, to, accountId], () => void load()
 </script>
 
 <template>
-  <div class="space-y-4">
-    <AppSelect v-model="name" :label="t('reports.choose')" :options="reportOptions" />
-    <AppSelect
-      v-if="name === 'account_statement'"
-      v-model="accountId"
-      :label="t('reports.col.account')"
-      :options="accountOptions"
-    />
-    <DateRangePicker v-if="name !== 'customer_debts'" v-model:from="from" v-model:to="to" />
+  <div class="space-y-5">
+    <section class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+      <div class="grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
+        <AppSelect v-model="name" :label="t('reports.choose')" :options="reportOptions" />
+        <div class="space-y-4">
+          <AppSelect
+            v-if="name === 'account_statement'"
+            v-model="accountId"
+            :label="t('reports.col.account')"
+            :options="accountOptions"
+          />
+          <DateRangePicker v-if="name !== 'customer_debts'" v-model:from="from" v-model:to="to" />
+        </div>
+      </div>
+    </section>
     <AppAlert v-if="error" kind="error">
       {{ error }}
       <button type="button" class="underline font-semibold ml-2 min-h-10" @click="load">{{ t('app.retry') }}</button>
     </AppAlert>
     <p v-if="loading && !loaded" class="text-slate-600">{{ t('app.loading') }}</p>
     <template v-if="loaded">
-      <p v-if="truncated" class="text-sm text-slate-600">{{ t('reports.newestOnly') }}</p>
-      <ReportTable :table="table" :empty-text="t('reports.empty')" :aria-busy="loading || undefined" />
-      <div class="no-print grid grid-cols-2 gap-3">
-        <AppButton type="button" variant="secondary" :loading="exporting === 'pdf'" @click="download('pdf')">
-          {{ t('reports.pdf') }}
-        </AppButton>
-        <AppButton type="button" variant="secondary" :loading="exporting === 'excel'" @click="download('excel')">
-          {{ t('reports.excel') }}
-        </AppButton>
-      </div>
+      <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-live="polite">
+        <header class="flex flex-col gap-4 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div class="min-w-0">
+            <h2 class="text-lg font-semibold text-slate-900">{{ fullTitle }}</h2>
+            <p class="mt-1 text-sm text-slate-600">{{ reportPeriod }}</p>
+          </div>
+          <div class="no-print grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+            <AppButton type="button" variant="primary" class="w-full sm:w-auto" :loading="exporting === 'pdf'" :disabled="exporting !== null" @click="download('pdf')">
+              {{ t('reports.pdf') }}
+            </AppButton>
+            <AppButton type="button" variant="secondary" class="w-full sm:w-auto" :loading="exporting === 'excel'" :disabled="exporting !== null" @click="download('excel')">
+              {{ t('reports.excel') }}
+            </AppButton>
+          </div>
+        </header>
+        <div class="space-y-3 p-3 sm:p-5">
+          <p v-if="truncated" class="text-sm text-slate-600">{{ t('reports.newestOnly') }}</p>
+          <ReportTable :table="table" :empty-text="t('reports.empty')" :label="fullTitle" :aria-busy="loading || undefined" />
+        </div>
+      </section>
     </template>
   </div>
 </template>
